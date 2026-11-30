@@ -166,3 +166,48 @@ test('pools every source that answers, and asks adsb.lol at most every 40 s per 
   await handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'k' }, { fetch: fakeFetch(routes, calls), now: () => NOW + 41_000 });
   assert.ok(calls.some(c => c.url.includes('adsb.lol')));
 });
+
+test('/api/rigs returns unconfigured empty positions quietly and rejects bad MMSIs', async () => {
+  resetCooldowns();
+  const emptyRes = await handle(req('/api/rigs?mmsis=232020225,310766000'), {}, { fetch: fakeFetch({}), now: () => NOW });
+  assert.equal(emptyRes.status, 200);
+  const body: any = await emptyRes.json();
+  assert.deepEqual(body, { ok: true, configured: false, sources: [], positions: {} });
+
+  assert.equal((await handle(req('/api/rigs'), {}, { fetch: fakeFetch({}) })).status, 400);
+  assert.equal((await handle(req('/api/rigs?mmsis=not-a-number'), {}, { fetch: fakeFetch({}) })).status, 400);
+  assert.equal((await handle(req('/api/rigs?mmsis=12345'), {}, { fetch: fakeFetch({}) })).status, 400);
+});
+
+test('/api/rigs fetches BarentsWatch OAuth2 + positions, filters out-of-bounds, caches 30 min, and hides secrets', async () => {
+  resetCooldowns();
+  const calls: any[] = [];
+  const routes = {
+    'id.barentswatch.no': ok({ access_token: 'bw-secret-token', expires_in: 3600 }),
+    'live.ais.barentswatch.no': ok([
+      { mmsi: 232020225, latitude: 61.64123, longitude: 1.50123, speedOverGround: 0.1, courseOverGround: 180, msgtime: '2026-11-30T10:00:00Z' },
+      { mmsi: 310766000, latitude: 10.0, longitude: -70.0, msgtime: '2026-11-30T10:00:00Z' }, // out of North Sea bounds
+    ]),
+  };
+  const env = { BARENTSWATCH_CLIENT_ID: 'bw-id-123', BARENTSWATCH_CLIENT_SECRET: 'bw-sec-456' };
+  const first = await handle(req('/api/rigs?mmsis=310766000,232020225'), env, { fetch: fakeFetch(routes, calls), now: () => NOW });
+  assert.equal(first.status, 200);
+  const body: any = await first.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.configured, true);
+  assert.deepEqual(body.sources, ['BarentsWatch AIS']);
+  assert.equal(body.positions['232020225'].lat, 61.64123);
+  assert.equal(body.positions['232020225'].lon, 1.50123);
+  assert.equal(body.positions['232020225'].source, 'BarentsWatch AIS');
+  assert.equal(body.positions['310766000'], undefined);
+  assert.ok(!JSON.stringify(body).includes('bw-secret-token'));
+  assert.ok(!JSON.stringify(body).includes('bw-sec-456'));
+  assert.equal(calls.length, 2);
+
+  // Order-normalized cache hit within 30 minutes does not call upstream again
+  calls.length = 0;
+  const second = await handle(req('/api/rigs?mmsis=232020225,310766000'), env, { fetch: fakeFetch(routes, calls), now: () => NOW + 10 * 60_000 });
+  assert.equal(second.status, 200);
+  assert.equal(calls.length, 0);
+  assert.equal(((await second.json()) as any).positions['232020225'].lat, 61.64123);
+});

@@ -91,6 +91,11 @@ export interface InstallationOrAirport {
   helicopterOperators: HelicopterOperator[];
   regionLabel: string;
   notes?: string;
+  mmsi?: string;
+  imo?: string;
+  isMobileUnit?: boolean;
+  aisUpdatedAt?: number;
+  aisSource?: string;
 }
 
 export interface TrailPoint {

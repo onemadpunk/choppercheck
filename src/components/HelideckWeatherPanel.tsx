@@ -22,6 +22,11 @@ import {
   SHORE_ASSET_TYPES,
 } from '../services/multiModelWeatherService';
 import { calculateBearingDeg, calculateDistanceNm } from '../data/aircraftDecoder';
+import {
+  buildMarineTrafficUrl,
+  buildVesselFinderUrl,
+  KINGFISHER_RIG_MOVES_URL,
+} from '../services/rigPositionService';
 import { BaseOutlookCard, SHORE_BASE_ASSET_TYPES } from './BaseOutlookCard';
 import {
   buildContextAwareSevenDaySummaries,
@@ -817,6 +822,75 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             </button>
           </div>
         </div>
+
+        {(facility.isMobileUnit || facility.mmsi) && (() => {
+          const mtUrl = buildMarineTrafficUrl(facility.mmsi);
+          const vfUrl = buildVesselFinderUrl(facility.imo);
+          const aisAgeMin =
+            typeof facility.aisUpdatedAt === 'number'
+              ? Math.max(0, Math.round((Date.now() - facility.aisUpdatedAt) / 60_000))
+              : null;
+          const aisAgeLabel =
+            aisAgeMin === null
+              ? null
+              : aisAgeMin < 2
+              ? 'just now'
+              : aisAgeMin < 60
+              ? `${aisAgeMin}m ago`
+              : `${Math.round(aisAgeMin / 60)}h ago`;
+
+          return (
+            <div className="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className={`w-2 h-2 rounded-full shrink-0 ${
+                    aisAgeLabel ? 'bg-emerald-400' : 'bg-amber-400'
+                  }`}
+                />
+                <span className="text-slate-200 font-medium truncate">
+                  {aisAgeLabel
+                    ? `Live AIS · ${aisAgeLabel}${facility.aisSource ? ` (${facility.aisSource})` : ''}`
+                    : `Mobile rig · ${facility.lat.toFixed(3)}°N, ${Math.abs(facility.lon).toFixed(3)}°${facility.lon >= 0 ? 'E' : 'W'}`}
+                </span>
+                {facility.mmsi && (
+                  <span className="hidden sm:inline font-mono text-[11px] text-slate-400">
+                    MMSI {facility.mmsi}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                {mtUrl && (
+                  <a
+                    href={mtUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-cyan-300 hover:text-cyan-200 underline font-medium"
+                  >
+                    MarineTraffic ↗
+                  </a>
+                )}
+                {vfUrl && (
+                  <a
+                    href={vfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-cyan-300 hover:text-cyan-200 underline font-medium"
+                  >
+                    VesselFinder ↗
+                  </a>
+                )}
+                <a
+                  href={KINGFISHER_RIG_MOVES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300 hover:text-white underline"
+                >
+                  Rig Moves ↗
+                </a>
+              </div>
+            </div>
+          );
+        })()}
 
         {cachedForecastSavedAt && (
           <div className="px-3 py-2 rounded-lg bg-amber-950/40 border border-amber-500/45 text-amber-200 text-xs font-mono flex items-center justify-between gap-2">

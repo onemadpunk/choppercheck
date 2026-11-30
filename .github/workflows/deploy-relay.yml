@@ -54,3 +54,26 @@ jobs:
           else
             echo "ADSB_LOL_API_KEY not set; adsb.lol is used without a key."
           fi
+
+      # Optional: free mobile rig (MODU) live AIS position feeds (BarentsWatch Satellite+Coastal AIS & AISStream.io).
+      - name: Set optional AIS rig-tracking secrets if present
+        if: steps.ready.outputs.go == 'true'
+        working-directory: relay
+        env:
+          BARENTSWATCH_CLIENT_ID: ${{ secrets.BARENTSWATCH_CLIENT_ID }}
+          BARENTSWATCH_CLIENT_SECRET: ${{ secrets.BARENTSWATCH_CLIENT_SECRET }}
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$BARENTSWATCH_CLIENT_ID" ] && [ -n "$BARENTSWATCH_CLIENT_SECRET" ]; then
+            printf '%s' "$BARENTSWATCH_CLIENT_ID" | npx --yes wrangler@3.114.0 secret put BARENTSWATCH_CLIENT_ID
+            printf '%s' "$BARENTSWATCH_CLIENT_SECRET" | npx --yes wrangler@3.114.0 secret put BARENTSWATCH_CLIENT_SECRET
+          else
+            echo "BarentsWatch AIS secrets not set; skipping."
+          fi
+          if [ -n "$AISSTREAM_API_KEY" ]; then
+            printf '%s' "$AISSTREAM_API_KEY" | npx --yes wrangler@3.114.0 secret put AISSTREAM_API_KEY
+          else
+            echo "AISSTREAM_API_KEY not set; skipping."
+          fi

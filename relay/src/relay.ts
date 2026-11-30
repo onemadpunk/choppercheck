@@ -2,12 +2,19 @@
  * ChopperCheck flight relay. Same API as the old relay so the site needs no other change:
  *   GET /api/flights?regions=<north-sea|uk-ireland|south-uk>
  *   GET /api/weather?lat=<lat>&lon=<lon>&icao=<ICAO>
+ *   GET /api/rigs?mmsis=<comma-separated 9-digit MMSIs>  (cached 30 min; optional free BarentsWatch + AISStream AIS)
  *   GET /api/om/<forecast|marine|elevation>?<Open-Meteo query>  (shared, cached Open-Meteo pass-through)
  * Aircraft sources are tried in order until one gives a fresh snapshot. Each answer is cached for a few
  * seconds so every visitor shares the same upstream request.
  */
 
-export interface Env { FLYITALY_API_KEY?: string; ADSB_LOL_API_KEY?: string }
+export interface Env {
+  FLYITALY_API_KEY?: string;
+  ADSB_LOL_API_KEY?: string;
+  BARENTSWATCH_CLIENT_ID?: string;
+  BARENTSWATCH_CLIENT_SECRET?: string;
+  AISSTREAM_API_KEY?: string;
+}
 
 export interface CacheLike {
   match(key: string): Promise<Response | undefined>;
@@ -46,12 +53,20 @@ export const SOURCES: Source[] = [
 export const MAX_SNAPSHOT_AGE_MS = 45_000;
 const FLIGHT_CACHE_S = 5;
 const WEATHER_CACHE_S = 300;
+const RIGS_CACHE_S = 1800;
 const DEFAULT_COOLDOWN_MS = 60_000;
 const UPSTREAM_TIMEOUT_MS = 8_000;
 
 /** Per-instance cooldowns after a provider says "slow down" or fails. */
 const cooldownUntil = new Map<string, number>();
-export const resetCooldowns = () => { cooldownUntil.clear(); lastOutcome.clear(); slowCache.clear(); clearMemoryCache(); };
+let barentsWatchTokenCache: { token: string; expiresAt: number } | null = null;
+export const resetCooldowns = () => {
+  cooldownUntil.clear();
+  lastOutcome.clear();
+  slowCache.clear();
+  clearMemoryCache();
+  barentsWatchTokenCache = null;
+};
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -247,6 +262,238 @@ export async function handleWeather(params: URLSearchParams, deps: Deps): Promis
   return json({ weather, marine, metar: Array.isArray(metar) ? metar : [] });
 }
 
+export interface RigPositionFix {
+  lat: number;
+  lon: number;
+  updatedAt: number;
+  source: string;
+  sog?: number;
+  cog?: number;
+}
+
+const MMSI_REGEX = /^\d{9}$/;
+const MAX_RIG_MMSIS = 40;
+const RIG_BOUNDS = { minLat: 48, maxLat: 70, minLon: -12, maxLon: 15 };
+
+function inRigBounds(lat: unknown, lon: unknown): lat is number {
+  return (
+    finite(lat) &&
+    finite(lon) &&
+    lat >= RIG_BOUNDS.minLat &&
+    lat <= RIG_BOUNDS.maxLat &&
+    lon >= RIG_BOUNDS.minLon &&
+    lon <= RIG_BOUNDS.maxLon
+  );
+}
+
+async function getBarentsWatchToken(env: Env, deps: Deps, now: number): Promise<string | null> {
+  if (!env.BARENTSWATCH_CLIENT_ID || !env.BARENTSWATCH_CLIENT_SECRET) return null;
+  if (barentsWatchTokenCache && barentsWatchTokenCache.expiresAt > now + 60_000) {
+    return barentsWatchTokenCache.token;
+  }
+  try {
+    const body = new URLSearchParams({
+      client_id: env.BARENTSWATCH_CLIENT_ID,
+      client_secret: env.BARENTSWATCH_CLIENT_SECRET,
+      scope: 'ais',
+      grant_type: 'client_credentials',
+    });
+    const res = await deps.fetch('https://id.barentswatch.no/connect/token', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        Accept: 'application/json',
+        'User-Agent': 'ChopperCheck relay (choppercheck.com)',
+      },
+      body: body.toString(),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      lastOutcome.set('barentswatch-ais', { result: `token HTTP ${res.status}`, at: new Date(now).toISOString() });
+      return null;
+    }
+    const data: any = await res.json();
+    if (typeof data?.access_token !== 'string' || !data.access_token) return null;
+    const expiresInS = finite(data?.expires_in) && data.expires_in > 120 ? data.expires_in : 3600;
+    barentsWatchTokenCache = { token: data.access_token, expiresAt: now + expiresInS * 1000 };
+    return data.access_token;
+  } catch (error) {
+    lastOutcome.set('barentswatch-ais', {
+      result: 'token network error: ' + String((error as Error)?.name || error),
+      at: new Date(now).toISOString(),
+    });
+    return null;
+  }
+}
+
+async function fetchBarentsWatchPositions(
+  mmsis: string[],
+  env: Env,
+  deps: Deps,
+  now: number
+): Promise<Record<string, RigPositionFix>> {
+  const token = await getBarentsWatchToken(env, deps, now);
+  if (!token) return {};
+  try {
+    const res = await deps.fetch('https://live.ais.barentswatch.no/v1/latest/combined', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'User-Agent': 'ChopperCheck relay (choppercheck.com)',
+      },
+      body: JSON.stringify({ mmsi: mmsis.map(Number) }),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      if (res.status === 401) barentsWatchTokenCache = null;
+      lastOutcome.set('barentswatch-ais', { result: `HTTP ${res.status}`, at: new Date(now).toISOString() });
+      return {};
+    }
+    const rows: any = await res.json();
+    if (!Array.isArray(rows)) return {};
+    const out: Record<string, RigPositionFix> = {};
+    for (const row of rows) {
+      const mmsi = String(row?.mmsi ?? '');
+      if (!MMSI_REGEX.test(mmsi)) continue;
+      const lat = typeof row?.latitude === 'number' ? row.latitude : row?.lat;
+      const lon = typeof row?.longitude === 'number' ? row.longitude : row?.lon;
+      if (!inRigBounds(lat, lon)) continue;
+      const parsedTime = typeof row?.msgtime === 'string' ? Date.parse(row.msgtime) : NaN;
+      const updatedAt = Number.isFinite(parsedTime) ? parsedTime : now;
+      out[mmsi] = {
+        lat: Number(lat.toFixed(5)),
+        lon: Number(lon.toFixed(5)),
+        updatedAt,
+        source: 'BarentsWatch AIS',
+        ...(finite(row?.speedOverGround) ? { sog: row.speedOverGround } : finite(row?.sog) ? { sog: row.sog } : {}),
+        ...(finite(row?.courseOverGround) ? { cog: row.courseOverGround } : finite(row?.cog) ? { cog: row.cog } : {}),
+      };
+    }
+    lastOutcome.set('barentswatch-ais', {
+      result: `ok, ${Object.keys(out).length}/${mmsis.length} rigs`,
+      at: new Date(now).toISOString(),
+    });
+    return out;
+  } catch (error) {
+    lastOutcome.set('barentswatch-ais', {
+      result: 'network error: ' + String((error as Error)?.name || error),
+      at: new Date(now).toISOString(),
+    });
+    return {};
+  }
+}
+
+async function fetchAisStreamPositions(
+  mmsis: string[],
+  apiKey: string,
+  now: number
+): Promise<Record<string, RigPositionFix>> {
+  if (!mmsis.length || typeof WebSocket !== 'function') return {};
+  const wanted = new Set(mmsis);
+  const out: Record<string, RigPositionFix> = {};
+  return new Promise((resolve) => {
+    let settled = false;
+    let ws: WebSocket | null = null;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try {
+        ws?.close();
+      } catch {
+        // ignore close errors
+      }
+      lastOutcome.set('aisstream', {
+        result: `ok, ${Object.keys(out).length}/${mmsis.length} rigs`,
+        at: new Date(now).toISOString(),
+      });
+      resolve(out);
+    };
+    const timer = setTimeout(finish, 4_500);
+    try {
+      ws = new WebSocket('wss://stream.aisstream.io/v0/stream');
+      ws.addEventListener('open', () => {
+        try {
+          ws?.send(
+            JSON.stringify({
+              APIKey: apiKey,
+              BoundingBoxes: [[[50, -10], [66, 10]]],
+              FiltersShipMMSI: mmsis,
+              FilterMessageTypes: ['PositionReport'],
+            })
+          );
+        } catch {
+          finish();
+        }
+      });
+      ws.addEventListener('message', (event: MessageEvent) => {
+        try {
+          const text = typeof event.data === 'string' ? event.data : String(event.data);
+          const msg = JSON.parse(text);
+          const meta = msg?.MetaData;
+          const pos = msg?.Message?.PositionReport;
+          const mmsi = String(meta?.MMSI ?? pos?.UserID ?? '');
+          if (!wanted.has(mmsi)) return;
+          const lat = typeof pos?.Latitude === 'number' ? pos.Latitude : meta?.latitude;
+          const lon = typeof pos?.Longitude === 'number' ? pos.Longitude : meta?.longitude;
+          if (!inRigBounds(lat, lon)) return;
+          const parsedTime = typeof meta?.time_utc === 'string' ? Date.parse(meta.time_utc) : NaN;
+          out[mmsi] = {
+            lat: Number(lat.toFixed(5)),
+            lon: Number(lon.toFixed(5)),
+            updatedAt: Number.isFinite(parsedTime) ? parsedTime : now,
+            source: 'AISStream AIS',
+            ...(finite(pos?.Sog) ? { sog: pos.Sog } : {}),
+            ...(finite(pos?.Cog) ? { cog: pos.Cog } : {}),
+          };
+          if (Object.keys(out).length >= wanted.size) finish();
+        } catch {
+          // ignore malformed messages
+        }
+      });
+      ws.addEventListener('error', finish);
+      ws.addEventListener('close', finish);
+    } catch {
+      finish();
+    }
+  });
+}
+
+export async function handleRigs(params: URLSearchParams, env: Env, deps: Deps): Promise<Response> {
+  const raw = (params.get('mmsis') || '').trim();
+  if (!raw) return json({ error: 'Provide mmsis=<9-digit MMSI list>' }, 400);
+  const parts = raw.split(',').map((s) => s.trim()).filter(Boolean);
+  if (parts.length === 0 || parts.length > MAX_RIG_MMSIS || parts.some((p) => !MMSI_REGEX.test(p))) {
+    return json({ error: `Provide 1-${MAX_RIG_MMSIS} comma-separated 9-digit MMSIs` }, 400);
+  }
+  const mmsis = Array.from(new Set(parts)).sort();
+  const hasBarentsWatch = Boolean(env.BARENTSWATCH_CLIENT_ID && env.BARENTSWATCH_CLIENT_SECRET);
+  const hasAisStream = Boolean(env.AISSTREAM_API_KEY);
+  const configured = hasBarentsWatch || hasAisStream;
+  if (!configured) {
+    return json({ ok: true, configured: false, sources: [], positions: {} });
+  }
+
+  const now = (deps.now ?? Date.now)();
+  const positions: Record<string, RigPositionFix> = {};
+  const sources: string[] = [];
+
+  if (hasBarentsWatch) {
+    sources.push('BarentsWatch AIS');
+    Object.assign(positions, await fetchBarentsWatchPositions(mmsis, env, deps, now));
+  }
+
+  const remaining = mmsis.filter((m) => !positions[m]);
+  if (hasAisStream && remaining.length > 0 && env.AISSTREAM_API_KEY) {
+    sources.push('AISStream AIS');
+    Object.assign(positions, await fetchAisStreamPositions(remaining, env.AISSTREAM_API_KEY, now));
+  }
+
+  return json({ ok: true, configured: true, sources, positions });
+}
+
 export async function handle(request: Request, env: Env, deps: Deps): Promise<Response> {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (request.method !== 'GET') return json({ error: 'GET only' }, 405);
@@ -264,6 +511,17 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     const p = url.searchParams;
     const key = `https://relay.cache/weather/${Number(p.get('lat')).toFixed(2)}/${Number(p.get('lon')).toFixed(2)}/${(p.get('icao') || '').toUpperCase()}`;
     return cached(deps, key, WEATHER_CACHE_S, () => handleWeather(p, deps));
+  }
+  if (url.pathname === '/api/rigs') {
+    const raw = (url.searchParams.get('mmsis') || '').trim();
+    const parts = raw.split(',').map((s) => s.trim()).filter(Boolean);
+    if (parts.length === 0 || parts.length > MAX_RIG_MMSIS || parts.some((p) => !MMSI_REGEX.test(p))) {
+      return json({ error: `Provide 1-${MAX_RIG_MMSIS} comma-separated 9-digit MMSIs` }, 400);
+    }
+    const normalizedKey = Array.from(new Set(parts)).sort().join(',');
+    return cached(deps, `https://relay.cache/rigs/${normalizedKey}`, RIGS_CACHE_S, () =>
+      handleRigs(url.searchParams, env, deps)
+    );
   }
   if (url.pathname.startsWith('/api/om/')) return handleOpenMeteo(url, deps);
   return json({ error: 'Not found' }, 404);

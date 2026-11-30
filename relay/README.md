@@ -32,6 +32,11 @@ forecast + marine, and the airport METAR/TAF from aviationweather.gov) is cached
    - `ADSB_LOL_API_KEY` (optional): an adsb.lol feeder key from <https://www.adsb.lol/mmb> → "receiver",
      opened from the network your feeder is on. Without it adsb.lol allows only 500 requests/day per IP,
      shared with everything else on Cloudflare, so it usually answers 429.
+   - `BARENTSWATCH_CLIENT_ID` and `BARENTSWATCH_CLIENT_SECRET` (optional, free): register a free API client at
+     <https://www.barentswatch.no/minside/> (Open AIS data, NLOD licence) so `/api/rigs` automatically updates
+     mobile drilling rig (MODU) map pins from satellite + coastal AIS every 30 minutes.
+   - `AISSTREAM_API_KEY` (optional, free): a free key from <https://aisstream.io/> used as a fallback for
+     coastal/Southern North Sea mobile rigs not covered by BarentsWatch.
 4. **Actions → Deploy flight relay to Cloudflare Workers → Run workflow.** The relay appears at
    `https://choppercheck-relay.<your-subdomain>.workers.dev`. Open `/health` there to check it.
 5. To switch the site over: **Settings → Secrets and variables → Actions → Variables → New repository

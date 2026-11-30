@@ -4,6 +4,11 @@ import { plainDayAnswer } from '../utils/solarAndMetUtils';
 import { calculateDistanceNm } from '../data/aircraftDecoder';
 import { operatorPhrase } from './SimpleFlightAnswer';
 import { WeatherStaleNote } from './WeatherStaleNote';
+import {
+  buildMarineTrafficUrl,
+  buildVesselFinderUrl,
+  KINGFISHER_RIG_MOVES_URL,
+} from '../services/rigPositionService';
 
 /**
  * The new Simple view home screen: one rig, the answer for today and the next two days in plain words, the
@@ -262,6 +267,51 @@ export function SimpleHome({
             </span>
             <span className="text-[14px] text-[#7dd3fc] font-semibold shrink-0">Change</span>
           </button>
+
+          {facility.isMobileUnit && facility.mmsi && (() => {
+            const mtUrl = buildMarineTrafficUrl(facility.mmsi);
+            const vfUrl = buildVesselFinderUrl(facility.imo);
+            const hasLiveAis = typeof facility.aisUpdatedAt === 'number';
+            return (
+              <div className="rounded-xl bg-[#131c2e] border border-[#22304a] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[13px]">
+                <span className="text-[#cbd5e1]">
+                  {hasLiveAis
+                    ? `Live AIS rig position (${facility.aisSource || 'AIS'})`
+                    : 'Mobile rig — check live location:'}
+                </span>
+                <span className="flex flex-wrap items-center gap-3">
+                  {mtUrl && (
+                    <a
+                      href={mtUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#7dd3fc] underline font-medium"
+                    >
+                      MarineTraffic ↗
+                    </a>
+                  )}
+                  {vfUrl && (
+                    <a
+                      href={vfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#7dd3fc] underline font-medium"
+                    >
+                      VesselFinder ↗
+                    </a>
+                  )}
+                  <a
+                    href={KINGFISHER_RIG_MOVES_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#9fb0c8] underline"
+                  >
+                    Rig Moves ↗
+                  </a>
+                </span>
+              </div>
+            );
+          })()}
 
           <WeatherStaleNote />
 

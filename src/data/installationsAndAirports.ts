@@ -1355,7 +1355,7 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
   },
 
   // =========================================================================
-  // 3A-MODU. ACTIVE OFFSHORE MOBILE DRILLING RIGS (HELI-MET SNAPSHOT POSITIONS)
+  // 3A-MODU. ACTIVE OFFSHORE MOBILE DRILLING RIGS (AUTO-UPDATED VIA FREE AIS)
   // =========================================================================
   {
     id: 'modu-stena-don',
@@ -1374,7 +1374,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGPB',
     helicopterOperators: ['Bristow', 'CHC', 'OHS'],
     regionLabel: 'Northern North Sea · Mobile Semi-Sub (Near Penguins)',
-    notes: 'Mobile drilling unit (position changes between wells). CAP 437 floating-deck motion limits apply.'
+    notes: 'Mobile drilling unit (position changes between wells). CAP 437 floating-deck motion limits apply.',
+    mmsi: '232020225',
+    imo: '8764418',
+    isMobileUnit: true
   },
   {
     id: 'modu-deepsea-atlantic',
@@ -1393,7 +1396,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGPB',
     helicopterOperators: ['Bristow', 'CHC'],
     regionLabel: 'West of Shetland · Mobile Semi-Sub (Near Rosebank)',
-    notes: 'Odfjell mobile semi-submersible rig (position changes between wells). CAP 437 floating-deck limits apply.'
+    notes: 'Odfjell mobile semi-submersible rig (position changes between wells). CAP 437 floating-deck limits apply.',
+    mmsi: '310766000',
+    imo: '8769042',
+    isMobileUnit: true
   },
   {
     id: 'modu-noble-patriot',
@@ -1412,7 +1418,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGPB',
     helicopterOperators: ['Bristow', 'CHC'],
     regionLabel: 'East Shetland Basin · Mobile Semi-Sub',
-    notes: 'Mobile semi-submersible drilling unit (position changes between wells).'
+    notes: 'Mobile semi-submersible drilling unit (position changes between wells).',
+    mmsi: '538001830',
+    imo: '8753469',
+    isMobileUnit: true
   },
   {
     id: 'modu-cosl-innovator',
@@ -1431,7 +1440,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGPB',
     helicopterOperators: ['Bristow', 'CHC'],
     regionLabel: 'Northern North Sea · Median Line Mobile Semi-Sub',
-    notes: 'Mobile semi-submersible drilling unit (position changes between wells).'
+    notes: 'Mobile semi-submersible drilling unit (position changes between wells).',
+    mmsi: '566391000',
+    imo: '8769418',
+    isMobileUnit: true
   },
   {
     id: 'modu-paul-b-loyd',
@@ -1450,7 +1462,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGPD',
     helicopterOperators: ['Bristow', 'CHC'],
     regionLabel: 'Central North Sea · Mobile Semi-Sub',
-    notes: 'Mobile semi-submersible drilling rig (position changes between wells).'
+    notes: 'Mobile semi-submersible drilling rig (position changes between wells).',
+    mmsi: '310845000',
+    imo: '8752934',
+    isMobileUnit: true
   },
   {
     id: 'modu-well-safe-guardian',
@@ -1469,7 +1484,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGPD',
     helicopterOperators: ['Bristow', 'CHC', 'NHV'],
     regionLabel: 'Central North Sea · Mobile P&A Semi-Sub',
-    notes: 'Well-Safe decommissioning semi-submersible unit (position changes between campaigns).'
+    notes: 'Well-Safe decommissioning semi-submersible unit (position changes between campaigns).',
+    mmsi: '538001927',
+    imo: '8025989',
+    isMobileUnit: true
   },
   {
     id: 'modu-valaris-248',
@@ -1488,7 +1506,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGSH',
     helicopterOperators: ['Bristow', 'NHV', 'CHC'],
     regionLabel: 'Southern North Sea · Mobile Jack-Up Rig',
-    notes: 'Mobile heavy-duty jack-up drilling unit (position changes between wells).'
+    notes: 'Mobile heavy-duty jack-up drilling unit (position changes between wells).',
+    mmsi: '538005011',
+    imo: '8764078',
+    isMobileUnit: true
   },
   {
     id: 'modu-valaris-122',
@@ -1507,7 +1528,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGNJ',
     helicopterOperators: ['Bristow', 'NHV', 'CHC'],
     regionLabel: 'Southern North Sea · Mobile Jack-Up Rig',
-    notes: 'Mobile jack-up drilling unit (position changes between wells).'
+    notes: 'Mobile jack-up drilling unit (position changes between wells).',
+    mmsi: '636015555',
+    imo: '8771629',
+    isMobileUnit: true
   },
   {
     id: 'modu-noble-intrepid',
@@ -1526,7 +1550,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGNJ',
     helicopterOperators: ['Bristow', 'NHV', 'CHC'],
     regionLabel: 'Southern North Sea · Mobile Jack-Up Rig',
-    notes: 'Mobile jack-up drilling unit (position changes between wells).'
+    notes: 'Mobile jack-up drilling unit (position changes between wells).',
+    mmsi: '538010631',
+    imo: '8771540',
+    isMobileUnit: true
   },
   {
     id: 'modu-ensco-92',
@@ -1545,7 +1572,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGSH',
     helicopterOperators: ['Bristow', 'NHV'],
     regionLabel: 'Southern North Sea · Mobile Jack-Up Rig (Near Leman)',
-    notes: 'Mobile jack-up drilling unit (position changes between wells).'
+    notes: 'Mobile jack-up drilling unit (position changes between wells).',
+    mmsi: '636016145',
+    imo: '8753847',
+    isMobileUnit: true
   },
   {
     id: 'modu-tsi-apollo',
@@ -1564,7 +1594,10 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     primaryShoreBase: 'EGNJ',
     helicopterOperators: ['Bristow', 'NHV'],
     regionLabel: 'Southern North Sea · Mobile Jack-Up Unit',
-    notes: 'Mobile offshore jack-up support unit (position changes between campaigns).'
+    notes: 'Mobile offshore jack-up support unit (position changes between campaigns).',
+    mmsi: '253586000',
+    imo: '9769764',
+    isMobileUnit: true
   },
 
   // =========================================================================

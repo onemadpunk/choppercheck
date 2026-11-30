@@ -24,6 +24,7 @@ import {
   fetchHelideckWeather,
   fetchHybridRadarTraffic,
 } from './services/radarService';
+import { fetchLiveMobileRigPositions } from './services/rigPositionService';
 import {
   AIRFRAME_PRESETS,
   fetchFlightCorridorProfile,
@@ -137,10 +138,48 @@ const SECTOR_PRESETS: Array<{
 export default function App() {
   const isOnline = useOnlineStatus();
 
-  // Registry state (allows adding custom coordinates)
+  // Registry state (allows adding custom coordinates & live AIS position updates for mobile rigs)
   const [facilities, setFacilities] = useState<InstallationOrAirport[]>(
     INSTALLATIONS_AND_AIRPORTS
   );
+
+  // Autonomous background AIS coordinate sync for mobile drilling rigs (MODUs) every 30 minutes
+  useEffect(() => {
+    const mobileMmsis = INSTALLATIONS_AND_AIRPORTS.filter(
+      (f): f is InstallationOrAirport & { mmsi: string } => Boolean(f.isMobileUnit && f.mmsi)
+    ).map((f) => f.mmsi);
+    if (mobileMmsis.length === 0) return;
+
+    return startVisiblePolling(async (signal) => {
+      const livePositions = await fetchLiveMobileRigPositions(mobileMmsis, signal);
+      if (signal.aborted || Object.keys(livePositions).length === 0) return;
+      setFacilities((prev) => {
+        let changed = false;
+        const next = prev.map((f) => {
+          if (!f.mmsi) return f;
+          const fix = livePositions[f.mmsi];
+          if (!fix) return f;
+          if (
+            f.lat === fix.lat &&
+            f.lon === fix.lon &&
+            f.aisUpdatedAt === fix.updatedAt &&
+            f.aisSource === fix.source
+          ) {
+            return f;
+          }
+          changed = true;
+          return {
+            ...f,
+            lat: fix.lat,
+            lon: fix.lon,
+            aisUpdatedAt: fix.updatedAt,
+            aisSource: fix.source,
+          };
+        });
+        return changed ? next : prev;
+      });
+    }, 30 * 60 * 1000);
+  }, []);
 
   // Active locked installation or airport (persisted in localStorage)
   const [activeFacilityId, setActiveFacilityId] = useState<string>(() => {
