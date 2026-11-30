@@ -38,3 +38,7 @@ After deployment, check `flightPool.lastResult` and FlyItaly's actual entitlemen
 - Fresh atmospheric weather availability, discarded restriction overrides and the broader regulatory/registry findings remain in the audits. The weather cache-order repair does not remove every upstream 429 or validate forecast limits.
 
 PR #27 remains separate and must not be described as merged by this repair.
+
+## Subsequent implementation and release
+
+The earlier three-region intervals and unresolved-restriction notes above describe this repair's initial implementation. The [crew-dashboard follow-up](2026-11-30-crew-dashboard.md#released-and-checked-live) adds a fourth central-Norway region, adaptive FlyItaly limits, 60/780-second adsb.lol intervals, separate retained reports and restriction persistence. It records the successful production release and confirmed FlyItaly feeder headers; the original evidence above is preserved.
