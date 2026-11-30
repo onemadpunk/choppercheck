@@ -1987,20 +1987,20 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-cyan-300 flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
             <SlidersHorizontal className="w-4 h-4 shrink-0" />
-            <span>More detail for pilots and heli-admin (Pro view, incl. SAR planner)</span>
+            <span>More weather detail and SAR reference (Pro view)</span>
           </button>
         )}
 
-        {/* COASTGUARD SAR, MOUNTAIN RESCUE (MRT) & OFFSHORE MEDEVAC MISSION PLANNER */}
+        {/* SAR reference, separate from routine crew-change forecasts. */}
         {viewMode === 'detailed' && (
           <div className="p-3.5 bg-slate-900/95 border border-orange-500/45 rounded-xl space-y-3 min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="px-2 py-0.5 rounded bg-orange-500 text-slate-950 font-mono font-extrabold text-[10px]">
-                  HM COASTGUARD / SAR OPS
+                  SAR REFERENCE
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-white">
-                  SAR Scramble, Mountain Rescue (MRT) &amp; Medevac Planner ({facility.code})
+                  Coastguard bases &amp; hospital reference ({facility.code})
                 </span>
               </div>
               <span className="text-[10px] font-mono text-orange-300">
@@ -2049,24 +2049,16 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
               </div>
             )}
 
-            {/* SAR Transfer Mode Verdict: Helideck Landing vs Auto-Hover Winch / Hi-Line vs Cloud-Break / Mountain Rescue */}
-            <div
-              className={`p-2.5 rounded-lg border font-mono text-xs space-y-1 ${
-                sarMissionProfile.transferMode === 'DECK_LANDING'
-                  ? 'bg-emerald-950/60 border-emerald-500/45 text-emerald-200'
-                  : sarMissionProfile.transferMode === 'CLOUD_BREAK_AUTO_HOVER'
-                  ? 'bg-amber-950/60 border-amber-500/45 text-amber-200'
-                  : 'bg-rose-950/60 border-rose-500/45 text-rose-200'
-              }`}
-            >
-              <div className="font-bold flex items-center justify-between gap-2 flex-wrap">
-                <span>TRANSFER MODE: {sarMissionProfile.transferHeadline}</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-black/35">
-                  {isNightHour ? 'NIGHT NVG OPS' : 'DAY SAR OPS'}
-                </span>
-              </div>
-              <p className="text-[11px] font-sans opacity-95 leading-snug">
-                {sarMissionProfile.transferDetail}
+            <div className="p-2.5 rounded-lg border border-slate-700 bg-slate-950/90 text-slate-200 space-y-1">
+              <div className="font-bold text-xs">Routine crew changes</div>
+              <p className="text-[11px] leading-snug">
+                If weather prevents your flight, check your helicopter operator’s updates for the next
+                crew-change flight. SAR winching is not a routine alternative for getting home.
+              </p>
+              <p className="text-[11px] text-slate-400 leading-snug">
+                Emergency tasking and transfer methods are decided by the responsible rescue service
+                and aircraft crew. These reference distances and rough flight times do not establish
+                aircraft availability, a response time or a safe landing or transfer method.
               </p>
             </div>
 
@@ -2132,7 +2124,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             </div>
             )}
 
-            {/* Nearest 2 Coastguard SAR Bases: Wind-Corrected ETE & On-Scene Loiter / Winch Endurance */}
+            {/* Nearby SAR bases and rough transit estimates, not response times. */}
             <div className="space-y-1.5">
               <div className="text-[10px] font-mono text-orange-300 font-semibold uppercase">
                 1. Nearest Coastguard SAR bases (distance and rough flight time at cruise speed):
@@ -2179,7 +2171,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             {/* Nearest 2 Major Trauma Centre (MTC) / Receiving Hospital Helipads from Incident / Rig */}
             <div className="space-y-1.5">
               <div className="text-[10px] font-mono text-cyan-300 font-semibold uppercase">
-                2. Direct Medevac Routing to Nearest Major Trauma / Receiving Hospital Helipads:
+                2. Nearby listed hospital helipads (receiving suitability unconfirmed):
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px]">
                 {sarMissionProfile.nearestHospitals.map((h) => (

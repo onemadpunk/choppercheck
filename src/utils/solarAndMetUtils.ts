@@ -1803,9 +1803,6 @@ export interface SarMissionProfile {
     eteMin: number;
     windCorrected: boolean;
   }>;
-  transferMode: 'DECK_LANDING' | 'WINCH_HI_LINE_ONLY' | 'CLOUD_BREAK_AUTO_HOVER' | 'UNKNOWN';
-  transferHeadline: string;
-  transferDetail: string;
   /** Forecast sea-surface temperature, or null when the marine model has none (never the air temperature). */
   seaSurfaceTempC: number | null;
   mountainRescue: MountainRescueProfile;
@@ -1820,9 +1817,10 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 
 /**
  * Distance, bearing and rough transit times from the nearest Coastguard SAR bases and receiving hospitals,
- * plus a transfer / high-ground read-out, for any location. Only forecast values that exist are used:
+ * plus a high-ground read-out, for any location. Only forecast values that exist are used:
  * a missing value is reported as missing, never replaced with a typical number.
  * Transit times use each base's assumed cruise speed (dashSpeedKts) and, when available, the 950 hPa wind.
+ * This reference does not select a transfer method, approve a landing or predict SAR availability.
  */
 export function computeSarMissionProfile(params: {
   targetLat: number;
@@ -1849,13 +1847,8 @@ export function computeSarMissionProfile(params: {
     windSpeed950hPaKts,
     windDir950hPaDeg,
     freezingLevelFt,
-    deckGustKts,
     cloudCeilingFt,
-    visibilityKm,
-    waveHeightM,
     seaSurfaceTempC,
-    isFpso,
-    fpsoMotion,
     dateInput = new Date(),
   } = params;
   // The 850 hPa wind may fall back to the 950 hPa wind (a real, lower-level value), never to a constant.
@@ -1954,58 +1947,9 @@ export function computeSarMissionProfile(params: {
     leeTurbulenceLabel,
   };
 
-  // Transfer read-out: only judged when the values it depends on are in the forecast
-  let transferMode: SarMissionProfile['transferMode'] = 'UNKNOWN';
-  let transferHeadline = 'NOT ENOUGH FORECAST DATA TO JUDGE';
-  let transferDetail = 'Wind, cloud, visibility or sea values are missing for this hour.';
-
-  if (isHighGround) {
-    if (hasCeiling && isSummitInCloud) {
-      transferMode = 'CLOUD_BREAK_AUTO_HOVER';
-      transferHeadline = 'SUMMIT IN CLOUD — APPROACH FROM BELOW CLOUD BASE';
-      transferDetail = `Cloud base (${cloudCeilingFt.toLocaleString()} ft) covers the summit (${targetElevationFt.toLocaleString()} ft).${
-        isSummitBelowFreezing && hasFreeze ? ` 0°C level at ${freezingLevelFt.toLocaleString()} ft (icing in cloud).` : ''
-      }`;
-    } else if (leeTurbulenceSeverity === 'SEVERE' || (isNum(deckGustKts) && deckGustKts > 50)) {
-      transferMode = 'WINCH_HI_LINE_ONLY';
-      transferHeadline = 'SEVERE TURBULENCE LIKELY NEAR THE HILL';
-      transferDetail = `${windTag || 'Strong wind'}${isNum(deckGustKts) ? ` · surface gusts ${deckGustKts} kt` : ''}.`;
-    } else if (hasCeiling && hasRidgeWind) {
-      transferMode = 'DECK_LANDING';
-      transferHeadline = 'SUMMIT CLEAR OF CLOUD';
-      transferDetail = `Cloud base ${cloudCeilingFt >= NO_CEILING_FT ? 'high (no low cloud)' : `${cloudCeilingFt.toLocaleString()} ft`} · ${windTag}.`;
-    }
-  } else if (
-    (isFpso && fpsoMotion?.deckLightStatus === 'RED') ||
-    (isNum(deckGustKts) && deckGustKts > 60) ||
-    (isFpso && isNum(waveHeightM) && waveHeightM > 6.0)
-  ) {
-    transferMode = 'WINCH_HI_LINE_ONLY';
-    transferHeadline = 'WINCH TRANSFER MORE LIKELY THAN A DECK LANDING';
-    transferDetail =
-      isFpso && fpsoMotion
-        ? `Estimated deck motion ±${fpsoMotion.estPitchRollDeg}° pitch/roll · ${fpsoMotion.estShrMs} m/s heave${
-            isNum(waveHeightM) ? ` (${waveHeightM} m waves)` : ''
-          } is above helideck limits.`
-        : `Gusts ${deckGustKts} kt are above the 60 kt helideck limit.`;
-  } else if ((isNum(cloudCeilingFt) && cloudCeilingFt < 250) || (isNum(visibilityKm) && visibilityKm < 0.8)) {
-    transferMode = 'CLOUD_BREAK_AUTO_HOVER';
-    transferHeadline = 'BELOW NORMAL OFFSHORE APPROACH MINIMA';
-    transferDetail = `${isNum(cloudCeilingFt) ? `Cloud base ${cloudCeilingFt} ft` : 'Cloud base unknown'} / ${
-      isNum(visibilityKm) ? `visibility ${visibilityKm} km` : 'visibility unknown'
-    }: below the 250 ft offshore approach minimum.`;
-  } else if (isNum(deckGustKts) && isNum(cloudCeilingFt) && isNum(visibilityKm) && (isNum(waveHeightM) || !isFpso)) {
-    transferMode = 'DECK_LANDING';
-    transferHeadline = 'DECK LANDING WEATHER WITHIN LIMITS';
-    transferDetail = `Gusts ${deckGustKts} kt${isNum(waveHeightM) ? ` · waves ${waveHeightM} m` : ''}.`;
-  }
-
   return {
     nearestSarBases,
     nearestHospitals,
-    transferMode,
-    transferHeadline,
-    transferDetail,
     seaSurfaceTempC: isNum(seaSurfaceTempC) ? Number(seaSurfaceTempC.toFixed(1)) : null,
     mountainRescue,
     lunar: computeLunarIllumination(dateInput),
