@@ -36,7 +36,7 @@ As of 30 November 2026, main `e79221d`. **Implemented** means a code path exists
 
 ## UKMO naming and range
 
-For later changes to the baseline feature table, read the [pooling repair](audits/2026-11-30-pooling-fix.md) and [factual review](audits/2026-11-30-factual-review.md). They record implemented fixes separately from live verification and the remaining accuracy gaps.
+For later changes to the baseline feature table, read the [pooling repair](audits/2026-11-30-pooling-fix.md), [factual review](audits/2026-11-30-factual-review.md) and [Glen Lyon SAR correction](fixes/2026-11-30-sar-reference.md). The latter removes the unsupported transfer assessment from the SAR reference entirely, including winching and rescue-approach suggestions. They record implemented fixes separately from live verification and the remaining accuracy gaps.
 
 The selected API model is **`ukmo_seamless`**, not a separate seven-day UKV-only feed. [Open-Meteo documents](https://open-meteo.com/en/docs/ukmo-api) UKV at 2 km for two days over its UK/Ireland domain and the Met Office global model at roughly 10 km for seven days. The Met Office's native UKV modelling resolution and the published/regridded API product are different descriptions; avoid presenting native 1.5 km as the delivered API grid.
 
