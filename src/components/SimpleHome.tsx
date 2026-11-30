@@ -291,11 +291,10 @@ export function SimpleHome({
       <div className="max-w-5xl mx-auto">
         {header}
         <main className="px-4 pb-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <button
-            onClick={() => setScreen('rigs')}
-            className="lg:col-span-2 flex items-center justify-between gap-3 min-h-[76px] px-4 py-3 rounded-2xl bg-[#131c2e] border border-[#22304a] text-left cursor-pointer hover:bg-[#182339]"
+          <div
+            className="lg:col-span-2 flex items-center justify-between gap-3 min-h-[76px] px-4 py-3 rounded-2xl bg-[#131c2e] border border-[#22304a]"
           >
-            <span className="flex flex-col gap-0.5 min-w-0">
+            <button onClick={onOpenWeather} aria-label={`Full rig details for ${rigLabel(facility)}`} className="flex flex-1 flex-col gap-0.5 min-w-0 text-left cursor-pointer">
               <span className="text-[12px] text-[#9fb0c8] font-medium">Your rig</span>
               <span className="text-[18px] font-bold truncate">{rigLabel(facility)}</span>
               {facility.primaryShoreBase && (
@@ -303,9 +302,10 @@ export function SimpleHome({
                   {facility.regionLabel ? facility.regionLabel.split('·')[0].trim() : `Base ${facility.primaryShoreBase}`}
                 </span>
               )}
-            </span>
-            <span className="text-[14px] text-[#7dd3fc] font-semibold shrink-0">Change</span>
-          </button>
+              <span className="mt-1 text-sm font-semibold text-cyan-300">Full rig details →</span>
+            </button>
+            <button onClick={() => setScreen('rigs')} aria-label="Change rig" className="min-h-11 px-2 text-[14px] text-[#7dd3fc] font-semibold shrink-0 cursor-pointer">Change</button>
+          </div>
 
           <div className="lg:col-span-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-400" aria-label="Data status">
             <span className="flex items-center gap-2"><span className={`h-1.5 w-1.5 rounded-full ${flightsKnown ? 'bg-cyan-400' : 'bg-amber-400'}`} />{feedState === 'partial' ? 'Partial aircraft coverage' : feedState === 'unavailable' ? 'Aircraft feed unavailable' : feedState === 'loading' ? 'Connecting to aircraft feeds' : 'Aircraft reports available'}</span>
@@ -445,7 +445,8 @@ export function SimpleHome({
           </button>
           <button onClick={onOpenWeather} className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5 text-left cursor-pointer hover:border-cyan-700">
             <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Weather detail</span>
-            <span className="mt-2 block text-xl font-bold">Seven-day outlook →</span>
+            <span className="mt-2 block text-xl font-bold">Full rig &amp; weather details →</span>
+            <span className="mt-2 block text-sm text-slate-300">Seven-day outlook, wind, waves, cloud, deck motion, route and shore weather.</span>
             <span className="mt-2 block text-sm text-slate-400">{weatherModelId === 'ukmo_seamless' ? 'UKMO UKV / Global' : weatherModelId} · {airframePresetId}</span>
             <span className="mt-1 block text-xs text-slate-500">{cachedForecastSavedAt ? `Saved forecast from ${clock(cachedForecastSavedAt)}` : forecastCheckedAt ? `Forecast checked ${clock(forecastCheckedAt)}` : 'Forecast not loaded'}</span>
           </button>

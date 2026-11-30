@@ -1,0 +1,34 @@
+{
+  "fixture": "Synthetic aircraft, operator schedule and weather data; not operational evidence.",
+  "cases": [
+    {
+      "name": "phone",
+      "errors": [],
+      "checks": [
+        "Explicit crew link opens the crew view despite a saved Pro preference; no background map-grid requests.",
+        "Glen Lyon title opens full weather, deck motion, five-model and SAR-reference details directly, before visiting the map, without a hidden-map crash.",
+        "Search by registration works; a 90-second report is separate from fresh traffic and opens only historical report details.",
+        "Operator schedule row, route, status and published times render without horizontal overflow.",
+        "Crew map uses full width and offers a separate last-seen layer.",
+        "Tapping the Glen Lyon map marker opens its full details; crew navigation remains available.",
+        "Ceiling, pitch/roll, inclination and heave restrictions each persist when edited alone."
+      ],
+      "gridRequestsBeforeMap": 0
+    },
+    {
+      "name": "desktop",
+      "errors": [],
+      "checks": [
+        "Explicit crew link opens the crew view despite a saved Pro preference; no background map-grid requests.",
+        "Glen Lyon title opens full weather, deck motion, five-model and SAR-reference details directly, before visiting the map, without a hidden-map crash.",
+        "Search by registration works; a 90-second report is separate from fresh traffic and opens only historical report details.",
+        "Operator schedule row, route, status and published times render without horizontal overflow.",
+        "Crew map uses full width and offers a separate last-seen layer.",
+        "Tapping the Glen Lyon map marker opens its full details; crew navigation remains available.",
+        "Ceiling, pitch/roll, inclination and heave restrictions each persist when edited alone."
+      ],
+      "gridRequestsBeforeMap": 0
+    }
+  ],
+  "completedAt": "2026-11-30T21:54:38.966Z"
+}
