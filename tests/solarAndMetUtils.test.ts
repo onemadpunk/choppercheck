@@ -520,7 +520,7 @@ test('triggered lightning uses the Met Office 4 km / 12 km precipitation tables'
   assert.equal(classifyNorthSeaConvection({ ...base, precip: 4.0, gridKm: 25 }).triggeredLevel, 'HIGH');
 });
 
-test('Coastguard SAR & Offshore Medevac Mission Planner computes Rescue base scramble ETE, Bingo loiter, trauma hospital routing, transfer verdict, and NVG lunar illumination', () => {
+test('SAR reference computes base distances, rough transit times, hospital distances and lunar illumination', () => {
   const fullMoon = computeLunarIllumination(new Date('2026-11-24T14:53:00Z'));
   assert.ok(fullMoon.illuminationPct >= 95);
   assert.equal(fullMoon.phaseName, 'Full Moon');
@@ -559,11 +559,11 @@ test('Coastguard SAR & Offshore Medevac Mission Planner computes Rescue base scr
   assert.ok(glenLyonDeckLanding.nearestSarBases[0].outboundEteMin > 30);
   assert.equal(glenLyonDeckLanding.nearestSarBases[0].windCorrected, true);
   assert.equal(glenLyonDeckLanding.nearestHospitals[0].hospital.code, 'GBH');
-  assert.equal(glenLyonDeckLanding.transferMode, 'DECK_LANDING');
+  assert.equal('transferMode' in glenLyonDeckLanding, false);
   assert.equal(glenLyonDeckLanding.seaSurfaceTempC, 8.5);
 
-  // When FPSO deck motion is RED, SAR helicopter switches to Auto-Hover Winch / Hi-Line Transfer
-  const glenLyonWinchOnly = computeSarMissionProfile({
+  // Red estimated deck motion must never turn a routine crew change into a winching recommendation.
+  const glenLyonRedDeck = computeSarMissionProfile({
     targetLat: 60.3589,
     targetLon: -4.0652,
     dateInput: new Date('2026-11-24T12:00:00Z'),
@@ -585,9 +585,11 @@ test('Coastguard SAR & Offshore Medevac Mission Planner computes Rescue base scr
       periodFactor: 1.35,
     },
   });
-  assert.equal(glenLyonWinchOnly.transferMode, 'WINCH_HI_LINE_ONLY');
+  assert.equal('transferMode' in glenLyonRedDeck, false);
+  assert.equal('transferHeadline' in glenLyonRedDeck, false);
+  assert.equal('transferDetail' in glenLyonRedDeck, false);
 
-  // When cloud base is below 250 ft commercial ARA minima (e.g. 150 ft), SAR helicopter uses Offshore FMS / RadAlt Cloud-Break & Auto-Hover
+  // Low cloud does not establish an available or safe rescue approach.
   const glenLyonCloudBreak = computeSarMissionProfile({
     targetLat: 60.3589,
     targetLon: -4.0652,
@@ -610,7 +612,7 @@ test('Coastguard SAR & Offshore Medevac Mission Planner computes Rescue base scr
       periodFactor: 0.85,
     },
   });
-  assert.equal(glenLyonCloudBreak.transferMode, 'CLOUD_BREAK_AUTO_HOVER');
+  assert.equal('transferMode' in glenLyonCloudBreak, false);
 
   // Test Prestwick Rescue 199 (EGPK) Mountain Rescue tasking to Goatfell, Isle of Arran (2,867 ft) in winter cloud & ridge wind
   const arranMrt = resolveHeliAdminStopCode('ARRAN');
@@ -643,7 +645,7 @@ test('Coastguard SAR & Offshore Medevac Mission Planner computes Rescue base scr
   assert.equal(arranMission.mountainRescue.isSummitInCloud, true);
   assert.equal(arranMission.mountainRescue.isSummitBelowFreezing, true);
   assert.equal(arranMission.mountainRescue.leeTurbulenceSeverity, 'SEVERE');
-  assert.equal(arranMission.transferMode, 'CLOUD_BREAK_AUTO_HOVER');
+  assert.equal('transferMode' in arranMission, false);
   assert.ok(
     arranMission.nearestHospitals.some(
       (h) => h.hospital.code === 'UHC' || h.hospital.code === 'QEUH'
@@ -666,7 +668,7 @@ test('SAR planner never fills forecast gaps with typical values', () => {
     seaSurfaceTempC: null,
     isFpso: true,
   });
-  assert.equal(p.transferMode, 'UNKNOWN');
+  assert.equal('transferMode' in p, false);
   assert.equal(p.seaSurfaceTempC, null);
   assert.equal(p.nearestSarBases[0].windCorrected, false);
   assert.equal(p.mountainRescue.freezingLevelFt, null);
