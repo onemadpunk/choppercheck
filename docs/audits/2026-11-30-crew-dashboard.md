@@ -13,7 +13,7 @@ Implementation following the user's request to continue the Choppers App compari
 - The global SQLite collector coalesces concurrent requests, persists completed state/cooldowns and caches operator boards for 120 seconds (30-second failed-board backoff). Failures do not start uncoordinated aircraft collection.
 - FlyItaly defaults to 40 seconds per region across four regions until reported minute/monthly limit headers support five-second collection. Five-second all-region collection would be 48/minute and 2,142,720 per 31-day month. Conservative pacing is 8,640/day and 267,840 per 31-day month. These are scheduled-request calculations, excluding other applications using the key. adsb.lol uses 60 seconds/region with a configured feeder key or 780 seconds anonymously.
 - Individual ceiling, pitch/roll, inclination and heave restriction edits now persist independently. Crew landing/flights/rigs screens skip map-grid/corridor forecast work; compact-map grid work is also skipped with its overlay off. Cached weather is checked before upstream cooldown. This reduces requests but does not establish a global weather quota budget.
-- Source-backed Heidrun/Tern coordinates and Cumbernauld/Kirkwall details are part of the same pending release, as documented in the factual ledger. Metadata/data notice now describe the current app and feed contract.
+- Source-backed Heidrun/Tern coordinates and Cumbernauld/Kirkwall details are part of the same release, as documented in the factual ledger. Metadata/data notice now describe the current app and feed contract.
 
 ## Sources and hosting checks
 
@@ -32,3 +32,11 @@ The existing authenticated Cloudflare dashboard was inspected read-only and show
 ## Remaining work
 
 The [factual ledger](2026-11-30-factual-review.md) remains open for operational limits, deck-motion assumptions, aircraft equipment, directory metadata, AIS freshness and weather-model labels. The site is not guaranteed to show every FR24 target. CF/provider refusals, sparse reception and stale observations can still cause gaps. OpenSky permission is not granted and its request remains unsent. No new receiver was installed. PR #27 remains separate and unmerged. This release does not turn an estimated weather result into an operator clearance or choose a rescue transfer as a routine route home.
+
+## Released and checked live
+
+[PR #28](https://github.com/onemadpunk/choppercheck/pull/28) merged at `d1a4d7d9a5fd944ad836465b932eba786634914c`. Both the [Worker deployment](https://github.com/onemadpunk/choppercheck/actions/runs/46515193196) and [Pages deployment](https://github.com/onemadpunk/choppercheck/actions/runs/46515193128) succeeded. Pages required one rerun after an immediate artifact-metadata lookup failed; the uploaded artifact existed and the retry needed no code change. [The production receipt](2026-11-30-crew-release.json) preserves bounded checks and original source timestamps.
+
+The published page served `index-C1RWL204.js`, matching the local production build, with Crew view/central Norway code and no localhost API-origin override. Production `/health` reported a global collector and available storage. Actual FlyItaly headers confirmed **feeder, 300/minute, 10,000,000/month** (6,203 used at the recorded sample), so the five-second shared collection budget fits its reported allowance, before other key usage. North Sea and central Norway returned fresh FlyItaly snapshots. Other relay sources remained unavailable at this sample: adsb.fi and airplanes.live 403, adsb.lol 429. The actual browser also added airplanes.live directly; this path is per visitor, not the shared FlyItaly buffer.
+
+Live Bristow Aberdeen returned 12 rows and OHS Sumburgh five. Desktop/phone browser navigation, the actual OHS board and compact map were checked. An existing browser initially showed its older shell during update; reload then loaded the released bundle. The phone map had no horizontal overflow and the temporary viewport was reset. [Open Crew view](https://choppercheck.com/?new=1&rig=wos-glen-lyon-fpso). This remains an opt-in view; the broader factual ledger and missing-reception issues remain open.
