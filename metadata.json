@@ -1,10 +1,8 @@
 {
-  "name": "DeckWatch Radar",
-  "description": "Free full-featured UK & Offshore Flight Radar covering all UK airports, offshore heliports, HM Coastguard SAR, and North Sea / West of Shetland / Norwegian platforms & FPSOs by operator.",
+  "name": "ChopperCheck",
+  "description": "Offshore helicopter reports, public operator flight boards and weather outlooks for selected UK and Norwegian locations. Community reception varies; forecasts and deck-motion estimates are labelled separately from observations.",
   "requestFramePermissions": [
     "geolocation"
   ],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }

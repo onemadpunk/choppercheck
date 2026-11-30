@@ -32,7 +32,9 @@ jobs:
       - name: Install headless browser
         run: npx playwright install --with-deps chromium
       - name: Smoke check (load site, open a rig and its weather)
-        run: npm run smoke
+        run: |
+          npm run smoke:crew
+          npm run smoke
   relay:
     runs-on: ubuntu-latest
     steps:

@@ -13,9 +13,9 @@ airplanes.live directly (it allows that and blocks Cloudflare), and this relay a
 
 - adsb.fi and airplanes.live (both returned HTTP 403 from the deployed relay during the 30 Nov 2026 audit; kept in case
   that changes, and skipped for a minute after each refusal)
-- FlyItalyADSB (`FLYITALY_API_KEY`), every request
-- adsb.lol (`ADSB_LOL_API_KEY`, optional feeder key), collected at most every 40 s per region with the key,
-  or every ten minutes without one. The published feeder allowance is 7,200/day; verify the key's entitlement.
+- FlyItalyADSB (`FLYITALY_API_KEY`), five-second shared snapshots only when reported minute/monthly limits support all regions; otherwise 40 seconds per region with four regions
+- adsb.lol (`ADSB_LOL_API_KEY`, optional feeder key), collected at most every 60 s per region with the key,
+  or every 780 seconds without one, with four configured regions. The published feeder allowance is 7,200/day; verify the key's entitlement.
 
 Each answer stays a separate feed with its own timestamp and credit; the site merges them by aircraft and keeps
 the freshest position, so an aircraft heard by any one network is shown.
@@ -29,6 +29,7 @@ simultaneous misses and persists completed answers, cooldowns and source reuse s
 uses five-second memory/edge caches, preserving the coordinator's remaining TTL. It does not fall back to
 uncoordinated collection if the object is unavailable. See the [repair report](../docs/audits/2026-11-30-pooling-fix.md)
 for local validation, deployment requirements and Cloudflare free-plan limits.
+Public Bristow/OHS boards are globally cached for 120 seconds by operator/base/date; failures back off for 30 seconds. CHC/NHV are links only.
 Current weather/METAR is cached for 5 minutes; Open-Meteo forecast/marine/elevation pass-through for 10 minutes.
 Rig AIS is cached for 30 minutes, buoys for 15 minutes and nearby vessels for 5 minutes.
 

@@ -2,6 +2,8 @@ import {
   createFlightSourceState, fetchRegion, REGIONS, restoreFlightSourceState, serializeFlightSourceState,
   type Env,
 } from './relay';
+import { collectSchedule, scheduleSupported, validScheduleDate } from './schedules';
+import type { ScheduleOperator } from '../../src/types/schedules';
 
 interface PoolContext {
   storage: { get<T>(key: string): Promise<T | undefined>; put<T>(key: string, value: T): Promise<void> };
@@ -62,10 +64,14 @@ export class FlightPool {
 
   private async beforeSourceRequest(source: string) {
     // Public adsb.fi requests must be at least one second apart, including different regions.
-    if (source !== 'adsb.fi' && source !== 'airplanes.live') return;
+    if (source !== 'adsb.fi' && source !== 'airplanes.live' && source !== 'flyitalyadsb') return;
+    const reportedLimit = Number(this.sourceState.outcomes.get(source)?.quota?.['X-FIA-Limit-Per-Min']);
+    const spacing = source === 'flyitalyadsb'
+      ? Number.isFinite(reportedLimit) && reportedLimit > 0 ? Math.ceil(60_000 / Math.min(reportedLimit, 300)) + 50 : 2_100
+      : 1_100;
     const now = this.now();
     const start = Math.max(now, this.nextStarts.get(source) ?? 0);
-    this.nextStarts.set(source, start + 1_100);
+    this.nextStarts.set(source, start + spacing);
     if (start > now) await this.sleep(start - now);
   }
 
@@ -83,7 +89,7 @@ export class FlightPool {
     if (url.pathname === '/health') return Response.json({ coordinator: 'global',
       storageAvailable: !this.persistenceFailed,
       lastResult: Object.fromEntries(this.sourceState.outcomes),
-      regions: Object.fromEntries([...this.answers].map(([id, answer]) => [id, { status: answer.status, expiresAt: answer.expires }])),
+      regions: Object.fromEntries([...this.answers].filter(([id]) => Object.hasOwn(REGIONS, id)).map(([id, answer]) => [id, { status: answer.status, expiresAt: answer.expires }])),
     }, { headers: HEADERS });
     if (this.persistenceFailed) {
       if (this.now() >= this.persistenceRetryAt) {
@@ -92,6 +98,34 @@ export class FlightPool {
       }
       if (this.persistenceFailed) return Response.json({ feedAvailable: false, error: 'Flight storage unavailable' },
         { status: 503, headers: { ...HEADERS, 'Retry-After': '60' } });
+    }
+    if (url.pathname === '/api/schedules') {
+      const operator = url.searchParams.get('operator') as ScheduleOperator;
+      const base = url.searchParams.get('base') ?? '', date = url.searchParams.get('date') ?? '';
+      if (!scheduleSupported(operator, base) || !validScheduleDate(date, this.now()))
+        return new Response('Unsupported schedule', { status: 400, headers: HEADERS });
+      const key = `schedule:${operator}:${base}:${date}`;
+      const hit = this.answers.get(key);
+      if (hit && hit.expires > this.now()) return this.response(hit);
+      let pending = this.pending.get(key);
+      if (!pending) {
+        pending = (async () => {
+          let answer: Answer;
+          try {
+            const schedule = await collectSchedule(operator, base, date, this.fetcher, this.now());
+            answer = { status: 200, body: JSON.stringify(schedule), expires: this.now() + 120_000 };
+          } catch {
+            answer = { status: 503, body: JSON.stringify({ error: 'Operator board unavailable' }), expires: this.now() + 30_000 };
+          }
+          for (const [oldKey, value] of this.answers) if (value.expires <= this.now()) this.answers.delete(oldKey);
+          this.answers.set(key, answer);
+          await this.persist();
+          return answer;
+        })();
+        this.pending.set(key, pending);
+      }
+      try { return this.response(await pending); }
+      finally { if (this.pending.get(key) === pending) this.pending.delete(key); }
     }
     const region = url.searchParams.get('regions') ?? '';
     if (url.pathname !== '/api/flights' || !Object.hasOwn(REGIONS, region))
@@ -107,7 +141,7 @@ export class FlightPool {
         const answer: Answer = { body: JSON.stringify(snapshot ?? { feedAvailable: false, retryAfterMs: 10_000 }),
           status: snapshot ? 200 : 503, expires: this.now() + CACHE_MS };
         this.answers.set(region, answer);
-        // Persist before responding, including cooldowns and the 40-second adsb.lol collection budget.
+        // Persist before responding, including cooldowns and source collection budgets.
         // A persistence error fails closed; another edge must not bypass the coordinator and recollect.
         await this.persist();
         return answer;

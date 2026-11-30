@@ -40,7 +40,7 @@ test('completed cache, adsb.lol reuse and failed-source cooldown survive object 
   const options = { now: () => now, fetch: (async (input: any) => {
     const url = String(input); calls.push(url);
     if (url.includes('opendata.adsb.fi')) return new Response('', { status: 403 });
-    return Response.json({ now, ac: [] });
+    return Response.json({ now, ac: [] }, { headers: { 'X-FIA-Limit-Per-Min': '300', 'X-FIA-Quota-Month': '10000000' } });
   }) as typeof fetch };
   await new FlightPool(ctx, { FLYITALY_API_KEY: 'fake' }, options).fetch(request());
   assert.equal(calls.length, 4);

@@ -1,6 +1,7 @@
 /**
  * ChopperCheck flight relay. Same API as the old relay so the site needs no other change:
- *   GET /api/flights?regions=<north-sea|uk-ireland|south-uk>
+ *   GET /api/flights?regions=<north-sea|uk-ireland|south-uk|norway-central>
+ *   GET /api/schedules?operator=<Bristow|OHS>&base=<ICAO>&date=<YYYY-MM-DD>
  *   GET /api/weather?lat=<lat>&lon=<lon>&icao=<ICAO>
  *   GET /api/rigs?mmsis=<comma-separated 9-digit MMSIs>  (cached 30 min; optional free BarentsWatch + AISStream AIS)
  *   GET /api/vessels?lat=<lat>&lon=<lon>  (cached 5 min; nearby ERRV / supply vessels via BarentsWatch + AISStream)
@@ -9,6 +10,9 @@
  * Aircraft sources are pooled. Production routes collection through one FlightPool Durable Object;
  * edge caches serve its recent answers without multiplying upstream requests across visitors.
  */
+
+import { scheduleSupported, validScheduleDate } from './schedules';
+import type { ScheduleOperator } from '../../src/types/schedules';
 
 export interface Env {
   FLYITALY_API_KEY?: string;
@@ -30,12 +34,14 @@ export interface Deps {
   beforeSourceRequest?(source: string): Promise<void>;
   collectFlights?(region: string): Promise<Response>;
   flightHealth?(): Promise<unknown>;
+  collectSchedule?(query: string): Promise<Response>;
 }
 
 export const REGIONS: Record<string, { lat: number; lon: number; radiusNm: number }> = {
   'north-sea': { lat: 58.7, lon: -0.5, radiusNm: 250 },
   'uk-ireland': { lat: 54.2, lon: -5.8, radiusNm: 250 },
   'south-uk': { lat: 51.2, lon: -1.5, radiusNm: 250 },
+  'norway-central': { lat: 65.4, lon: 7.5, radiusNm: 250 },
 };
 
 export interface Source {
@@ -112,9 +118,19 @@ function retryAfterMs(response: Response): number {
 const lastOutcome = new Map<string, { result: string; at: string }>();
 export const sourceStatus = () => Object.fromEntries([...lastOutcome, ...defaultFlightState.outcomes]);
 
-/** Three regions: <=6,480/day with a feeder key; <=432/day without a key (500/day/IP allowance). */
-const sourceMinGap = (source: string, env: Env) => source === 'adsb.lol'
-  ? (env.ADSB_LOL_API_KEY ? 40_000 : 600_000) : 0;
+/** Budgets adapt to the configured region count rather than assuming three forever. */
+const sourceMinGap = (source: string, env: Env, state: FlightSourceState) => {
+  const count = Object.keys(REGIONS).length;
+  if (source === 'adsb.lol') return env.ADSB_LOL_API_KEY
+    ? Math.ceil(86400 * count / 6500 / 10) * 10_000
+    : Math.ceil(86400 * count / 450 / 60) * 60_000;
+  if (source === 'flyitalyadsb') {
+    const quota = state.outcomes.get(source)?.quota;
+    return Number(quota?.['X-FIA-Limit-Per-Min']) >= 12 * count &&
+      Number(quota?.['X-FIA-Quota-Month']) >= 86400 * 31 * count / 5 ? 0 : count * 10_000;
+  }
+  return 0;
+};
 export type Snapshot = { ac: any[]; now: number; total: number; source: string; attribution: string };
 type SourceOutcome = { result: string; at: string; quota?: Record<string, string> };
 export interface FlightSourceState {
@@ -135,7 +151,7 @@ export function restoreFlightSourceState(data: ReturnType<typeof serializeFlight
 async function trySource(source: Source, regionId: string, env: Env, deps: Deps, now: number): Promise<Snapshot | null> {
   const region = REGIONS[regionId];
   const state = deps.flightState ?? defaultFlightState;
-  let quota: Record<string, string> | undefined;
+  let quota: Record<string, string> | undefined = state.outcomes.get(source.id)?.quota;
   const note = (result: string) => state.outcomes.set(source.id, { result, at: new Date(now).toISOString(), ...(quota ? { quota } : {}) });
   if ((state.cooldowns.get(source.id) ?? 0) > now) return null;
   const headers = source.headers ? source.headers(env) : {};
@@ -178,7 +194,7 @@ export async function fetchRegion(regionId: string, env: Env, deps: Deps) {
   const now = (deps.now ?? Date.now)();
   const state = deps.flightState ?? defaultFlightState;
   const snaps = (await Promise.all(SOURCES.map(async source => {
-    const minGap = sourceMinGap(source.id, env);
+    const minGap = sourceMinGap(source.id, env, state);
     if (minGap) {
       const key = source.id + '|' + regionId;
       const prior = state.slowCache.get(key);
@@ -915,6 +931,17 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
       const snapshot = await fetchRegion(regionId, env, deps);
       return snapshot ? json(snapshot) : json({ feedAvailable: false, retryAfterMs: 10_000 }, 503, { 'Retry-After': '10' });
     });
+  }
+  if (url.pathname === '/api/schedules') {
+    const operator = url.searchParams.get('operator') as ScheduleOperator;
+    const base = url.searchParams.get('base') ?? '';
+    const date = url.searchParams.get('date') ?? '';
+    if (!scheduleSupported(operator, base) || !validScheduleDate(date, (deps.now ?? Date.now)()))
+      return json({ error: 'Unsupported operator, base or date' }, 400);
+    const query = new URLSearchParams({ operator, base, date }).toString();
+    return cached(deps, 'https://relay.cache/schedules?' + query, 120, () => deps.collectSchedule
+      ? deps.collectSchedule(query)
+      : Promise.resolve(json({ error: 'Schedule coordinator unavailable' }, 503, { 'Retry-After': '60' })));
   }
   if (url.pathname === '/api/weather') {
     const p = url.searchParams;

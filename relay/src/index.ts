@@ -17,6 +17,7 @@ export default {
     };
     return handle(request, env, { fetch: (input, init) => fetch(input, init), cache: caches.default,
       collectFlights: region => poolRequest('/api/flights?regions=' + region),
+      collectSchedule: query => poolRequest('/api/schedules?' + query),
       flightHealth: async () => {
         const response = await poolRequest('/health');
         return response.ok ? response.json() : { available: false, status: response.status };

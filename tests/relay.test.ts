@@ -183,7 +183,7 @@ test('when Open-Meteo says slow down, answers busy without asking again for a mi
   assert.equal(calls.length, 2);
 });
 
-test('pools every source that answers, and asks adsb.lol at most every 40 s per region', async () => {
+test('pools every source that answers, and asks adsb.lol at most every 60 s per region', async () => {
   resetCooldowns();
   const calls: any[] = [];
   const routes = {
@@ -199,7 +199,7 @@ test('pools every source that answers, and asks adsb.lol at most every 40 s per 
   assert.ok(!calls.some(c => c.url.includes('adsb.lol')));
   assert.ok(again.feeds.some((f: any) => f.source === 'adsb.lol')); // reused, still under 45 s old
   calls.length = 0;
-  await handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'k', ADSB_LOL_API_KEY: 'feeder-test-key' }, { fetch: fakeFetch(routes, calls), now: () => NOW + 41_000 });
+  await handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'k', ADSB_LOL_API_KEY: 'feeder-test-key' }, { fetch: fakeFetch(routes, calls), now: () => NOW + 61_000 });
   assert.ok(calls.some(c => c.url.includes('adsb.lol')));
 });
 
@@ -213,7 +213,7 @@ test('anonymous adsb.lol collection respects its smaller allowance and never pre
   })).json();
   assert.equal(calls.filter(call => call.url.includes('adsb.lol')).length, 1);
   assert.ok(!afterMinute.feeds.some((feed: any) => feed.source === 'adsb.lol'));
-  await handle(req('/api/flights?regions=north-sea'), {}, { fetch: fakeFetch(routes, calls), now: () => NOW + 601_000 });
+  await handle(req('/api/flights?regions=north-sea'), {}, { fetch: fakeFetch(routes, calls), now: () => NOW + 781_000 });
   assert.equal(calls.filter(call => call.url.includes('adsb.lol')).length, 2);
 });
 

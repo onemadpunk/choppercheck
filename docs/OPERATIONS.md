@@ -23,6 +23,7 @@ npm run lint
 npm test
 npm run build
 npx playwright install chromium
+npm run smoke:crew
 npm run smoke
 ```
 
@@ -107,15 +108,15 @@ With one effective shared refresh per region every five seconds, continuously:
 | Scope | Requests/minute | 30-day month | 31-day month |
 | --- | ---: | ---: | ---: |
 | One region | 12 | 518,400 | 535,680 |
-| All three regions | 36 | 1,555,200 | 1,607,040 |
+| All four regions | 48 | 2,073,600 | 2,142,720 |
 
-That fits the published feeder allowance, before other use, retries and duplicate collection. It does not fit ordinary Free allowance. It is a sizing calculation, not measured current account usage or an enforced cap.
+That fits the published feeder allowance, before other use, retries and duplicate collection. It does not fit ordinary Free allowance. It is a sizing calculation, not measured current account usage. The collector permits this cadence only after upstream minute and monthly limit headers cover all configured regions. Without those headers, or with ordinary Free limits, it uses 40 seconds per region: at most 8,640 scheduled calls/day and 267,840 per 31-day month, excluding other applications using the key.
 
 Activate/check the feeder benefit through My API from the receiver's network. To verify the actual deployed key, inspect only the upstream `X-FIA-Plan`, `X-FIA-Limit-Per-Min`, `X-FIA-Quota-Month` and `X-FIA-Used-Month` headers. The baseline relay discarded these headers. The repair retains them in global collector health by whitelist; no keys are exposed. The actual deployed entitlement still requires a successful live response with those headers.
 
-The repair's tests cover one in-progress refresh per region, cross-instance coordination through the single object, retained source timestamps, completed-state restarts and quota-header sanitisation. It is not a reservation system for unrelated applications using the same key. With the configured adsb.lol feeder key, three regions collected every 40 seconds mean at most 6,480 scheduled calls/day. Without a key the ten-minute interval means at most 432/day. Confirm a configured key is actually a feeder key rather than a lower-allowance account key.
+The repair's tests cover one in-progress refresh per region, cross-instance coordination through the single object, retained source timestamps, completed-state restarts and quota-header sanitisation. It is not a reservation system for unrelated applications using the same key. With a configured adsb.lol feeder key, four regions collected every 60 seconds mean at most 5,760 scheduled calls/day. Without a key the 780-second interval means approximately 443.1/day. Confirm a configured key is actually a feeder key rather than a lower-allowance account key.
 
-SQLite Durable Objects are available on the Cloudflare Free plan. Its object requests, duration, rows written and ordinary Worker requests have separate quotas; edge-cache hits matter to these budgets. Verify the account plan and monitor actual use before promising a visitor count fits free hosting. See the repair report's deployment section. Do not upgrade billing as part of routine deployment.
+SQLite Durable Objects are available on the Cloudflare Free plan. Its object requests, duration, rows written and ordinary Worker requests have separate quotas; edge-cache hits matter to these budgets. The existing account was verified read-only in its Cloudflare dashboard as Workers Free on 30 November 2026; no billing change was made. Monitor actual use before promising a visitor count fits free hosting. See the repair report's deployment section. Do not upgrade billing as part of routine deployment.
 
 ## Weather buffering
 
@@ -151,3 +152,9 @@ No SSH login was authenticated during the audit, so current feeder/service statu
 5. For weather, inspect `/api/om/forecast`, `/api/om/marine`, the direct fallback and `/api/weather` fields independently. HTTP 200 envelopes can contain null weather or empty observations.
 6. For rigs/vessels, distinguish unconfigured credentials, provider failure, a short scan with no reports and a successful fresh fix. Current APIs do not expose all of these distinctions.
 7. Check saved preferences, `?new=1` and service-worker freshness before attributing a user-specific difference to source coverage.
+
+## Crew dashboard verification
+
+`npm run smoke:crew` intercepts API requests with synthetic fixtures and rejects non-local targets. It checks phone and desktop navigation, schedule fields, fresh versus retained targets, map layout and individual restriction persistence. It makes no production/provider load test. Set `CHROMIUM_PATH` as above when needed. Vite allows one preview command per project: stop an existing preview first, or set `CREW_SMOKE_BASE=http://127.0.0.1:4175` to reuse it. Run the normal smoke after the crew smoke exits. Build without a local `VITE_FLIGHT_API_ORIGIN` override before preparing production assets.
+
+For a bounded live release check, inspect `/health` → `flightPool`, one region reply and its original feed timestamps, and one supported operator/base/date board. A schedule retrieval time is not an ADS-B observation time or the provider's update time. Do not treat last-seen markers as current aircraft positions. Keep actual quota headers in release evidence, excluding credentials.

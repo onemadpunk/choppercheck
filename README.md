@@ -33,6 +33,10 @@ See the audit before treating any feature as fully verified. The initial documen
 
 The subsequent [repair](docs/audits/2026-11-30-pooling-fix.md) implements a shared SQLite Durable Object collector, cache fixes and verified directory corrections. The baseline above remains a historical observation, not the status of that later implementation. Its tests and deployment verification are separate.
 
+## Crew view and subsequent repairs
+
+The [crew dashboard report](docs/audits/2026-11-30-crew-dashboard.md) describes the subsequent implementation and its release checks. Open **Crew view** from the existing header, or use [`?new=1`](https://choppercheck.com/?new=1). It adds Today, Flights, Map and Rigs navigation, integrated public Bristow/OHS boards, and separately labelled retained helicopter reports. The existing Pro view remains available. Central Norway is a fourth query region; this is a geographic query improvement, not a guarantee of receiver coverage.
+
 ## Run locally
 
 ```sh
@@ -50,6 +54,7 @@ npm run lint
 npm test
 npm run build
 npx playwright install chromium
+npm run smoke:crew
 npm run smoke
 ```
 
@@ -59,6 +64,6 @@ Repeatable diagnostic commands, their scope and expected failures are in [Operat
 
 ## Data handling
 
-Aircraft reports retain their source and observation time. The browser pools replies by aircraft hex, takes the freshest position, preserves previously known identity, expires positions after 45 seconds, and predicts at most 10 seconds of movement. Forecasts, estimated deck motion, measured METAR/buoy observations and operator schedules are different inputs; see [Architecture](docs/ARCHITECTURE.md).
+Aircraft reports retain their source and observation time. The browser pools replies by aircraft hex, takes the freshest position, preserves previously known identity, removes positions from the live set after 45 seconds, and predicts at most 10 seconds of movement. Helicopter reports can remain for ten minutes in a separate last-seen list and optional fixed-position map layer; they are excluded from live alerts and ETAs. Forecasts, estimated deck motion, measured METAR/buoy observations and operator schedules are different inputs; see [Architecture](docs/ARCHITECTURE.md).
 
-API keys belong in server-side secrets. Do not commit keys, SSH credentials, receiver UUIDs, private receiver addresses or exact home antenna coordinates. The public data notice and AI Studio metadata still contain older architecture descriptions; these are listed as audit debt, not authoritative setup instructions.
+API keys belong in server-side secrets. Do not commit keys, SSH credentials, receiver UUIDs, private receiver addresses or exact home antenna coordinates. The public aircraft-data notice and app metadata describe the current implementation; provider terms and actual availability still need separate checks.

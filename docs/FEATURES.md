@@ -41,3 +41,18 @@ For later changes to the baseline feature table, read the [pooling repair](audit
 The selected API model is **`ukmo_seamless`**, not a separate seven-day UKV-only feed. [Open-Meteo documents](https://open-meteo.com/en/docs/ukmo-api) UKV at 2 km for two days over its UK/Ireland domain and the Met Office global model at roughly 10 km for seven days. The Met Office's native UKV modelling resolution and the published/regridded API product are different descriptions; avoid presenting native 1.5 km as the delivered API grid.
 
 The user's preference is to retain UKMO as the default and use other models for comparison. Higher local detail is useful, but no audit evidence establishes that one model is always more accurate at every offshore location, variable or lead time. Site labels should clarify the combined product when showing longer-range/global output.
+
+## Subsequent crew-dashboard implementation
+
+The table above is the preserved `e79221d` baseline. The [crew-dashboard report](audits/2026-11-30-crew-dashboard.md) records subsequent changes and release evidence:
+
+- Crew view: Today/Flights/Map/Rigs navigation, responsive cards, explicit weather loading/unavailable states and existing Pro access. Opt in with Crew view or `?new=1`.
+- Bristow/OHS public schedules: imported supported boards with source/time/status and separate scheduled/actual fields; CHC/NHV links only. No automatic radar match or confirmed rig destination.
+- Aircraft: fresh live set at 45 seconds, separate ten-minute retained rotary reports, optional grey map layer and registration/callsign search. Original observation timestamps are preserved.
+- Four shared query regions, adding central Norway including Heidrun/Norne geography; reception still depends on the sources.
+- Global collector and quota-aware FlyItaly pacing; cache-before-cooldown weather fix; unnecessary crew-screen map weather calls skipped.
+- Individual ceiling, pitch/roll, inclination and heave restriction edits now persist independently.
+- Directory: 169 records after adding Cumbernauld; sourced Heidrun/Tern positions and Kirkwall/Cumbernauld airport details. This does not verify every other directory fact.
+- Public metadata/data notice updated to the current app and pooling contract.
+
+Passing software checks does not resolve the factual ledger's remaining operational limits, motion estimates, aircraft equipment, AIS freshness or weather-model labelling findings.

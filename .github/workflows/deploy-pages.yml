@@ -50,6 +50,7 @@ jobs:
       - name: Smoke check before going live (load site, open a rig and its weather)
         run: |
           npx playwright install --with-deps chromium
+          npm run smoke:crew
           npm run smoke
 
       - name: Configure GitHub Pages
