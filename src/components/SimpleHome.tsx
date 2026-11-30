@@ -9,6 +9,12 @@ import {
   buildVesselFinderUrl,
   KINGFISHER_RIG_MOVES_URL,
 } from '../services/rigPositionService';
+import { AIRFRAME_PRESETS } from '../services/multiModelWeatherService';
+import {
+  fetchOffshoreBuoyStations,
+  findNearestOffshoreBuoys,
+} from '../services/offshoreBuoyService';
+import { shareOrDownloadWeatherCard } from '../utils/weatherCardExporter';
 
 /**
  * The new Simple view home screen: one rig, the answer for today and the next two days in plain words, the
@@ -16,7 +22,7 @@ import {
  */
 
 const NEAR_RIG_NM = 50;
-const OFFSHORE_TYPES = new Set(['FPSO', 'Fixed Platform', 'Semi-Sub', 'Norwegian Hub']);
+const OFFSHORE_TYPES = new Set(['FPSO', 'Fixed Platform', 'Semi-Sub', 'Jack-Up', 'Norwegian Hub']);
 const LAND_TYPES = new Set(['Shore Heliport', 'UK Airport']);
 const SECTOR_LABELS: Array<[string, string]> = [
   ['apache_north_sea', 'Forties & Beryl'],
@@ -85,6 +91,7 @@ export function SimpleHome({
   const [screen, setScreen] = useState<'home' | 'rigs'>(hasChosenRig ? 'home' : 'rigs');
   const [query, setQuery] = useState('');
   const [shareNote, setShareNote] = useState<string | null>(null);
+  const [exportingCard, setExportingCard] = useState(false);
 
   const now = new Date();
   const todayKey = dayKeyOf(now);
@@ -395,9 +402,51 @@ export function SimpleHome({
           </p>
 
           {hasForecast && days.length > 0 && (
-            <button onClick={() => void share()} className="min-h-[48px] rounded-full bg-[#38bdf8] text-[#06202e] text-[16px] font-bold cursor-pointer hover:bg-[#7dd3fc]">
-              Send to family
-            </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onClick={() => void share()} className="min-h-[48px] rounded-full bg-[#38bdf8] text-[#06202e] text-[15px] font-bold cursor-pointer hover:bg-[#7dd3fc]">
+                Send to family
+              </button>
+              <button
+                disabled={exportingCard}
+                onClick={() => {
+                  void (async () => {
+                    setExportingCard(true);
+                    try {
+                      const shoreBase =
+                        facilities.find((f) => f.code === facility.primaryShoreBase) || facility;
+                      const stations = await fetchOffshoreBuoyStations();
+                      const nearestBuoy =
+                        findNearestOffshoreBuoys(facility.lat, facility.lon, stations, 150, 1)[0] ??
+                        null;
+                      const res = await shareOrDownloadWeatherCard({
+                        facility,
+                        shoreBase,
+                        preset: AIRFRAME_PRESETS.S92,
+                        modelName: 'Multi-Model',
+                        daySummaries,
+                        nearestBuoy,
+                        activeWindGustKts: hero?.maxGustKts ?? null,
+                        activeWaveM: hero?.maxWaveM ?? null,
+                        activeCeilingFt: hero?.minCeilingFt ?? null,
+                        activeFreezeFt: null,
+                      });
+                      setShareNote(
+                        res === 'shared'
+                          ? 'Weather card ready to share.'
+                          : res === 'downloaded'
+                          ? 'Weather card PNG saved.'
+                          : 'Could not create weather card.'
+                      );
+                    } finally {
+                      setExportingCard(false);
+                    }
+                  })();
+                }}
+                className="min-h-[48px] rounded-full bg-[#131c2e] border border-[#38bdf8]/60 text-[#bae6fd] text-[15px] font-bold cursor-pointer hover:bg-[#1a2840] disabled:opacity-60"
+              >
+                {exportingCard ? 'Making card…' : 'Share image card'}
+              </button>
+            </div>
           )}
           {shareNote && <p className="m-0 text-center text-[13px] text-[#9fb0c8]" role="status">{shareNote}</p>}
 

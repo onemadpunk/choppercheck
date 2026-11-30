@@ -27,6 +27,13 @@ import {
   buildVesselFinderUrl,
   KINGFISHER_RIG_MOVES_URL,
 } from '../services/rigPositionService';
+import {
+  compass8FromBearing,
+  fetchOffshoreBuoyStations,
+  findNearestOffshoreBuoys,
+  OffshoreBuoyStation,
+} from '../services/offshoreBuoyService';
+import { shareOrDownloadWeatherCard } from '../utils/weatherCardExporter';
 import { BaseOutlookCard, SHORE_BASE_ASSET_TYPES } from './BaseOutlookCard';
 import {
   buildContextAwareSevenDaySummaries,
@@ -61,6 +68,7 @@ import {
   CloudRainWind,
   Compass,
   Copy,
+  Image as ImageIcon,
   Layers,
   Maximize2,
   Minimize2,
@@ -146,8 +154,10 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
 }) => {
   const [copiedOutlook, setCopiedOutlook] = useState(false);
   const [copiedRigLink, setCopiedRigLink] = useState(false);
+  const [cardExportStatus, setCardExportStatus] = useState<'idle' | 'working' | 'shared' | 'downloaded'>('idle');
   const [showRestrictionsEditor, setShowRestrictionsEditor] = useState(false);
   const [nearbyMetars, setNearbyMetars] = useState<NearbyStationMetar[]>([]);
+  const [buoyStations, setBuoyStations] = useState<OffshoreBuoyStation[]>([]);
   const [internalViewMode, setInternalViewMode] = useState<'simple' | 'detailed'>(() => {
     try {
       return localStorage.getItem('choppercheck_wx_view_mode') === 'detailed'
@@ -187,6 +197,27 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
       cancelled = true;
     };
   }, [facility, shoreBaseFacility.code]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const controller = new AbortController();
+    fetchOffshoreBuoyStations(controller.signal)
+      .then((stations) => {
+        if (!cancelled) setBuoyStations(stations);
+      })
+      .catch(() => {
+        if (!cancelled) setBuoyStations([]);
+      });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [weather?.updatedAt]);
+
+  const nearbyBuoys = useMemo(
+    () => findNearestOffshoreBuoys(facility.lat, facility.lon, buoyStations, 150, 2),
+    [facility.lat, facility.lon, buoyStations]
+  );
 
   const preset = AIRFRAME_PRESETS[airframePresetId];
   const isFpso = facility.assetType === 'FPSO' || facility.assetType === 'Semi-Sub';
@@ -586,6 +617,32 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
     }
   };
 
+  const handleShareWeatherCard = async () => {
+    if (cardExportStatus === 'working') return;
+    setCardExportStatus('working');
+    const modelName =
+      WEATHER_MODELS_META.find((m) => m.id === weatherModelId)?.shortName || weatherModelId;
+    const result = await shareOrDownloadWeatherCard({
+      facility,
+      shoreBase: shoreBaseFacility,
+      preset,
+      modelName,
+      daySummaries,
+      consensus: fiveModelConsensus,
+      nearestBuoy: nearbyBuoys[0] ?? null,
+      activeWindGustKts: gustVal,
+      activeWaveM: waveVal,
+      activeCeilingFt: ceilVal,
+      activeFreezeFt: freezeVal,
+    });
+    if (result === 'shared' || result === 'downloaded') {
+      setCardExportStatus(result);
+      setTimeout(() => setCardExportStatus('idle'), 2800);
+    } else {
+      setCardExportStatus('idle');
+    }
+  };
+
   const handleCopyShareableRigLink = async () => {
     try {
       const url = new URL(window.location.origin + window.location.pathname);
@@ -785,6 +842,33 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                 </>
               )}
             </button>
+            <button
+              onClick={() => void handleShareWeatherCard()}
+              disabled={daySummaries.length === 0 || cardExportStatus === 'working'}
+              title="Export a crisp PNG weather outlook card ready for WhatsApp / crew groups"
+              aria-label="Share or download weather card PNG"
+              className={`min-w-[44px] min-h-[44px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border text-xs font-semibold cursor-pointer transition-colors disabled:opacity-50 ${
+                cardExportStatus === 'shared' || cardExportStatus === 'downloaded'
+                  ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
+                  : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200'
+              }`}
+            >
+              {cardExportStatus === 'shared' || cardExportStatus === 'downloaded' ? (
+                <>
+                  <Check className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-emerald-400" />
+                  <span className="hidden sm:inline">
+                    {cardExportStatus === 'shared' ? 'Shared' : 'Saved PNG'}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <ImageIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-sky-400" />
+                  <span className="hidden sm:inline">
+                    {cardExportStatus === 'working' ? 'Creating…' : 'Share Card'}
+                  </span>
+                </>
+              )}
+            </button>
             {onToggleFullScreen && (
               <button
                 onClick={onToggleFullScreen}
@@ -888,6 +972,89 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                   Rig Moves ↗
                 </a>
               </div>
+            </div>
+          );
+        })()}
+
+        {nearbyBuoys.length > 0 && (() => {
+          const primary = nearbyBuoys[0];
+          const secondary = nearbyBuoys[1] || null;
+          const ageMin = Math.max(0, Math.round((Date.now() - primary.observedAt) / 60_000));
+          const ageTxt = ageMin < 60 ? `${ageMin}m ago` : `${Math.round(ageMin / 60)}h ago`;
+          const waveDelta =
+            waveVal !== null && primary.waveHeightM !== null
+              ? Number((primary.waveHeightM - waveVal).toFixed(1))
+              : null;
+          return (
+            <div className="rounded-xl bg-sky-950/25 border border-sky-500/35 px-3 py-2.5 text-xs space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-sky-400 shrink-0" />
+                  <span className="font-semibold text-sky-200 truncate">
+                    Live Measured Sea Obs · {primary.name}
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-400 shrink-0">
+                    {primary.distanceNm} NM {compass8FromBearing(primary.bearingDeg)} · {ageTxt}
+                  </span>
+                </div>
+                <span className="text-[10px] font-mono text-sky-400/90 uppercase">
+                  UK Met / WMO GTS
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[12px] text-slate-100">
+                {primary.waveHeightM !== null && (
+                  <span>
+                    <span className="text-slate-400">Wave: </span>
+                    <strong className="text-sky-300">{primary.waveHeightM.toFixed(1)} m</strong>
+                    {primary.wavePeriodSec !== null ? ` @ ${primary.wavePeriodSec}s` : ''}
+                  </span>
+                )}
+                {primary.windSpeedKts !== null && (
+                  <span>
+                    <span className="text-slate-400">Wind: </span>
+                    <strong>
+                      {primary.windDirDeg !== null
+                        ? `${String(primary.windDirDeg).padStart(3, '0')}° `
+                        : ''}
+                      {primary.windSpeedKts} kt
+                    </strong>
+                    {primary.windGustKts !== null ? ` (G${primary.windGustKts})` : ''}
+                  </span>
+                )}
+                {primary.pressureHpa !== null && (
+                  <span>
+                    <span className="text-slate-400">QNH: </span>
+                    {primary.pressureHpa} hPa
+                  </span>
+                )}
+                {primary.seaTempC !== null && (
+                  <span>
+                    <span className="text-slate-400">Sea: </span>
+                    {primary.seaTempC}°C
+                  </span>
+                )}
+                {waveDelta !== null && (
+                  <span
+                    className={`text-[11px] font-semibold ${
+                      Math.abs(waveDelta) >= 0.8 ? 'text-amber-300' : 'text-emerald-300'
+                    }`}
+                  >
+                    Model {waveVal!.toFixed(1)}m vs Buoy {primary.waveHeightM!.toFixed(1)}m (
+                    {waveDelta > 0 ? `+${waveDelta}` : waveDelta}m)
+                  </span>
+                )}
+              </div>
+
+              {secondary && (
+                <div className="text-[11px] font-mono text-slate-400 pt-0.5 border-t border-sky-500/15">
+                  Also nearby: <span className="text-slate-300">{secondary.name}</span> (
+                  {secondary.distanceNm} NM {compass8FromBearing(secondary.bearingDeg)})
+                  {secondary.waveHeightM !== null ? ` · Wave ${secondary.waveHeightM.toFixed(1)}m` : ''}
+                  {secondary.windSpeedKts !== null ? ` · Wind ${secondary.windSpeedKts}kt` : ''}
+                  {secondary.pressureHpa !== null ? ` · ${secondary.pressureHpa} hPa` : ''}
+                </div>
+              )}
             </div>
           );
         })()}

@@ -5,6 +5,7 @@ export type AssetType =
   | 'Fixed Platform'
   | 'FPSO'
   | 'Semi-Sub'
+  | 'Jack-Up'
   | 'Shore Heliport'
   | 'SAR Base'
   | 'UK Airport'

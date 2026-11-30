@@ -8,7 +8,7 @@ import { InstallationOrAirport, TrafficCategory, TurnbackInfo } from '../types/r
 // says only what the track shows: the aircraft turned back.
 
 export const OFFSHORE_SHORE_BASE_CODES = ['EGPD', 'EGPB', 'EGPA', 'EGNJ', 'EGSH', 'EGNH', 'EGSM', 'ENZV', 'ENBR'];
-const OFFSHORE_ASSETS = new Set(['Fixed Platform', 'FPSO', 'Semi-Sub']);
+const OFFSHORE_ASSETS = new Set(['Fixed Platform', 'FPSO', 'Semi-Sub', 'Jack-Up']);
 
 export const MIN_OUTBOUND_NM = 10;      // must get at least this far from the base
 const BASE_RADIUS_NM = 5;               // "at the base" (departing or back)

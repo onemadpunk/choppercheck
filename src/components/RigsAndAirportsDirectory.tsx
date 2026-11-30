@@ -18,7 +18,7 @@ export const RigsAndAirportsDirectory: React.FC<Props> = ({ installations, activ
   const filtered=useMemo(()=>{
     const tokens = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return installations.filter(f=>{
-      const offshore=['FPSO','Fixed Platform','Semi-Sub'].includes(f.assetType);
+      const offshore=['FPSO','Fixed Platform','Semi-Sub','Jack-Up'].includes(f.assetType);
       const haystack = [f.shortName, f.name, f.code, f.fieldOperator, f.regionLabel, f.notes || '', ...(f.heliAdminAliases || [])].join(' ').toLowerCase();
       return (selectedFieldOperator==='all'||f.fieldOperator===selectedFieldOperator) &&
         (group!=='saved'||favoriteFacilityIds.includes(f.id)) && (group!=='rigs'||offshore) && (group!=='bases'||!offshore) &&

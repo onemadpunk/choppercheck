@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handle, resetCooldowns } from '../relay/src/relay';
+import { decodeBlitzortungFrame, parseBlitzortungStrike } from '../src/services/lightningService';
 
 const NOW = 1_800_000_000_000;
 const snapshot = (n = 2) => ({ now: NOW - 1000, ac: [
@@ -210,4 +211,97 @@ test('/api/rigs fetches BarentsWatch OAuth2 + positions, filters out-of-bounds, 
   assert.equal(second.status, 200);
   assert.equal(calls.length, 0);
   assert.equal(((await second.json()) as any).positions['232020225'].lat, 61.64123);
+});
+
+test('/api/buoys parses live UK Met Office / WMO NDBC observations, keeps MM as null, and caches 15 min', async () => {
+  resetCooldowns();
+  const sampleNdbc = [
+    '#STN       LAT      LON  YYYY MM DD hh mm WDIR WSPD   GST WVHT  DPD APD MWD   PRES  PTDY  ATMP  WTMP  DEWP  VIS   TIDE',
+    '#text      deg      deg    yr mo da hr mn degT  m/s   m/s    m  sec sec degT   hPa   hPa  degC  degC  degC  nmi     ft',
+    '63115   61.600    1.300  2026 11 30 10 00  240 10.0  15.0  3.4    8  MM   MM 1004.2  -1.2   7.5   9.8   5.1   MM     MM',
+    '64046   60.538   -4.922  2026 11 30 10 00   MM   MM    MM  4.2   10  MM   MM  998.5    MM    MM  10.1    MM   MM     MM',
+    '41001   34.700  -72.700  2026 11 30 10 00  180  8.0  10.0  1.8    7  MM   MM 1015.0    MM  20.0  22.0    MM   MM     MM',
+  ].join('\n');
+  const calls: any[] = [];
+  const routes = {
+    'www.ndbc.noaa.gov': () => new Response(sampleNdbc, { status: 200 }),
+  };
+
+  const first = await handle(req('/api/buoys'), {}, { fetch: fakeFetch(routes, calls), now: () => NOW });
+  assert.equal(first.status, 200);
+  const body: any = await first.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.stations.length, 2);
+  const magnus = body.stations.find((s: any) => s.id === '63115');
+  assert.equal(magnus.name, 'Magnus AWS (NNS)');
+  assert.equal(magnus.windSpeedKts, 19); // 10.0 m/s -> 19 kt
+  assert.equal(magnus.windGustKts, 29);  // 15.0 m/s -> 29 kt
+  assert.equal(magnus.waveHeightM, 3.4);
+  assert.equal(magnus.wavePeriodSec, 8);
+  assert.equal(magnus.pressureHpa, 1004.2);
+  assert.equal(magnus.visibilityNm, null);
+
+  const k7 = body.stations.find((s: any) => s.id === '64046');
+  assert.equal(k7.name, 'K7 Buoy (West of Shetland)');
+  assert.equal(k7.windSpeedKts, null); // MM preserved as null, never fabricated
+  assert.equal(k7.waveHeightM, 4.2);
+  assert.equal(calls.length, 1);
+
+  // Cached for 15 minutes
+  calls.length = 0;
+  const second = await handle(req('/api/buoys'), {}, { fetch: fakeFetch(routes, calls), now: () => NOW + 5 * 60_000 });
+  assert.equal(second.status, 200);
+  assert.equal(calls.length, 0);
+});
+
+test('/api/vessels validates coordinates, handles unconfigured quietly, fetches ERRV/Supply vessels, and caches 5 min', async () => {
+  resetCooldowns();
+  assert.equal((await handle(req('/api/vessels?lat=20&lon=1'), {}, { fetch: fakeFetch({}) })).status, 400);
+  assert.equal((await handle(req('/api/vessels?lat=abc&lon=1'), {}, { fetch: fakeFetch({}) })).status, 400);
+
+  const unconf = await handle(req('/api/vessels?lat=57.75&lon=0.91'), {}, { fetch: fakeFetch({}), now: () => NOW });
+  assert.equal(unconf.status, 200);
+  assert.deepEqual(await unconf.json(), { ok: true, configured: false, sources: [], vessels: [] });
+
+  const calls: any[] = [];
+  const routes = {
+    'id.barentswatch.no': ok({ access_token: 'bw-vessel-secret', expires_in: 3600 }),
+    'live.ais.barentswatch.no': ok([
+      { mmsi: 235001234, name: 'GRAMPIAN FORTRESS', shipType: 51, latitude: 57.76, longitude: 0.92, speedOverGround: 1.4, courseOverGround: 120, trueHeading: 118, msgtime: '2026-11-30T10:00:00Z' },
+      { mmsi: 257112233, name: 'SKANDI VIKING', shipType: 52, latitude: 57.78, longitude: 0.95, speedOverGround: 6.2, courseOverGround: 45, trueHeading: 511, msgtime: '2026-11-30T10:00:00Z' },
+    ]),
+  };
+  const env = { BARENTSWATCH_CLIENT_ID: 'bw-id', BARENTSWATCH_CLIENT_SECRET: 'bw-secret' };
+  const first = await handle(req('/api/vessels?lat=57.75&lon=0.91'), env, { fetch: fakeFetch(routes, calls), now: () => NOW });
+  assert.equal(first.status, 200);
+  const body: any = await first.json();
+  assert.equal(body.configured, true);
+  assert.equal(body.vessels.length, 2);
+  assert.equal(body.vessels[0].name, 'GRAMPIAN FORTRESS');
+  assert.equal(body.vessels[0].role, 'ERRV / Standby');
+  assert.equal(body.vessels[0].headingDeg, 118);
+  assert.equal(body.vessels[1].role, 'Offshore Supply');
+  assert.equal(body.vessels[1].headingDeg, null); // AIS 511 means unavailable
+  assert.ok(!JSON.stringify(body).includes('bw-vessel-secret'));
+  assert.ok(!JSON.stringify(body).includes('bw-secret'));
+
+  // Cached 5 min
+  calls.length = 0;
+  const second = await handle(req('/api/vessels?lat=57.75&lon=0.91'), env, { fetch: fakeFetch(routes, calls), now: () => NOW + 2 * 60_000 });
+  assert.equal(second.status, 200);
+  assert.equal(calls.length, 0);
+});
+
+test('Blitzortung lightning parser decodes valid UK/North Sea strikes and filters out-of-bounds or invalid frames', () => {
+  const validJson = JSON.stringify({ time: 1_764_500_000_000_000_000, lat: 57.7512, lon: 0.9123 });
+  const parsed = parseBlitzortungStrike(validJson);
+  assert.ok(parsed);
+  assert.equal(parsed!.lat, 57.7512);
+  assert.equal(parsed!.lon, 0.9123);
+  assert.equal(parsed!.timeMs, 1_764_500_000_000);
+
+  // Out-of-bounds strike (Mediterranean) must be filtered out
+  assert.equal(parseBlitzortungStrike(JSON.stringify({ time: 1_764_500_000_000_000_000, lat: 38.5, lon: 15.2 })), null);
+  assert.equal(parseBlitzortungStrike('not-valid-json'), null);
+  assert.equal(decodeBlitzortungFrame(''), '');
 });

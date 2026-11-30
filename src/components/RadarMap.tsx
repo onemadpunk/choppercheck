@@ -34,6 +34,20 @@ import {
 import { WeatherStreamlineCanvas } from './WeatherStreamlineCanvas';
 import { SimpleFlightAnswer } from './SimpleFlightAnswer';
 import {
+  fetchOffshoreBuoyStations,
+  OffshoreBuoyStation,
+} from '../services/offshoreBuoyService';
+import {
+  fetchNearbyVessels,
+  NearbyVessel,
+} from '../services/vesselService';
+import {
+  LiveLightningStrike,
+  subscribeLiveNorthSeaLightning,
+} from '../services/lightningService';
+import { buildMarineTrafficUrl } from '../services/rigPositionService';
+import { calculateDistanceNm } from '../data/aircraftDecoder';
+import {
   Building2,
   Calendar,
   ChevronDown,
@@ -304,6 +318,9 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   const facilityLayerRef = useRef<L.LayerGroup | null>(null);
   const ringsLayerRef = useRef<L.LayerGroup | null>(null);
   const trailLayerRef = useRef<L.LayerGroup | null>(null);
+  const buoysLayerRef = useRef<L.LayerGroup | null>(null);
+  const vesselsLayerRef = useRef<L.LayerGroup | null>(null);
+  const lightningLayerRef = useRef<L.LayerGroup | null>(null);
 
   const [mapStyle, setMapStyle] = useState<MapStyleMode>('dark_radar');
   const [mobileDockOpen, setMobileDockOpen] = useState<boolean>(false);
@@ -331,6 +348,16 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   const [rainFrames, setRainFrames] = useState<RainViewerRadarFrame[]>([]);
   const [rainFrameIdx, setRainFrameIdx] = useState<number>(0);
   const [rainLoopPlaying, setRainLoopPlaying] = useState<boolean>(true);
+  const [showLiveLightning, setShowLiveLightning] = useState<boolean>(false);
+  const [liveStrikes, setLiveStrikes] = useState<LiveLightningStrike[]>([]);
+  const [lightningStatus, setLightningStatus] = useState<'idle' | 'connecting' | 'live' | 'offline'>('idle');
+  const [showBuoys, setShowBuoys] = useState<boolean>(false);
+  const [buoyStations, setBuoyStations] = useState<OffshoreBuoyStation[]>([]);
+  const [buoysLoading, setBuoysLoading] = useState<boolean>(false);
+  const [showNearbyVessels, setShowNearbyVessels] = useState<boolean>(false);
+  const [nearbyVessels, setNearbyVessels] = useState<NearbyVessel[]>([]);
+  const [vesselsLoading, setVesselsLoading] = useState<boolean>(false);
+  const [vesselsConfigured, setVesselsConfigured] = useState<boolean | null>(null);
   const [currentZoom, setCurrentZoom] = useState<number>(mapViewTarget.zoom);
   const [cursorCoords, setCursorCoords] = useState<{ lat: number; lon: number }>({
     lat: activeFacility.lat,
@@ -429,6 +456,9 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     baseTileLayerRef.current = initialLayer;
     ringsLayerRef.current = L.layerGroup().addTo(map);
     trailLayerRef.current = L.layerGroup().addTo(map);
+    buoysLayerRef.current = L.layerGroup().addTo(map);
+    vesselsLayerRef.current = L.layerGroup().addTo(map);
+    lightningLayerRef.current = L.layerGroup().addTo(map);
     facilityLayerRef.current = L.layerGroup().addTo(map);
     aircraftLayerRef.current = L.layerGroup().addTo(map);
 
@@ -780,6 +810,208 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       }
     }
   }, [flights, selectedFlight, pinnedFlightHex, currentZoom, showFacilityLabels]);
+
+  // Live Blitzortung UK / North Sea lightning WebSocket (connects only while toggled ON)
+  useEffect(() => {
+    if (!showLiveLightning) {
+      setLiveStrikes([]);
+      setLightningStatus('idle');
+      return;
+    }
+    const unsub = subscribeLiveNorthSeaLightning((strikes, status) => {
+      setLiveStrikes(strikes);
+      setLightningStatus(status);
+    });
+    return () => {
+      unsub();
+    };
+  }, [showLiveLightning]);
+
+  useEffect(() => {
+    const group = lightningLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!showLiveLightning || liveStrikes.length === 0) return;
+    const now = Date.now();
+    liveStrikes.forEach((strike) => {
+      const ageMin = Math.max(0, Math.round((now - strike.timeMs) / 60_000));
+      const color = ageMin < 5 ? '#fef08a' : ageMin < 15 ? '#f59e0b' : '#ea580c';
+      const glow = ageMin < 5 ? 'rgba(254,240,138,0.85)' : 'rgba(245,158,11,0.55)';
+      const html = `<div style="transform:translate(-50%,-50%);filter:drop-shadow(0 0 5px ${glow});color:${color};font-size:15px;line-height:1;font-weight:900;pointer-events:auto;">⚡</div>`;
+      const marker = L.marker([strike.lat, strike.lon], {
+        icon: L.divIcon({ className: '', html, iconSize: [0, 0] }),
+        zIndexOffset: 760,
+      });
+      const ageTxt = ageMin < 1 ? 'just now' : `${ageMin}m ago`;
+      const latTxt = `${Math.abs(strike.lat).toFixed(2)}°${strike.lat >= 0 ? 'N' : 'S'}`;
+      const lonTxt = `${Math.abs(strike.lon).toFixed(2)}°${strike.lon >= 0 ? 'E' : 'W'}`;
+      marker.bindTooltip(
+        `<div style="font-family:ui-monospace,monospace;font-size:11px;line-height:1.35;">
+          <div style="color:${color};font-weight:700;">⚡ Live Lightning Strike</div>
+          <div style="color:#e2e8f0;">${escapeHtml(ageTxt)} · ${escapeHtml(latTxt)}, ${escapeHtml(lonTxt)}</div>
+          <div style="color:#94a3b8;font-size:10px;">Source: Blitzortung live network</div>
+        </div>`,
+        { direction: 'top', offset: [0, -8], className: 'radar-hover-tooltip' }
+      );
+      marker.addTo(group);
+    });
+  }, [showLiveLightning, liveStrikes]);
+
+  // Live UK Met Office / WMO offshore wave buoys & platform AWS observations
+  useEffect(() => {
+    if (!showBuoys) return;
+    let cancelled = false;
+    const controller = new AbortController();
+    setBuoysLoading(true);
+    fetchOffshoreBuoyStations(controller.signal)
+      .then((stations) => {
+        if (!cancelled) setBuoyStations(stations);
+      })
+      .finally(() => {
+        if (!cancelled) setBuoysLoading(false);
+      });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [showBuoys]);
+
+  useEffect(() => {
+    const group = buoysLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!showBuoys || buoyStations.length === 0) return;
+    const now = Date.now();
+    buoyStations.forEach((st) => {
+      const ageMin = Math.max(0, Math.round((now - st.observedAt) / 60_000));
+      if (ageMin > 360) return;
+      const ageTxt = ageMin < 60 ? `${ageMin}m ago` : `${Math.round(ageMin / 60)}h ago`;
+      const badge =
+        st.waveHeightM !== null
+          ? `${st.waveHeightM.toFixed(1)}m`
+          : st.windSpeedKts !== null
+          ? `${st.windSpeedKts}kt`
+          : 'OBS';
+      const html = `<div style="transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;pointer-events:auto;">
+        <div style="width:10px;height:10px;transform:rotate(45deg);background:#0ea5e9;border:1.5px solid #e0f2fe;box-shadow:0 0 6px rgba(14,165,233,0.75);"></div>
+        <span style="background:rgba(7,11,20,0.88);border:1px solid rgba(56,189,248,0.55);color:#bae6fd;padding:1px 4px;border-radius:3px;font-family:ui-monospace,monospace;font-size:9px;font-weight:700;white-space:nowrap;">${escapeHtml(badge)}</span>
+      </div>`;
+      const marker = L.marker([st.lat, st.lon], {
+        icon: L.divIcon({ className: '', html, iconSize: [0, 0] }),
+        zIndexOffset: 560,
+      });
+      const lines: string[] = [];
+      if (st.waveHeightM !== null) {
+        lines.push(`Wave Hs: <b>${st.waveHeightM.toFixed(1)} m</b>${st.wavePeriodSec ? ` @ ${st.wavePeriodSec}s` : ''}`);
+      }
+      if (st.windSpeedKts !== null) {
+        const dir = st.windDirDeg !== null ? `${String(st.windDirDeg).padStart(3, '0')}° ` : '';
+        lines.push(`Wind: <b>${dir}${st.windSpeedKts} kt</b>${st.windGustKts ? ` (G${st.windGustKts})` : ''}`);
+      }
+      if (st.pressureHpa !== null) lines.push(`Pressure: ${st.pressureHpa} hPa`);
+      if (st.seaTempC !== null) lines.push(`Sea Temp: ${st.seaTempC}°C`);
+      marker.bindTooltip(
+        `<div style="font-family:ui-monospace,monospace;font-size:11px;line-height:1.4;">
+          <div style="color:#38bdf8;font-weight:700;">${escapeHtml(st.name)} <span style="color:#94a3b8;font-weight:400;">(${escapeHtml(st.id)})</span></div>
+          ${lines.map((l) => `<div style="color:#e2e8f0;">${l}</div>`).join('')}
+          <div style="color:#94a3b8;font-size:10px;">Measured ${escapeHtml(ageTxt)} · UK Met / WMO GTS</div>
+        </div>`,
+        { direction: 'top', offset: [0, -8], className: 'radar-hover-tooltip' }
+      );
+      marker.addTo(group);
+    });
+  }, [showBuoys, buoyStations]);
+
+  // Live nearby ERRV / Standby & Offshore Supply Vessels around the active facility
+  useEffect(() => {
+    if (!showNearbyVessels) {
+      setNearbyVessels([]);
+      setVesselsLoading(false);
+      return;
+    }
+    let cancelled = false;
+    let controller: AbortController | null = null;
+
+    const loadVessels = () => {
+      controller?.abort();
+      controller = new AbortController();
+      setVesselsLoading(true);
+      fetchNearbyVessels(activeFacility.lat, activeFacility.lon, controller.signal)
+        .then((res) => {
+          if (!cancelled) {
+            setNearbyVessels(res.vessels);
+            setVesselsConfigured(res.configured);
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setVesselsLoading(false);
+        });
+    };
+
+    loadVessels();
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible') loadVessels();
+    }, 5 * 60_000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      controller?.abort();
+    };
+  }, [showNearbyVessels, activeFacility.lat, activeFacility.lon]);
+
+  useEffect(() => {
+    const group = vesselsLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!showNearbyVessels || nearbyVessels.length === 0) return;
+
+    nearbyVessels.forEach((v) => {
+      const color =
+        v.role === 'ERRV / Standby'
+          ? '#34d399'
+          : v.role === 'Offshore Supply'
+          ? '#38bdf8'
+          : v.role === 'Work / Crew'
+          ? '#fbbf24'
+          : '#94a3b8';
+      const rot = typeof v.headingDeg === 'number' ? v.headingDeg : typeof v.cogDeg === 'number' ? v.cogDeg : 0;
+      const html = `<div style="transform:translate(-50%,-50%);pointer-events:auto;">
+        <svg width="16" height="16" viewBox="0 0 16 16" style="transform:rotate(${rot}deg);filter:drop-shadow(0 1px 3px rgba(0,0,0,0.85));">
+          <polygon points="8,1 13,13 8,10.5 3,13" fill="${color}" stroke="#070b14" stroke-width="1.2" />
+        </svg>
+      </div>`;
+      const distNm = calculateDistanceNm(activeFacility.lat, activeFacility.lon, v.lat, v.lon).toFixed(1);
+      const speedTxt = typeof v.sogKts === 'number' ? `${v.sogKts.toFixed(1)} kt` : 'Speed —';
+      const hdgTxt = typeof v.headingDeg === 'number' ? `${v.headingDeg}°` : typeof v.cogDeg === 'number' ? `${v.cogDeg}°` : '—';
+      const mtUrl = buildMarineTrafficUrl(v.mmsi);
+      const marker = L.marker([v.lat, v.lon], {
+        icon: L.divIcon({ className: '', html, iconSize: [0, 0] }),
+        zIndexOffset: 540,
+      });
+      const tooltipHtml = `<div style="font-family:ui-monospace,monospace;font-size:11px;line-height:1.4;">
+        <div style="color:${color};font-weight:700;">${escapeHtml(v.name)}</div>
+        <div style="color:#e2e8f0;">${escapeHtml(v.role)} · ${escapeHtml(distNm)} NM</div>
+        <div style="color:#cbd5e1;">${escapeHtml(speedTxt)} · Hdg ${escapeHtml(hdgTxt)} · MMSI ${escapeHtml(v.mmsi)}</div>
+      </div>`;
+      marker.bindTooltip(tooltipHtml, {
+        direction: 'top',
+        offset: [0, -8],
+        className: 'radar-hover-tooltip',
+      });
+      if (mtUrl) {
+        marker.bindPopup(
+          `<div style="font-family:ui-monospace,monospace;font-size:11px;line-height:1.45;color:#e2e8f0;background:#0f172a;padding:2px;">
+            <div style="color:${color};font-weight:700;">${escapeHtml(v.name)}</div>
+            <div>${escapeHtml(v.role)} · ${escapeHtml(distNm)} NM from ${escapeHtml(activeFacility.code)}</div>
+            <div style="color:#94a3b8;">${escapeHtml(speedTxt)} · Hdg ${escapeHtml(hdgTxt)} · MMSI ${escapeHtml(v.mmsi)}</div>
+            <a href="${escapeHtml(mtUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:4px;color:#38bdf8;text-decoration:underline;font-weight:700;">Open on MarineTraffic ↗</a>
+          </div>`
+        );
+      }
+      marker.addTo(group);
+    });
+  }, [showNearbyVessels, nearbyVessels, activeFacility.lat, activeFacility.lon, activeFacility.code]);
 
   const cycleMapStyle = () => {
     const order: MapStyleMode[] = ['dark_radar', 'nautical_ocean', 'satellite', 'daylight_osm'];
@@ -1372,8 +1604,79 @@ export const RadarMap: React.FC<RadarMapProps> = ({
                   {rainLoopPlaying ? '⏸' : '▶'}
                 </button>
               )}
+              <button
+                onClick={() => setShowLiveLightning((prev) => !prev)}
+                title="Stream live Blitzortung lightning strikes across UK & North Sea (last 30 min)"
+                className={`px-2 py-1.5 sm:py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition-colors cursor-pointer ${
+                  showLiveLightning
+                    ? 'bg-yellow-300 text-slate-950 font-bold'
+                    : 'bg-slate-900 hover:bg-slate-800 text-yellow-300 border border-yellow-500/40'
+                }`}
+              >
+                {showLiveLightning ? `⚡ Strikes (${liveStrikes.length})` : '⚡ Strikes'}
+              </button>
+              <button
+                onClick={() => setShowBuoys((prev) => !prev)}
+                title="Show live UK Met Office / WMO offshore wave buoys & platform weather sensors"
+                className={`px-2 py-1.5 sm:py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition-colors cursor-pointer ${
+                  showBuoys
+                    ? 'bg-cyan-400 text-slate-950 font-bold'
+                    : 'bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40'
+                }`}
+              >
+                {showBuoys
+                  ? buoysLoading
+                    ? 'Buoys…'
+                    : `Buoys (${buoyStations.length})`
+                  : 'Buoys'}
+              </button>
+              <button
+                onClick={() => setShowNearbyVessels((prev) => !prev)}
+                title="Show live AIS standby vessels (ERRVs) & supply boats near the selected rig"
+                className={`px-2 py-1.5 sm:py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition-colors cursor-pointer ${
+                  showNearbyVessels
+                    ? 'bg-emerald-400 text-slate-950 font-bold'
+                    : 'bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40'
+                }`}
+              >
+                {showNearbyVessels
+                  ? vesselsLoading
+                    ? 'Vessels…'
+                    : `Vessels (${nearbyVessels.length})`
+                  : 'Vessels'}
+              </button>
             </div>
           </div>
+
+          {(showLiveLightning || showBuoys || showNearbyVessels) && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono text-slate-300 pb-1 border-b border-slate-800/80">
+              {showLiveLightning && (
+                <span className="text-yellow-300">
+                  ⚡ Strikes (30m): {liveStrikes.length} in UK/NS{' '}
+                  <span className="text-slate-400">
+                    ({lightningStatus === 'live' ? 'live' : lightningStatus === 'connecting' ? 'connecting…' : 'reconnecting…'})
+                  </span>
+                </span>
+              )}
+              {showBuoys && (
+                <span className="text-cyan-300">
+                  ◆ Buoys: {buoysLoading ? 'loading…' : `${buoyStations.length} UK/NS live`}
+                </span>
+              )}
+              {showNearbyVessels && (
+                <span className="text-emerald-300">
+                  ▲ Vessels near {activeFacility.code}:{' '}
+                  {vesselsLoading
+                    ? 'scanning AIS…'
+                    : vesselsConfigured === false
+                    ? 'AIS feed deploying'
+                    : nearbyVessels.length === 0
+                    ? 'none in 10 NM'
+                    : `${nearbyVessels.length} live (${nearbyVessels.filter((v) => v.role === 'ERRV / Standby').length} ERRV · ${nearbyVessels.filter((v) => v.role === 'Offshore Supply').length} Supply)`}
+                </span>
+              )}
+            </div>
+          )}
 
           {/* Row 3: Model Source & Airframe Limit Preset Row (Shown in Pro View) */}
           {viewMode === 'detailed' && (
