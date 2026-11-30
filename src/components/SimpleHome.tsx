@@ -1,5 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import type { AircraftTarget, DayFlightWindowSummary, InstallationOrAirport } from '../types/radar';
+import type { AircraftTarget, AirframePresetId, DayFlightWindowSummary, InstallationOrAirport, WeatherModelId } from '../types/radar';
+import { ScheduleBoard } from './ScheduleBoard';
+import { FlightPositions } from './FlightPositions';
+import { reportAge } from '../utils/aircraftMemory';
+import { isRotaryAircraft } from '../utils/dataQuality';
 import { plainDayAnswer } from '../utils/solarAndMetUtils';
 import { calculateDistanceNm } from '../data/aircraftDecoder';
 import { operatorPhrase } from './SimpleFlightAnswer';
@@ -23,7 +27,7 @@ import { shareOrDownloadWeatherCard } from '../utils/weatherCardExporter';
 
 const NEAR_RIG_NM = 50;
 const OFFSHORE_TYPES = new Set(['FPSO', 'Fixed Platform', 'Semi-Sub', 'Jack-Up', 'Norwegian Hub']);
-const LAND_TYPES = new Set(['Shore Heliport', 'UK Airport']);
+const LAND_TYPES = new Set(['Shore Heliport', 'UK Airport', 'SAR Base']);
 const SECTOR_LABELS: Array<[string, string]> = [
   ['apache_north_sea', 'Forties & Beryl'],
   ['uk_north_sea', 'Central & Northern North Sea'],
@@ -68,6 +72,10 @@ export function SimpleHome({
   hasForecast,
   flights,
   feedState,
+  lastSeenFlights, feedProvider, feedCheckedAt, weatherLoading, forecastCheckedAt,
+  cachedForecastSavedAt, weatherModelId, airframePresetId, shoreBase, shoreBases,
+  onRefreshWeather, onOpenWeather,
+  initialScreen = 'home',
   onSelectFacility,
   onOpenMap,
   onSelectFlight,
@@ -82,13 +90,27 @@ export function SimpleHome({
   hasForecast: boolean;
   flights: AircraftTarget[];
   feedState: 'loading' | 'available' | 'partial' | 'unavailable';
+  lastSeenFlights: AircraftTarget[];
+  feedProvider: string;
+  feedCheckedAt: number | null;
+  weatherLoading: boolean;
+  forecastCheckedAt: number | null;
+  cachedForecastSavedAt: string | null;
+  weatherModelId: WeatherModelId;
+  airframePresetId: AirframePresetId;
+  shoreBase: InstallationOrAirport;
+  shoreBases: InstallationOrAirport[];
+  onRefreshWeather: () => void;
+  onOpenWeather: () => void;
+  initialScreen?: 'home' | 'rigs' | 'flights';
   onSelectFacility: (f: InstallationOrAirport) => void;
   onOpenMap: () => void;
   onSelectFlight: (f: AircraftTarget) => void;
   onOpenPro: () => void;
   onUseOldLook: () => void;
 }) {
-  const [screen, setScreen] = useState<'home' | 'rigs'>(hasChosenRig ? 'home' : 'rigs');
+  const [screen, setScreen] = useState<'home' | 'rigs' | 'flights'>(hasChosenRig ? initialScreen : 'rigs');
+  const [flightTab, setFlightTab] = useState<'positions' | 'schedule'>('positions');
   const [query, setQuery] = useState('');
   const [shareNote, setShareNote] = useState<string | null>(null);
   const [exportingCard, setExportingCard] = useState(false);
@@ -108,7 +130,7 @@ export function SimpleHome({
       flights
         .filter(
           (f) =>
-            f.category === 'offshore_heli' &&
+            isRotaryAircraft(f) &&
             (f.destinationCode === facility.code ||
               f.originCode === facility.code ||
               calculateDistanceNm(f.lat, f.lon, facility.lat, facility.lon) <= NEAR_RIG_NM)
@@ -166,9 +188,10 @@ export function SimpleHome({
 
   const nav = (
     <nav aria-label="Main" className="fixed bottom-0 inset-x-0 z-[700] pb-[env(safe-area-inset-bottom)] border-t border-[#1c2840] bg-[#0a101c]">
-      <div className="max-w-lg mx-auto grid grid-cols-3 h-16">
+      <div className="max-w-3xl mx-auto grid grid-cols-4 h-16">
       {[
         { label: 'Today', active: screen === 'home', onClick: () => setScreen('home'), d: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' },
+        { label: 'Flights', active: screen === 'flights', onClick: () => setScreen('flights'), d: 'm3 10 7 2 3 8 2-1-1-7 6-7-2-2-7 6-7-1z' },
         { label: 'Map', active: false, onClick: onOpenMap, d: 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15' },
         { label: 'Rigs', active: screen === 'rigs', onClick: () => setScreen('rigs'), d: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3' },
       ].map((t) => (
@@ -205,7 +228,7 @@ export function SimpleHome({
   if (screen === 'rigs') {
     return (
       <div className="min-h-[100dvh] bg-[#0b1220] text-[#e6edf7] pb-20">
-        <div className="max-w-lg mx-auto">
+        <div className="max-w-3xl mx-auto">
           {header}
           <div className="px-4 pb-4 flex flex-col gap-3">
             <h1 className="text-[22px] font-bold">{hasChosenRig ? 'Change rig' : 'Which rig are you going to?'}</h1>
@@ -253,15 +276,24 @@ export function SimpleHome({
   const heroTone = hero ? toneOf(hero.overallStatus) : null;
   const heroAnswer = hero ? plainDayAnswer(hero) : null;
   const flightsKnown = feedState === 'available' || feedState === 'partial';
+  const clock = (value: number | string) => new Date(value).toLocaleTimeString('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit' }) + ' UTC';
+
+  if (screen === 'flights') return <div className="min-h-[100dvh] bg-[#0b1220] text-[#e6edf7] pb-24"><div className="max-w-3xl mx-auto">{header}<main className="space-y-5 px-4 pt-3 pb-6">
+    <div className="flex items-center justify-between gap-3"><div><p className="text-xs text-slate-400">Your rig</p><h1 className="text-lg font-bold">{rigLabel(facility)}</h1></div><button onClick={() => setScreen('rigs')} className="min-h-11 px-3 text-sm font-semibold text-cyan-300 cursor-pointer">Change</button></div>
+    <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1" aria-label="Flight views">
+      {(['positions','schedule'] as const).map(tab => <button key={tab} aria-pressed={flightTab === tab} onClick={() => setFlightTab(tab)} className={`min-h-11 rounded-lg text-sm font-semibold cursor-pointer ${flightTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{tab === 'positions' ? 'Helicopters' : 'Operator board'}</button>)}
+    </div>
+    {flightTab === 'positions' ? <FlightPositions flights={flights} lastSeenFlights={lastSeenFlights} facility={facility} feedState={feedState} onSelectFlight={onSelectFlight} /> : <ScheduleBoard base={shoreBase} bases={shoreBases} />}
+  </main></div>{nav}</div>;
 
   return (
     <div className="min-h-[100dvh] bg-[#0b1220] text-[#e6edf7] pb-20">
-      <div className="max-w-lg mx-auto">
+      <div className="max-w-5xl mx-auto">
         {header}
-        <main className="px-4 pb-4 flex flex-col gap-3.5">
+        <main className="px-4 pb-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
           <button
             onClick={() => setScreen('rigs')}
-            className="flex items-center justify-between gap-3 min-h-[64px] px-4 py-2.5 rounded-2xl bg-[#131c2e] border border-[#22304a] text-left cursor-pointer hover:bg-[#182339]"
+            className="lg:col-span-2 flex items-center justify-between gap-3 min-h-[76px] px-4 py-3 rounded-2xl bg-[#131c2e] border border-[#22304a] text-left cursor-pointer hover:bg-[#182339]"
           >
             <span className="flex flex-col gap-0.5 min-w-0">
               <span className="text-[12px] text-[#9fb0c8] font-medium">Your rig</span>
@@ -274,6 +306,11 @@ export function SimpleHome({
             </span>
             <span className="text-[14px] text-[#7dd3fc] font-semibold shrink-0">Change</span>
           </button>
+
+          <div className="lg:col-span-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-400" aria-label="Data status">
+            <span className="flex items-center gap-2"><span className={`h-1.5 w-1.5 rounded-full ${flightsKnown ? 'bg-cyan-400' : 'bg-amber-400'}`} />{feedState === 'partial' ? 'Partial aircraft coverage' : feedState === 'unavailable' ? 'Aircraft feed unavailable' : feedState === 'loading' ? 'Connecting to aircraft feeds' : 'Aircraft reports available'}</span>
+            <span>{feedCheckedAt ? `Feed checked ${clock(feedCheckedAt)}` : 'Awaiting first aircraft update'}</span>
+          </div>
 
           {facility.isMobileUnit && facility.mmsi && (() => {
             const mtUrl = buildMarineTrafficUrl(facility.mmsi);
@@ -324,7 +361,9 @@ export function SimpleHome({
 
           {!hasForecast || !hero || !heroTone || !heroAnswer ? (
             <section className="rounded-[20px] bg-[#131c2e] border border-[#22304a] p-5 text-[16px] text-[#cbd5e1]" aria-live="polite">
-              Getting the forecast… If this stays, check your signal. It keeps trying by itself.
+              <h1 className="text-lg font-bold text-white">{weatherLoading ? 'Getting your weather outlook…' : 'Weather outlook unavailable'}</h1>
+              <p className="mt-2 text-sm text-slate-400">{weatherLoading ? 'Loading the forecast for your selected rig.' : 'There is no usable forecast for this location yet. Check your operator’s updates.'}</p>
+              <button onClick={onRefreshWeather} disabled={weatherLoading} className="mt-4 min-h-11 rounded-full border border-slate-600 px-4 text-sm text-cyan-300 disabled:opacity-50 cursor-pointer">{weatherLoading ? 'Loading…' : 'Try weather again'}</button>
             </section>
           ) : (
             <>
@@ -370,11 +409,11 @@ export function SimpleHome({
                     ? 'Looking for helicopters…'
                     : 'Live helicopter positions are unavailable just now'
                   : nearby.length === 0
-                  ? 'No helicopters near your rig right now'
+                  ? 'No fresh helicopter reports within 50 NM'
                   : `${nearby.length} helicopter${nearby.length > 1 ? 's' : ''} near your rig`}
               </span>
-              <button onClick={onOpenMap} className="min-h-[44px] px-3 text-[14px] text-[#7dd3fc] font-semibold cursor-pointer shrink-0">
-                Map
+              <button onClick={() => { setFlightTab('positions'); setScreen('flights'); }} className="min-h-[44px] px-3 text-[14px] text-[#7dd3fc] font-semibold cursor-pointer shrink-0">
+                All reports →
               </button>
             </div>
             {flightsKnown &&
@@ -390,12 +429,26 @@ export function SimpleHome({
                       : f.originCode === facility.code
                       ? 'Leaving your rig'
                       : `${Math.round(calculateDistanceNm(f.lat, f.lon, facility.lat, facility.lon))} NM away`}
-                    <span className="text-[#9fb0c8]"> · {f.helicopterOperator && f.helicopterOperator !== 'Unknown' ? f.helicopterOperator : f.callsign || f.typeCode}</span>
+                    <span className="text-[#9fb0c8]"> · {f.callsign}</span>
+                    <span className="block mt-1 text-xs text-slate-400">{f.registration} · report {reportAge(f.observedAt)}</span>
                   </span>
                   <span className="text-[14px] text-[#7dd3fc] font-semibold shrink-0">Details</span>
                 </button>
               ))}
+            <p className="text-xs text-slate-500">{feedProvider || 'ADS-B sources'} · A nearby helicopter is not a confirmed inbound flight.</p>
           </section>
+
+          <button onClick={() => { setFlightTab('schedule'); setScreen('flights'); }} className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5 text-left cursor-pointer hover:border-cyan-700">
+            <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Crew change</span>
+            <span className="mt-2 block text-xl font-bold">Departures &amp; returns →</span>
+            <span className="mt-2 block text-sm text-slate-400">Operator schedules from {shoreBase.shortName}. Check your flight’s published status.</span>
+          </button>
+          <button onClick={onOpenWeather} className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5 text-left cursor-pointer hover:border-cyan-700">
+            <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Weather detail</span>
+            <span className="mt-2 block text-xl font-bold">Seven-day outlook →</span>
+            <span className="mt-2 block text-sm text-slate-400">{weatherModelId === 'ukmo_seamless' ? 'UKMO UKV / Global' : weatherModelId} · {airframePresetId}</span>
+            <span className="mt-1 block text-xs text-slate-500">{cachedForecastSavedAt ? `Saved forecast from ${clock(cachedForecastSavedAt)}` : forecastCheckedAt ? `Forecast checked ${clock(forecastCheckedAt)}` : 'Forecast not loaded'}</span>
+          </button>
 
           <p className="m-0 text-[13px] leading-snug text-[#9fb0c8]">
             This is a weather estimate. {operatorPhrase(facility.helicopterOperators)} makes the call, so check their texts or app.
@@ -421,8 +474,8 @@ export function SimpleHome({
                       const res = await shareOrDownloadWeatherCard({
                         facility,
                         shoreBase,
-                        preset: AIRFRAME_PRESETS.S92,
-                        modelName: 'Multi-Model',
+                        preset: AIRFRAME_PRESETS[airframePresetId],
+                        modelName: weatherModelId === 'ukmo_seamless' ? 'UKMO UKV / Global' : weatherModelId,
                         daySummaries,
                         nearestBuoy,
                         activeWindGustKts: hero?.maxGustKts ?? null,

@@ -1,0 +1,58 @@
+# Feature status
+
+As of 30 November 2026, main `e79221d`. **Implemented** means a code path exists. **Verified live** means the dated audit observed it, within the stated limits. It does not certify completeness, forecast accuracy or operational suitability.
+
+| Feature | Implementation / verification | Limits or next verification |
+| --- | --- | --- |
+| Asset directory | 168 registry entries; unique IDs verified. 94 fixed platforms, 15 FPSOs, 8 semi-subs, 5 jack-ups, 6 shore heliports, 15 SAR-base/spot entries, 21 UK airports, 2 hospital helipads and 2 Norwegian hubs | Names, operators, active status, deck details and static coordinates were not independently revalidated |
+| Mobile rig directory | 11 entries flagged mobile with MMSIs | Registry identifiers were not individually verified against vessel registries |
+| Default Simple view | Rendered on phone/desktop; shared Glen Lyon link selected the correct registry entry | First-visit baseline still defaults to Glen Lyon and preset favourites; #27 proposes changing this |
+| New Today screen | `?new=1` preview rendered; navigation to map/weather worked | It remains a remembered preview option, not the universal default |
+| Aircraft map / board | Live aircraft appeared; no uncaught JS errors or page-width overflow in tested views | The user connection was the home network; not an offshore/mobile carrier coverage test |
+| Multi-network pooling | Worker/browser merge logic tested; live FlyItalyADSB + adsb.lol pooling observed, plus browser airplanes.live | Availability fluctuated; relay adsb.fi/airplanes.live returned 403; adsb.lol had 429 periods |
+| Five-second aircraft buffer | Warm-cache reuse verified locally | 100 concurrent mocked cold misses produced 100 FlyItaly calls; no global per-key bound |
+| Helicopter/operator/SAR identification | Existing unit checks pass; live OHS/ULR identification observed | Metadata/callsigns can be absent or ambiguous; a SAR label does not confirm a task |
+| Proximity rings / approach alerts | Map rings rendered; logic uses observed crossings | Notification delivery/audio and actual inbound destination were not verified. Browser/page must be running |
+| Position prediction and expiry | Tests pass: 10-second bounded prediction, 45-second position expiry | Receiver coverage is not extended by prediction |
+| Turnbacks | Existing track-pattern tests pass | 10 NM minimum excursion; observed while page runs; reason and actual landing are not known |
+| Aircraft inspector/photos | Code exists; identity preservation tests pass | Aircraft tapping, current photo-provider response and every telemetry field were not exercised in this audit |
+| UKMO default | `weatherModelId` starts as `ukmo_seamless`; yellow UKMO UKV selector matches it | One selection combines UKV and global data; it does not mean seven days of UKV everywhere |
+| Five-model 7-day forecasts | Fetching, field gap handling, consensus and estimates are implemented and unit-tested | **Live atmospheric forecasts failed in all three fresh browser cases**: relay 503, direct fallback 429 |
+| Marine forecast | 168 non-null wave heights/periods returned for Glen Lyon | This is model data, not a vessel measurement |
+| METAR/TAF | Sumburgh METAR and TAF were returned | Offshore destinations can lack their own reports; nearby/shore reports are not measured at the rig |
+| Buoy/platform observations | 24 recent stations returned; 12 had waves, 19 wind at the HTTP sample | Count and available fields vary; location/age must be checked |
+| Deck wind/motion and daylight | Calculations/unit checks pass; Pro display and rings rendered | Weather unavailable prevented live forecast validation. Estimated motion is not a live HMS feed |
+| Local deck restrictions | Combined wind+ceiling edit and reset worked | **Ceiling-, pitch/roll-, inclination- and SHR-only edits were discarded in the live UI** |
+| Shareable restrictions | URL loading/export code exists | URL-only loading bypasses the failing edit guard; full round-trip sharing not exercised |
+| Lightning/route/detours | Calculation/parser tests pass | Full live forecast, live strike WebSocket and detour-map behaviour not verified |
+| Rain overlay | Implementation exists | Current live radar frames/animation not independently tested |
+| Live rig AIS | Credentials configured; endpoint returned 1 fix for 11 requested MMSIs | Remaining rigs were not verified. Fix age enforcement and offline AIS persistence are missing |
+| Nearby vessels | Configured endpoint responded; Glen Lyon sample had no vessels | Empty result does not prove no vessels nearby; scans, failure visibility and role inference need review |
+| SAR planner | Distances/transit, transfer assessment, lunar information and missing-data calculations tested | Cruise/type/base assumptions need review; #27 remains unmerged. Fuel/Bingo/loiter is not implemented |
+| Crew-change schedule board | Observed-aircraft list and links to operator boards exist | No imported schedule, confirmed rig destination or automatic schedule-to-aircraft matching |
+| Share text | Implementation exists | Clipboard/native sharing was not end-to-end tested; no messages sent |
+| PNG weather card | Implementation exists | Export was disabled without loaded day summaries; production export remains unverified |
+| PWA | Manifest returned and service worker registered; short offline shell reload rendered with `navigator.onLine === false` | Native iOS/Android installation, full offline basemap and previously loaded seven-day forecast replay were not tested |
+
+## UKMO naming and range
+
+For later changes to the baseline feature table, read the [pooling repair](audits/2026-11-30-pooling-fix.md), [factual review](audits/2026-11-30-factual-review.md) and [Glen Lyon SAR correction](fixes/2026-11-30-sar-reference.md). The latter removes the unsupported transfer assessment from the SAR reference entirely, including winching and rescue-approach suggestions. They record implemented fixes separately from live verification and the remaining accuracy gaps.
+
+The selected API model is **`ukmo_seamless`**, not a separate seven-day UKV-only feed. [Open-Meteo documents](https://open-meteo.com/en/docs/ukmo-api) UKV at 2 km for two days over its UK/Ireland domain and the Met Office global model at roughly 10 km for seven days. The Met Office's native UKV modelling resolution and the published/regridded API product are different descriptions; avoid presenting native 1.5 km as the delivered API grid.
+
+The user's preference is to retain UKMO as the default and use other models for comparison. Higher local detail is useful, but no audit evidence establishes that one model is always more accurate at every offshore location, variable or lead time. Site labels should clarify the combined product when showing longer-range/global output.
+
+## Subsequent crew-dashboard implementation
+
+The table above is the preserved `e79221d` baseline. The [crew-dashboard report](audits/2026-11-30-crew-dashboard.md) records subsequent changes and release evidence:
+
+- Crew view: Today/Flights/Map/Rigs navigation, responsive cards, explicit weather loading/unavailable states and existing Pro access. Opt in with Crew view or `?new=1`.
+- Bristow/OHS public schedules: imported supported boards with source/time/status and separate scheduled/actual fields; CHC/NHV links only. No automatic radar match or confirmed rig destination.
+- Aircraft: fresh live set at 45 seconds, separate ten-minute retained rotary reports, optional grey map layer and registration/callsign search. Original observation timestamps are preserved.
+- Four shared query regions, adding central Norway including Heidrun/Norne geography; reception still depends on the sources.
+- Global collector and quota-aware FlyItaly pacing; cache-before-cooldown weather fix; unnecessary crew-screen map weather calls skipped.
+- Individual ceiling, pitch/roll, inclination and heave restriction edits now persist independently.
+- Directory: 169 records after adding Cumbernauld; sourced Heidrun/Tern positions and Kirkwall/Cumbernauld airport details. This does not verify every other directory fact.
+- Public metadata/data notice updated to the current app and pooling contract.
+
+Passing software checks does not resolve the factual ledger's remaining operational limits, motion estimates, aircraft equipment, AIS freshness or weather-model labelling findings.

@@ -44,6 +44,7 @@ import { buildContextAwareSevenDaySummaries } from './utils/solarAndMetUtils';
 import { isRotaryAircraft, matchesAircraftCategory } from './utils/dataQuality';
 import { regionsForView, ViewBounds } from './utils/trackingRegions';
 import { startVisiblePolling } from './utils/visiblePolling';
+import { rememberAircraftReports } from './utils/aircraftMemory';
 import { useOnlineStatus } from './hooks/usePWAInstall';
 import {
   getWhatsAppShareUrl,
@@ -278,6 +279,8 @@ export default function App() {
 
   // Flights & Selection State
   const [flights, setFlights] = useState<AircraftTarget[]>([]);
+  const [lastSeenFlights, setLastSeenFlights] = useState<AircraftTarget[]>([]);
+  const [feedCheckedAt, setFeedCheckedAt] = useState<number | null>(null);
   const liveCount = flights.length;
   const [selectedFlightHex, setSelectedFlightHex] = useState<string | null>(null);
   const [pinnedFlightHex, setPinnedFlightHex] = useState<string | null>(() => {
@@ -297,8 +300,8 @@ export default function App() {
     [queryCenter]
   );
 
-  // Persistent memory of recently seen live aircraft (45s retention) so targets never blink/vanish on a missed packet
-  const recentAircraftMapRef = useRef<Map<string, { flight: AircraftTarget; seenAt: number }>>(
+  // Page memory: 45-second live reports, plus a separate ten-minute helicopter last-seen set.
+  const recentAircraftMapRef = useRef<Map<string, AircraftTarget>>(
     new Map()
   );
 
@@ -322,6 +325,7 @@ export default function App() {
   const [corridorWaypoints, setCorridorWaypoints] = useState<CorridorWaypointProfile[]>([]);
   const [ensembleLoading, setEnsembleLoading] = useState<boolean>(false);
   const [cachedForecastSavedAt, setCachedForecastSavedAt] = useState<string | null>(null);
+  const [forecastCheckedAt, setForecastCheckedAt] = useState<number | null>(null);
   const [flightOpsMode, setFlightOpsMode] = useState<FlightOpsMode>(() => {
     try {
       const saved = localStorage.getItem('choppercheck_flight_ops_mode');
@@ -355,6 +359,7 @@ export default function App() {
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'simple' | 'detailed'>(() => {
     try {
+      if (new URLSearchParams(window.location.search).get('new') === '1') return 'simple';
       return localStorage.getItem('choppercheck_wx_view_mode') === 'detailed'
         ? 'detailed'
         : 'simple';
@@ -377,12 +382,14 @@ export default function App() {
     setNewLook(false);
     try {
       localStorage.setItem('choppercheck_new_look', '0');
+      const url = new URL(window.location.href); url.searchParams.set('new', '0'); window.history.replaceState(null, '', url);
     } catch {
       // ignore storage errors
     }
   }, []);
   // New look: the Today screen, or the map and panels behind it
-  const [homeTab, setHomeTab] = useState<'today' | 'map'>('today');
+  const [homeTab, setHomeTab] = useState<'today' | 'flights' | 'rigs' | 'map'>('today');
+  const crewMode = newLook && viewMode === 'simple';
   // A first-time visitor picks their rig instead of being shown someone else's
   const [hasChosenRig, setHasChosenRig] = useState<boolean>(() => {
     try {
@@ -479,13 +486,9 @@ export default function App() {
   // Expiry runs even when every network request fails. Predictions retain the original observation time.
   useEffect(() => {
     const timer = setInterval(() => {
-      setFlights((prev) => advanceAircraftPositionsSmoothly(prev, 2, activeFacility));
-      const now = Date.now();
-      for (const [hex, entry] of recentAircraftMapRef.current) {
-        if (!entry.flight.observedAt || now - entry.flight.observedAt > 45000) {
-          recentAircraftMapRef.current.delete(hex);
-        }
-      }
+      const reports = rememberAircraftReports(recentAircraftMapRef.current, []);
+      setFlights(advanceAircraftPositionsSmoothly(reports.fresh, 2, activeFacility));
+      setLastSeenFlights(reports.lastSeen);
     }, 2000);
     return () => clearInterval(timer);
   }, [activeFacility]);
@@ -496,6 +499,8 @@ export default function App() {
     previousAlertPositions.current.clear();
     firedAlertKeysRef.current.clear();
     setFlights([]);
+    setLastSeenFlights([]);
+    setFeedCheckedAt(null);
     setFeedState('loading');
   }, [activeFacility]);
 
@@ -516,21 +521,15 @@ export default function App() {
         result.feedAvailable ? (result.partial ? 'partial' : 'available') : 'unavailable'
       );
       if (result.provider) setFeedProvider(result.provider);
-      const now = Date.now();
-      for (const flight of result.flights) {
-        recentAircraftMapRef.current.set(flight.hex, { flight, seenAt: flight.observedAt! });
-      }
-      for (const [hex, entry] of recentAircraftMapRef.current) {
-        if (!entry.flight.observedAt || now - entry.flight.observedAt > 45000) {
-          recentAircraftMapRef.current.delete(hex);
-        }
-      }
+      if (result.feedAvailable) setFeedCheckedAt(Date.now());
+      const reports = rememberAircraftReports(recentAircraftMapRef.current, [...result.flights, ...(result.lastSeenFlights ?? [])]);
       const current = advanceAircraftPositionsSmoothly(
-        [...recentAircraftMapRef.current.values()].map((e) => e.flight),
+        reports.fresh,
         0,
         activeFacility
       );
       setFlights(current);
+      setLastSeenFlights(reports.lastSeen);
       setSelectedFlightHex((prev) => (current.some((f) => f.hex === prev) ? prev : null));
       return result.retryAfterMs;
     });
@@ -691,10 +690,7 @@ export default function App() {
         const next = { ...prev };
         if (
           !override ||
-          (!override.maxGustKts &&
-            !override.maxWaveM &&
-            !override.daylightOnlyDeck &&
-            typeof override.vesselHeadingDeg !== 'number')
+          !Object.values(override).some(value => typeof value === 'number' ? Number.isFinite(value) : value === true)
         ) {
           delete next[activeFacility.id];
         } else {
@@ -811,6 +807,7 @@ export default function App() {
         if (hours.length > 0) {
           freshForecastFacilityRef.current = activeFacility.id;
           setHourlyForecast(hours);
+          setForecastCheckedAt(Date.now());
           setCachedForecastSavedAt(null);
           writeSavedForecast(activeFacility.id, hours);
         } else {
@@ -849,6 +846,7 @@ export default function App() {
 
   useEffect(() => {
     setWeather(null);
+    setForecastCheckedAt(null);
     void loadWeather();
     const timer = setInterval(() => void loadWeather(), 10 * 60 * 1000);
     return () => {
@@ -860,6 +858,7 @@ export default function App() {
   // Update Shore-to-Rig Flight Corridor for the selected forecast hour (e.g. Monday 11:00 UTC)
   useEffect(() => {
     if (activeFacility.id === 'map-reference') return;
+    if (crewMode && homeTab !== 'map') return;
     let cancelled = false;
     const loadCorridor = async () => {
       const corridor = await fetchFlightCorridorProfile(
@@ -877,7 +876,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [shoreBaseFacility, activeFacility, activePreset, selectedHourIso, weatherModelId]);
+  }, [shoreBaseFacility, activeFacility, activePreset, selectedHourIso, weatherModelId, newLook, viewMode, homeTab]);
 
   // Sample the selected model along the shore base -> rig track and both 18 NM detours, only while
   // the lightning overlay is on, so the route check is not limited to the coarse background grid.
@@ -904,6 +903,7 @@ export default function App() {
 
   // Update 25-point UK & North Sea Spatial Weather Grid for the selected model & forecast hour
   useEffect(() => {
+    if ((crewMode && homeTab !== 'map') || weatherOverlayMode === 'off') return;
     let cancelled = false;
     const loadGrid = async () => {
       const grid = await fetchSpatialWeatherGrid(weatherModelId, selectedHourIso);
@@ -915,7 +915,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [weatherModelId, selectedHourIso]);
+  }, [weatherModelId, selectedHourIso, newLook, viewMode, homeTab, weatherOverlayMode]);
 
   // Filter installations shown on map by Single-Rig Focus or selectedFieldOperator
   const visibleInstallations = useMemo(() => {
@@ -1228,9 +1228,11 @@ export default function App() {
   );
 
 
-  if (newLook && viewMode === 'simple' && homeTab === 'today') {
+  if (crewMode && homeTab !== 'map') {
     return (
       <SimpleHome
+        key={homeTab}
+        initialScreen={homeTab === 'today' ? 'home' : homeTab}
         facility={activeFacility}
         facilities={facilities}
         favoriteIds={favoriteFacilityIds}
@@ -1239,6 +1241,18 @@ export default function App() {
         hasForecast={hourlyForecast.length > 0}
         flights={flights}
         feedState={feedState}
+        lastSeenFlights={lastSeenFlights}
+        feedProvider={feedProvider}
+        feedCheckedAt={feedCheckedAt}
+        weatherLoading={ensembleLoading}
+        forecastCheckedAt={forecastCheckedAt}
+        cachedForecastSavedAt={cachedForecastSavedAt}
+        weatherModelId={weatherModelId}
+        airframePresetId={airframePresetId}
+        shoreBase={shoreBaseFacility}
+        shoreBases={availableShoreBases}
+        onRefreshWeather={loadWeather}
+        onOpenWeather={() => { setHomeTab('map'); setDockTab('weather'); setActiveTab('weather'); }}
         onSelectFacility={(f) => {
           handleSelectFacility(f);
           setHasChosenRig(true);
@@ -1247,6 +1261,8 @@ export default function App() {
         onOpenMap={() => {
           setHomeTab('map');
           setActiveTab('radar');
+          setCategoryFilter('offshore_heli'); setHeliOpFilter('all'); setSelectedFieldOperator('all');
+          setWeatherOverlayMode('off');
         }}
         onSelectFlight={(f) => {
           handleSelectFlight(f);
@@ -1295,7 +1311,14 @@ export default function App() {
       {/* =====================================================================
           TOP COMMAND BAR (Compact, Mobile-Safe, Zero Clutter)
          ===================================================================== */}
-      <header className="min-h-13 px-2.5 sm:px-3 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] bg-slate-950/95 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-30">
+      {crewMode && <header className="z-30 flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-slate-950 px-4 py-3">
+        <button onClick={() => setHomeTab('today')} className="min-w-0 text-left cursor-pointer"><span className="block text-sm font-bold text-white">ChopperCheck</span><span className="block truncate text-xs text-slate-400">{activeFacility.shortName}</span></button>
+        <div className="flex items-center gap-2">
+          <select aria-label="Map aircraft filter" value={categoryFilter} onChange={event => setCategoryFilter(event.target.value as typeof categoryFilter)} className="min-h-10 max-w-36 rounded-lg border border-slate-700 bg-slate-900 px-2 text-xs text-white"><option value="offshore_heli">Helicopters</option><option value="all">All aircraft</option><option value="coastguard_sar">Coastguard</option></select>
+          <button onClick={() => handleSetViewMode('detailed')} className="min-h-10 px-2 text-xs text-slate-400 cursor-pointer">Pro view</button>
+        </div>
+      </header>}
+      <header className={crewMode ? 'hidden' : 'min-h-13 px-2.5 sm:px-3 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] bg-slate-950/95 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-30'}>
         {/* Left: Brand Identity & Active Locked Rig/Airport */}
         <div className="flex items-center gap-2 min-w-0">
           <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shrink-0">
@@ -1349,6 +1372,10 @@ export default function App() {
 
         {/* Right: Quick Rig Selector + Overhead Sky Compass + Alerts */}
         <div className="flex items-center gap-1.5 shrink-0">
+          {!crewMode && <button onClick={() => {
+            setNewLook(true); handleSetViewMode('simple'); setHasChosenRig(true); setHomeTab('today');
+            try { localStorage.setItem('choppercheck_new_look', '1'); const url = new URL(window.location.href); url.searchParams.set('new', '1'); window.history.replaceState(null, '', url); } catch { /* preferences may be unavailable */ }
+          }} className="min-h-10 rounded-lg bg-cyan-400 px-3 text-xs font-bold text-slate-950 cursor-pointer">Crew view</button>}
           {/* Pinned Due-Off Flight Pill (if active) */}
           {pinnedFlight && (
             <button
@@ -1510,7 +1537,7 @@ export default function App() {
       {/* =====================================================================
           SECOND SUB-BAR: FAVOURITE RIGS + SINGLE-RIG FOCUS + HELICOPTER FILTER
          ===================================================================== */}
-      <div className="bg-slate-900/95 border-b border-slate-800 px-2.5 sm:px-3 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0 z-20">
+      <div className={crewMode ? 'hidden' : 'bg-slate-900/95 border-b border-slate-800 px-2.5 sm:px-3 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0 z-20'}>
         {/* Left: Starred Favourite Rigs 1-Tap Bar + Single-Rig Focus Toggle */}
         <div className="flex items-center gap-1.5 shrink-0">
           {viewMode !== 'simple' && (
@@ -1638,7 +1665,7 @@ export default function App() {
       {/* =====================================================================
           MAIN WORKSPACE: FULL-BLEED MAP + DOCKED TELEMETRY SIDEBAR
          ===================================================================== */}
-      <main className="flex-1 flex overflow-hidden relative pb-14 lg:pb-0">
+      <main className={`flex-1 flex overflow-hidden relative ${crewMode ? 'pb-16' : 'pb-14 lg:pb-0'}`}>
         {/* LEFT / CENTER: INTERACTIVE RADAR MAP (min-w-0 keeps it inside the screen so the zoom buttons stay visible on phones) */}
         <div
           className={`flex-1 min-w-0 h-full relative ${
@@ -1651,6 +1678,8 @@ export default function App() {
         >
           <RadarMap
             flights={visibleFlights}
+            lastSeenFlights={lastSeenFlights}
+            compactCrewMap={crewMode}
             installations={visibleInstallations}
             selectedFlight={selectedFlight}
             onSelectFlight={handleSelectFlight}
@@ -1696,6 +1725,8 @@ export default function App() {
             onLockMapSpot={handleLockMapSpot}
           />
 
+          {crewMode && <div className="absolute bottom-3 left-3 z-[450] max-w-[calc(100%-5rem)] rounded-full border border-slate-700 bg-slate-950/90 px-3 py-2 text-[11px] text-slate-300" role="status">{visibleFlights.length} recent report{visibleFlights.length === 1 ? '' : 's'} · {feedState === 'partial' ? 'partial coverage' : feedState === 'unavailable' ? 'feed unavailable' : feedState === 'loading' ? 'connecting' : 'ADS-B'}</div>}
+
           {/* Floating Selected Aircraft Card on Desktop/Mobile so it never crushes the Weather Dock */}
           {selectedFlight && mobileDetailsOpen && (
             <div className="fixed lg:absolute bottom-[calc(3.75rem+env(safe-area-inset-bottom))] lg:bottom-4 left-2 right-2 lg:left-3 lg:right-auto lg:w-[390px] z-[500] max-h-[58vh] lg:max-h-[65vh] overflow-y-auto shadow-2xl rounded-xl">
@@ -1718,7 +1749,7 @@ export default function App() {
 
         {/* RIGHT TELEMETRY & OPERATIONS DOCK (Full-Width when expanded to Weather, 500px on Desktop Split View) */}
         <aside
-          className={`w-full min-w-0 overflow-hidden ${
+          className={crewMode && activeTab === 'radar' ? 'hidden' : `w-full min-w-0 overflow-hidden ${
             activeTab === 'weather'
               ? 'lg:w-full'
               : 'lg:w-[480px] xl:w-[540px]'
@@ -1871,7 +1902,13 @@ export default function App() {
       {/* =====================================================================
           MOBILE FIXED BOTTOM TAB BAR (44x44px Thumb Targets, <= 15% Sticky Cap)
          ===================================================================== */}
-      <nav className={`lg:hidden fixed bottom-0 left-0 right-0 z-[600] h-14 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 grid ${viewMode === 'simple' && !newLook ? 'grid-cols-4' : 'grid-cols-5'} items-center`}>
+      {crewMode && <nav aria-label="Main" className="fixed bottom-0 inset-x-0 z-[700] border-t border-slate-800 bg-slate-950 pb-[env(safe-area-inset-bottom)]"><div className="mx-auto grid h-16 max-w-3xl grid-cols-4">
+        {(['Today','Flights','Map','Rigs'] as const).map(label => <button key={label} aria-current={label === 'Map' && activeTab === 'radar' ? 'page' : undefined} onClick={() => {
+          if (label === 'Map') setActiveTab('radar');
+          else setHomeTab(label === 'Today' ? 'today' : label === 'Flights' ? 'flights' : 'rigs');
+        }} className={`min-h-12 text-sm font-semibold cursor-pointer ${label === 'Map' && activeTab === 'radar' ? 'text-cyan-300' : 'text-slate-400'}`}>{label}</button>)}
+      </div></nav>}
+      <nav className={`${crewMode ? 'hidden' : 'lg:hidden'} fixed bottom-0 left-0 right-0 z-[600] h-14 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 grid ${viewMode === 'simple' && !newLook ? 'grid-cols-4' : 'grid-cols-5'} items-center`}>
         {newLook && viewMode === 'simple' && (
           <button
             onClick={() => setHomeTab('today')}

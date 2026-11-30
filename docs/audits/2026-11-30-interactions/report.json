@@ -1,0 +1,62 @@
+{
+  "startedAt": "2026-11-30T12:59:12.055Z",
+  "base": "https://choppercheck.com",
+  "errors": [],
+  "checks": [
+    {
+      "name": "ceiling-only override",
+      "requested": 500,
+      "displayed": "",
+      "saved": null,
+      "passed": false
+    },
+    {
+      "name": "Max Pitch/Roll (±°) alone",
+      "requested": "1",
+      "displayed": "",
+      "saved": null,
+      "passed": false
+    },
+    {
+      "name": "Max Inclination INC (°) alone",
+      "requested": "1.5",
+      "displayed": "",
+      "saved": null,
+      "passed": false
+    },
+    {
+      "name": "Max Heave SHR (m/s) alone",
+      "requested": "0.4",
+      "displayed": "",
+      "saved": null,
+      "passed": false
+    },
+    {
+      "name": "wind and ceiling together",
+      "saved": {
+        "maxGustKts": 40,
+        "minCeilingFt": 500
+      },
+      "passed": true
+    },
+    {
+      "name": "reset overrides",
+      "saved": null,
+      "passed": true
+    },
+    {
+      "name": "PNG weather-card download",
+      "passed": null,
+      "detail": "Export absent or disabled; no loaded day summaries in this session."
+    },
+    {
+      "name": "offline shell reload",
+      "serviceWorker": true,
+      "rootChildren": 1,
+      "online": false,
+      "text": "300ER\n·\nC-FITL\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n34,000 ft\n445 kt · 310 NM\nKLM25C\n·\nAircraft (E75L)\n·\nPH-EXU\nOperator not reported\nRoute & times not reported · Last known position · report 40s ago\n15,600 ft\n407 kt · 310.1 NM\nRYR404F\n·\nBoeing 737 MAX 8\n·\nEI-IFT\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n29,025 ft\n371 kt · 313.7 NM\nSHT7D\n·\nAirbus A320\n·\nG-EUUN\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n22,400 ft\n413 kt · 314.6 NM\nQTR51F\n·\nBoeing 787-9 Dreamliner\n·\nA7-BHB\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n30,000 ft\n341 kt · 321.8 NM\nEXS75PA\n·\nBoeing 737-800\n·\nG-JZBC\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n38,000 ft\n377 kt · 322.7 NM\nEXS034F\n·\nBoeing 737-800\n·\nG-DRTG\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n24,975 ft\n430 kt · 323.1 NM\nUAL195\n·\nAircraft (B772)\n·\nN224UA\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n30,000 ft\n463 kt · 327.5 NM\nNOZ1640\n·\nBoeing 737-800\n·\nLN-DYY\nOperator not reported\nRoute & times not reported · Last known position · report 13s ago\n0 ft\n79 kt · 328.2 NM\nRYR91CJ\n·\nBoeing 737-800\n·\nEI-EBV\nOperator not reported\nRoute & times not reported · Reported position · report 8s ago\n350 ft\n1 kt · 328.4 NM\nKLM35N\n·\nEmbraer E190SR\n·\nPH-EZO\nOperator not reported\nRoute & times not reported · Estimated position · report 8s ago\n0 ft\n35 kt · 328.5 NM\nSHT12Y\n·\nAirbus A320\n·\nG-TTOB\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n4,200 ft\n312 kt · 329.9 NM\nEXS14NB\n·\nAirbus A321neo\n·\nG-JZEA\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n29,000 ft\n354 kt · 334.3 NM\nRJA271\n·\nBoeing 787-9 Dreamliner\n·\nJY-RBA\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n36,000 ft\n438 kt · 335.7 NM\nEZY16HM\n·\nAirbus A321neo\n·\nG-UZMI\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n32,000 ft\n342 kt · 335.8 NM\nKLM641\n·\nAircraft (B78X)\n·\nPH-BKG\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n32,000 ft\n467 kt · 335.9 NM\nWZZ124\n·\nAirbus A321neo\n·\nHA-LDX\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n23,000 ft\n328 kt · 337.4 NM\nULR93L\n·\nSikorsky S-92\n·\nG-MCSK\nOHS (callsign identification)\nRoute & times not reported · Estimated position · report 8s ago\n7,000 ft\n129 kt · 341.1 NM\nLOG6LG\n·\nEmbraer ERJ-145 EP\n·\nG-SAJJ\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n35,975 ft\n454 kt · 341.7 NM\nHBFIR\n·\nAircraft (PC12)\n·\nHB-FIR\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n30,000 ft\n244 kt · 344.1 NM\nUAE3U\n·\nBoeing 777-300ER\n·\nA6-EQN\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n32,000 ft\n431 kt · 347.6 NM\nSAS51D\n·\nAirbus A320neo\n·\nEI-SII\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n37,025 ft\n473 kt · 349.2 NM\nICE205\n·\nAirbus A321neo\n·\nTF-IAC\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n33,975 ft\n396 kt · 349.9 NM\nSAS909\n·\nAircraft (A333)\n·\nLN-RKR\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n36,000 ft\n413 kt · 354.9 NM\nKLM219\n·\nAircraft (A332)\n·\nPH-AOF\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n36,000 ft\n426 kt · 355.1 NM\nEZY94GZ\n·\nAirbus A319\n·\nG-EZFI\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n33,975 ft\n383 kt · 359.7 NM\nUAL952\n·\nAircraft (B788)\n·\nN26906\nOperator not reported\nRoute & times not reported · Estimated position · report 3s ago\n35,975 ft\n436 kt · 373.7 NM\nflyitalyadsb\nMade by onemadpunk",
+      "passed": true
+    }
+  ],
+  "completedAt": "2026-11-30T12:59:28.447Z"
+}

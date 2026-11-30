@@ -23,7 +23,7 @@ test('regional snapshots preserve individual observation times, deduplicate and 
     assert.equal(result.flights.length, 1); assert.equal(result.flights[0].lat, 54.9);
     assert.equal(result.flights[0].observedAt, now - 2000); assert.equal(result.flights[0].provider, 'adsb.lol');
     assert.equal(result.partial, true); assert.equal(result.flights[0].helicopterOperator, 'HM Coastguard');
-    assert.deepEqual(requested.sort(), ['north-sea', 'south-uk', 'uk-ireland']);
+    assert.deepEqual(requested.sort(), ['north-sea', 'norway-central', 'south-uk', 'uk-ireland']);
   } finally { globalThis.fetch = saved; }
 });
 
@@ -63,6 +63,6 @@ test('regions are requested one at a time, nearest first', async () => {
       return Response.json({ now, source: 'adsb.lol', ac: [] });
     };
     await fetchHybridRadarTraffic(51.2,-1.5,facility,0,false,undefined,{south:49.5,north:61.5,west:-11,east:8});
-    assert.equal(maxInFlight, 1); assert.equal(order[0], 'south-uk'); assert.equal(order.length, 3);
+    assert.equal(maxInFlight, 1); assert.equal(order[0], 'south-uk'); assert.equal(order.length, 4);
   } finally { globalThis.fetch = saved; }
 });

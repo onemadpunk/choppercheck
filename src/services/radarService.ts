@@ -3,6 +3,7 @@ import { calculateBearingDeg, calculateDistanceNm, decodeAircraftType } from '..
 import { regionsForView, TRACKING_REGIONS, ViewBounds } from '../utils/trackingRegions';
 import { INSTALLATIONS_AND_AIRPORTS } from '../data/installationsAndAirports';
 import { RecentTurnback, TurnbackTracker } from '../utils/turnbackDetection';
+import { LAST_SEEN_LIMIT_MS } from '../utils/aircraftMemory';
 
 import { FLIGHT_API_ORIGIN } from './apiOrigin';
 export { FLIGHT_API_ORIGIN };
@@ -75,13 +76,14 @@ export interface RawAdsbAircraft {
 }
 
 export function classifyLiveAircraft(raw: RawAdsbAircraft, facility: InstallationOrAirport,
-  providerTime = Date.now(), provider = 'ADS-B', now = Date.now()): AircraftTarget | null {
+  providerTime = Date.now(), provider = 'ADS-B', now = Date.now(),
+  options: { retainOlderReport?: boolean } = {}): AircraftTarget | null {
   if (!finite(raw.lat) || !finite(raw.lon) || Math.abs(raw.lat) > 90 || Math.abs(raw.lon) > 180 ||
     raw.category?.startsWith('C') || raw.t === 'TWR' || raw.r === 'TWR' ||
     raw.type === 'adsb_icao_nt' || raw.type === 'tisb_other' || raw.alt_baro === 'ground') return null;
   if (!finite(raw.seen_pos) || raw.seen_pos < 0) return null;
   const observedAt = Math.min(now, providerTime - raw.seen_pos * 1000);
-  if (now - observedAt > MAX_POSITION_AGE_MS || providerTime > now + 30_000) return null;
+  if (now - observedAt > (options.retainOlderReport ? LAST_SEEN_LIMIT_MS : MAX_POSITION_AGE_MS) || providerTime > now + 30_000) return null;
   const hex = (raw.hex || '').trim().toUpperCase();
   if (!hex) return null;
   const callsign = (raw.flight || '').trim().toUpperCase() || (raw.r || '').trim().toUpperCase() || hex;
@@ -112,7 +114,7 @@ export function classifyLiveAircraft(raw: RawAdsbAircraft, facility: Installatio
   const rate = finite(raw.baro_rate) ? raw.baro_rate : finite(raw.geom_rate) ? raw.geom_rate : 0;
   const trail = history.get(hex) || [];
   const last = trail[trail.length - 1];
-  if (finite(raw.alt_baro) || finite(raw.alt_geom)) {
+  if (!options.retainOlderReport && (finite(raw.alt_baro) || finite(raw.alt_geom))) {
     if (!last || observedAt > last.timestamp + 500) {
       trail.push({ lat: raw.lat, lon: raw.lon, altFt: altitude, timestamp: observedAt });
       while (trail.length > 120 || (trail[0] && observedAt - trail[0].timestamp > 20 * 60_000)) trail.shift();
@@ -242,10 +244,10 @@ export async function fetchRegionSnapshot(regionId: string, signal: AbortSignal,
 }
 
 export async function fetchHybridRadarTraffic(lat: number, lon: number, facility: InstallationOrAirport,
-  _tick: number, _includeSchedule: boolean, signal?: AbortSignal, bounds?: ViewBounds): Promise<{ flights: AircraftTarget[]; liveCount: number; feedAvailable: boolean; provider?: string; retryAfterMs?: number; partial?: boolean; coverageLabel?: string }> {
+  _tick: number, _includeSchedule: boolean, signal?: AbortSignal, bounds?: ViewBounds): Promise<{ flights: AircraftTarget[]; lastSeenFlights?: AircraftTarget[]; liveCount: number; feedAvailable: boolean; provider?: string; retryAfterMs?: number; partial?: boolean; coverageLabel?: string }> {
   try {
     const regions = regionsForView(lat, lon, bounds);
-    if (!regions.length) return { flights: [], liveCount: 0, feedAvailable: true, coverageLabel: 'Outside UK/Ireland tracking coverage' };
+    if (!regions.length) return { flights: [], liveCount: 0, feedAvailable: true, coverageLabel: 'Outside configured tracking regions' };
     // Ask for one region at a time, nearest first. The backend answers a single-region request reliably but
     // fails combined or simultaneous multi-region requests, which emptied the map once it zoomed out.
     const nearest = regionsForView(lat, lon)[0];
@@ -272,7 +274,9 @@ export async function fetchHybridRadarTraffic(lat: number, lon: number, facility
     }
     // Each regional snapshot retains its own provider, timestamp and position age.
     const feeds = responses.flatMap((data: any) => Array.isArray(data.feeds) ? data.feeds : [data]);
-    const unique = new Map<string, AircraftTarget>(); let invalidFeed = false, validFeeds = 0;
+    const unique = new Map<string, AircraftTarget>();
+    const lastSeen = new Map<string, AircraftTarget>();
+    let invalidFeed = false, validFeeds = 0;
     for (const feed of feeds) {
       try {
         const normalized = normalizeTraffic(feed, facility); validFeeds++;
@@ -282,13 +286,21 @@ export async function fetchHybridRadarTraffic(lat: number, lon: number, facility
           else if ((flight.observedAt || 0) > (prior.observedAt || 0)) unique.set(flight.hex, keepIdentity(flight, prior));
           else unique.set(flight.hex, keepIdentity(prior, flight));
         }
+        const providerTime = feed.now < 1e12 ? feed.now * 1000 : feed.now;
+        const checkedAt = Date.now();
+        for (const raw of feed.ac) {
+          const report = classifyLiveAircraft(raw, facility, providerTime, String(feed.source || 'ADS-B'), checkedAt, { retainOlderReport: true });
+          if (!report || !report.isRotary || checkedAt - report.observedAt! <= MAX_POSITION_AGE_MS) continue;
+          const prior = lastSeen.get(report.hex);
+          if (!prior || report.observedAt! > prior.observedAt!) lastSeen.set(report.hex, keepIdentity(report));
+        }
       } catch { invalidFeed = true; }
     }
     if (!validFeeds) throw new Error('No fresh regional positions');
     const flights = annotateTurnbacks([...unique.values()].map((f) => keepIdentity(f)));
     const retries = responses.map((data: any) => data.retryAfterMs).filter(finite);
-    return { flights, liveCount: flights.length, feedAvailable: responses.some((data: any) => data.feedAvailable !== false),
-      provider: [...new Set(responses.map((data: any) => data.source).filter(Boolean))].join(' + ') || undefined,
+    return { flights, lastSeenFlights: [...lastSeen.values()].filter(report => !unique.has(report.hex)), liveCount: flights.length, feedAvailable: responses.some((data: any) => data.feedAvailable !== false),
+      provider: [...new Set(feeds.map((feed: any) => feed.source).filter(Boolean))].join(' + ') || undefined,
       partial: responses.length < regions.length || invalidFeed || responses.some((data: any) => data.partial || data.unavailableRegions?.length),
       coverageLabel: 'UK / Ireland / North Sea', retryAfterMs: retries.length ? Math.min(...retries) : undefined };
   } catch {

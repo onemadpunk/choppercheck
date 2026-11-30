@@ -1208,6 +1208,12 @@ export const SHORE_AIRPORT_RUNWAYS: Record<
   string,
   Array<{ name: string; hdg1: number; hdg2: number }>
 > = {
+  // EGPA/EGPG: UK AIP AD 2.12, AIRAC 2026-11-26. Bearings are true, matching METAR wind.
+  EGPA: [
+    { name: '09/27', hdg1: 87.40, hdg2: 267.42 },
+    { name: '14/32', hdg1: 140.39, hdg2: 320.39 },
+  ],
+  EGPG: [{ name: '07/25', hdg1: 72.53, hdg2: 252.54 }],
   EGPD: [{ name: '16/34', hdg1: 162, hdg2: 342 }],
   EGPB: [
     { name: '09/27', hdg1: 90, hdg2: 270 },

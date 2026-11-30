@@ -47,6 +47,7 @@ import {
 } from '../services/lightningService';
 import { buildMarineTrafficUrl } from '../services/rigPositionService';
 import { calculateDistanceNm } from '../data/aircraftDecoder';
+import { LAST_SEEN_LIMIT_MS, reportAge } from '../utils/aircraftMemory';
 import {
   Building2,
   Calendar,
@@ -76,6 +77,8 @@ const escapeHtml = (s: string) =>
 
 interface RadarMapProps {
   flights: AircraftTarget[];
+  lastSeenFlights?: AircraftTarget[];
+  compactCrewMap?: boolean;
   installations: InstallationOrAirport[];
   selectedFlight: AircraftTarget | null;
   onSelectFlight: (flight: AircraftTarget) => void;
@@ -270,6 +273,8 @@ const writeStoredFlag = (key: string, value: boolean): void => {
 
 export const RadarMap: React.FC<RadarMapProps> = ({
   flights,
+  lastSeenFlights = [],
+  compactCrewMap = false,
   installations,
   selectedFlight,
   onSelectFlight,
@@ -323,12 +328,15 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   const lightningLayerRef = useRef<L.LayerGroup | null>(null);
 
   const [mapStyle, setMapStyle] = useState<MapStyleMode>('dark_radar');
+  const [showLastSeen, setShowLastSeen] = useState(false);
+  const retainedMarkers = useRef(new Map<string, L.CircleMarker>());
   const [mobileDockOpen, setMobileDockOpen] = useState<boolean>(false);
   // Floating map cards can be folded into small chips so they never pile up over the map on phones.
   // "Hide boxes" clean-map mode: hides every floating card, the weather dock and the side buttons in one tap.
   const [boxesHidden, setBoxesHidden] = useState<boolean>(false);
   // A shared rig link (?rig=) always opens on the rig card's answer, not a folded chip
   const [rigCardCollapsed, setRigCardCollapsed] = useState<boolean>(() => {
+    if (compactCrewMap) return true;
     try {
       if (new URLSearchParams(window.location.search).has('rig')) return false;
     } catch {
@@ -512,7 +520,8 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const credits = feedCredits([...new Set(flights.map((f) => f.provider).filter(Boolean))].join(' + '));
+    const displayed = showLastSeen ? [...flights, ...lastSeenFlights] : flights;
+    const credits = feedCredits([...new Set(displayed.map((f) => f.provider).filter(Boolean))].join(' + '));
     const notice = credits.length
       ? 'Aircraft: ' + credits.map((c) => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>` +
           (c.licence ? ` · <a href="${c.licence.url}" target="_blank" rel="noopener">${c.licence.name}</a>` : '')).join(' + ')
@@ -522,7 +531,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       map.attributionControl.removeAttribution(aircraftAttributionRef.current);
     if (notice) map.attributionControl.addAttribution(notice);
     aircraftAttributionRef.current = notice;
-  }, [flights]);
+  }, [flights, lastSeenFlights, showLastSeen]);
 
   // Switch Map Tile Layer
   useEffect(() => {
@@ -741,6 +750,30 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   >(new Map());
   const onSelectFlightRef = useRef(onSelectFlight);
   onSelectFlightRef.current = onSelectFlight;
+
+  // Separate fixed historical reports: no extrapolation, live selection, alert or ETA path.
+  useEffect(() => {
+    if (!mapInstance) return;
+    const wanted = new Set<string>();
+    if (showLastSeen) for (const report of lastSeenFlights) {
+      if (report.observedAt === undefined || Date.now() - report.observedAt > LAST_SEEN_LIMIT_MS) continue;
+      wanted.add(report.hex);
+      let marker = retainedMarkers.current.get(report.hex);
+      const label = escapeHtml(`${report.callsign} · last report ${reportAge(report.observedAt)} · current position unknown`);
+      const detail = `${label}<br>${escapeHtml(report.registration)} · ${escapeHtml(report.provider ?? 'ADS-B')}<br>Recorded ${escapeHtml(new Date(report.observedAt).toISOString())}`;
+      if (!marker) {
+        marker = L.circleMarker([report.reportedLat ?? report.lat, report.reportedLon ?? report.lon], { radius: 8, color: '#a8b0bf', weight: 2, fillOpacity: 0.06, dashArray: '3 3' }).addTo(mapInstance);
+        marker.bindTooltip(label, { className: 'radar-hover-tooltip' });
+        marker.bindPopup(detail);
+        retainedMarkers.current.set(report.hex, marker);
+      } else {
+        marker.setLatLng([report.reportedLat ?? report.lat, report.reportedLon ?? report.lon]);
+        marker.setTooltipContent(label); marker.setPopupContent(detail);
+      }
+    }
+    for (const [hex, marker] of retainedMarkers.current) if (!wanted.has(hex)) { marker.remove(); retainedMarkers.current.delete(hex); }
+  }, [lastSeenFlights, showLastSeen, mapInstance]);
+  useEffect(() => () => { retainedMarkers.current.forEach(marker => marker.remove()); retainedMarkers.current.clear(); }, [mapInstance]);
 
   useEffect(() => {
     const group = aircraftLayerRef.current;
@@ -1082,7 +1115,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
                     : 'text-rose-400'
               }`}
             >
-              ● {viewMode === 'simple'
+              {compactCrewMap ? 'Weather outlook' : <>● {viewMode === 'simple'
                 ? hudStatus === 'NODATA'
                   ? 'LOADING'
                   : hudStatus === 'GO'
@@ -1090,7 +1123,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
                   : hudStatus === 'CAUTION'
                   ? 'DELAY?'
                   : 'HOLD'
-                : hudStatus === 'NODATA' ? 'NO DATA' : `${activePreset.id} ${hudStatus}`}
+                : hudStatus === 'NODATA' ? 'NO DATA' : `${activePreset.id} ${hudStatus}`}</>}
             </span>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           </button>
@@ -1296,6 +1329,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
 
       {/* Right Map Floating Tactical Controls */}
       <div className="map-controls absolute top-3 right-3 z-[400] flex flex-col gap-1.5 pointer-events-auto">
+        <button aria-label="Show last seen helicopter reports" aria-pressed={showLastSeen} onClick={() => setShowLastSeen(previous => !previous)} title="Grey fixed reports up to 10 minutes old; current positions unknown" className={`min-w-11 min-h-11 rounded-lg border px-1 text-[10px] font-semibold cursor-pointer ${showLastSeen ? 'border-slate-300 bg-slate-600 text-white' : 'border-slate-700 bg-slate-950/90 text-slate-300'}`}>Last seen</button>
         <button
           data-clean-map-toggle="true"
           onClick={() => setBoxesHidden((prev) => !prev)}
@@ -1415,7 +1449,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       </div>
 
       {/* Floating Multi-Model Offshore Weather, 7-Day Time Machine & Go/No-Go Control Dock */}
-      <div className={`${viewMode === 'simple' ? 'hidden lg:block' : ''} map-floating absolute bottom-2 right-2 left-2 sm:bottom-2.5 sm:right-2.5 sm:left-auto z-[400] bg-slate-950/94 backdrop-blur-md border border-slate-800 rounded-xl p-2 sm:p-2.5 pointer-events-auto shadow-2xl max-w-full sm:max-w-[580px] space-y-1.5`}>
+      <div className={`${compactCrewMap ? 'hidden' : viewMode === 'simple' ? 'hidden lg:block' : ''} map-floating absolute bottom-2 right-2 left-2 sm:bottom-2.5 sm:right-2.5 sm:left-auto z-[400] bg-slate-950/94 backdrop-blur-md border border-slate-800 rounded-xl p-2 sm:p-2.5 pointer-events-auto shadow-2xl max-w-full sm:max-w-[580px] space-y-1.5`}>
         {/* Compact Single-Row Summary Bar when collapsed (phones & tablets, < lg) */}
         <div className="flex lg:hidden items-center justify-between gap-1.5">
           <button

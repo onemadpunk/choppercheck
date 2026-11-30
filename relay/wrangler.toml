@@ -5,3 +5,11 @@ name = "choppercheck-relay"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 workers_dev = true
+
+[[durable_objects.bindings]]
+name = "FLIGHT_POOL"
+class_name = "FlightPool"
+
+[[migrations]]
+tag = "flight-pool-v1"
+new_sqlite_classes = ["FlightPool"]

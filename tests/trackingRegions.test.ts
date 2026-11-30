@@ -11,11 +11,17 @@ test('regional queries cover onward destinations and the UK/Ireland islands', ()
   ] as Array<[string,number,number]>) assert.ok(TRACKING_REGIONS.some(region => regionDistanceNm(lat,lon,region) < 250), place + ' must be covered');
 });
 
-test('close views only request their local shared region; the wide overview requests all three', () => {
+test('close views request the local shared region; a wide North Sea view includes central Norway', () => {
   assert.deepEqual(regionsForView(53.35,-6.26), ['uk-ireland']);
   assert.deepEqual(regionsForView(51.5,-0.12), ['south-uk']);
   assert.deepEqual(regionsForView(59.88,-1.3), ['north-sea']);
   assert.deepEqual(regionsForView(53.35,-6.26,{south:53.25,north:53.45,west:-6.4,east:-6.1}), ['uk-ireland']);
-  assert.deepEqual(regionsForView(56,-3,{south:49.5,north:61.5,west:-11,east:8}), ['north-sea','uk-ireland','south-uk']);
+  assert.deepEqual(regionsForView(56,-3,{south:49.5,north:61.5,west:-11,east:8}), ['north-sea','uk-ireland','south-uk','norway-central']);
   assert.deepEqual(regionsForView(0,100), []);
+});
+
+test('Heidrun and Norne have a shared query region and server/browser geometry agrees', async () => {
+  const { REGIONS } = await import('../relay/src/relay');
+  for (const [lat,lon] of [[65.325562,7.315652],[66.027,8.083]]) assert.deepEqual(regionsForView(lat,lon),['norway-central']);
+  for (const region of TRACKING_REGIONS) assert.deepEqual(REGIONS[region.id], {lat:region.lat,lon:region.lon,radiusNm:region.radiusNm});
 });

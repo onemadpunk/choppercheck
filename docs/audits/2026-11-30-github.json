@@ -1,0 +1,283 @@
+{
+  "checkedAt": "2026-11-30T12:57:41.079Z",
+  "baseline": "e79221da9b1607c939f7a34e4d9cc589959d88c1",
+  "runs": [
+    {
+      "id": 46418105492,
+      "name": "Deploy ChopperCheck.com to GitHub Pages",
+      "sha": "e79221da9b1607c939f7a34e4d9cc589959d88c1",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/onemadpunk/choppercheck/actions/runs/46418105492",
+      "updated": "2026-11-30T12:25:23Z"
+    },
+    {
+      "id": 46414966658,
+      "name": "Deploy ChopperCheck.com to GitHub Pages",
+      "sha": "a1cdb1cabca52fd16ad84f9354b4f72a417588fa",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/onemadpunk/choppercheck/actions/runs/46414966658",
+      "updated": "2026-11-30T12:06:02Z"
+    },
+    {
+      "id": 46414966598,
+      "name": "Deploy flight relay to Cloudflare Workers",
+      "sha": "a1cdb1cabca52fd16ad84f9354b4f72a417588fa",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/onemadpunk/choppercheck/actions/runs/46414966598",
+      "updated": "2026-11-30T12:04:35Z"
+    },
+    {
+      "id": 46410305712,
+      "name": "Deploy ChopperCheck.com to GitHub Pages",
+      "sha": "28cc46d19408233224eea7f7df71ddaf210a3bec",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/onemadpunk/choppercheck/actions/runs/46410305712",
+      "updated": "2026-11-30T11:34:58Z"
+    },
+    {
+      "id": 46410305655,
+      "name": "Deploy flight relay to Cloudflare Workers",
+      "sha": "28cc46d19408233224eea7f7df71ddaf210a3bec",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/onemadpunk/choppercheck/actions/runs/46410305655",
+      "updated": "2026-11-30T11:33:35Z"
+    },
+    {
+      "id": 46395763614,
+      "name": "Deploy ChopperCheck.com to GitHub Pages",
+      "sha": "10f4d857fc068158d191166171d2d899ac4079e1",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/onemadpunk/choppercheck/actions/runs/46395763614",
+      "updated": "2026-11-30T10:02:08Z"
+    },
+    {
+      "id": 46135755889,
+      "name": "Checks",
+      "sha": "5e0b179fb0b942802f61c4c0cb0a73232a5f3c73",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/onemadpunk/choppercheck/actions/runs/46135755889",
+      "updated": "2026-11-28T10:35:30Z"
+    },
+    {
+      "id": 46133914857,
+      "name": "Checks",
+      "sha": "aeabed1101c461adf87ebf5b65f476023c688a74",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/onemadpunk/choppercheck/actions/runs/46133914857",
+      "updated": "2026-11-28T10:12:55Z"
+    }
+  ],
+  "openPullRequests": [
+    {
+      "number": 27,
+      "url": "https://github.com/onemadpunk/choppercheck/pull/27",
+      "title": "Rescue spots for every coastguard area, published SAR figures, generic first-visit rig",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "mergeableState": "clean",
+      "head": "5e0b179fb0b942802f61c4c0cb0a73232a5f3c73",
+      "base": "fe5e945c3dbbfdc704f13bfbd17d8fca09d87e36",
+      "changedFiles": 5
+    }
+  ],
+  "pullRequests": [
+    {
+      "number": 27,
+      "title": "Rescue spots for every coastguard area, published SAR figures, generic first-visit rig",
+      "state": "open",
+      "mergedAt": null,
+      "url": "https://github.com/onemadpunk/choppercheck/pull/27"
+    },
+    {
+      "number": 26,
+      "title": "New look preview (?new=1), and keep aircraft photo and owner on tap",
+      "state": "closed",
+      "mergedAt": "2026-11-28T10:05:47Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/26"
+    },
+    {
+      "number": 25,
+      "title": "Pool all flight sources: airplanes.live from the browser + relay (FlyItalyADSB, adsb.lol key)",
+      "state": "closed",
+      "mergedAt": "2026-11-27T23:31:19Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/25"
+    },
+    {
+      "number": 24,
+      "title": "Stop weather going blank, and check every change before it goes live",
+      "state": "closed",
+      "mergedAt": "2026-11-27T23:27:52Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/24"
+    },
+    {
+      "number": 23,
+      "title": "Fix crash on map pin, remove filled-in SAR numbers, keep simple view simple",
+      "state": "closed",
+      "mergedAt": "2026-11-27T23:14:34Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/23"
+    },
+    {
+      "number": 22,
+      "title": "Make aircraft taps reliable and keep the weather overlay moving with the map",
+      "state": "closed",
+      "mergedAt": "2026-11-27T23:14:27Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/22"
+    },
+    {
+      "number": 21,
+      "title": "Relay: combine backups when adsb.fi and airplanes.live both fail",
+      "state": "closed",
+      "mergedAt": "2026-11-27T23:14:19Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/21"
+    },
+    {
+      "number": 20,
+      "title": "Own flight relay with backup aircraft sources, plus credits for each source",
+      "state": "closed",
+      "mergedAt": "2026-11-27T20:19:48Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/20"
+    },
+    {
+      "number": 19,
+      "title": "Sweep: fill visibility gaps from real data, stop showing a fake 5,000 ft cloud base",
+      "state": "closed",
+      "mergedAt": "2026-11-19T14:40:35Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/19"
+    },
+    {
+      "number": 18,
+      "title": "Treat an FPSO deck estimated near its motion limits as possible delays",
+      "state": "closed",
+      "mergedAt": "2026-11-19T14:22:58Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/18"
+    },
+    {
+      "number": 17,
+      "title": "Replace rules of thumb with published rules and real forecast data",
+      "state": "closed",
+      "mergedAt": "2026-11-19T14:04:32Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/17"
+    },
+    {
+      "number": 16,
+      "title": "Simple view anyone can read, and honest labels on the Pro view figures",
+      "state": "closed",
+      "mergedAt": "2026-11-19T13:51:17Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/16"
+    },
+    {
+      "number": 15,
+      "title": "Bring back the lightning band: a gap in one value no longer hides every map layer",
+      "state": "closed",
+      "mergedAt": "2026-11-19T13:48:43Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/15"
+    },
+    {
+      "number": 14,
+      "title": "Keep weather overlays locked to the map while panning and pinch-zooming",
+      "state": "closed",
+      "mergedAt": "2026-11-19T13:34:02Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/14"
+    },
+    {
+      "number": 13,
+      "title": "Fill forecast gaps with real data before ever showing \"no data\"",
+      "state": "closed",
+      "mergedAt": "2026-11-19T13:30:35Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/13"
+    },
+    {
+      "number": 12,
+      "title": "Stop showing made-up weather numbers; make the map card match the panel",
+      "state": "closed",
+      "mergedAt": "2026-11-19T13:25:46Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/12"
+    },
+    {
+      "number": 11,
+      "title": "Add a 48-hour base outlook to every heliport, airport and SAR base",
+      "state": "closed",
+      "mergedAt": "2026-11-19T12:34:38Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/11"
+    },
+    {
+      "number": 10,
+      "title": "Add a -1 to 0 °C triggered-lightning caution band (Norwegian thesis)",
+      "state": "closed",
+      "mergedAt": "2026-11-19T12:22:39Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/10"
+    },
+    {
+      "number": 9,
+      "title": "Use the published Met Office triggered-lightning criteria",
+      "state": "closed",
+      "mergedAt": "2026-11-19T12:06:20Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/9"
+    },
+    {
+      "number": 8,
+      "title": "Use real Norwegian platform METARs and reported airport wind/visibility",
+      "state": "closed",
+      "mergedAt": "2026-11-19T11:02:38Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/8"
+    },
+    {
+      "number": 7,
+      "title": "Label estimates honestly and use real data where the app has it",
+      "state": "closed",
+      "mergedAt": "2026-11-19T10:54:14Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/7"
+    },
+    {
+      "number": 6,
+      "title": "Stop floating map cards overlapping on phones",
+      "state": "closed",
+      "mergedAt": "2026-11-19T10:28:14Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/6"
+    },
+    {
+      "number": 5,
+      "title": "Detect air-turnbacks and show an RTB badge",
+      "state": "closed",
+      "mergedAt": "2026-11-19T10:28:08Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/5"
+    },
+    {
+      "number": 4,
+      "title": "Apply UK offshore limits day and night for all FPSOs and platforms",
+      "state": "closed",
+      "mergedAt": "2026-11-19T10:28:03Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/4"
+    },
+    {
+      "number": 3,
+      "title": "Use CAA 60 kt helideck wind and 6 m sea state limits",
+      "state": "closed",
+      "mergedAt": null,
+      "url": "https://github.com/onemadpunk/choppercheck/pull/3"
+    },
+    {
+      "number": 2,
+      "title": "Keep aircraft on screen when the map view changes and fetch regions one at a time",
+      "state": "closed",
+      "mergedAt": "2026-11-07T17:27:38Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/2"
+    },
+    {
+      "number": 1,
+      "title": "Fetch each tracking region separately so one slow feed cannot blank the map",
+      "state": "closed",
+      "mergedAt": "2026-11-07T17:15:37Z",
+      "url": "https://github.com/onemadpunk/choppercheck/pull/1"
+    }
+  ]
+}

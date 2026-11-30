@@ -1,0 +1,1362 @@
+{
+  "startedAt": "2026-11-30T12:52:55.467Z",
+  "commit": "e79221da9b1607c939f7a34e4d9cc589959d88c1",
+  "node": "v26.13.0",
+  "scope": "Point-in-time HTTP probes; success does not prove complete reception or browser rendering.",
+  "directRequested": true,
+  "probes": [
+    {
+      "name": "site",
+      "url": "https://choppercheck.com",
+      "checkedAt": "2026-11-30T12:52:55.496Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": "0",
+      "summary": {
+        "title": "ChopperCheck — UK & Offshore Helicopter Flight Tracker",
+        "assets": [
+          "./assets/index-BWPTiG-o.js",
+          "./assets/index-DDcQf32e.css"
+        ]
+      },
+      "elapsedMs": 465
+    },
+    {
+      "name": "pwa-manifest",
+      "url": "https://choppercheck.com/manifest.webmanifest",
+      "checkedAt": "2026-11-30T12:52:55.962Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": "0",
+      "summary": {
+        "name": "ChopperCheck — Offshore & UK Aircraft Tracker",
+        "startUrl": "/",
+        "icons": 3
+      },
+      "elapsedMs": 182
+    },
+    {
+      "name": "relay-health-before",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/health",
+      "checkedAt": "2026-11-30T12:52:56.144Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "ok": true,
+        "sources": [
+          "adsb.fi",
+          "airplanes.live",
+          "flyitalyadsb",
+          "adsb.lol"
+        ],
+        "lastResult": {
+          "airplanes.live": {
+            "result": "HTTP 403",
+            "at": "2026-11-30T12:49:27.357Z"
+          },
+          "adsb.fi": {
+            "result": "HTTP 403",
+            "at": "2026-11-30T12:49:27.357Z"
+          },
+          "adsb.lol": {
+            "result": "HTTP 429",
+            "at": "2026-11-30T12:49:27.357Z"
+          },
+          "flyitalyadsb": {
+            "result": "ok, 73 aircraft",
+            "at": "2026-11-30T12:49:43.710Z"
+          },
+          "barentswatch-ais": {
+            "result": "ok, 1/11 rigs",
+            "at": "2026-11-30T12:49:27.361Z"
+          },
+          "aisstream": {
+            "result": "ok, 0/10 rigs",
+            "at": "2026-11-30T12:49:27.361Z"
+          }
+        }
+      },
+      "elapsedMs": 185
+    },
+    {
+      "name": "flights-north-sea",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+      "checkedAt": "2026-11-30T12:52:56.329Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "source": "flyitalyadsb + adsb.lol",
+        "feedAvailable": true,
+        "feeds": [
+          {
+            "source": "flyitalyadsb",
+            "snapshotAgeSeconds": 0,
+            "aircraft": 72,
+            "positionsUnder45Seconds": 72,
+            "freshHelicopters": [
+              {
+                "hex": "406c8e",
+                "registration": "G-MCGG",
+                "callsign": "SRD948",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406f12",
+                "registration": "G-LINZ",
+                "callsign": "GLINZ",
+                "type": "R44",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "4077b3",
+                "registration": "G-MCSK",
+                "callsign": "ULR93L",
+                "type": "S92",
+                "positionAgeSeconds": 16
+              },
+              {
+                "hex": "4783e3",
+                "registration": "LN-OLE",
+                "callsign": "LTR931",
+                "type": "AS65",
+                "positionAgeSeconds": 26
+              }
+            ]
+          },
+          {
+            "source": "adsb.lol",
+            "snapshotAgeSeconds": 0,
+            "aircraft": 79,
+            "positionsUnder45Seconds": 79,
+            "freshHelicopters": [
+              {
+                "hex": "406c8e",
+                "registration": "G-MCGG",
+                "callsign": "SRD948",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406f12",
+                "registration": "G-LINZ",
+                "callsign": "GLINZ",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4077b3",
+                "registration": "G-MCSK",
+                "callsign": "ULR93L",
+                "type": "S92",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "478571",
+                "registration": "LN-ONV",
+                "callsign": "HKS242",
+                "type": "S92",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "4783e3",
+                "registration": "LN-OLE",
+                "callsign": "LTR931",
+                "type": "AS65",
+                "positionAgeSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 397
+    },
+    {
+      "name": "flights-uk-ireland",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=uk-ireland",
+      "checkedAt": "2026-11-30T12:52:56.726Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "source": "flyitalyadsb + adsb.lol",
+        "feedAvailable": true,
+        "feeds": [
+          {
+            "source": "flyitalyadsb",
+            "snapshotAgeSeconds": 0,
+            "aircraft": 298,
+            "positionsUnder45Seconds": 296,
+            "freshHelicopters": [
+              {
+                "hex": "406c8e",
+                "registration": "G-MCGG",
+                "callsign": "SRD948",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8df",
+                "registration": "ZM505",
+                "callsign": "SYS150",
+                "type": "EC35",
+                "positionAgeSeconds": 17
+              },
+              {
+                "hex": "43c8e1",
+                "registration": "ZM507",
+                "callsign": "SYS129",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8ee",
+                "registration": "ZM520",
+                "callsign": "SYS47",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8e0",
+                "registration": "ZM506",
+                "callsign": "IRNMN2",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c9dd",
+                "registration": "LH110",
+                "callsign": "WHE06",
+                "type": "EH10",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "43c8ef",
+                "registration": "ZM521",
+                "callsign": "IRNMN1",
+                "type": "EC35",
+                "positionAgeSeconds": 6
+              },
+              {
+                "hex": "43c8e9",
+                "registration": "ZM515",
+                "callsign": "SYS57",
+                "type": "EC35",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "43c955",
+                "registration": "ZM739",
+                "callsign": "PNTHR76",
+                "type": "H64",
+                "positionAgeSeconds": 2
+              },
+              {
+                "hex": "406f12",
+                "registration": "G-LINZ",
+                "callsign": "GLINZ",
+                "type": "R44",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "4082c0",
+                "registration": "G-NOLR",
+                "callsign": "GNOLR",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "407b86",
+                "registration": "G-DVII",
+                "callsign": "GDVII",
+                "type": "A139",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "400d11",
+                "registration": "G-NICI",
+                "callsign": "COV19",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "40108e",
+                "registration": "G-NESH",
+                "callsign": "GNESH",
+                "type": "R44",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "43f831",
+                "registration": "2-BOOZ",
+                "callsign": "VLZ01",
+                "type": "EC55",
+                "positionAgeSeconds": 3
+              },
+              {
+                "hex": "40840d",
+                "registration": "G-RMAL",
+                "callsign": "GRMAL",
+                "type": "R22",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "40811a",
+                "registration": "G-TMCF",
+                "callsign": "TDT12",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "407cbf",
+                "registration": "G-LNCC",
+                "callsign": "HLE29",
+                "type": "A169",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406ff0",
+                "registration": "G-CIZG",
+                "callsign": "PIPE68",
+                "type": "R66",
+                "positionAgeSeconds": 3
+              },
+              {
+                "hex": "407c94",
+                "registration": "G-MPAS",
+                "callsign": "HLE66",
+                "type": "A109",
+                "positionAgeSeconds": 2
+              },
+              {
+                "hex": "406ca0",
+                "registration": "G-HEMC",
+                "callsign": "HLE88",
+                "type": "EC45",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4077b3",
+                "registration": "G-MCSK",
+                "callsign": "ULR93L",
+                "type": "S92",
+                "positionAgeSeconds": 16
+              }
+            ]
+          },
+          {
+            "source": "adsb.lol",
+            "snapshotAgeSeconds": 0,
+            "aircraft": 302,
+            "positionsUnder45Seconds": 300,
+            "freshHelicopters": [
+              {
+                "hex": "406c8e",
+                "registration": "G-MCGG",
+                "callsign": "SRD948",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "400d1c",
+                "registration": "G-NETR",
+                "callsign": "PDG62",
+                "type": "AS55",
+                "positionAgeSeconds": 23
+              },
+              {
+                "hex": "43c8f7",
+                "registration": "ZM529",
+                "callsign": "SYS88",
+                "type": "EC35",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "43c8df",
+                "registration": "ZM505",
+                "callsign": "SYS150",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8e1",
+                "registration": "ZM507",
+                "callsign": "SYS129",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8ee",
+                "registration": "ZM520",
+                "callsign": "SYS47",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8e0",
+                "registration": "ZM506",
+                "callsign": "IRNMN2",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c9dd",
+                "registration": null,
+                "callsign": "WHE06",
+                "type": null,
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8ef",
+                "registration": "ZM521",
+                "callsign": "IRNMN1",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8e5",
+                "registration": "ZM511",
+                "callsign": "SYS91",
+                "type": "EC35",
+                "positionAgeSeconds": 3
+              },
+              {
+                "hex": "43c8e9",
+                "registration": "ZM515",
+                "callsign": "SYS57",
+                "type": "EC35",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "406225",
+                "registration": "G-DMPI",
+                "callsign": "GDMPI",
+                "type": "A109",
+                "positionAgeSeconds": 3
+              },
+              {
+                "hex": "406f12",
+                "registration": "G-LINZ",
+                "callsign": "GLINZ",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406ec5",
+                "registration": "G-HIOW",
+                "callsign": "HLE56",
+                "type": "EC35",
+                "positionAgeSeconds": 6
+              },
+              {
+                "hex": "4082c0",
+                "registration": "G-NOLR",
+                "callsign": "GNOLR",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "407b86",
+                "registration": "G-DVII",
+                "callsign": "GDVII",
+                "type": "A139",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "400d11",
+                "registration": "G-NICI",
+                "callsign": "COV19",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "40108e",
+                "registration": "G-NESH",
+                "callsign": "GNESH",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43f831",
+                "registration": null,
+                "callsign": "VLZ01",
+                "type": null,
+                "positionAgeSeconds": 2
+              },
+              {
+                "hex": "40840d",
+                "registration": null,
+                "callsign": "GRMAL",
+                "type": null,
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "40811a",
+                "registration": "G-TMCF",
+                "callsign": "TDT12",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "407cbf",
+                "registration": "G-LNCC",
+                "callsign": "HLE29",
+                "type": "A169",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406ff0",
+                "registration": "G-CIZG",
+                "callsign": "PIPE68",
+                "type": "R66",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "407c94",
+                "registration": "G-MPAS",
+                "callsign": "HLE66",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406ca0",
+                "registration": "G-HEMC",
+                "callsign": "HLE88",
+                "type": "EC45",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4077b3",
+                "registration": "G-MCSK",
+                "callsign": "ULR93L",
+                "type": "S92",
+                "positionAgeSeconds": 2
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 397
+    },
+    {
+      "name": "flights-south-uk",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=south-uk",
+      "checkedAt": "2026-11-30T12:52:57.123Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "source": "flyitalyadsb + adsb.lol",
+        "feedAvailable": true,
+        "feeds": [
+          {
+            "source": "flyitalyadsb",
+            "snapshotAgeSeconds": 0,
+            "aircraft": 586,
+            "positionsUnder45Seconds": 578,
+            "freshHelicopters": [
+              {
+                "hex": "3b9b1d",
+                "registration": "F-HTHC",
+                "callsign": "RESCUBW",
+                "type": "H160",
+                "positionAgeSeconds": 11
+              },
+              {
+                "hex": "43c8df",
+                "registration": "ZM505",
+                "callsign": "SYS150",
+                "type": "EC35",
+                "positionAgeSeconds": 17
+              },
+              {
+                "hex": "43c8e1",
+                "registration": "ZM507",
+                "callsign": "SYS129",
+                "type": "EC35",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "43c8ee",
+                "registration": "ZM520",
+                "callsign": "SYS47",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8e0",
+                "registration": "ZM506",
+                "callsign": "IRNMN2",
+                "type": "EC35",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "43c9dd",
+                "registration": "LH110",
+                "callsign": "WHE06",
+                "type": "EH10",
+                "positionAgeSeconds": 5
+              },
+              {
+                "hex": "43c8ef",
+                "registration": "ZM521",
+                "callsign": "IRNMN1",
+                "type": "EC35",
+                "positionAgeSeconds": 6
+              },
+              {
+                "hex": "43c8e9",
+                "registration": "ZM515",
+                "callsign": "SYS57",
+                "type": "EC35",
+                "positionAgeSeconds": 5
+              },
+              {
+                "hex": "39dc41",
+                "registration": "F-HXCB",
+                "callsign": "FHXCB",
+                "type": "EC45",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c955",
+                "registration": "ZM739",
+                "callsign": "PNTHR76",
+                "type": "H64",
+                "positionAgeSeconds": 3
+              },
+              {
+                "hex": "406f12",
+                "registration": "G-LINZ",
+                "callsign": "GLINZ",
+                "type": "R44",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "4082c0",
+                "registration": "G-NOLR",
+                "callsign": "GNOLR",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "407b86",
+                "registration": "G-DVII",
+                "callsign": "GDVII",
+                "type": "A139",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "400d11",
+                "registration": "G-NICI",
+                "callsign": "COV19",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "40108e",
+                "registration": "G-NESH",
+                "callsign": "GNESH",
+                "type": "R44",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "43f831",
+                "registration": "2-BOOZ",
+                "callsign": "VLZ01",
+                "type": "EC55",
+                "positionAgeSeconds": 3
+              },
+              {
+                "hex": "40840d",
+                "registration": "G-RMAL",
+                "callsign": "GRMAL",
+                "type": "R22",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "406ceb",
+                "registration": "G-GALI",
+                "callsign": "GGALI",
+                "type": "A109",
+                "positionAgeSeconds": 3
+              },
+              {
+                "hex": "40811a",
+                "registration": "G-TMCF",
+                "callsign": "TDT12",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "407cbf",
+                "registration": "G-LNCC",
+                "callsign": "HLE29",
+                "type": "A169",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406ff0",
+                "registration": "G-CIZG",
+                "callsign": "PIPE68",
+                "type": "R66",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "4074bf",
+                "registration": "G-KSSC",
+                "callsign": "HLE60",
+                "type": "A169",
+                "positionAgeSeconds": 37
+              },
+              {
+                "hex": "407c94",
+                "registration": "G-MPAS",
+                "callsign": "HLE66",
+                "type": "A109",
+                "positionAgeSeconds": 2
+              },
+              {
+                "hex": "406ca0",
+                "registration": "G-HEMC",
+                "callsign": "HLE88",
+                "type": "EC45",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "404714",
+                "registration": "G-POLH",
+                "callsign": "UKP037",
+                "type": "EC35",
+                "positionAgeSeconds": 21
+              },
+              {
+                "hex": "48088a",
+                "registration": "Q-41",
+                "callsign": "APACHE1",
+                "type": "H64",
+                "positionAgeSeconds": 17
+              }
+            ]
+          },
+          {
+            "source": "adsb.lol",
+            "snapshotAgeSeconds": 0,
+            "aircraft": 611,
+            "positionsUnder45Seconds": 607,
+            "freshHelicopters": [
+              {
+                "hex": "400d1c",
+                "registration": "G-NETR",
+                "callsign": "PDG62",
+                "type": "AS55",
+                "positionAgeSeconds": 24
+              },
+              {
+                "hex": "43c8f7",
+                "registration": "ZM529",
+                "callsign": "SYS88",
+                "type": "EC35",
+                "positionAgeSeconds": 2
+              },
+              {
+                "hex": "43c8df",
+                "registration": "ZM505",
+                "callsign": "SYS150",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8e1",
+                "registration": "ZM507",
+                "callsign": "SYS129",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8ee",
+                "registration": "ZM520",
+                "callsign": "SYS47",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8e0",
+                "registration": "ZM506",
+                "callsign": "IRNMN2",
+                "type": "EC35",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "43c9dd",
+                "registration": null,
+                "callsign": "WHE06",
+                "type": null,
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8ef",
+                "registration": "ZM521",
+                "callsign": "IRNMN1",
+                "type": "EC35",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43c8e5",
+                "registration": "ZM511",
+                "callsign": "SYS91",
+                "type": "EC35",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "43c8e9",
+                "registration": "ZM515",
+                "callsign": "SYS57",
+                "type": "EC35",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "39dc41",
+                "registration": "F-HXCB",
+                "callsign": "FHXCB",
+                "type": "EC45",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406225",
+                "registration": "G-DMPI",
+                "callsign": "GDMPI",
+                "type": "A109",
+                "positionAgeSeconds": 3
+              },
+              {
+                "hex": "406f12",
+                "registration": "G-LINZ",
+                "callsign": "GLINZ",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406ec5",
+                "registration": "G-HIOW",
+                "callsign": "HLE56",
+                "type": "EC35",
+                "positionAgeSeconds": 7
+              },
+              {
+                "hex": "4082c0",
+                "registration": "G-NOLR",
+                "callsign": "GNOLR",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "407b86",
+                "registration": "G-DVII",
+                "callsign": "GDVII",
+                "type": "A139",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "400d11",
+                "registration": "G-NICI",
+                "callsign": "COV19",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "40108e",
+                "registration": "G-NESH",
+                "callsign": "GNESH",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "43f831",
+                "registration": null,
+                "callsign": "VLZ01",
+                "type": null,
+                "positionAgeSeconds": 2
+              },
+              {
+                "hex": "40840d",
+                "registration": null,
+                "callsign": "GRMAL",
+                "type": null,
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406ceb",
+                "registration": "G-GALI",
+                "callsign": "GGALI",
+                "type": "A109",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "40811a",
+                "registration": "G-TMCF",
+                "callsign": "TDT12",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "407cbf",
+                "registration": "G-LNCC",
+                "callsign": "HLE29",
+                "type": "A169",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406ff0",
+                "registration": "G-CIZG",
+                "callsign": "PIPE68",
+                "type": "R66",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4074bf",
+                "registration": "G-KSSC",
+                "callsign": "HLE60",
+                "type": "A169",
+                "positionAgeSeconds": 37
+              },
+              {
+                "hex": "407c94",
+                "registration": "G-MPAS",
+                "callsign": "HLE66",
+                "type": "A109",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406ca0",
+                "registration": "G-HEMC",
+                "callsign": "HLE88",
+                "type": "EC45",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "404714",
+                "registration": "G-POLH",
+                "callsign": "UKP037",
+                "type": "EC35",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "44f6a1",
+                "registration": "RN-02",
+                "callsign": "TRITN02",
+                "type": "NH90",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "48088a",
+                "registration": "Q-41",
+                "callsign": "APACHE1",
+                "type": "H64",
+                "positionAgeSeconds": 1
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 441
+    },
+    {
+      "name": "sumburgh-weather",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/weather?lat=59.88&lon=-1.30&icao=EGPB",
+      "checkedAt": "2026-11-30T12:52:57.564Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "currentWeatherTime": null,
+        "weatherFields": [],
+        "marineTime": 1796042700,
+        "metars": [
+          {
+            "icao": "EGPB",
+            "observedAt": 1796041200,
+            "raw": "METAR EGPB 301220Z 20023KT 6000 RADZ FEW006 BKN009 11/10 Q0995 TEMPO 4000 BKN006",
+            "taf": true
+          }
+        ]
+      },
+      "elapsedMs": 232
+    },
+    {
+      "name": "glen-lyon-five-model-sample",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/om/forecast?latitude=60.3589&longitude=-4.0652&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m,cloud_cover_low&models=ukmo_seamless,icon_seamless,ecmwf_ifs025,gfs_seamless,gem_seamless&wind_speed_unit=kn&forecast_days=7",
+      "checkedAt": "2026-11-30T12:52:57.796Z",
+      "status": 503,
+      "ok": false,
+      "cors": "*",
+      "retryAfter": "60",
+      "cacheAgeSeconds": null,
+      "elapsedMs": 183
+    },
+    {
+      "name": "glen-lyon-marine",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/om/marine?latitude=60.3589&longitude=-4.0652&hourly=wave_height,wave_period&forecast_days=7",
+      "checkedAt": "2026-11-30T12:52:57.979Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "hours": 168,
+        "waveHeightValues": 168,
+        "wavePeriodValues": 168
+      },
+      "elapsedMs": 147
+    },
+    {
+      "name": "mobile-rigs",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/rigs?mmsis=232020225,310766000,538001830,566391000,310845000,538001927,538005011,636015555,538010631,636016145,253586000",
+      "checkedAt": "2026-11-30T12:52:58.128Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "configured": true,
+        "requested": 11,
+        "sources": [
+          "BarentsWatch AIS",
+          "AISStream AIS"
+        ],
+        "fixes": [
+          {
+            "mmsi": "566391000",
+            "source": "BarentsWatch AIS",
+            "ageSeconds": 288
+          }
+        ]
+      },
+      "elapsedMs": 48
+    },
+    {
+      "name": "offshore-buoys",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/buoys",
+      "checkedAt": "2026-11-30T12:52:58.176Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": "109",
+      "summary": {
+        "source": "UK Met Office / WMO GTS via NOAA NDBC",
+        "stations": 24,
+        "under6Hours": 24,
+        "reportingWaves": 12,
+        "reportingWind": 19
+      },
+      "elapsedMs": 65
+    },
+    {
+      "name": "glen-lyon-nearby-vessels",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/vessels?lat=60.359&lon=-4.065",
+      "checkedAt": "2026-11-30T12:52:58.241Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "configured": true,
+        "sources": [
+          "BarentsWatch AIS",
+          "AISStream AIS"
+        ],
+        "vessels": []
+      },
+      "elapsedMs": 5037
+    },
+    {
+      "name": "direct-airplanes.live",
+      "url": "https://api.airplanes.live/v2/point/58.7/-0.5/250",
+      "checkedAt": "2026-11-30T12:53:03.278Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "source": null,
+        "feedAvailable": null,
+        "feeds": [
+          {
+            "source": null,
+            "snapshotAgeSeconds": 0,
+            "aircraft": 86,
+            "positionsUnder45Seconds": 86,
+            "freshHelicopters": [
+              {
+                "hex": "406c8e",
+                "registration": "G-MCGG",
+                "callsign": "SRD948",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406f12",
+                "registration": "G-LINZ",
+                "callsign": "GLINZ",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "401139",
+                "registration": "G-IACE",
+                "callsign": "BHL76F",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4077b3",
+                "registration": "G-MCSK",
+                "callsign": "ULR93L",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4783f0",
+                "registration": "LN-OQC",
+                "callsign": "HKS977",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "47c20e",
+                "registration": "LN-OIC",
+                "callsign": "NOR167",
+                "type": "S92",
+                "positionAgeSeconds": 7
+              },
+              {
+                "hex": "478571",
+                "registration": "LN-ONV",
+                "callsign": "HKS242",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "478383",
+                "registration": "LN-ONE",
+                "callsign": "NOR255",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4783e3",
+                "registration": "LN-OLE",
+                "callsign": "LTR931",
+                "type": "AS65",
+                "positionAgeSeconds": 4
+              },
+              {
+                "hex": "47c2b5",
+                "registration": "LN-OEA",
+                "callsign": "LTR80T",
+                "type": "A189",
+                "positionAgeSeconds": 3
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 269
+    },
+    {
+      "name": "direct-adsb.fi",
+      "url": "https://opendata.adsb.fi/api/v3/lat/58.7/lon/-0.5/dist/250",
+      "checkedAt": "2026-11-30T12:53:03.547Z",
+      "status": 200,
+      "ok": true,
+      "cors": null,
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "source": null,
+        "feedAvailable": null,
+        "feeds": [
+          {
+            "source": null,
+            "snapshotAgeSeconds": 0,
+            "aircraft": 87,
+            "positionsUnder45Seconds": 87,
+            "freshHelicopters": [
+              {
+                "hex": "406c8e",
+                "registration": "G-MCGG",
+                "callsign": "SRD948",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406f12",
+                "registration": "G-LINZ",
+                "callsign": "GLINZ",
+                "type": "R44",
+                "positionAgeSeconds": 1
+              },
+              {
+                "hex": "401139",
+                "registration": "G-IACE",
+                "callsign": "",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4077b3",
+                "registration": "G-MCSK",
+                "callsign": "ULR93L",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "478571",
+                "registration": "LN-ONV",
+                "callsign": "HKS242",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4783e3",
+                "registration": "LN-OLE",
+                "callsign": "LTR931",
+                "type": "AS65",
+                "positionAgeSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 180
+    },
+    {
+      "name": "direct-adsb.lol-no-key",
+      "url": "https://api.adsb.lol/v2/point/58.7/-0.5/250",
+      "checkedAt": "2026-11-30T12:53:03.727Z",
+      "status": 200,
+      "ok": true,
+      "cors": null,
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "source": null,
+        "feedAvailable": null,
+        "feeds": [
+          {
+            "source": null,
+            "snapshotAgeSeconds": 0,
+            "aircraft": 85,
+            "positionsUnder45Seconds": 85,
+            "freshHelicopters": [
+              {
+                "hex": "406c8e",
+                "registration": "G-MCGG",
+                "callsign": "SRD948",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "406f12",
+                "registration": "G-LINZ",
+                "callsign": "GLINZ",
+                "type": "R44",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4077b3",
+                "registration": "G-MCSK",
+                "callsign": "ULR93L",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "478571",
+                "registration": "LN-ONV",
+                "callsign": "HKS242",
+                "type": "S92",
+                "positionAgeSeconds": 0
+              },
+              {
+                "hex": "4783e3",
+                "registration": "LN-OLE",
+                "callsign": "LTR931",
+                "type": "AS65",
+                "positionAgeSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 424
+    },
+    {
+      "name": "relay-health-after",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/health",
+      "checkedAt": "2026-11-30T12:53:04.151Z",
+      "status": 200,
+      "ok": true,
+      "cors": "*",
+      "retryAfter": null,
+      "cacheAgeSeconds": null,
+      "summary": {
+        "ok": true,
+        "sources": [
+          "adsb.fi",
+          "airplanes.live",
+          "flyitalyadsb",
+          "adsb.lol"
+        ],
+        "lastResult": {
+          "airplanes.live": {
+            "result": "HTTP 403",
+            "at": "2026-11-30T12:52:57.593Z"
+          },
+          "adsb.fi": {
+            "result": "HTTP 403",
+            "at": "2026-11-30T12:52:57.593Z"
+          },
+          "adsb.lol": {
+            "result": "ok, 611 aircraft",
+            "at": "2026-11-30T12:52:58.296Z"
+          },
+          "flyitalyadsb": {
+            "result": "ok, 586 aircraft",
+            "at": "2026-11-30T12:52:58.296Z"
+          },
+          "barentswatch-ais": {
+            "result": "ok, 1/11 rigs",
+            "at": "2026-11-30T12:49:27.361Z"
+          },
+          "aisstream": {
+            "result": "ok, 0/10 rigs",
+            "at": "2026-11-30T12:49:27.361Z"
+          }
+        }
+      },
+      "elapsedMs": 121
+    }
+  ],
+  "completedAt": "2026-11-30T12:53:04.272Z"
+}

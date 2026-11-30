@@ -32,4 +32,16 @@ jobs:
       - name: Install headless browser
         run: npx playwright install --with-deps chromium
       - name: Smoke check (load site, open a rig and its weather)
-        run: npm run smoke
+        run: |
+          npm run smoke:crew
+          npm run smoke
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate Worker bundle and Durable Object binding without deploying
+        working-directory: relay
+        run: npx --yes wrangler@4.169.1 deploy --dry-run

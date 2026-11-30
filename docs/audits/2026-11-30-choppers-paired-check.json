@@ -1,0 +1,86 @@
+{
+  "completedAt": "2026-11-30T18:48:23.627822+00:00",
+  "scope": "One North Sea area query per source; absence does not establish global source absence.",
+  "browserObservation": {
+    "source": "https://choppersapp.com/app/",
+    "callsign": "HKS463",
+    "registration": "LN-OQU",
+    "positionTimeUtc": "2026-11-30T18:45:11Z",
+    "altitudeFt": 2275,
+    "groundspeedKt": 168,
+    "label": "Airborne",
+    "pairedCheckCompletedByUtc": "2026-11-30T18:47:39Z",
+    "chopperCheck": {
+      "source": "https://choppercheck.com/",
+      "view": "UK Overview",
+      "aircraftCount": 389,
+      "sourceLabel": "flyitalyadsb",
+      "targetPresent": false,
+      "sharedCallsigns": [
+        "HKS17D",
+        "ULR1",
+        "BHL64B",
+        "BHL43K",
+        "ULR87P"
+      ]
+    }
+  },
+  "httpProbes": [
+    {
+      "source": "relay",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+      "checkedAt": "2026-11-30T18:48:22.032511+00:00",
+      "status": 200,
+      "feeds": [
+        {
+          "source": "flyitalyadsb",
+          "now": 1796064503002,
+          "aircraftCount": 49,
+          "target": []
+        }
+      ]
+    },
+    {
+      "source": "airplanes.live",
+      "url": "https://api.airplanes.live/v2/point/58.7/-0.5/250",
+      "checkedAt": "2026-11-30T18:48:22.033317+00:00",
+      "status": 200,
+      "feeds": [
+        {
+          "source": "airplanes.live",
+          "now": 1796064503001,
+          "aircraftCount": 57,
+          "target": []
+        }
+      ]
+    },
+    {
+      "source": "adsb.fi",
+      "url": "https://opendata.adsb.fi/api/v3/lat/58.7/lon/-0.5/dist/250",
+      "checkedAt": "2026-11-30T18:48:22.034252+00:00",
+      "status": 200,
+      "feeds": [
+        {
+          "source": "adsb.fi",
+          "now": 1796064502000,
+          "aircraftCount": 58,
+          "target": []
+        }
+      ]
+    },
+    {
+      "source": "adsb.lol",
+      "url": "https://api.adsb.lol/v2/point/58.7/-0.5/250",
+      "checkedAt": "2026-11-30T18:48:22.034789+00:00",
+      "status": 200,
+      "feeds": [
+        {
+          "source": "adsb.lol",
+          "now": 1796064503001,
+          "aircraftCount": 54,
+          "target": []
+        }
+      ]
+    }
+  ]
+}

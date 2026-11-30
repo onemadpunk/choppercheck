@@ -1,0 +1,86 @@
+# Project handover
+
+Baseline: main `e79221d`, audited 30 November 2026. Read the [audit](audits/2026-11-30.md) for evidence and limitations.
+
+## Intent and current priorities
+
+The original AI Studio brief called the app **DeckWatch Radar**. The live product is **ChopperCheck**. The user works offshore and wants to track helicopters arriving at/leaving installations and returning to shore, starting with British and Norwegian waters and West of Shetland. Weather, a crew-change view, helicopter filters, proximity rings and estimated transit information are central to that goal.
+
+The user has confirmed that the service is live and people use it. The current task is to reconcile previous AI work, assess existing documentation and test what works before adding more features. The following preferences were established during this handover:
+
+- Preserve the existing service and understand its behaviour first.
+- Pool networks for wider coverage. An aircraft absent from one network can still be present in another.
+- The user is willing to feed more networks if that provides useful shared helicopter data. Extra feeds should be measured before promising better offshore coverage.
+- FlyItalyADSB is important because its feeder allowance can support five-second shared updates. The buffer should serve visitors from ChopperCheck's cached data.
+- Keep UKMO as the default weather selection. The existing `UKMO UKV` button selects `ukmo_seamless`, combining UKV and Met Office global data; the user confirmed this is the existing single selection. Do not add a duplicate selector.
+
+## What the supplied history establishes
+
+The user supplied an initial Gemini brief, a broad feature overview, previous Claude chat excerpts and a Pi setup transcript. These explain intent and prior decisions, but they are not a deployment inventory. Commit identities alone do not reliably attribute every line to a particular AI. The table below uses observable GitHub changes rather than guessing authorship.
+
+| Period/change | Repository evidence | State at audit |
+| --- | --- | --- |
+| Initial radar empty-map repairs | [PR #1](https://github.com/onemadpunk/choppercheck/pull/1), [#2](https://github.com/onemadpunk/choppercheck/pull/2) | Merged; separate region requests and aircraft retention while panning |
+| Earlier wind/sea-state proposal | [PR #3](https://github.com/onemadpunk/choppercheck/pull/3) | Closed without merging; do not revive it as an outstanding fix |
+| Limits, turnbacks, observations, forecast gaps, clearer labels and base outlook | [PRs #4–19](https://github.com/onemadpunk/choppercheck/pulls?q=is%3Apr+is%3Amerged) | Merged; compare any old chat claim with current code |
+| Own Worker and source credits | [PR #20](https://github.com/onemadpunk/choppercheck/pull/20) | Merged |
+| Backup combination and pooling | [PR #21](https://github.com/onemadpunk/choppercheck/pull/21), [#25](https://github.com/onemadpunk/choppercheck/pull/25) | Merged; pooling is already implemented |
+| Aircraft tapping, crash fixes, weather persistence and checks | [PR #22](https://github.com/onemadpunk/choppercheck/pull/22), [#23](https://github.com/onemadpunk/choppercheck/pull/23), [#24](https://github.com/onemadpunk/choppercheck/pull/24) | Merged |
+| New Today-screen preview and identity/photo persistence | [PR #26](https://github.com/onemadpunk/choppercheck/pull/26) | Merged; new screen remains behind `?new=1` |
+| Additional rescue spots, updated SAR assumptions/aircraft decoding and generic first visit | [PR #27](https://github.com/onemadpunk/choppercheck/pull/27) | Open, unmerged; direct GitHub API reported `mergeable: true`, `clean` during audit |
+| Expanded registry | `10f4d85`, 30 November | On main |
+| Mobile rig AIS | `28cc46d`, 30 November | On main |
+| Buoy observations and nearby vessels | `a1cdb1c`, 30 November | On main; latest successful relay deployment used this commit |
+| ULR identification as OHS and local proxy update | `e79221d`, 30 November | On main; latest successful Pages deployment used this commit |
+
+The PR search summary initially gave a different mergeability result for #27. The direct PR endpoint is the evidence recorded here. Recheck the PR before acting; mergeability can change.
+
+## What needs correcting in the broad feature overview
+
+- The crew board shows observed aircraft, proximity and user filters. It does not import/match operator schedules or establish a confirmed shore-to-rig route. Operator schedule links are separate.
+- Nearby aircraft and calculated ETAs are not confirmation that a helicopter is inbound to that rig.
+- Deck motion and offshore cloud bases include model estimates; they are not vessel HMS readings or direct cloud observations.
+- The current turnback threshold is 10 NM, and the track does not establish the reason for returning.
+- Mobile-rig positions update in running application state. The claimed offline persistence of the last AIS fix is not implemented in that path.
+- At the baseline the SAR code returned distances, estimated transit times, an unsupported transfer assessment and lunar information. The subsequent [Glen Lyon correction](fixes/2026-11-30-sar-reference.md) removes all transfer-method verdicts; it does not implement a measured fuel/Bingo/loiter calculation.
+- The Pi sends observations to several networks. There is no Pi-to-website collector service, tunnel or SSH deployment recorded in this repository.
+- Four configured providers do not guarantee four successful live responses. Extended auditing observed both single-source and two-source relay snapshots.
+- Public data attribution metadata still describes the old relay and obsolete backup quota policy. `metadata.json` still names DeckWatch Radar and a Gemini server capability; no such server is present in the current package/source setup.
+
+## Receiver handover, without private details
+
+The user has a home Pi in Alloway/Ayrshire with readsb and tar1090. The supplied 27 November setup log reported active feeds and MLAT clients for adsb.fi, adsb.lol, airplanes.live, TheAirTraffic and FlyItalyADSB. This was a point-in-time service check, not proof of current network ingestion or API entitlements.
+
+During the session, the local tar1090 endpoint was reachable and returned ADS-B aircraft. SSH responded but the attempted key-based login was not authenticated. No remote configuration was changed. Credentials, receiver IDs, the private IP and exact antenna coordinates are intentionally not copied here.
+
+TheAirTraffic is already fed by the Pi but is not a ChopperCheck data source. ADSBHub was identified as an additional feeder-exchange option; account status was not established and no setup was performed. Neither should be treated as installed website integration.
+
+## Where to resume
+
+1. Read the ordered findings in the audit. Restore atmospheric weather availability and fix discarded restrictions; both affect the actual weather experience.
+2. Complete the shared aircraft buffer: combine concurrent misses, establish a global collection/quota strategy, and record actual provider entitlements and usage without keys.
+3. Verify pooling from an ordinary visitor's connection, including offshore/shared-IP behaviour, rather than relying on the home feeder connection.
+4. Review #27 against current main and verify its factual assumptions before merging. It is a separate change, not a repair for pooling.
+5. Measure remaining missing-aircraft cases against raw network observations, then assess additional networks. Do not infer a satellite-only gap from a missing map marker alone.
+
+This handover adds documentation and diagnostic tools. It does not merge old PRs, alter helideck limits, install feeders or deploy application fixes.
+
+A subsequent [focused PR #27 review](audits/2026-11-30-pr27-review.md) verified several source-backed corrections and found remaining contradictory base labels, dropped airport shortcuts and an over-specific B77L aircraft name. Read that review before approving the PR.
+
+## Subsequent authorised repair and factual review
+
+The user requested a site-wide factual check, identified missing smaller airfields and approved correcting the discovered location errors. The [factual ledger](audits/2026-11-30-factual-review.md) covers all baseline registry records with explicit verification gaps. Heidrun and Tern positions are corrected in code; Cumbernauld and Kirkwall details/nearby observations are updated. Current certificates and operational metadata are still required for many other facts. Additional island-airfield completeness candidates are recorded, not assumed to be ADS-B feeders or approved alternates.
+
+The user also explicitly prioritised helicopters visible on FR24 but missing here. The [HKS38N/HKS977 trace](audits/2026-11-30-helicopter-trace.json) established terrestrial ADS-B examples, a 45-second-cutoff case and a fresh OpenSky observation. Do not repeat a blanket satellite-only explanation. OpenSky's current terms require written agreement for live integration; the request is drafted but unsent.
+
+The [pooling repair](audits/2026-11-30-pooling-fix.md) adds global collection coordination, concurrent cache-miss sharing, persistent cooldown/reuse state, partial-source reporting and cache-order correction for weather. It has local tests and native runtime validation; check actual deployment and hosting/account state before describing it as live. It does not extend the existing geographic query regions or resolve every missing helicopter.
+
+The user then reported a winching recommendation as a way home from Glen Lyon. [The targeted correction](fixes/2026-11-30-sar-reference.md) removes all forecast-selected winching, rescue approach and landing verdicts. [PR #29](https://github.com/onemadpunk/choppercheck/pull/29) was released independently of the larger relay changes at main `9a5bcd5`; [Pages deployment](https://github.com/onemadpunk/choppercheck/actions/runs/46485008557) succeeded. The published Glen Lyon Pro panel was checked with its Tuesday rough-weather forecast: routine operator guidance was present and transfer verdicts absent. The [HTTP bundle receipt](audits/2026-11-30-sar-release.json) records delivered assets at 18:33 UTC. The audit branch passed 101 tests; the isolated release branch passed 91 tests (baseline 86 plus five panel regressions), TypeScript, lint, build and phone/desktop smoke. The difference is the ten pooling tests, not omitted release failures. This release does not resolve the other factual, weather or aircraft-coverage findings.
+
+The user also compared Offshore Data Atlas and Choppers App, then reiterated the latter's more professional appearance, easier use and additional aircraft. [The comparison observations](audits/2026-11-30-comparisons.md) now include a loaded schedule-board comparison and paired HKS463/LN-OQU observation at approximately 18:47 UTC, with [bounded source probes](audits/2026-11-30-choppers-paired-check.json). They separate concrete usability/schedule integration advantages, stale/retained aircraft and unverified feed provenance. Product priorities and acceptance checks are recorded as recommendations; no replacement design has been implemented. Neither comparison establishes complete live coverage or authorises reusing another site's private endpoints.
+
+## Continued implementation after comparison
+
+The user asked to continue after the comparison. The [crew-dashboard report](audits/2026-11-30-crew-dashboard.md) records the resulting implementation and verification. It extends the existing Today preview, integrates public Bristow/OHS boards, keeps retained helicopter reports separate from live traffic, adds central Norway queries, fixes individual restriction persistence and reduces unnecessary forecast requests. CHC/NHV remain official links, and no competitor code/private endpoints are reused. The app metadata and data notice have now been corrected. Earlier statements in this handover about missing schedule import, unchanged query geography and metadata debt describe the baseline, not these later changes.
+
+The existing Cloudflare dashboard was already authenticated and verified read-only as Workers Free; no upgrade or billing change was made. FlyItaly fast collection requires actual upstream limit headers, with conservative pacing otherwise. The release report must distinguish tests, synthetic browser checks, live canaries and remaining gaps. PR #27 remains separate and unmerged. The broader factual review is still incomplete; do not equate this product improvement with operational validation or complete FR24 coverage.
