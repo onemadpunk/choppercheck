@@ -23,6 +23,7 @@ export type SectorId =
   | 'uk_airports';
 
 export type FieldOperator =
+  | 'Adura'
   | 'Apache'
   | 'bp'
   | 'Shell'
@@ -34,6 +35,13 @@ export type FieldOperator =
   | 'Hibiscus Petroleum'
   | 'EnQuest'
   | 'CNOOC'
+  | 'NEO Next+'
+  | 'TAQA'
+  | 'Serica Energy'
+  | 'CNR International'
+  | 'INEOS'
+  | 'Centrica'
+  | 'Offshore Drilling / MODU'
   | 'Spirit Energy'
   | 'Eni UK'
   | 'Perenco'

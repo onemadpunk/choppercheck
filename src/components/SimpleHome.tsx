@@ -107,8 +107,12 @@ export function SimpleHome({
 
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const match = (f: InstallationOrAirport) =>
-      !q || f.name.toLowerCase().includes(q) || f.shortName.toLowerCase().includes(q) || f.code.toLowerCase() === q;
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const match = (f: InstallationOrAirport) => {
+      if (tokens.length === 0) return true;
+      const haystack = [f.shortName, f.name, f.code, f.fieldOperator, ...(f.heliAdminAliases || [])].join(' ').toLowerCase();
+      return tokens.every((tok) => haystack.includes(tok));
+    };
     const fav = favoriteIds
       .map((id) => facilities.find((f) => f.id === id))
       .filter((f): f is InstallationOrAirport => !!f && (OFFSHORE_TYPES.has(f.assetType) || LAND_TYPES.has(f.assetType)) && match(f));
