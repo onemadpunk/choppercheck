@@ -111,7 +111,7 @@ export default defineConfig(() => {
       },
     },
     server: {
-      proxy: { '/live-api': { target: 'https://choppercheck-flight-api.ornatehinny4.chatgpt.site', changeOrigin: true, rewrite: path => path.replace(/^\/live-api/, '') } },
+      proxy: { '/live-api': { target: 'https://choppercheck-relay.one-mad-punk.workers.dev', changeOrigin: true, rewrite: path => path.replace(/^\/live-api/, '') } },
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },

@@ -103,7 +103,7 @@ export function classifyLiveAircraft(raw: RawAdsbAircraft, facility: Installatio
   else if (upperOwner.includes('BRISTOW') || callsign.startsWith('BHL')) helicopterOperator = 'Bristow';
   else if (upperOwner.includes('CHC') || upperOwner.includes('HELIKOPTER SERVICE') || callsign.startsWith('HKS')) helicopterOperator = 'CHC';
   else if (upperOwner.includes('NHV') || callsign.startsWith('NHZ')) helicopterOperator = 'NHV';
-  else if (upperOwner.includes('OFFSHORE HELICOPTER') || callsign.startsWith('OHS')) helicopterOperator = 'OHS';
+  else if (upperOwner.includes('OFFSHORE HELICOPTER') || callsign.startsWith('OHS') || callsign.startsWith('ULR')) helicopterOperator = 'OHS';
   const operator = owner || (helicopterOperator !== 'Unknown' ? helicopterOperator + ' (callsign identification)' : 'Operator not reported');
   const altitude = finite(raw.alt_baro) ? raw.alt_baro : finite(raw.alt_geom) ? raw.alt_geom : 0;
   const speed = finite(raw.gs) && raw.gs >= 0 ? raw.gs : 0;
