@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-11-30T13:11:24.736Z",
+  "scope": "Mocked local requests in one Worker instance; no production load, no edge cache, no real credentials.",
+  "coldCache": {
+    "visitors": 100,
+    "successful": 100,
+    "flyItalyCalls": 100,
+    "totalCalls": 400
+  },
+  "warmCache": {
+    "visitors": 100,
+    "successful": 100,
+    "flyItalyCalls": 0,
+    "totalCalls": 0
+  },
+  "weatherCacheDuringProviderCooldown": {
+    "initialForecastStatus": 200,
+    "rateLimitedOtherForecastStatus": 503,
+    "cachedForecastDuringCooldownStatus": 503,
+    "upstreamCalls": 2,
+    "expectedCachedForecastStatus": 200,
+    "cacheWasReused": false
+  }
+}

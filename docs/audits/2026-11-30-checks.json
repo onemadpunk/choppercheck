@@ -1,0 +1,85 @@
+{
+  "baseline": "e79221da9b1607c939f7a34e4d9cc589959d88c1",
+  "environment": {
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "vite": "8.4.0",
+    "browser": "Installed Google Chrome via CHROMIUM_PATH",
+    "dependencyInstall": "npm install --package-lock=false --no-audit --no-fund"
+  },
+  "results": [
+    {
+      "command": "npm run check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "scope": "Hook order only"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "tests": 86,
+      "passed": 86,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "warnings": [
+        "JavaScript chunk exceeds 500 kB",
+        "__dirname in Vite config is incompatible with a future native config loader"
+      ]
+    },
+    {
+      "command": "npm run smoke",
+      "exitCode": 0,
+      "phone": "pass",
+      "desktop": "pass",
+      "scope": "Local production-build rendering/crash smoke, not live-data success"
+    },
+    {
+      "command": "npx tsx --test scripts/live-radar.test.ts",
+      "exitCode": 1,
+      "tests": 5,
+      "passed": 2,
+      "failed": 3,
+      "scope": "Legacy mocked suite excluded from npm test; obsolete fixtures/contract assumptions"
+    },
+    {
+      "command": "node scripts/audit-live.mjs --direct --output docs/audits/2026-11-30-live.json",
+      "exitCode": 1,
+      "reason": "Live forecast probe HTTP 503; see response fields and source summaries"
+    },
+    {
+      "command": "node scripts/audit-browser.mjs",
+      "exitCode": 0,
+      "scope": "Rendering/navigation passed; network summaries demonstrate forecast unavailability"
+    },
+    {
+      "command": "node scripts/audit-interactions.mjs",
+      "exitCode": 1,
+      "reason": "Four individual deck restriction edits failed; export blocked, not passed"
+    },
+    {
+      "command": "npx tsx scripts/audit-cache.ts",
+      "exitCode": 0,
+      "scope": "Local diagnostic reproduces cold-cache multiplication and cached-weather denial during cooldown; no network"
+    },
+    {
+      "command": "node --check scripts/audit-live.mjs; node --check scripts/audit-browser.mjs; node --check scripts/audit-interactions.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "Repository Markdown local-link check",
+      "documents": 8,
+      "missingLinks": 0
+    },
+    {
+      "command": "Private receiver identifiers/address/coordinates scan",
+      "matches": 0
+    }
+  ]
+}

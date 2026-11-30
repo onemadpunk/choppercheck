@@ -1,0 +1,741 @@
+{
+  "startedAt": "2026-11-30T12:54:11.515Z",
+  "base": "https://choppercheck.com",
+  "cases": [
+    {
+      "name": "phone",
+      "errors": [],
+      "requests": [
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/rigs",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/marine",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/marine",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/marine",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/buoys",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        }
+      ],
+      "failedRequests": [],
+      "actions": [
+        "Opened weather using More detail"
+      ],
+      "initial": {
+        "title": "ChopperCheck — UK & Offshore Helicopter Flight Tracker",
+        "rootChildren": 1,
+        "horizontalOverflow": false,
+        "text": "ChopperCheck\nLIVE\nGlen Lyon FPSO (GL)\nSimple View\nInstall\nGlen Lyon FPSO (GL)\nForties Charlie\nTotal Culzean (CULZ)\nAberdeen (EGPD)\nAll\nTo/Near GL\nHelis\nSAR\nAirlines\nAlerts Off\n70 live\n5 NM\n10 NM\n25 NM\nForties Charlie\nForties Alpha\nForties Bravo\nForties Delta\nForties Echo\nBeryl Alpha\nBeryl Bravo\nClair Ridge\nClair Phase 1\nGlen Lyon FPSO (GL)\nRosebank FPSO\nSolan\nETAP\nbp Andrew\nPenguins FPSO (Adura)\nShearwater\nGannet Alpha\nNelson\nBrent Charlie\nBuzzard\nMariner (Adura)\nHarbour Armada\nHarbour Britannia\nHarbour Judy\nElgin PUQ (EPUQ)\nFranklin (FRNK)\nTotal Culzean (CULZ)\nAilsa FSO (AILS)\nCaptain FPSO\nEnQuest Magnus\nKraken FPSO\nCatcher FPSO (CAT)\nTriton FPSO (TRI)\nAnasuria FPSO (ANA)\nHaewene Brim FPSO\nTern Alpha\nCormorant Alpha\nNinian Central\nNorth Alwyn\nDunbar\nSerica Bruce\nTAQA Harding\nH\nFlotta Terminal\nTAQA Brae A\nCNR Tiffany\nPiper Bravo\nClaymore\nSaltire\nTartan Alpha\nGP3 FPSO\nCNOOC Scott\nBeatrice Alpha\nBleo Holm FPSO\nAlba North\nGolden Eagle\nHarbour Everest\nINEOS Unity\nEnQuest Kittiwake\nMontrose A\nbp Mungo\nArbroath\nHarbour Lomond\nIthaca Erskine\nWest Franklin\nJackdaw (Adura)\nHarbour Jade\nHarbour Jasmine\nFulmar A\nClyde Platform\nAuk Alpha\nStena Don (MODU)\nDeepsea Atlantic (MODU)\nNoble Patriot (MODU)\nCOSL Innovator (MODU)\nPaul B. Loyd Jr. (MODU)\nWell-Safe Guardian (MODU)\nValaris 248 (MODU)\nValaris 122 (MODU)\nNoble Intrepid (MODU)\nEnsco 92 (MODU)\nTSI Apollo (MODU)\nMorecambe Central (CPC-1)\nNorth Morecambe (DPPA)\nDouglas Complex\nHamilton North\nLennox\nLiverpool Bay OSI (FSO)\nConwy Platform\nHamilton Main\nCygnus Alpha\nClipper Complex\nLeman Alpha\nSean Complex\nCleeton Hub\nRavenspurn North\nHarbour Tolmount\nCygnus Bravo\nINEOS Breagh\nBabbage\nCentrica Rough\nWest Sole A\nShell Barque\nShell Carrack\nPerenco Excalibur\nInde 23C\nPerenco Blythe\nPerenco Southwark\nLeman 27BC\nJohan Sverdrup\nTroll A\nStatfjord B\nGullfaks C\nOseberg\nEkofisk\nAker BP Valhall\nAlvheim FPSO\nNorne FPSO\nEquinor Heidrun\nEquinor Snorre B\nEquinor Snorre A\nEquinor Troll C\nEquinor Heimdal\nEquinor Sleipner A\nH\nAberdeen (EGPD)\nH\nSumburgh (EGPB)\nH\nPrestwick (EGPK)\nH\nInverness (EGPE)\nH\nStornoway (EGPO)\nH\nHumberside (EGNJ)\nH\nNorwich (EGSH)\nH\nBlackpool (EGNH)\nH\nBeccles (EGSM)\nH\nCaernarfon SAR (EGCK)\nH\nNewquay SAR (EGHQ)\nH\nSt Athan SAR (EGDX)\nH\nLee-on-Solent SAR (EGHF)\nH\nLydd SAR (EGMD)\nH\nGlasgow (EGPF)\nH\nEdinburgh (EGPH)\nH\nKirkwall (EGPA)\nH\nWick (EGPC)\nH\nDundee (EGPN)\nH\nNewcastle (EGNT)\nH\nTeesside (EGNV)\nH\nManchester (EGCC)\nH\nLiverpool (EGGP)\nH\nLeeds Bradford (EGNM)\nH\nBirmingham (EGBB)\nH\nHeathrow (EGLL)\nH\nGatwick (EGKK)\nH\nBristol (EGGD)\nH\nBelfast Int (EGAA)\nH\nBelfast City (EGAC)\nH\nIsle of Man (EGNS)\nARI Hospital Helipad\nQEUH Glasgow Helipad\nH\nArran / Goatfell MRT (ARRAN)\nH\nGalloway Hills MRT (MERR)\nH\nBen Lomond MRT (BLOM)\nH\nGlencoe MRT (GCOE)\nH\nBen Nevis MRT (BNEV)\nH\nFirth of Clyde / Ailsa Craig (ACRG)\nH\nIslay (EGPI)\nH\nCampbeltown (EGEC)\nH\nOban (EGEO)\nH\nTiree (EGPU)\nH\nStavanger (ENZV)\nH\nBergen (ENBR)\nTHT7 · B789\nUAL986 · B78X\nOCN642 · A333\nSRD948 · S92\nBAW88C · A35K\nKLM611 · B78X\nICE431 · B38M\nJAL45 · A35K\nACA873 · B77W\nKLM115 · B772\nFLI414 · A20N\nEAI23C · AT76\nLOG25JD · AT76\nSHT8Y · A21N\nSHT7D · A320\nUAE32E · B77W\nEAI24CE · AT76\nGERGP · PC12\nBAW5L · A388\nSAS932 · A333\nEXS6YJ · B738\nSAS596 · A20N\nVIR19Z · B789\nACA837 · B77W\nEAI4WD · AT76\nN27RJ · TBM9\nVOR05 · DA62\nQTR76W · A35K\nQTR51F · B789\nSHT13Q · A21N\nEZY16HM · A21N\nEZY608C · A320\nLOG42EH · AT46\nFLCN04 · P8\nNOZ1640 · B738\nKLM35N · E190\nTHNDR02 · P8\nRYR404F · B38M\nBHL76F · S92\nEXS14NB · A21N\nQTR727 · A359\nFLI453 · A320\nULR93L · S92\nEZY16VK · A320\nEXS75PA · B738\nETD11B · A35K\nKLM219 · A332\nFLI201 · A20N\nHKS977 · S92\nNOR167 · S92\nHKS242 · S92\nNOR255 · S92\nQTR65U · A35K\nNOZ15U · B738\nUAL160 · B772\nKLM25C · E75L\nLTR931 · AS65\nWMT8QC · A21N\nWZZ562 · A21N\nRJA263 · B788\nSAS51D · A20N\nNOZ5ZP · B38M\nWIF442 · DH8D\nLTR80T · A189\nWIF283 · DH8D\nSAS915 · A333\nUAL195 · B772\nETD13 · A35K\nSHT12Y · A320\nTSC5011 · A332\n Leaflet | © OpenStreetMap contributors, Aircraft: FlyItalyADSB · CC BY-SA 4.0 + airplanes.live\n★ MY FAVOURITE RIG · GL\nGlen Lyon FPSO (GL)\nSaved\nGetting the forecast… If this stays, check your signal and try again.\n\nThis is a weather estimate. The helicopter operator (Bristow or OHS) makes the call, so check their texts or app.\n\nMore detail →\nChange rig\nHIDE\nMAP\nRadar\n70\nFlights\nRigs\nWeather",
+        "buttons": [
+          "Simple View",
+          "Centre on My GPS",
+          "Install",
+          "Glen Lyon FPSO (GL)",
+          "Forties Charlie",
+          "Total Culzean (CULZ)",
+          "Aberdeen (EGPD)",
+          "All",
+          "To/Near GL",
+          "Helis",
+          "SAR",
+          "Airlines",
+          "Alerts Off",
+          "Minimise rig card",
+          "Saved",
+          "More detail →",
+          "Change rig",
+          "HIDE",
+          "Zoom In",
+          "Zoom Out",
+          "Center on Active Rig or Airport",
+          "Centre map on my GPS",
+          "MAP",
+          "Radar",
+          "70\nFlights",
+          "Rigs",
+          "Weather"
+        ],
+        "selectedRig": "wos-glen-lyon-fpso"
+      },
+      "afterActions": {
+        "rootChildren": 1,
+        "horizontalOverflow": false,
+        "text": "ChopperCheck\nLIVE\nGlen Lyon FPSO (GL)\nSimple View\nInstall\nGlen Lyon FPSO (GL)\nForties Charlie\nTotal Culzean (CULZ)\nAberdeen (EGPD)\nAll\nTo/Near GL\nHelis\nSAR\nAirlines\nAlerts Off\n71 live\nFlight weather outlook · GL\nGlen Lyon FPSO (Schiehallion & Loyal)\nLive Measured Sea Obs · K7 Buoy (West of Shetland)\n8 NM N · 55m ago\nUK MET / WMO GTS\nWind: 220° 22 kt\nQNH: 990.2 hPa\nSea: 10.2°C\nSimple Crew View\nHeli-Admin / Pro View\nTODAY · NOW UK TIME\nNO FORECAST LOADED — NO ESTIMATE YET\n\nNo forecast has loaded for this location yet, so ChopperCheck has no flying estimate. Check your connection, or use the official forecast.\n\nWind\nNo data\nNot known\nWaves\nOK to fly\nRough sea\nwaves 3.88 m\nCloud/Fog\nNo data\nNot known\nforecast estimate\nShowers/Ice\nNo data\nNot known\nMore detail for pilots and heli-admin (Pro view, incl. SAR planner)\nairplanes.live + flyitalyadsb\nMade by onemadpunk\nRadar\n71\nFlights\nRigs\nWeather"
+      },
+      "screenshot": "phone.png"
+    },
+    {
+      "name": "desktop",
+      "errors": [],
+      "requests": [
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/marine",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/rigs",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/marine",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/marine",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/buoys",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        }
+      ],
+      "failedRequests": [],
+      "actions": [
+        "Opened weather using More detail"
+      ],
+      "initial": {
+        "title": "ChopperCheck — UK & Offshore Helicopter Flight Tracker",
+        "rootChildren": 1,
+        "horizontalOverflow": false,
+        "text": "ChopperCheck.com\nLIVE\nGlen Lyon FPSO (GL) · Made by onemadpunk\nApache\nWest of Shetland\nUK North Sea\nIrish Sea\nSouthern NS\nNorway\nUK Overview\nSimple View\nMy GPS\nMap reference (GPS / pan)\nForties Charlie (FC)\nForties Alpha (FA)\nForties Bravo (FB)\nForties Delta (FD)\nForties Echo (FE)\nBeryl Alpha (BA)\nBeryl Bravo (BB)\nClair Ridge (CRG)\nClair Phase 1 (CL1)\nGlen Lyon FPSO (GL)\nRosebank FPSO (RSB)\nSolan (SOL)\nDeepsea Atlantic (MODU) (DSAT)\nFlotta Terminal\nAberdeen (EGPD)\nSumburgh (EGPB)\nPrestwick (EGPK)\nInverness (EGPE)\nStornoway (EGPO)\nGlasgow (EGPF)\nEdinburgh (EGPH)\nKirkwall (EGPA)\nWick (EGPC)\nDundee (EGPN)\nARI Hospital Helipad\nQEUH Glasgow Helipad\nArran / Goatfell MRT (ARRAN)\nGalloway Hills MRT (MERR)\nBen Lomond MRT (BLOM)\nGlencoe MRT (GCOE)\nBen Nevis MRT (BNEV)\nFirth of Clyde / Ailsa Craig (ACRG)\nIslay (EGPI)\nCampbeltown (EGEC)\nOban (EGEO)\nTiree (EGPU)\nETAP (ETP)\nbp Andrew (AND)\nPenguins FPSO (Adura) (PNG)\nShearwater (SHW)\nGannet Alpha (GAN)\nNelson (NEL)\nBrent Charlie (BRC)\nBuzzard (BUZ)\nMariner (Adura) (MAR)\nHarbour Armada (ARM)\nHarbour Britannia (BRT)\nHarbour Judy (JDY)\nElgin PUQ (EPUQ)\nFranklin (FRNK)\nTotal Culzean (CULZ)\nAilsa FSO (AILS)\nCaptain FPSO (CAP)\nEnQuest Magnus (MAG)\nKraken FPSO (KRK)\nCatcher FPSO (CAT)\nTriton FPSO (TRI)\nAnasuria FPSO (ANA)\nHaewene Brim FPSO (HBR)\nTern Alpha (TRN)\nCormorant Alpha (COR)\nNinian Central (NIN)\nNorth Alwyn (ALW)\nDunbar (DUN)\nSerica Bruce (BRU)\nTAQA Harding (HRD)\nTAQA Brae A (BRA)\nCNR Tiffany (TIF)\nPiper Bravo (PPB)\nClaymore (CLM)\nSaltire (SLT)\nTartan Alpha (TAR)\nGP3 FPSO (GP3)\nCNOOC Scott (SCT)\nBeatrice Alpha (BEA)\nBleo Holm FPSO (BLM)\nAlba North (ALB)\nGolden Eagle (GEAG)\nHarbour Everest (EVE)\nINEOS Unity (UNI)\nEnQuest Kittiwake (KIT)\nMontrose A (MON)\nbp Mungo (MNG)\nArbroath (ARB)\nHarbour Lomond (LOM)\nIthaca Erskine (ERS)\nWest Franklin (WFRK)\nJackdaw (Adura) (JKD)\nHarbour Jade (JAD)\nHarbour Jasmine (JAS)\nFulmar A (FUL)\nClyde Platform (CLY)\nAuk Alpha (AUK)\nStena Don (MODU) (SDON)\nNoble Patriot (MODU) (NPAT)\nCOSL Innovator (MODU) (COSL)\nPaul B. Loyd Jr. (MODU) (PBLJ)\nWell-Safe Guardian (MODU) (WSG)\nMorecambe Central (CPC-1) (CPC1)\nNorth Morecambe (DPPA)\nDouglas Complex (DGLS)\nHamilton North (HAMN)\nLennox (LENX)\nLiverpool Bay OSI (FSO) (OSI)\nConwy Platform (CNW)\nHamilton Main (HAM)\nValaris 248 (MODU) (V248)\nValaris 122 (MODU) (V122)\nNoble Intrepid (MODU) (NINT)\nEnsco 92 (MODU) (E92)\nTSI Apollo (MODU) (TSIA)\nCygnus Alpha (CYGA)\nClipper Complex (CLIP)\nLeman Alpha (LEM)\nSean Complex (SEAN)\nCleeton Hub (CLE)\nRavenspurn North (RVN)\nHarbour Tolmount (TOLM)\nCygnus Bravo (CYGB)\nINEOS Breagh (BRG)\nBabbage (BAB)\nCentrica Rough (RGH)\nWest Sole A (WSA)\nShell Barque (BRQ)\nShell Carrack (CRK)\nPerenco Excalibur (EXC)\nInde 23C (IND)\nPerenco Blythe (BLY)\nPerenco Southwark (SWK)\nLeman 27BC (L27)\nHumberside (EGNJ)\nNorwich (EGSH)\nBlackpool (EGNH)\nBeccles (EGSM)\nCaernarfon SAR (EGCK)\nNewquay SAR (EGHQ)\nSt Athan SAR (EGDX)\nLee-on-Solent SAR (EGHF)\nLydd SAR (EGMD)\nNewcastle (EGNT)\nTeesside (EGNV)\nManchester (EGCC)\nLiverpool (EGGP)\nLeeds Bradford (EGNM)\nBirmingham (EGBB)\nHeathrow (EGLL)\nGatwick (EGKK)\nBristol (EGGD)\nBelfast Int (EGAA)\nBelfast City (EGAC)\nIsle of Man (EGNS)\nJohan Sverdrup (JSV)\nTroll A (TRA)\nStatfjord B (SFB)\nGullfaks C (GFC)\nOseberg (OSB)\nEkofisk (EKO)\nAker BP Valhall (VAL)\nAlvheim FPSO (ALV)\nNorne FPSO (ENNE)\nEquinor Heidrun (ENHE)\nEquinor Snorre B (ENQR)\nEquinor Snorre A (ENSE)\nEquinor Troll C (ENQC)\nEquinor Heimdal (ENHM)\nEquinor Sleipner A (ENSL)\nStavanger (ENZV)\nBergen (ENBR)\nInstall App\nMY RIGS:\nGlen Lyon FPSO (GL)\nForties Charlie\nTotal Culzean (CULZ)\nAberdeen (EGPD)\nAll\nTo/Near GL\nHelis\nSAR\nAirlines\nPage Alerts Off\nUK/IRE · airplanes.live + flyitalyadsb + adsb.lol · 72 tracked aircraft\n5 NM\n10 NM\n25 NM\nTHT7 · B789\nUAL986 · B78X\nOCN642 · A333\nSRD948 · S92\nBAW88C · A35K\nKLM611 · B78X\nICE431 · B38M\nACA873 · B77W\nJAL45 · A35K\nKLM115 · B772\nFLI414 · A20N\nEAI23C · AT76\nLOG25JD · AT76\nSHT8Y · A21N\nUAE32E · B77W\nSHT7D · A320\nEAI24CE · AT76\nGERGP · PC12\nBAW5L · A388\nEXS6YJ · B738\nVIR19Z · B789\nSAS596 · A20N\nSAS932 · A333\nACA837 · B77W\nEAI4WD · AT76\nN27RJ · TBM9\nQTR76W · A35K\nQTR51F · B789\nVOR05 · DA62\nSHT13Q · A21N\nEZY608C · A320\nEZY16HM · A21N\nLOG42EH · AT46\nSHT12Y · A320\nNOZ1640 · B738\nFLCN04 · P8\nAUA1R · B789\nKLM35N · E190\nTHNDR02 · P8\nRYR404F · B38M\nBHL76F · S92\nEXS14NB · A21N\nQTR727 · A359\nFLI453 · A320\nULR93L · S92\nEZY16VK · A320\nQTR719 · B77W\nEXS75PA · B738\nETD11B · A35K\nTSC5011 · A332\nKLM219 · A332\nFLI201 · A20N\nHKS977 · S92\nNOR167 · S92\nHKS242 · S92\nNOR255 · S92\nQTR65U · A35K\nUAL160 · B772\nNOZ15U · B738\nKLM25C · E75L\nLTR931 · AS65\nWZZ562 · A21N\nWMT8QC · A21N\nRJA263 · B788\nNOZ5ZP · B38M\nSAS51D · A20N\nWIF442 · DH8D\nLTR80T · A189\nWIF283 · DH8D\nSAS915 · A333\nUAL195 · B772\nETD13 · A35K\nForties Charlie\nForties Alpha\nForties Bravo\nForties Delta\nForties Echo\nBeryl Alpha\nBeryl Bravo\nClair Ridge\nClair Phase 1\nGlen Lyon FPSO (GL)\nRosebank FPSO\nSolan\nETAP\nbp Andrew\nPenguins FPSO (Adura)\nShearwater\nGannet Alpha\nNelson\nBrent Charlie\nBuzzard\nMariner (Adura)\nHarbour Armada\nHarbour Britannia\nHarbour Judy\nElgin PUQ (EPUQ)\nFranklin (FRNK)\nTotal Culzean (CULZ)\nAilsa FSO (AILS)\nCaptain FPSO\nEnQuest Magnus\nKraken FPSO\nCatcher FPSO (CAT)\nTriton FPSO (TRI)\nAnasuria FPSO (ANA)\nHaewene Brim FPSO\nTern Alpha\nCormorant Alpha\nNinian Central\nNorth Alwyn\nDunbar\nSerica Bruce\nTAQA Harding\nH\nFlotta Terminal\nTAQA Brae A\nCNR Tiffany\nPiper Bravo\nClaymore\nSaltire\nTartan Alpha\nGP3 FPSO\nCNOOC Scott\nBeatrice Alpha\nBleo Holm FPSO\nAlba North\nGolden Eagle\nHarbour Everest\nINEOS Unity\nEnQuest Kittiwake\nMontrose A\nbp Mungo\nArbroath\nHarbour Lomond\nIthaca Erskine\nWest Franklin\nJackdaw (Adura)\nHarbour Jade\nHarbour Jasmine\nFulmar A\nClyde Platform\nAuk Alpha\nStena Don (MODU)\nDeepsea Atlantic (MODU)\nNoble Patriot (MODU)\nCOSL Innovator (MODU)\nPaul B. Loyd Jr. (MODU)\nWell-Safe Guardian (MODU)\nValaris 248 (MODU)\nValaris 122 (MODU)\nNoble Intrepid (MODU)\nEnsco 92 (MODU)\nTSI Apollo (MODU)\nMorecambe Central (CPC-1)\nNorth Morecambe (DPPA)\nDouglas Complex\nHamilton North\nLennox\nLiverpool Bay OSI (FSO)\nConwy Platform\nHamilton Main\nCygnus Alpha\nClipper Complex\nLeman Alpha\nSean Complex\nCleeton Hub\nRavenspurn North\nHarbour Tolmount\nCygnus Bravo\nINEOS Breagh\nBabbage\nCentrica Rough\nWest Sole A\nShell Barque\nShell Carrack\nPerenco Excalibur\nInde 23C\nPerenco Blythe\nPerenco Southwark\nLeman 27BC\nJohan Sverdrup\nTroll A\nStatfjord B\nGullfaks C\nOseberg\nEkofisk\nAker BP Valhall\nAlvheim FPSO\nNorne FPSO\nEquinor Heidrun\nEquinor Snorre B\nEquinor Snorre A\nEquinor Troll C\nEquinor Heimdal\nEquinor Sleipner A\nH\nAberdeen (EGPD)\nH\nSu",
+        "buttons": [
+          "Apache",
+          "West of Shetland",
+          "UK North Sea",
+          "Irish Sea",
+          "Southern NS",
+          "Norway",
+          "UK Overview",
+          "Simple View",
+          "My GPS",
+          "Install App",
+          "Glen Lyon FPSO (GL)",
+          "Forties Charlie",
+          "Total Culzean (CULZ)",
+          "Aberdeen (EGPD)",
+          "All",
+          "To/Near GL",
+          "Helis",
+          "SAR",
+          "Airlines",
+          "Page Alerts Off",
+          "Minimise rig card",
+          "Saved",
+          "More detail →",
+          "Change rig",
+          "HIDE",
+          "UK/IRE",
+          "Zoom In",
+          "Zoom Out",
+          "Center on Active Rig or Airport",
+          "Centre map on my GPS",
+          "WX MAP",
+          "MAP",
+          "Toggle distance rings",
+          "Toggle Rig & Aircraft Labels",
+          "Off",
+          "Flight Status Map",
+          "⚡ Lightning",
+          "Wind",
+          "Waves",
+          "Rain Radar",
+          "⚡ Strikes",
+          "Buoys",
+          "Vessels",
+          "📍 Click the map to pick a spot",
+          "Flights (72)",
+          "Rigs & Terminals",
+          "Weather & Marine",
+          "All Sky",
+          "Helicopters",
+          "Near GL",
+          "Coastguard",
+          "Fixed Wing",
+          "All Operators",
+          "Bristow",
+          "CHC",
+          "NHV",
+          "OHS",
+          "HM Coastguard",
+          "Irish Coast Guard",
+          "Unknown",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft",
+          "Pin tracked aircraft"
+        ],
+        "selectedRig": "wos-glen-lyon-fpso"
+      },
+      "afterActions": {
+        "rootChildren": 1,
+        "horizontalOverflow": false,
+        "text": "ChopperCheck.com\nLIVE\nGlen Lyon FPSO (GL) · Made by onemadpunk\nApache\nWest of Shetland\nUK North Sea\nIrish Sea\nSouthern NS\nNorway\nUK Overview\nSimple View\nMy GPS\nMap reference (GPS / pan)\nForties Charlie (FC)\nForties Alpha (FA)\nForties Bravo (FB)\nForties Delta (FD)\nForties Echo (FE)\nBeryl Alpha (BA)\nBeryl Bravo (BB)\nClair Ridge (CRG)\nClair Phase 1 (CL1)\nGlen Lyon FPSO (GL)\nRosebank FPSO (RSB)\nSolan (SOL)\nDeepsea Atlantic (MODU) (DSAT)\nFlotta Terminal\nAberdeen (EGPD)\nSumburgh (EGPB)\nPrestwick (EGPK)\nInverness (EGPE)\nStornoway (EGPO)\nGlasgow (EGPF)\nEdinburgh (EGPH)\nKirkwall (EGPA)\nWick (EGPC)\nDundee (EGPN)\nARI Hospital Helipad\nQEUH Glasgow Helipad\nArran / Goatfell MRT (ARRAN)\nGalloway Hills MRT (MERR)\nBen Lomond MRT (BLOM)\nGlencoe MRT (GCOE)\nBen Nevis MRT (BNEV)\nFirth of Clyde / Ailsa Craig (ACRG)\nIslay (EGPI)\nCampbeltown (EGEC)\nOban (EGEO)\nTiree (EGPU)\nETAP (ETP)\nbp Andrew (AND)\nPenguins FPSO (Adura) (PNG)\nShearwater (SHW)\nGannet Alpha (GAN)\nNelson (NEL)\nBrent Charlie (BRC)\nBuzzard (BUZ)\nMariner (Adura) (MAR)\nHarbour Armada (ARM)\nHarbour Britannia (BRT)\nHarbour Judy (JDY)\nElgin PUQ (EPUQ)\nFranklin (FRNK)\nTotal Culzean (CULZ)\nAilsa FSO (AILS)\nCaptain FPSO (CAP)\nEnQuest Magnus (MAG)\nKraken FPSO (KRK)\nCatcher FPSO (CAT)\nTriton FPSO (TRI)\nAnasuria FPSO (ANA)\nHaewene Brim FPSO (HBR)\nTern Alpha (TRN)\nCormorant Alpha (COR)\nNinian Central (NIN)\nNorth Alwyn (ALW)\nDunbar (DUN)\nSerica Bruce (BRU)\nTAQA Harding (HRD)\nTAQA Brae A (BRA)\nCNR Tiffany (TIF)\nPiper Bravo (PPB)\nClaymore (CLM)\nSaltire (SLT)\nTartan Alpha (TAR)\nGP3 FPSO (GP3)\nCNOOC Scott (SCT)\nBeatrice Alpha (BEA)\nBleo Holm FPSO (BLM)\nAlba North (ALB)\nGolden Eagle (GEAG)\nHarbour Everest (EVE)\nINEOS Unity (UNI)\nEnQuest Kittiwake (KIT)\nMontrose A (MON)\nbp Mungo (MNG)\nArbroath (ARB)\nHarbour Lomond (LOM)\nIthaca Erskine (ERS)\nWest Franklin (WFRK)\nJackdaw (Adura) (JKD)\nHarbour Jade (JAD)\nHarbour Jasmine (JAS)\nFulmar A (FUL)\nClyde Platform (CLY)\nAuk Alpha (AUK)\nStena Don (MODU) (SDON)\nNoble Patriot (MODU) (NPAT)\nCOSL Innovator (MODU) (COSL)\nPaul B. Loyd Jr. (MODU) (PBLJ)\nWell-Safe Guardian (MODU) (WSG)\nMorecambe Central (CPC-1) (CPC1)\nNorth Morecambe (DPPA)\nDouglas Complex (DGLS)\nHamilton North (HAMN)\nLennox (LENX)\nLiverpool Bay OSI (FSO) (OSI)\nConwy Platform (CNW)\nHamilton Main (HAM)\nValaris 248 (MODU) (V248)\nValaris 122 (MODU) (V122)\nNoble Intrepid (MODU) (NINT)\nEnsco 92 (MODU) (E92)\nTSI Apollo (MODU) (TSIA)\nCygnus Alpha (CYGA)\nClipper Complex (CLIP)\nLeman Alpha (LEM)\nSean Complex (SEAN)\nCleeton Hub (CLE)\nRavenspurn North (RVN)\nHarbour Tolmount (TOLM)\nCygnus Bravo (CYGB)\nINEOS Breagh (BRG)\nBabbage (BAB)\nCentrica Rough (RGH)\nWest Sole A (WSA)\nShell Barque (BRQ)\nShell Carrack (CRK)\nPerenco Excalibur (EXC)\nInde 23C (IND)\nPerenco Blythe (BLY)\nPerenco Southwark (SWK)\nLeman 27BC (L27)\nHumberside (EGNJ)\nNorwich (EGSH)\nBlackpool (EGNH)\nBeccles (EGSM)\nCaernarfon SAR (EGCK)\nNewquay SAR (EGHQ)\nSt Athan SAR (EGDX)\nLee-on-Solent SAR (EGHF)\nLydd SAR (EGMD)\nNewcastle (EGNT)\nTeesside (EGNV)\nManchester (EGCC)\nLiverpool (EGGP)\nLeeds Bradford (EGNM)\nBirmingham (EGBB)\nHeathrow (EGLL)\nGatwick (EGKK)\nBristol (EGGD)\nBelfast Int (EGAA)\nBelfast City (EGAC)\nIsle of Man (EGNS)\nJohan Sverdrup (JSV)\nTroll A (TRA)\nStatfjord B (SFB)\nGullfaks C (GFC)\nOseberg (OSB)\nEkofisk (EKO)\nAker BP Valhall (VAL)\nAlvheim FPSO (ALV)\nNorne FPSO (ENNE)\nEquinor Heidrun (ENHE)\nEquinor Snorre B (ENQR)\nEquinor Snorre A (ENSE)\nEquinor Troll C (ENQC)\nEquinor Heimdal (ENHM)\nEquinor Sleipner A (ENSL)\nStavanger (ENZV)\nBergen (ENBR)\nInstall App\nMY RIGS:\nGlen Lyon FPSO (GL)\nForties Charlie\nTotal Culzean (CULZ)\nAberdeen (EGPD)\nAll\nTo/Near GL\nHelis\nSAR\nAirlines\nPage Alerts Off\nUK/IRE · airplanes.live + flyitalyadsb + adsb.lol · 71 tracked aircraft\nFlights (71)\nRigs & Terminals\nWeather & Marine\nFlight weather outlook · GL\nGlen Lyon FPSO (Schiehallion & Loyal)\nCopy Outlook\nShare Card\nSplit Map + WX\nLive Measured Sea Obs · K7 Buoy (West of Shetland)\n8 NM N · 55m ago\nUK MET / WMO GTS\nWind: 220° 22 kt\nQNH: 990.2 hPa\nSea: 10.2°C\nSimple Crew View\nHeli-Admin / Pro View\nTODAY · NOW UK TIME\nNO FORECAST LOADED — NO ESTIMATE YET\n\nNo forecast has loaded for this location yet, so ChopperCheck has no flying estimate. Check your connection, or use the official forecast.\n\nWind\nNo data\nNot known\nWaves\nOK to fly\nRough sea\nwaves 3.88 m\nCloud/Fog\nNo data\nNot known\nforecast estimate\nShowers/Ice\nNo data\nNot known\nMore detail for pilots and heli-admin (Pro view, incl. SAR planner)\nairplanes.live + flyitalyadsb + adsb.lol\nMade by onemadpunk"
+      },
+      "screenshot": "desktop.png"
+    },
+    {
+      "name": "phone-preview",
+      "errors": [],
+      "requests": [
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/rigs",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/marine",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/marine",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/marine",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/om/forecast",
+          "region": null,
+          "status": 503
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.open-meteo.com",
+          "path": "/v1/forecast",
+          "region": null,
+          "status": 429
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/weather",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/buoys",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "region": null,
+          "status": 200
+        },
+        {
+          "host": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "region": "north-sea",
+          "status": 200
+        }
+      ],
+      "failedRequests": [],
+      "actions": [
+        "Opened Map from preview Today screen",
+        "Opened weather using More detail"
+      ],
+      "initial": {
+        "title": "ChopperCheck — UK & Offshore Helicopter Flight Tracker",
+        "rootChildren": 1,
+        "horizontalOverflow": false,
+        "text": "ChopperCheck\nPro view\nYour rig\nGlen Lyon FPSO\nWest of Shetland\nChange\nGetting the forecast… If this stays, check your signal. It keeps trying by itself.\nNo helicopters near your rig right now\nMap\n\nThis is a weather estimate. The helicopter operator (Bristow or OHS) makes the call, so check their texts or app.\n\nSwitch back to the old look\nToday\nMap\nRigs",
+        "buttons": [
+          "Pro view",
+          "Your rig\nGlen Lyon FPSO\nWest of Shetland\nChange",
+          "Map",
+          "Switch back to the old look",
+          "Today",
+          "Map",
+          "Rigs"
+        ],
+        "selectedRig": null
+      },
+      "afterActions": {
+        "rootChildren": 1,
+        "horizontalOverflow": false,
+        "text": "ChopperCheck\nLIVE\nGlen Lyon FPSO (GL)\nSimple View\nInstall\nGlen Lyon FPSO (GL)\nForties Charlie\nTotal Culzean (CULZ)\nAberdeen (EGPD)\nAll\nTo/Near GL\nHelis\nSAR\nAirlines\nAlerts Off\n74 live\nFlight weather outlook · GL\nGlen Lyon FPSO (Schiehallion & Loyal)\nLive Measured Sea Obs · K7 Buoy (West of Shetland)\n8 NM N · 55m ago\nUK MET / WMO GTS\nWind: 220° 22 kt\nQNH: 990.2 hPa\nSea: 10.2°C\nSimple Crew View\nHeli-Admin / Pro View\nTODAY · NOW UK TIME\nNO FORECAST LOADED — NO ESTIMATE YET\n\nNo forecast has loaded for this location yet, so ChopperCheck has no flying estimate. Check your connection, or use the official forecast.\n\nWind\nNo data\nNot known\nWaves\nOK to fly\nRough sea\nwaves 3.88 m\nCloud/Fog\nNo data\nNot known\nforecast estimate\nShowers/Ice\nNo data\nNot known\nMore detail for pilots and heli-admin (Pro view, incl. SAR planner)\nairplanes.live + flyitalyadsb\nMade by onemadpunk\nToday\nRadar\n74\nFlights\nRigs\nWeather"
+      },
+      "screenshot": "phone-preview.png"
+    }
+  ],
+  "completedAt": "2026-11-30T12:55:18.480Z"
+}
