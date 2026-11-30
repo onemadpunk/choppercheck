@@ -64,3 +64,5 @@ TheAirTraffic is already fed by the Pi but is not a ChopperCheck data source. AD
 5. Measure remaining missing-aircraft cases against raw network observations, then assess additional networks. Do not infer a satellite-only gap from a missing map marker alone.
 
 This handover adds documentation and diagnostic tools. It does not merge old PRs, alter helideck limits, install feeders or deploy application fixes.
+
+A subsequent [focused PR #27 review](audits/2026-11-30-pr27-review.md) verified several source-backed corrections and found remaining contradictory base labels, dropped airport shortcuts and an over-specific B77L aircraft name. Read that review before approving the PR.
