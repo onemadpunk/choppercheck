@@ -697,8 +697,9 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     fieldOperator: 'TAQA',
     assetType: 'Fixed Platform',
     sector: 'uk_north_sea',
-    lat: 61.1830,
-    lon: 1.5830,
+    // NSTA surface infrastructure, WGS84, feature 9f7111f4-73c1-4007-87f1-d2c57c9e8058 (checked 2026-11-30).
+    lat: 61.275519,
+    lon: 0.917935,
     elevationFt: 162,
     helideckDValueM: 22.8,
     maxHeliType: 'Sikorsky S-92A',
@@ -2296,8 +2297,9 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     fieldOperator: 'Equinor',
     assetType: 'Fixed Platform',
     sector: 'norway_ncs',
-    lat: 65.3300,
-    lon: 2.3300,
+    // SODIR facility 272421, geometry requested in WGS84 (outSR=4326), checked 2026-11-30.
+    lat: 65.325562,
+    lon: 7.315652,
     elevationFt: 168,
     helideckDValueM: 22.8,
     maxHeliType: 'Sikorsky S-92A',
@@ -2650,6 +2652,23 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     notes: 'Direct Loganair flights from Sumburgh, Stornoway, Kirkwall, Islay, plus UK & international routes.'
   },
   {
+    // UK AIP AD 2 EGPG, AIRAC 2026-11-26; airport fuel page checked 2026-11-30.
+    id: 'apt-egpg',
+    code: 'EGPG',
+    name: 'Cumbernauld Airport',
+    shortName: 'Cumbernauld (EGPG)',
+    fieldOperator: 'UK Airport / Heliport',
+    assetType: 'UK Airport',
+    sector: 'scotland_airports',
+    lat: 55.974722,
+    lon: -3.975556,
+    elevationFt: 348,
+    primaryShoreBase: 'EGPG',
+    helicopterOperators: [],
+    regionLabel: 'Central Scotland · General aviation & refuelling',
+    notes: 'PPR aerodrome with Jet A-1 (FSII) and AVGAS 100LL self-service fuel. Fuel access and aerodrome opening hours differ. Nearby Glasgow METAR is a separate observation, not a Cumbernauld report.'
+  },
+  {
     id: 'apt-egph',
     code: 'EGPH',
     name: 'Edinburgh Airport',
@@ -2673,13 +2692,14 @@ export const INSTALLATIONS_AND_AIRPORTS: InstallationOrAirport[] = [
     fieldOperator: 'UK Airport / Heliport',
     assetType: 'UK Airport',
     sector: 'scotland_airports',
-    lat: 58.9578,
-    lon: -2.9050,
-    elevationFt: 50,
+    // UK AIP AD 2 EGPA, AIRAC 2026-11-26: airport reference point / aerodrome elevation.
+    lat: 58.958056,
+    lon: -2.900556,
+    elevationFt: 58,
     primaryShoreBase: 'EGPA',
     helicopterOperators: ['Commercial Airline', 'HM Coastguard'],
-    regionLabel: 'Orkney Islands · Aberdeen/Sumburgh/Edinburgh/Glasgow Links',
-    notes: 'Key stopover and regional hub between Aberdeen and Shetland.'
+    regionLabel: 'Orkney Islands · Regional hub & offshore helicopter refuelling',
+    notes: 'Offshore helicopter refuelling stop; Jet A-1 by arrangement with North Air. Rotors-running refuelling requires arrangements with HIAL and North Air. Airport is PPR.'
   },
   {
     id: 'apt-egpc',
@@ -3188,6 +3208,7 @@ export const HELIADMIN_CODE_TO_FACILITY_ID: Record<string, string> = {
   ACRG: 'sar-ailsa-craig-clyde',
   GLA: 'apt-egpf',
   EGPF: 'apt-egpf',
+  EGPG: 'apt-egpg',
   EDI: 'apt-egph',
   EGPH: 'apt-egph',
   INV: 'apt-egpe',

@@ -98,7 +98,7 @@ Visitors -> ChopperCheck relay -> cached regional snapshot
                              -> provider only when a refresh is required
 ```
 
-The current cache reuses completed regional replies for five seconds. It has no in-progress-request sharing or global per-key limiter. A warm cache can serve many visitors with no provider call, but cold concurrent misses and separate Worker instances can multiply upstream requests.
+The later [pooling repair](audits/2026-11-30-pooling-fix.md) routes aircraft collection through one named SQLite Durable Object and combines concurrent misses both there and at the edge. It preserves completed answers and source cooldown/reuse state. A warm edge cache needs no collector request; a warm collector needs no provider call. These are different savings. Inspect deployed `/health` → `flightPool` before assuming the new collector is active.
 
 FlyItalyADSB's [feeder documentation](https://flyitalyadsb.com/community/feeder/) and [limits](https://flyitalyadsb.com/data/api/docs/limits-and-errors/), checked 30 November 2026, state **300 requests/minute and 10,000,000/month** for an activated feeder benefit, for non-commercial use. Ordinary Free allowance is 30/minute and 300,000/month. Limits are per key across all devices/servers.
 
@@ -111,19 +111,21 @@ With one effective shared refresh per region every five seconds, continuously:
 
 That fits the published feeder allowance, before other use, retries and duplicate collection. It does not fit ordinary Free allowance. It is a sizing calculation, not measured current account usage or an enforced cap.
 
-Activate/check the feeder benefit through My API from the receiver's network. To verify the actual deployed key, inspect only the upstream `X-FIA-Plan`, `X-FIA-Limit-Per-Min`, `X-FIA-Quota-Month` and `X-FIA-Used-Month` headers. The current relay discards these upstream quota headers, so this audit could not establish the deployed key's allowance or usage.
+Activate/check the feeder benefit through My API from the receiver's network. To verify the actual deployed key, inspect only the upstream `X-FIA-Plan`, `X-FIA-Limit-Per-Min`, `X-FIA-Quota-Month` and `X-FIA-Used-Month` headers. The baseline relay discarded these headers. The repair retains them in global collector health by whitelist; no keys are exposed. The actual deployed entitlement still requires a successful live response with those headers.
 
-The next buffer change should have measurable acceptance criteria: one in-progress refresh per region, an explicit shared collection/quota strategy across Worker instances, retained source timestamps, correct expiry and retry behaviour, and account-level quota visibility without exposing credentials.
+The repair's tests cover one in-progress refresh per region, cross-instance coordination through the single object, retained source timestamps, completed-state restarts and quota-header sanitisation. It is not a reservation system for unrelated applications using the same key. With the configured adsb.lol feeder key, three regions collected every 40 seconds mean at most 6,480 scheduled calls/day. Without a key the ten-minute interval means at most 432/day. Confirm a configured key is actually a feeder key rather than a lower-allowance account key.
+
+SQLite Durable Objects are available on the Cloudflare Free plan. Its object requests, duration, rows written and ordinary Worker requests have separate quotas; edge-cache hits matter to these budgets. Verify the account plan and monitor actual use before promising a visitor count fits free hosting. See the repair report's deployment section. Do not upgrade billing as part of routine deployment.
 
 ## Weather buffering
 
 Forecast/marine/elevation pass-through requests are cached for ten minutes, keyed by the full request path/query. Current weather/METAR replies are cached for five minutes. Different locations, fields, model lists and query precision create different keys. A map grid and corridor request are not the same cache entry as a selected rig's forecast.
 
-Open-Meteo can charge weighted usage for many models, locations and variables. A ten-minute TTL does not mean one cheap request covers every rig and map. The code has no shared global usage budget, concurrent-miss combining or persistent last-good relay forecast.
+Open-Meteo can charge weighted usage for many models, locations and variables. A ten-minute TTL does not mean one cheap request covers every rig and map. The repair combines same-instance concurrent cache misses, but weather still has no global usage budget or persistent last-good relay forecast.
 
 When the forecast host reports 429, the relay records a local cooldown and returns 503. The browser tries the direct API; its own 429 triggers a one-minute direct cooldown. A whole rig can share an internet address, so independent direct fallbacks may share upstream rate limits. If no saved forecast exists, the app correctly reports that it has no estimate.
 
-There is also a reproduced cache-order bug: `handleOpenMeteo()` checks provider cooldown before its cache, so a 429 for one query prevents it serving another query's still-valid cached forecast. `scripts/audit-cache.ts` demonstrates this locally with two fake upstream calls. Fixing that order is part of restoring the buffer.
+The baseline had a reproduced cache-order bug: provider cooldown was checked before the cache, hiding another query's valid cached forecast. The repair checks cache first. `scripts/audit-cache.ts` now demonstrates the cached forecast returning 200 during cooldown with the same two mocked upstream calls; the pre-fix evidence is preserved in the baseline audit.
 
 There are two browser fallback stores: raw responses up to twelve hours old and processed per-rig forecasts up to 48 hours old, with elapsed hours removed and age indicated. A cold browser has neither. The audit observed marine and METAR data despite missing atmospheric forecasts; inspect these separately.
 

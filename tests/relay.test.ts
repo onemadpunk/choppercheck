@@ -101,6 +101,8 @@ test('when both full-coverage sources fail, FlyItalyADSB and adsb.lol are combin
   }), now: () => NOW });
   const body: any = await res.json();
   assert.equal(body.source, 'flyitalyadsb + adsb.lol');
+  assert.equal(body.partial, true);
+  assert.deepEqual(body.unavailableSources, ['adsb.fi', 'airplanes.live']);
   assert.deepEqual(body.feeds.map((f: any) => [f.source, f.now, f.ac.length]), [['flyitalyadsb', NOW - 1000, 1], ['adsb.lol', NOW - 3000, 1]]);
   const health: any = await (await handle(req('/health'), {}, { fetch: fakeFetch({}) })).json();
   assert.equal(health.lastResult['adsb.fi'].result, 'HTTP 403');
@@ -133,6 +135,39 @@ test('routes marine requests to the marine API and refuses other paths', async (
   assert.equal((await handle(req('/api/om/forecast'), {}, deps)).status, 400);
 });
 
+test('simultaneous cold edge requests reuse one answer, even with an asynchronous cache miss', async () => {
+  resetCooldowns();
+  const calls: any[] = [];
+  const deps = { fetch: fakeFetch({ 'api.flyitalyadsb.com': ok(snapshot()) }, calls), now: () => NOW,
+    cache: { async match() { await new Promise(resolve => setTimeout(resolve, 5)); return undefined; }, async put() {} },
+  };
+  const results = await Promise.all(Array.from({ length: 100 }, () => handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'fake' }, deps)));
+  for (const response of results) assert.equal((await response.json()).source, 'flyitalyadsb');
+  assert.equal(calls.filter(call => call.url.includes('flyitalyadsb')).length, 1);
+});
+
+test('one rate-limited forecast does not hide another forecast already in the cache', async () => {
+  resetCooldowns();
+  const calls: any[] = [];
+  const deps = { now: () => NOW, fetch: fakeFetch({ 'api.open-meteo.com': () =>
+    calls.length === 1 ? ok({ hourly: { time: ['t'] } })() : new Response('', { status: 429 }) }, calls) };
+  const cached = '/api/om/forecast?latitude=60&longitude=-4';
+  assert.equal((await handle(req(cached), {}, deps)).status, 200);
+  assert.equal((await handle(req('/api/om/forecast?latitude=61&longitude=-4'), {}, deps)).status, 503);
+  assert.deepEqual(await (await handle(req(cached), {}, deps)).json(), { hourly: { time: ['t'] } });
+  assert.equal(calls.length, 2);
+});
+
+test('cache storage failures do not discard a successful pooled feed', async () => {
+  resetCooldowns();
+  const response = await handle(req('/api/flights?regions=north-sea'), {}, {
+    now: () => NOW, fetch: fakeFetch({ 'opendata.adsb.fi': ok(snapshot()) }),
+    cache: { async match() { return undefined; }, async put() { throw new Error('cache full'); } },
+  });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).source, 'adsb.fi');
+});
+
 test('when Open-Meteo says slow down, answers busy without asking again for a minute', async () => {
   resetCooldowns();
   const calls: any[] = [];
@@ -156,16 +191,30 @@ test('pools every source that answers, and asks adsb.lol at most every 40 s per 
     'api.flyitalyadsb.com': ok({ now: NOW - 500, ac: [{ hex: 'fia111', lat: 59, lon: 1, seen_pos: 1 }] }),
     'api.adsb.lol': ok({ now: NOW - 2000, ac: [{ hex: 'lol222', lat: 59, lon: 1, seen_pos: 1 }] }),
   };
-  const body: any = await (await handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'k' }, { fetch: fakeFetch(routes, calls), now: () => NOW })).json();
+  const body: any = await (await handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'k', ADSB_LOL_API_KEY: 'feeder-test-key' }, { fetch: fakeFetch(routes, calls), now: () => NOW })).json();
   assert.equal(body.source, 'adsb.fi + flyitalyadsb + adsb.lol');
   assert.deepEqual(body.feeds.map((f: any) => f.source), ['adsb.fi', 'flyitalyadsb', 'adsb.lol']);
   calls.length = 0;
-  const again: any = await (await handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'k' }, { fetch: fakeFetch(routes, calls), now: () => NOW + 20_000 })).json();
+  const again: any = await (await handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'k', ADSB_LOL_API_KEY: 'feeder-test-key' }, { fetch: fakeFetch(routes, calls), now: () => NOW + 20_000 })).json();
   assert.ok(!calls.some(c => c.url.includes('adsb.lol')));
   assert.ok(again.feeds.some((f: any) => f.source === 'adsb.lol')); // reused, still under 45 s old
   calls.length = 0;
-  await handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'k' }, { fetch: fakeFetch(routes, calls), now: () => NOW + 41_000 });
+  await handle(req('/api/flights?regions=north-sea'), { FLYITALY_API_KEY: 'k', ADSB_LOL_API_KEY: 'feeder-test-key' }, { fetch: fakeFetch(routes, calls), now: () => NOW + 41_000 });
   assert.ok(calls.some(c => c.url.includes('adsb.lol')));
+});
+
+test('anonymous adsb.lol collection respects its smaller allowance and never presents ten-minute-old positions as fresh', async () => {
+  resetCooldowns();
+  const calls: any[] = [];
+  const routes = { 'api.adsb.lol': ok(snapshot()), 'opendata.adsb.fi': ok(snapshot()) };
+  await handle(req('/api/flights?regions=north-sea'), {}, { fetch: fakeFetch(routes, calls), now: () => NOW });
+  const afterMinute: any = await (await handle(req('/api/flights?regions=north-sea'), {}, {
+    fetch: fakeFetch({ ...routes, 'opendata.adsb.fi': ok({ now: NOW + 61_000, ac: [] }) }, calls), now: () => NOW + 61_000,
+  })).json();
+  assert.equal(calls.filter(call => call.url.includes('adsb.lol')).length, 1);
+  assert.ok(!afterMinute.feeds.some((feed: any) => feed.source === 'adsb.lol'));
+  await handle(req('/api/flights?regions=north-sea'), {}, { fetch: fakeFetch(routes, calls), now: () => NOW + 601_000 });
+  assert.equal(calls.filter(call => call.url.includes('adsb.lol')).length, 2);
 });
 
 test('/api/rigs returns unconfigured empty positions quietly and rejects bad MMSIs', async () => {

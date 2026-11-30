@@ -6,8 +6,8 @@
  *   GET /api/vessels?lat=<lat>&lon=<lon>  (cached 5 min; nearby ERRV / supply vessels via BarentsWatch + AISStream)
  *   GET /api/buoys  (cached 15 min; live UK Met Office / WMO offshore platform AWS & buoy observations)
  *   GET /api/om/<forecast|marine|elevation>?<Open-Meteo query>  (shared, cached Open-Meteo pass-through)
- * Aircraft sources are tried in order until one gives a fresh snapshot. Each answer is cached for a few
- * seconds so every visitor shares the same upstream request.
+ * Aircraft sources are pooled. Production routes collection through one FlightPool Durable Object;
+ * edge caches serve its recent answers without multiplying upstream requests across visitors.
  */
 
 export interface Env {
@@ -16,6 +16,7 @@ export interface Env {
   BARENTSWATCH_CLIENT_ID?: string;
   BARENTSWATCH_CLIENT_SECRET?: string;
   AISSTREAM_API_KEY?: string;
+  FLIGHT_POOL?: { idFromName(name: string): unknown; get(id: unknown): { fetch(request: Request): Promise<Response> } };
 }
 
 export interface CacheLike {
@@ -23,7 +24,13 @@ export interface CacheLike {
   put(key: string, response: Response): Promise<void>;
 }
 
-export interface Deps { fetch: typeof fetch; cache?: CacheLike; now?: () => number }
+export interface Deps {
+  fetch: typeof fetch; cache?: CacheLike; now?: () => number;
+  flightState?: FlightSourceState;
+  beforeSourceRequest?(source: string): Promise<void>;
+  collectFlights?(region: string): Promise<Response>;
+  flightHealth?(): Promise<unknown>;
+}
 
 export const REGIONS: Record<string, { lat: number; lon: number; radiusNm: number }> = {
   'north-sea': { lat: 58.7, lon: -0.5, radiusNm: 250 },
@@ -67,7 +74,9 @@ let barentsWatchTokenCache: { token: string; expiresAt: number } | null = null;
 export const resetCooldowns = () => {
   cooldownUntil.clear();
   lastOutcome.clear();
-  slowCache.clear();
+  defaultFlightState.cooldowns.clear();
+  defaultFlightState.outcomes.clear();
+  defaultFlightState.slowCache.clear();
   clearMemoryCache();
   barentsWatchTokenCache = null;
 };
@@ -101,24 +110,46 @@ function retryAfterMs(response: Response): number {
 
 /** Last result from each source, shown on /health so a blocked or failing source is visible. */
 const lastOutcome = new Map<string, { result: string; at: string }>();
-export const sourceStatus = () => Object.fromEntries(lastOutcome);
+export const sourceStatus = () => Object.fromEntries([...lastOutcome, ...defaultFlightState.outcomes]);
 
-/** adsb.lol's feeder key allows 7,200 requests/day, so each region asks it at most every 40 s and reuses that answer. */
-const SLOW_SOURCES: Record<string, number> = { 'adsb.lol': 40_000 };
-const slowCache = new Map<string, { at: number; snap: Snapshot }>();
+/** Three regions: <=6,480/day with a feeder key; <=432/day without a key (500/day/IP allowance). */
+const sourceMinGap = (source: string, env: Env) => source === 'adsb.lol'
+  ? (env.ADSB_LOL_API_KEY ? 40_000 : 600_000) : 0;
+export type Snapshot = { ac: any[]; now: number; total: number; source: string; attribution: string };
+type SourceOutcome = { result: string; at: string; quota?: Record<string, string> };
+export interface FlightSourceState {
+  cooldowns: Map<string, number>;
+  outcomes: Map<string, SourceOutcome>;
+  slowCache: Map<string, { at: number; snap: Snapshot }>;
+}
+export const createFlightSourceState = (): FlightSourceState => ({ cooldowns: new Map(), outcomes: new Map(), slowCache: new Map() });
+const defaultFlightState = createFlightSourceState();
 
-type Snapshot = { ac: any[]; now: number; total: number; source: string; attribution: string };
+export function serializeFlightSourceState(state: FlightSourceState) {
+  return { cooldowns: [...state.cooldowns], outcomes: [...state.outcomes], slowCache: [...state.slowCache] };
+}
+export function restoreFlightSourceState(data: ReturnType<typeof serializeFlightSourceState>): FlightSourceState {
+  return { cooldowns: new Map(data.cooldowns), outcomes: new Map(data.outcomes), slowCache: new Map(data.slowCache) };
+}
 
 async function trySource(source: Source, regionId: string, env: Env, deps: Deps, now: number): Promise<Snapshot | null> {
   const region = REGIONS[regionId];
-  const note = (result: string) => lastOutcome.set(source.id, { result, at: new Date(now).toISOString() });
-  if ((cooldownUntil.get(source.id) ?? 0) > now) return null;
+  const state = deps.flightState ?? defaultFlightState;
+  let quota: Record<string, string> | undefined;
+  const note = (result: string) => state.outcomes.set(source.id, { result, at: new Date(now).toISOString(), ...(quota ? { quota } : {}) });
+  if ((state.cooldowns.get(source.id) ?? 0) > now) return null;
   const headers = source.headers ? source.headers(env) : {};
   if (headers === null) { note('not configured'); return null; }
   try {
+    await deps.beforeSourceRequest?.(source.id);
+    if ((state.cooldowns.get(source.id) ?? 0) > (deps.now ?? Date.now)()) return null;
     const response = await fetchWithTimeout(deps, source.url(region.lat, region.lon, region.radiusNm), headers);
+    if (source.id === 'flyitalyadsb') {
+      quota = Object.fromEntries(['X-FIA-Plan', 'X-FIA-Limit-Per-Min', 'X-FIA-Quota-Month', 'X-FIA-Used-Month']
+        .flatMap(name => { const value = response.headers.get(name); return value === null ? [] : [[name, value]]; }));
+    }
     if (response.status === 429 || response.status >= 500 || response.status === 401 || response.status === 403) {
-      cooldownUntil.set(source.id, now + retryAfterMs(response));
+      state.cooldowns.set(source.id, now + retryAfterMs(response));
       note('HTTP ' + response.status); return null;
     }
     if (!response.ok) { note('HTTP ' + response.status); return null; }
@@ -132,7 +163,7 @@ async function trySource(source: Source, regionId: string, env: Env, deps: Deps,
     note('ok, ' + ac.length + ' aircraft');
     return { ac, now: providerTime, total: ac.length, source: source.id, attribution: source.attribution };
   } catch (error) {
-    cooldownUntil.set(source.id, now + 15_000);
+    state.cooldowns.set(source.id, now + 15_000);
     note('network error: ' + String((error as Error)?.name || error));
     return null;
   }
@@ -145,30 +176,34 @@ async function trySource(source: Source, regionId: string, env: Env, deps: Deps,
  */
 export async function fetchRegion(regionId: string, env: Env, deps: Deps) {
   const now = (deps.now ?? Date.now)();
+  const state = deps.flightState ?? defaultFlightState;
   const snaps = (await Promise.all(SOURCES.map(async source => {
-    const minGap = SLOW_SOURCES[source.id];
+    const minGap = sourceMinGap(source.id, env);
     if (minGap) {
       const key = source.id + '|' + regionId;
-      const prior = slowCache.get(key);
+      const prior = state.slowCache.get(key);
       if (prior && now - prior.at < minGap) return now - prior.snap.now <= MAX_SNAPSHOT_AGE_MS ? prior.snap : null;
       const snap = await trySource(source, regionId, env, deps, now);
-      slowCache.set(key, { at: now, snap: snap ?? { ac: [], now: 0, total: 0, source: source.id, attribution: '' } });
+      state.slowCache.set(key, { at: now, snap: snap ?? { ac: [], now: 0, total: 0, source: source.id, attribution: '' } });
       return snap;
     }
     return trySource(source, regionId, env, deps, now);
   }))).filter((x): x is Snapshot => x !== null && x.now > 0);
   if (!snaps.length) return null;
   const freshest = Math.max(...snaps.map(s => s.now));
+  const unavailableSources = SOURCES.filter(source => (!source.headers || source.headers(env) !== null) &&
+    !snaps.some(snap => snap.source === source.id)).map(source => source.id);
   return { ac: [], now: freshest, total: snaps.reduce((n, s) => n + s.total, 0),
     source: snaps.map(s => s.source).join(' + '), attribution: snaps.map(s => s.attribution).join(' · '),
-    feeds: snaps, region: regionId, feedAvailable: true };
+    feeds: snaps, region: regionId, feedAvailable: true, partial: unavailableSources.length > 0, unavailableSources };
 }
 
 /**
- * In-memory copy of recent answers. Cloudflare's Cache API does nothing on a workers.dev address, so without
- * this every visitor's request would go upstream. Each Worker instance keeps its own copy; bounded by size.
+ * Bounded per-instance copy of completed answers. Cache API storage is per data centre, not a global quota
+ * coordinator; aircraft collection is coordinated separately by FlightPool.
  */
 const memory = new Map<string, { body: string; status: number; headers: [string, string][]; expires: number }>();
+const pendingCache = new Map<string, Promise<Response>>();
 const MEMORY_MAX_BYTES = 40_000_000;
 let memoryBytes = 0;
 export const clearMemoryCache = () => { memory.clear(); memoryBytes = 0; };
@@ -190,20 +225,30 @@ async function cached(deps: Deps, key: string, ttlS: number, build: () => Promis
   const now = (deps.now ?? Date.now)();
   const mem = memory.get(key);
   if (mem && mem.expires > now) return new Response(mem.body, { status: mem.status, headers: mem.headers });
-  if (deps.cache) {
-    const hit = await deps.cache.match(key);
-    if (hit) return hit;
+  let pending = pendingCache.get(key);
+  if (!pending) {
+    pending = (async () => {
+      if (deps.cache) {
+        const hit = await deps.cache.match(key);
+        if (hit) return hit;
+      }
+      const response = await build();
+      if (!response.ok) return response;
+      const body = await response.text();
+      const headers = new Headers(response.headers);
+      const upstreamTtl = response.headers.get('Cache-Control')?.match(/(?:^|,)\s*max-age=(\d+)/)?.[1];
+      const remainingTtl = upstreamTtl === undefined ? ttlS : Math.min(ttlS, Number(upstreamTtl));
+      headers.set('Cache-Control', `public, max-age=${remainingTtl}`);
+      const result = new Response(body, { status: response.status, headers });
+      remember(key, body, result, remainingTtl, (deps.now ?? Date.now)());
+      // A cache-store failure must not discard a successfully collected feed.
+      try { await deps.cache?.put(key, result.clone()); } catch { /* memory still serves the answer */ }
+      return result;
+    })();
+    pendingCache.set(key, pending);
   }
-  const response = await build();
-  if (response.ok) {
-    const body = await response.text();
-    remember(key, body, response, ttlS, now);
-    const headers = new Headers(response.headers);
-    headers.set('Cache-Control', `public, max-age=${ttlS}`);
-    if (deps.cache) await deps.cache.put(key, new Response(body, { status: response.status, headers }));
-    return new Response(body, { status: response.status, headers });
-  }
-  return response;
+  try { return (await pending).clone(); }
+  finally { if (pendingCache.get(key) === pending) pendingCache.delete(key); }
 }
 
 /**
@@ -225,9 +270,9 @@ export async function handleOpenMeteo(url: URL, deps: Deps): Promise<Response> {
   if (!url.search || url.search.length > OPEN_METEO_MAX_QUERY) return json({ error: 'Bad query' }, 400);
   const host = new URL(upstreamBase).hostname;
   const now = (deps.now ?? Date.now)();
-  // While Open-Meteo has told the relay to slow down, the browser asks Open-Meteo itself instead
-  if ((cooldownUntil.get(host) ?? 0) > now) return json({ error: 'busy' }, 503, { 'Retry-After': '60' });
   return cached(deps, `https://relay.cache/om${url.pathname}${url.search}`, OPEN_METEO_CACHE_S, async () => {
+    // Reuse valid cached weather even when a different forecast triggered the provider cooldown.
+    if ((cooldownUntil.get(host) ?? 0) > (deps.now ?? Date.now)()) return json({ error: 'busy' }, 503, { 'Retry-After': '60' });
     try {
       const response = await deps.fetch(upstreamBase + url.search, {
         headers: { Accept: 'application/json', 'User-Agent': 'ChopperCheck relay (choppercheck.com)' },
@@ -861,11 +906,12 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (request.method !== 'GET') return json({ error: 'GET only' }, 405);
   const url = new URL(request.url);
-  if (url.pathname === '/' || url.pathname === '/health') return json({ ok: true, sources: SOURCES.map(s => s.id), lastResult: sourceStatus() });
+  if (url.pathname === '/' || url.pathname === '/health') return json({ ok: true, sources: SOURCES.map(s => s.id), lastResult: sourceStatus(), ...(deps.flightHealth ? { flightPool: await deps.flightHealth() } : {}) });
   if (url.pathname === '/api/flights') {
     const regionId = url.searchParams.get('regions') || '';
-    if (!REGIONS[regionId]) return json({ error: 'Ask for one region: ' + Object.keys(REGIONS).join(', ') }, 400);
+    if (!Object.hasOwn(REGIONS, regionId)) return json({ error: 'Ask for one region: ' + Object.keys(REGIONS).join(', ') }, 400);
     return cached(deps, `https://relay.cache/flights/${regionId}`, FLIGHT_CACHE_S, async () => {
+      if (deps.collectFlights) return deps.collectFlights(regionId);
       const snapshot = await fetchRegion(regionId, env, deps);
       return snapshot ? json(snapshot) : json({ feedAvailable: false, retryAfterMs: 10_000 }, 503, { 'Retry-After': '10' });
     });

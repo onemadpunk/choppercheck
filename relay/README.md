@@ -14,19 +14,29 @@ airplanes.live directly (it allows that and blocks Cloudflare), and this relay a
 - adsb.fi and airplanes.live (both returned HTTP 403 from the deployed relay during the 30 Nov 2026 audit; kept in case
   that changes, and skipped for a minute after each refusal)
 - FlyItalyADSB (`FLYITALY_API_KEY`), every request
-- adsb.lol (`ADSB_LOL_API_KEY`, optional), reused for 40 s per region in each Worker instance. The published
-  feeder allowance is 7,200/day; this local reuse does not enforce a global per-key cap.
+- adsb.lol (`ADSB_LOL_API_KEY`, optional feeder key), collected at most every 40 s per region with the key,
+  or every ten minutes without one. The published feeder allowance is 7,200/day; verify the key's entitlement.
 
 Each answer stays a separate feed with its own timestamp and credit; the site merges them by aircraft and keeps
 the freshest position, so an aircraft heard by any one network is shown.
 
-`/health` shows each source's last result in the serving Worker instance. Its `ok: true` means the Worker
-responded, not that all sources are working or all regions contain fresh data.
+`/health` includes the global aircraft collector's state under `flightPool`, including last source outcomes,
+region expiries and whitelisted FlyItaly quota headers. Other diagnostics remain local to the serving Worker.
+Its `ok: true` means the Worker responded, not that all sources are working or all regions contain fresh data.
 
-Each successful regional answer is cached for 5 seconds. Completed cache entries are reused, but concurrent
-cold misses are not currently combined and Worker-local state is not a global collection/quota coordinator.
+One named SQLite Durable Object (`FlightPool`) coordinates collection for all visitors and regions, combines
+simultaneous misses and persists completed answers, cooldowns and source reuse state. The outer Worker still
+uses five-second memory/edge caches, preserving the coordinator's remaining TTL. It does not fall back to
+uncoordinated collection if the object is unavailable. See the [repair report](../docs/audits/2026-11-30-pooling-fix.md)
+for local validation, deployment requirements and Cloudflare free-plan limits.
 Current weather/METAR is cached for 5 minutes; Open-Meteo forecast/marine/elevation pass-through for 10 minutes.
 Rig AIS is cached for 30 minutes, buoys for 15 minutes and nearby vessels for 5 minutes.
+
+Deployment requires the `FLIGHT_POOL` binding and `flight-pool-v1` SQLite migration in `wrangler.toml`.
+The workflow uses Node 24 and Wrangler 4.169.1. Verify the existing Cloudflare plan before deployment;
+no paid-plan upgrade is required for SQLite Durable Objects, but free quotas and paid usage allowances differ.
+Cached forecasts are now served before checking upstream cooldown; fresh atmospheric weather may still fail
+when Open-Meteo is rate-limiting requests.
 
 The user's intended five-second shared aircraft updates fit the published FlyItalyADSB feeder allowance
 when each region is collected once per cycle. Actual key activation, quota use and duplicate requests still

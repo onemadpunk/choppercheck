@@ -1,0 +1,120 @@
+import {
+  createFlightSourceState, fetchRegion, REGIONS, restoreFlightSourceState, serializeFlightSourceState,
+  type Env,
+} from './relay';
+
+interface PoolContext {
+  storage: { get<T>(key: string): Promise<T | undefined>; put<T>(key: string, value: T): Promise<void> };
+  blockConcurrencyWhile<T>(callback: () => Promise<T>): Promise<T>;
+}
+interface Answer { body: string; status: number; expires: number }
+interface StoredPool {
+  version: 1;
+  answers: Array<[string, Answer]>;
+  sources: ReturnType<typeof serializeFlightSourceState>;
+  nextStarts: Array<[string, number]>;
+}
+interface PoolOptions { fetch?: typeof fetch; now?: () => number; sleep?: (ms: number) => Promise<void> }
+const HEADERS = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' };
+const CACHE_MS = 5_000;
+const STORAGE_KEY = 'pool-v1';
+
+/** One named object for all visitors/regions. The edge Worker never collects aircraft itself. */
+export class FlightPool {
+  private sourceState = createFlightSourceState();
+  private answers = new Map<string, Answer>();
+  private pending = new Map<string, Promise<Answer>>();
+  private nextStarts = new Map<string, number>();
+  private ready: Promise<void>;
+  private persistQueue: Promise<void> = Promise.resolve();
+  private persistenceFailed = false;
+  private persistenceRetryAt = 0;
+  private fetcher: typeof fetch;
+  private now: () => number;
+  private sleep: (ms: number) => Promise<void>;
+
+  constructor(private ctx: PoolContext, private env: Env, options: PoolOptions = {}) {
+    this.fetcher = options.fetch ?? ((input, init) => fetch(input, init));
+    this.now = options.now ?? Date.now;
+    this.sleep = options.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
+    this.ready = ctx.blockConcurrencyWhile(async () => {
+      const stored = await ctx.storage.get<StoredPool>(STORAGE_KEY);
+      if (stored?.version === 1) {
+        this.answers = new Map(stored.answers);
+        this.sourceState = restoreFlightSourceState(stored.sources);
+        this.nextStarts = new Map(stored.nextStarts);
+      }
+    });
+  }
+
+  private persist(): Promise<void> {
+    // Capture immutable state now; serialise writes when different regions finish together.
+    const value: StoredPool = structuredClone({ version: 1, answers: [...this.answers],
+      sources: serializeFlightSourceState(this.sourceState), nextStarts: [...this.nextStarts] });
+    const operation = this.persistQueue.then(() => this.ctx.storage.put(STORAGE_KEY, value));
+    this.persistQueue = operation.catch(() => {});
+    return operation.then(() => { this.persistenceFailed = false; }, error => {
+      this.persistenceFailed = true;
+      this.persistenceRetryAt = this.now() + 60_000;
+      throw error;
+    });
+  }
+
+  private async beforeSourceRequest(source: string) {
+    // Public adsb.fi requests must be at least one second apart, including different regions.
+    if (source !== 'adsb.fi' && source !== 'airplanes.live') return;
+    const now = this.now();
+    const start = Math.max(now, this.nextStarts.get(source) ?? 0);
+    this.nextStarts.set(source, start + 1_100);
+    if (start > now) await this.sleep(start - now);
+  }
+
+  private response(answer: Answer): Response {
+    const ttl = Math.max(0, Math.ceil((answer.expires - this.now()) / 1000));
+    return new Response(answer.body, { status: answer.status, headers: {
+      ...HEADERS, 'Cache-Control': `public, max-age=${ttl}`, ...(answer.status === 503 ? { 'Retry-After': '10' } : {}),
+    } });
+  }
+
+  async fetch(request: Request): Promise<Response> {
+    if (request.method !== 'GET') return new Response('GET only', { status: 405, headers: HEADERS });
+    await this.ready;
+    const url = new URL(request.url);
+    if (url.pathname === '/health') return Response.json({ coordinator: 'global',
+      storageAvailable: !this.persistenceFailed,
+      lastResult: Object.fromEntries(this.sourceState.outcomes),
+      regions: Object.fromEntries([...this.answers].map(([id, answer]) => [id, { status: answer.status, expiresAt: answer.expires }])),
+    }, { headers: HEADERS });
+    if (this.persistenceFailed) {
+      if (this.now() >= this.persistenceRetryAt) {
+        // Retry saving existing state before permitting any new upstream work (e.g. after a quota reset).
+        try { await this.persist(); } catch { /* remain unavailable */ }
+      }
+      if (this.persistenceFailed) return Response.json({ feedAvailable: false, error: 'Flight storage unavailable' },
+        { status: 503, headers: { ...HEADERS, 'Retry-After': '60' } });
+    }
+    const region = url.searchParams.get('regions') ?? '';
+    if (url.pathname !== '/api/flights' || !Object.hasOwn(REGIONS, region))
+      return new Response('Unknown region', { status: 400, headers: HEADERS });
+    const cached = this.answers.get(region);
+    if (cached && cached.expires > this.now()) return this.response(cached);
+
+    let pending = this.pending.get(region);
+    if (!pending) {
+      pending = (async () => {
+        const snapshot = await fetchRegion(region, this.env, { fetch: this.fetcher, now: this.now,
+          flightState: this.sourceState, beforeSourceRequest: source => this.beforeSourceRequest(source) });
+        const answer: Answer = { body: JSON.stringify(snapshot ?? { feedAvailable: false, retryAfterMs: 10_000 }),
+          status: snapshot ? 200 : 503, expires: this.now() + CACHE_MS };
+        this.answers.set(region, answer);
+        // Persist before responding, including cooldowns and the 40-second adsb.lol collection budget.
+        // A persistence error fails closed; another edge must not bypass the coordinator and recollect.
+        await this.persist();
+        return answer;
+      })();
+      this.pending.set(region, pending);
+    }
+    try { return this.response(await pending); }
+    finally { if (this.pending.get(region) === pending) this.pending.delete(region); }
+  }
+}

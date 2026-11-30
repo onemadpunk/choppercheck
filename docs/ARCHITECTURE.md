@@ -8,7 +8,8 @@ Implementation baseline: `e79221d`, 30 November 2026. For measured health see th
 flowchart LR
   Browser[React app / PWA] --> Direct[airplanes.live direct request]
   Browser --> Worker[Cloudflare flight and weather relay]
-  Worker --> Aircraft[adsb.fi / airplanes.live / FlyItalyADSB / adsb.lol]
+  Worker --> Pool[One FlightPool Durable Object / SQLite]
+  Pool --> Aircraft[adsb.fi / airplanes.live / FlyItalyADSB / adsb.lol]
   Worker --> Weather[Open-Meteo / AviationWeather METAR and TAF]
   Worker --> Marine[BarentsWatch / AISStream / NOAA NDBC]
   Browser --> Fallback[Direct Open-Meteo fallback]
@@ -31,7 +32,7 @@ The Pi's role is feeding network observations. There is currently no direct Pi-t
 | Asset registry | [`installationsAndAirports.ts`](../src/data/installationsAndAirports.ts) |
 | Worker entry and routes | [`relay/src/index.ts`](../relay/src/index.ts), [`relay/src/relay.ts`](../relay/src/relay.ts) |
 
-There is no application database, user account system, schedule-import backend or live satellite ADS-B integration in the repository.
+The later pooling repair adds SQLite storage only for the shared aircraft collector. There is no user account system, schedule-import backend or live satellite ADS-B integration.
 
 ## Aircraft collection and pooling
 
@@ -64,11 +65,9 @@ The Worker has an instance-local `Map` plus `caches.default`. Relevant successfu
 | Buoys | 15 minutes |
 | Nearby vessels | 5 minutes |
 
-The instance-local memory is not a global store. Cloudflare's programmatic [Cache API is local to a data centre](https://developers.cloudflare.com/workers/reference/how-the-cache-works/) and is not itself a global request/quota coordinator. Cloudflare also has a newer Workers Cache product; its dashboard state is not established by this repository. The repo config does not declare a Durable Object, KV, D1, R2, Cron or other shared collection/coordination binding.
+The instance-local memory is not a global store. Cloudflare's programmatic [Cache API is local to a data centre](https://developers.cloudflare.com/workers/reference/how-the-cache-works/) and is not itself a global request/quota coordinator. The later repair introduces the one named `FlightPool` Durable Object, configured with SQLite storage, to collect all regions. Its answers, provider cooldowns and slow-source reuse survive completed-collection restarts. Edge and collector in-flight maps combine concurrent misses. There is no Cron/background collector; requests drive collection.
 
-`cached()` currently has no in-progress-request map. Several callers missing the cache together can each start the same upstream work. This was reproduced locally with mock fetches, without sending load to production. Provider cooldowns and adsb.lol's 40-second per-region reuse are also in Worker-local memory. Neither a cache TTL nor the browser timer establishes a global per-key upper bound.
-
-The existing source comment that Cache API operations do nothing on workers.dev is not sufficient evidence of actual Cloudflare cache behaviour. Diagnose the observed deployment and headers rather than relying on that blanket statement.
+See the [repair report](audits/2026-11-30-pooling-fix.md) for normal/restart acceptance tests, limits, deployment state and remaining coverage gaps. adsb.lol uses a 40-second per-region interval for a configured feeder key and ten minutes without one; stale positions are omitted. An account-wide entitlement/quota guarantee across unrelated key users is not implied.
 
 ## Weather and observations
 

@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "sources": "adsb.fi + airplanes.live",
+  "partial": true,
+  "pool": {
+    "coordinator": "global",
+    "storageAvailable": true,
+    "lastResult": {
+      "flyitalyadsb": {
+        "result": "not configured",
+        "at": "2026-11-30T13:57:11.675Z"
+      },
+      "adsb.fi": {
+        "result": "ok, 88 aircraft",
+        "at": "2026-11-30T13:57:11.675Z"
+      },
+      "airplanes.live": {
+        "result": "ok, 92 aircraft",
+        "at": "2026-11-30T13:57:11.675Z"
+      },
+      "adsb.lol": {
+        "result": "network error: TypeError",
+        "at": "2026-11-30T13:56:33.868Z"
+      }
+    },
+    "regions": {
+      "north-sea": {
+        "status": 200,
+        "expiresAt": 1796047037242
+      }
+    }
+  }
+}

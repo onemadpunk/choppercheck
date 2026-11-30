@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "sources": [
+    "adsb.fi",
+    "airplanes.live",
+    "flyitalyadsb",
+    "adsb.lol"
+  ],
+  "lastResult": {},
+  "flightPool": {
+    "coordinator": "global",
+    "storageAvailable": true,
+    "lastResult": {},
+    "regions": {}
+  }
+}

@@ -1,0 +1,5025 @@
+{
+  "checkedAt": "2026-11-30T14:01:04.322932+00:00",
+  "baseline": "e79221da9b1607c939f7a34e4d9cc589959d88c1",
+  "scope": "Pre-fix source inventory. Reference-point comparisons are not helideck certification or current landing availability. Whole third-party datasets are excluded.",
+  "fieldVerification": {
+    "offshoreElevationDValueAndMaximumHelicopter": "unverified-current-helideck-certificate-required",
+    "helicopterOperatorsAndPrimaryShoreBase": "unverified-unless-discussed-in-report",
+    "fieldOperator": "NSTA reporting group is not automatically a field operator; SODIR operator is recorded for matched Norwegian facilities",
+    "notesAndScheduledRoutes": "unverified-unless-discussed-in-report",
+    "sarBaseFleetAndHospitalRole": "see focused PR27 review and factual report; exact pad coordinates not independently verified"
+  },
+  "counts": {
+    "registry": 168,
+    "offshore": 122,
+    "offshoreReferenceCompared": 109,
+    "mobileFallbacks": 11,
+    "aipPagesParsed": 34,
+    "aipRegistryRecordsCompared": 33,
+    "sarBases": 14,
+    "hospitalEntries": 17,
+    "aircraftDecoderEntries": 43
+  },
+  "registry": [
+    {
+      "id": "apache-forties-charlie",
+      "name": "Forties Charlie",
+      "assetType": "Fixed Platform",
+      "appLat": 57.7267,
+      "appLon": 0.845,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "FORTIES CHARLIE",
+        "id": "cc344de9-8dbd-4d96-92d9-1d0ce4fa4c29",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.72631161800007,
+        "lon": 0.8459403740000653,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "APACHE CORPORATION"
+      },
+      "distanceNm": 0.038
+    },
+    {
+      "id": "apache-forties-alpha",
+      "name": "Forties Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 57.7317,
+      "appLon": 0.9717,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "FORTIES ALPHA",
+        "id": "2738d5cb-d683-48ae-8ef3-b2a13350f1cd",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.73130787100007,
+        "lon": 0.9712285880000309,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "APACHE CORPORATION"
+      },
+      "distanceNm": 0.028
+    },
+    {
+      "id": "apache-forties-bravo",
+      "name": "Forties Bravo",
+      "assetType": "Fixed Platform",
+      "appLat": 57.7483,
+      "appLon": 0.9133,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "FORTIES BRAVO",
+        "id": "0978a4c7-f031-4f81-94b2-f7653985a1f8",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.74866126500007,
+        "lon": 0.9135704590000273,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "APACHE CORPORATION"
+      },
+      "distanceNm": 0.023
+    },
+    {
+      "id": "apache-forties-delta",
+      "name": "Forties Delta",
+      "assetType": "Fixed Platform",
+      "appLat": 57.7217,
+      "appLon": 0.9017,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "FORTIES DELTA",
+        "id": "6b746730-66c1-4075-a97d-5ee9b2288b21",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.72176109700007,
+        "lon": 0.9016279430000509,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "APACHE CORPORATION"
+      },
+      "distanceNm": 0.004
+    },
+    {
+      "id": "apache-forties-echo",
+      "name": "Forties Echo",
+      "assetType": "Fixed Platform",
+      "appLat": 57.715,
+      "appLon": 1.03,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "FORTIES ECHO",
+        "id": "7721311b-c72a-4ce9-ac03-4032b3b0b750",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.71556147900003,
+        "lon": 1.030632636000064,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "APACHE CORPORATION"
+      },
+      "distanceNm": 0.039
+    },
+    {
+      "id": "apache-beryl-alpha",
+      "name": "Beryl Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 59.5453,
+      "appLon": 1.5367,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BERYL A",
+        "id": "ba90780a-347a-4ed7-a849-62053d0ea4be",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 59.545123438000076,
+        "lon": 1.5362378330000297,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "APACHE CORPORATION"
+      },
+      "distanceNm": 0.018
+    },
+    {
+      "id": "apache-beryl-bravo",
+      "name": "Beryl Bravo",
+      "assetType": "Fixed Platform",
+      "appLat": 59.6114,
+      "appLon": 1.5142,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BERYL B",
+        "id": "e1299f05-cd22-434a-a807-709cc389248a",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 59.609788095000056,
+        "lon": 1.5114609130000645,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "APACHE CORPORATION"
+      },
+      "distanceNm": 0.128
+    },
+    {
+      "id": "wos-clair-ridge",
+      "name": "Clair Ridge",
+      "assetType": "Fixed Platform",
+      "appLat": 60.7412,
+      "appLon": -2.4958,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "Clair Ridge QU",
+        "id": "fc8d46d4-f315-4784-ae95-31a56676030a",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 60.73585924500003,
+        "lon": -2.4968914379999774,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "BP EXPLORATION"
+      },
+      "distanceNm": 0.322
+    },
+    {
+      "id": "wos-clair-phase1",
+      "name": "Clair Phase 1",
+      "assetType": "Fixed Platform",
+      "appLat": 60.6922,
+      "appLon": -2.5481,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "Clair",
+        "id": "f905bfad-bbbb-4fab-9ec1-b72200dc24ed",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 60.69181714500007,
+        "lon": -2.544285722999973,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "BP EXPLORATION"
+      },
+      "distanceNm": 0.114
+    },
+    {
+      "id": "wos-glen-lyon-fpso",
+      "name": "Glen Lyon FPSO (GL)",
+      "assetType": "FPSO",
+      "appLat": 60.3589,
+      "appLon": -4.0652,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "Glen Lyon",
+        "id": "652c31d5-3db1-4735-9055-fd6b033e2c97",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 60.356391630000076,
+        "lon": -4.067853326999966,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "BP EXPLORATION"
+      },
+      "distanceNm": 0.17
+    },
+    {
+      "id": "wos-rosebank",
+      "name": "Rosebank FPSO",
+      "assetType": "FPSO",
+      "appLat": 60.9987,
+      "appLon": -3.7761,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "wos-solan",
+      "name": "Solan",
+      "assetType": "Fixed Platform",
+      "appLat": 60.0631,
+      "appLon": -3.9684,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "SOLAN",
+        "id": "5d56380f-5f6a-4425-bd94-22cb13224255",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 60.06163581100003,
+        "lon": -3.97039196399993,
+        "kind": "PLATFORM",
+        "phase": "NOT IN USE",
+        "reportingGroup": "HARBOUR ENERGY PLC"
+      },
+      "distanceNm": 0.106
+    },
+    {
+      "id": "uk-etap",
+      "name": "ETAP",
+      "assetType": "Fixed Platform",
+      "appLat": 57.2964,
+      "appLon": 1.6628,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ETAP PDR",
+        "id": "e04a7828-845d-4842-94fc-88775b924584",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.29445117600005,
+        "lon": 1.6614668540000253,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "BP EXPLORATION"
+      },
+      "distanceNm": 0.125
+    },
+    {
+      "id": "uk-andrew",
+      "name": "bp Andrew",
+      "assetType": "Fixed Platform",
+      "appLat": 58.0483,
+      "appLon": 1.405,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "Andrew",
+        "id": "e782ca1e-712f-48a0-a464-432cba2bc937",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.046910196000056,
+        "lon": 1.402725958000076,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "BP EXPLORATION"
+      },
+      "distanceNm": 0.11
+    },
+    {
+      "id": "uk-penguins-fpso",
+      "name": "Penguins FPSO (Adura)",
+      "assetType": "FPSO",
+      "appLat": 61.5831,
+      "appLon": 1.5466,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "PENGUINS FPSO",
+        "id": "5006fb7a-4d87-4729-9fc4-22ea9184e0b0",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 61.58312410000008,
+        "lon": 1.5465723520000552,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "ADURA ENERGY"
+      },
+      "distanceNm": 0.002
+    },
+    {
+      "id": "uk-shearwater",
+      "name": "Shearwater",
+      "assetType": "Fixed Platform",
+      "appLat": 57.0315,
+      "appLon": 1.9562,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "SHEARWATER A",
+        "id": "6d6a3007-3f02-4870-b275-5bfef6de68a4",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.03154666700004,
+        "lon": 1.953807490000031,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ADURA ENERGY"
+      },
+      "distanceNm": 0.078
+    },
+    {
+      "id": "uk-gannet",
+      "name": "Gannet Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 57.1856,
+      "appLon": 0.9964,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "GANNET A",
+        "id": "cb7bd07c-2cfd-43ef-af0d-30997273750f",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.184375644000056,
+        "lon": 0.9984245970000529,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ADURA ENERGY"
+      },
+      "distanceNm": 0.099
+    },
+    {
+      "id": "uk-nelson",
+      "name": "Nelson",
+      "assetType": "Fixed Platform",
+      "appLat": 57.6631,
+      "appLon": 1.1458,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "NELSON A",
+        "id": "ee9b960a-24a0-41f2-8d38-02dd9f5e565f",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.66222823000004,
+        "lon": 1.1439990790000252,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ADURA ENERGY"
+      },
+      "distanceNm": 0.078
+    },
+    {
+      "id": "uk-brent-charlie",
+      "name": "Brent Charlie",
+      "assetType": "Fixed Platform",
+      "appLat": 61.0958,
+      "appLon": 1.7208,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BRENT C",
+        "id": "20f5b898-9312-4f4c-ba59-0c639f865857",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 61.09562566200003,
+        "lon": 1.7200934950000715,
+        "kind": "PLATFORM",
+        "phase": "NOT IN USE",
+        "reportingGroup": "SHELL PLC"
+      },
+      "distanceNm": 0.023
+    },
+    {
+      "id": "uk-buzzard",
+      "name": "Buzzard",
+      "assetType": "Fixed Platform",
+      "appLat": 57.8046,
+      "appLon": -0.9782,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "uk-mariner",
+      "name": "Mariner (Adura)",
+      "assetType": "Fixed Platform",
+      "appLat": 59.5892,
+      "appLon": 1.0642,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "MARINER PDQ JACKET",
+        "id": "c7f5190e-cd73-49aa-b3ab-1774f35929c9",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 59.58852735100004,
+        "lon": 1.055405219000022,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ADURA ENERGY"
+      },
+      "distanceNm": 0.27
+    },
+    {
+      "id": "uk-armada",
+      "name": "Harbour Armada",
+      "assetType": "Fixed Platform",
+      "appLat": 57.9583,
+      "appLon": 1.845,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ARMADA",
+        "id": "0621475f-cbc3-4bf3-a91b-f04455bee528",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.95681850300008,
+        "lon": 1.8443991090000509,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "HARBOUR ENERGY PLC"
+      },
+      "distanceNm": 0.091
+    },
+    {
+      "id": "uk-britannia",
+      "name": "Harbour Britannia",
+      "assetType": "Fixed Platform",
+      "appLat": 58.0486,
+      "appLon": 1.1389,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BRITANNIA",
+        "id": "a2314fda-0964-4fbb-9610-c5f83c4bb589",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.04801743300004,
+        "lon": 1.1372674580000535,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "HARBOUR ENERGY PLC"
+      },
+      "distanceNm": 0.063
+    },
+    {
+      "id": "uk-judy",
+      "name": "Harbour Judy",
+      "assetType": "Fixed Platform",
+      "appLat": 56.6975,
+      "appLon": 2.3383,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "JUDY",
+        "id": "1aa14b09-f775-48f2-8368-56e6e82287f2",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.69679651900003,
+        "lon": 2.336985466000044,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "HARBOUR ENERGY PLC"
+      },
+      "distanceNm": 0.061
+    },
+    {
+      "id": "uk-elgin-franklin",
+      "name": "Elgin PUQ (EPUQ)",
+      "assetType": "Fixed Platform",
+      "appLat": 57.0114,
+      "appLon": 1.8389,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ELGIN PUQ",
+        "id": "07b5bdcb-8d10-4ec2-a62d-da5aa0aedd52",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.011054254000044,
+        "lon": 1.836305254000024,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "TOTALENERGIES UPSTREAM UK LIMITED"
+      },
+      "distanceNm": 0.087
+    },
+    {
+      "id": "uk-franklin",
+      "name": "Franklin (FRNK)",
+      "assetType": "Fixed Platform",
+      "appLat": 56.9681,
+      "appLon": 1.8975,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "FRANKLIN WHP",
+        "id": "2c9d20de-d125-4b46-aaaa-66d1278a66b1",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.96621384700006,
+        "lon": 1.8686465650000628,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "TOTALENERGIES UPSTREAM UK LIMITED"
+      },
+      "distanceNm": 0.951
+    },
+    {
+      "id": "uk-culzean",
+      "name": "Total Culzean (CULZ)",
+      "assetType": "Fixed Platform",
+      "appLat": 57.1931,
+      "appLon": 1.9219,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CULZEAN LIVING QTRS AND UTILITY (ULQ)",
+        "id": "af56ff5c-ed5d-4354-b0b1-ab2ae2270e18",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.190247097000054,
+        "lon": 1.9079641820000575,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "TOTALENERGIES UPSTREAM UK LIMITED"
+      },
+      "distanceNm": 0.485
+    },
+    {
+      "id": "uk-ailsa-fso",
+      "name": "Ailsa FSO (AILS)",
+      "assetType": "FPSO",
+      "appLat": 57.1815,
+      "appLon": 1.9645,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CULZEAN FSO - AILSA",
+        "id": "55571717-807f-4621-9892-8e5ff0aa539c",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.19547483700006,
+        "lon": 1.9611010740000552,
+        "kind": "FSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "TOTALENERGIES UPSTREAM UK LIMITED"
+      },
+      "distanceNm": 0.846
+    },
+    {
+      "id": "uk-captain-fpso",
+      "name": "Captain FPSO",
+      "assetType": "FPSO",
+      "appLat": 58.3036,
+      "appLon": -1.7114,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CAPTAIN FPSO",
+        "id": "ccf07fe9-9d9e-4507-ab7f-ba4e301c03c5",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.30488330400004,
+        "lon": -1.744749995999939,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "ITHACA ENERGY"
+      },
+      "distanceNm": 1.055
+    },
+    {
+      "id": "uk-magnus",
+      "name": "EnQuest Magnus",
+      "assetType": "Fixed Platform",
+      "appLat": 61.6203,
+      "appLon": 1.3061,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "MAGNUS",
+        "id": "8eb2d157-e549-48e4-9296-2b057ee6fd16",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 61.61961565000007,
+        "lon": 1.3056207690000292,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ENQUEST PLC"
+      },
+      "distanceNm": 0.043
+    },
+    {
+      "id": "uk-kraken-fpso",
+      "name": "Kraken FPSO",
+      "assetType": "FPSO",
+      "appLat": 59.9186,
+      "appLon": 1.2411,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "KRAKEN FPSO",
+        "id": "d968d54e-b10b-4d55-a81f-2e348d3b2a7a",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 59.925462733000074,
+        "lon": 1.2929969680000681,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "ENQUEST PLC"
+      },
+      "distanceNm": 1.615
+    },
+    {
+      "id": "uk-catcher-fpso",
+      "name": "Catcher FPSO (CAT)",
+      "assetType": "FPSO",
+      "appLat": 56.7725,
+      "appLon": 0.7186,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CATCHER",
+        "id": "d88d85c1-070c-462d-948d-17367be30e14",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.77012305000005,
+        "lon": 0.7131319000000644,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "HARBOUR ENERGY PLC"
+      },
+      "distanceNm": 0.23
+    },
+    {
+      "id": "uk-triton-fpso",
+      "name": "Triton FPSO (TRI)",
+      "assetType": "FPSO",
+      "appLat": 57.085,
+      "appLon": 0.8912,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "TRITON FPSO",
+        "id": "7f4a4958-379c-41c4-8b8e-77d215354ae0",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.08324722700007,
+        "lon": 0.8908722280000347,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "DANA PETROLEUM LIMITED"
+      },
+      "distanceNm": 0.106
+    },
+    {
+      "id": "uk-anasuria-fpso",
+      "name": "Anasuria FPSO (ANA)",
+      "assetType": "FPSO",
+      "appLat": 57.2564,
+      "appLon": 0.8081,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ANASURIA",
+        "id": "bcb1c849-dc88-4c24-83a9-e95310037e3b",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.25653303100006,
+        "lon": 0.808234943000059,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "ANASURIA OPERATING COMPANY LIMITED"
+      },
+      "distanceNm": 0.009
+    },
+    {
+      "id": "uk-haewene-brim-fpso",
+      "name": "Haewene Brim FPSO",
+      "assetType": "FPSO",
+      "appLat": 57.1575,
+      "appLon": 2.2931,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "PIERCE FPSO HAEWENE BRIM",
+        "id": "a673c7ba-b9da-4216-ab2c-be71c5522915",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.16078724100004,
+        "lon": 2.2930916770000636,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "ADURA ENERGY"
+      },
+      "distanceNm": 0.197
+    },
+    {
+      "id": "uk-tern",
+      "name": "Tern Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 61.183,
+      "appLon": 1.583,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "TERN",
+        "id": "9f7111f4-73c1-4007-87f1-d2c57c9e8058",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 61.27551941100006,
+        "lon": 0.9179345800000647,
+        "kind": "PLATFORM",
+        "phase": "NOT IN USE",
+        "reportingGroup": "TAQA EUROPA B.V."
+      },
+      "distanceNm": 20.006
+    },
+    {
+      "id": "uk-cormorant-a",
+      "name": "Cormorant Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 61.1025,
+      "appLon": 1.0728,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CORMORANT A",
+        "id": "65455a40-1085-47cc-b0b1-c320e56b82ca",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 61.10211343000003,
+        "lon": 1.0712832950000575,
+        "kind": "PLATFORM",
+        "phase": "NOT IN USE",
+        "reportingGroup": "TAQA EUROPA B.V."
+      },
+      "distanceNm": 0.05
+    },
+    {
+      "id": "uk-ninian-central",
+      "name": "Ninian Central",
+      "assetType": "Fixed Platform",
+      "appLat": 60.8567,
+      "appLon": 1.4689,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "NINIAN CENTRAL",
+        "id": "10d5ca66-2158-4359-a187-13eabda984a8",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 60.85627836500004,
+        "lon": 1.467512556000031,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "CNR INTERNATIONAL"
+      },
+      "distanceNm": 0.048
+    },
+    {
+      "id": "uk-north-alwyn",
+      "name": "North Alwyn",
+      "assetType": "Fixed Platform",
+      "appLat": 60.8106,
+      "appLon": 1.7374,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ALWYN NORTH NAA",
+        "id": "50d905b6-1199-4afc-ae89-0a367b37d519",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 60.80874294200004,
+        "lon": 1.7358612140000673,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "TOTALENERGIES UPSTREAM UK LIMITED"
+      },
+      "distanceNm": 0.12
+    },
+    {
+      "id": "uk-dunbar",
+      "name": "Dunbar",
+      "assetType": "Fixed Platform",
+      "appLat": 60.6293,
+      "appLon": 1.6527,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "DUNBAR",
+        "id": "f882d2c1-cd15-46c5-bfd5-09e53ea09405",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 60.62890895400005,
+        "lon": 1.6508777510000527,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "TOTALENERGIES UPSTREAM UK LIMITED"
+      },
+      "distanceNm": 0.059
+    },
+    {
+      "id": "uk-bruce",
+      "name": "Serica Bruce",
+      "assetType": "Fixed Platform",
+      "appLat": 59.7433,
+      "appLon": 1.6717,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BRUCE PUQ",
+        "id": "9859f5a9-2bca-4d34-a30a-3ad785e05165",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 59.742355333000035,
+        "lon": 1.6712992740000345,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "SERICA ENERGY"
+      },
+      "distanceNm": 0.058
+    },
+    {
+      "id": "uk-harding",
+      "name": "TAQA Harding",
+      "assetType": "Fixed Platform",
+      "appLat": 59.2795,
+      "appLon": 1.5162,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "HARDING",
+        "id": "159c9790-0ef8-4967-a032-b4100dfaba4a",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 59.27890355900007,
+        "lon": 1.5147710990000292,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "TAQA EUROPA B.V."
+      },
+      "distanceNm": 0.057
+    },
+    {
+      "id": "uk-flotta",
+      "name": "Flotta Terminal",
+      "code": "FLT",
+      "assetType": "Shore Heliport",
+      "appLat": 58.8401,
+      "appLon": -3.1245,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "uk-brae-alpha",
+      "name": "TAQA Brae A",
+      "assetType": "Fixed Platform",
+      "appLat": 58.6925,
+      "appLon": 1.2817,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BRAE A",
+        "id": "a39c9536-6901-496a-8f82-786c62c749be",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.692035575000034,
+        "lon": 1.2803716830000553,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "TAQA EUROPA B.V."
+      },
+      "distanceNm": 0.05
+    },
+    {
+      "id": "uk-tiffany",
+      "name": "CNR Tiffany",
+      "assetType": "Fixed Platform",
+      "appLat": 58.4862,
+      "appLon": 1.2719,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "TIFFANY",
+        "id": "71bfdca3-f164-4b76-9de0-6e71827b702c",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.47778877500008,
+        "lon": 1.26494099100006,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "CNR INTERNATIONAL"
+      },
+      "distanceNm": 0.55
+    },
+    {
+      "id": "uk-piper-bravo",
+      "name": "Piper Bravo",
+      "assetType": "Fixed Platform",
+      "appLat": 58.4615,
+      "appLon": 0.2512,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "PIPER B",
+        "id": "7e55a207-e0cb-4d2d-82f2-9e892d938905",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.460737366000046,
+        "lon": 0.2495722690000548,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.069
+    },
+    {
+      "id": "uk-claymore",
+      "name": "Claymore",
+      "assetType": "Fixed Platform",
+      "appLat": 58.4493,
+      "appLon": -0.2536,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CLAYMORE CAP",
+        "id": "38ae4bbc-82e5-471d-8f52-b8dfcbbe6553",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.44908853600003,
+        "lon": -0.2575273209999409,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.124
+    },
+    {
+      "id": "uk-saltire",
+      "name": "Saltire",
+      "assetType": "Fixed Platform",
+      "appLat": 58.4169,
+      "appLon": 0.3342,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "SALTIRE",
+        "id": "4f5b9312-0b8d-4d6d-9800-c76fbeed6582",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.41680681500003,
+        "lon": 0.3342060190000211,
+        "kind": "PLATFORM",
+        "phase": "ABANDONED",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.006
+    },
+    {
+      "id": "uk-tartan-a",
+      "name": "Tartan Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 58.3699,
+      "appLon": 0.0737,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "TARTAN A",
+        "id": "1137b508-9c1d-46dc-aa50-b06667cde3b5",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.369249997000054,
+        "lon": 0.07203335200006222,
+        "kind": "PLATFORM",
+        "phase": "NOT IN USE",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.065
+    },
+    {
+      "id": "uk-gp3-fpso",
+      "name": "GP3 FPSO",
+      "assetType": "FPSO",
+      "appLat": 58.3517,
+      "appLon": 0.8617,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "FPSO GLOBAL PRODUCER III",
+        "id": "1f6b40c5-7c00-4328-9788-7194c0e9d156",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.35284691800007,
+        "lon": 0.8626149680000594,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "NEO ENERGY GROUP"
+      },
+      "distanceNm": 0.075
+    },
+    {
+      "id": "uk-scott",
+      "name": "CNOOC Scott",
+      "assetType": "Fixed Platform",
+      "appLat": 58.2894,
+      "appLon": 0.2023,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "SCOTT JU",
+        "id": "91046a87-f1c8-45d0-9482-2075dcd8d4fc",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.28835120800005,
+        "lon": 0.19903020300006347,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "CNOOC INTERNATIONAL"
+      },
+      "distanceNm": 0.121
+    },
+    {
+      "id": "uk-beatrice-a",
+      "name": "Beatrice Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 58.1254,
+      "appLon": -3.0496,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BEATRICE AD",
+        "id": "426436f1-9f42-4f29-825f-c12f98fb2013",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.11463337300006,
+        "lon": -3.0876832939999304,
+        "kind": "PLATFORM",
+        "phase": "ABANDONED",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 1.37
+    },
+    {
+      "id": "uk-bleo-holm-fpso",
+      "name": "Bleo Holm FPSO",
+      "assetType": "FPSO",
+      "appLat": 58.0967,
+      "appLon": -1.4458,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ROSS",
+        "id": "dfdc623d-8dd1-4ddd-b56f-dfd97fd88bb2",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.10090716600007,
+        "lon": -1.4399092459999565,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.314
+    },
+    {
+      "id": "uk-alba-north",
+      "name": "Alba North",
+      "assetType": "Fixed Platform",
+      "appLat": 58.0578,
+      "appLon": 1.0797,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ALBA NORTH",
+        "id": "116e2e99-f034-465d-b313-58467d4d15fd",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 58.058033358000046,
+        "lon": 1.0796333350000396,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ITHACA ENERGY"
+      },
+      "distanceNm": 0.014
+    },
+    {
+      "id": "uk-golden-eagle",
+      "name": "Golden Eagle",
+      "assetType": "Fixed Platform",
+      "appLat": 57.9661,
+      "appLon": -0.9189,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "GOLDEN EAGLE PUQ PLATFORM",
+        "id": "94186ea2-89d1-479e-9634-5ecf4ca88671",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.96009025300003,
+        "lon": -0.9178353539999762,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "CNOOC INTERNATIONAL"
+      },
+      "distanceNm": 0.362
+    },
+    {
+      "id": "uk-everest",
+      "name": "Harbour Everest",
+      "assetType": "Fixed Platform",
+      "appLat": 57.7586,
+      "appLon": 1.8017,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "NORTH EVEREST",
+        "id": "06c07a81-94f0-4b59-9c02-701f1045d980",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.75803334700004,
+        "lon": 1.8000607010000635,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "HARBOUR ENERGY PLC"
+      },
+      "distanceNm": 0.063
+    },
+    {
+      "id": "uk-unity",
+      "name": "INEOS Unity",
+      "assetType": "Fixed Platform",
+      "appLat": 57.7217,
+      "appLon": 0.7564,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "FORTIES UNITY",
+        "id": "06558d64-1abd-4e57-94fb-d71ea01ecd2b",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.72106748700003,
+        "lon": 0.7549452230000497,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "INEOS FPS LTD"
+      },
+      "distanceNm": 0.06
+    },
+    {
+      "id": "uk-kittiwake",
+      "name": "EnQuest Kittiwake",
+      "assetType": "Fixed Platform",
+      "appLat": 57.4683,
+      "appLon": 0.5119,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "KITTIWAKE",
+        "id": "50c58648-4670-41fc-88c4-a6218f3ddf94",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.46767848200005,
+        "lon": 0.5106668750000267,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ENQUEST PLC"
+      },
+      "distanceNm": 0.055
+    },
+    {
+      "id": "uk-montrose-a",
+      "name": "Montrose A",
+      "assetType": "Fixed Platform",
+      "appLat": 57.4507,
+      "appLon": 1.3883,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "MONTROSE A",
+        "id": "cbf085a2-3460-43ea-8e66-421470cf7862",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.45003226700004,
+        "lon": 1.3867829410000354,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.063
+    },
+    {
+      "id": "uk-mungo",
+      "name": "bp Mungo",
+      "assetType": "Fixed Platform",
+      "appLat": 57.3833,
+      "appLon": 2,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "Mungo Platform",
+        "id": "d22d5405-a16f-48b1-b04e-0ab21f569727",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.374780918000056,
+        "lon": 1.9963353110000526,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "BP EXPLORATION"
+      },
+      "distanceNm": 0.525
+    },
+    {
+      "id": "uk-arbroath",
+      "name": "Arbroath",
+      "assetType": "Fixed Platform",
+      "appLat": 57.3748,
+      "appLon": 1.3833,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ARBROATH",
+        "id": "00c161ff-1e3c-49ea-ba4c-2f9044d23f53",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.37429885200004,
+        "lon": 1.381665516000055,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.061
+    },
+    {
+      "id": "uk-lomond",
+      "name": "Harbour Lomond",
+      "assetType": "Fixed Platform",
+      "appLat": 57.2875,
+      "appLon": 2.1783,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "LOMOND",
+        "id": "fae34c19-30fe-4112-9979-774eeff7bbd5",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.28689730600007,
+        "lon": 2.176708978000022,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "HARBOUR ENERGY PLC"
+      },
+      "distanceNm": 0.063
+    },
+    {
+      "id": "uk-erskine",
+      "name": "Ithaca Erskine",
+      "assetType": "Fixed Platform",
+      "appLat": 57.0389,
+      "appLon": 2.0701,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ERSKINE",
+        "id": "3e347f9e-d8a1-4f0f-a1f4-886c0e83f730",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 57.039315128000055,
+        "lon": 2.0699804650000715,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ITHACA ENERGY"
+      },
+      "distanceNm": 0.025
+    },
+    {
+      "id": "uk-west-franklin",
+      "name": "West Franklin",
+      "assetType": "Fixed Platform",
+      "appLat": 56.9578,
+      "appLon": 1.8037,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "WEST FRANKLIN WHP",
+        "id": "37e8ff33-0210-4ab5-a035-d2cfbdaecb15",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.95931245600008,
+        "lon": 1.8057510260000527,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "TOTALENERGIES UPSTREAM UK LIMITED"
+      },
+      "distanceNm": 0.113
+    },
+    {
+      "id": "uk-jackdaw",
+      "name": "Jackdaw (Adura)",
+      "assetType": "Fixed Platform",
+      "appLat": 56.9008,
+      "appLon": 2.3793,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "JACKDAW",
+        "id": "281f09b2-2b76-48bc-9513-9c3ba0266b01",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.90038294300007,
+        "lon": 2.3792401750000636,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ADURA ENERGY"
+      },
+      "distanceNm": 0.025
+    },
+    {
+      "id": "uk-jade",
+      "name": "Harbour Jade",
+      "assetType": "Fixed Platform",
+      "appLat": 56.8498,
+      "appLon": 2.2556,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "JADE",
+        "id": "5d6bb73a-91e5-47f9-a8b4-6b8e34baa731",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.849142114000074,
+        "lon": 2.2541487330000223,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "HARBOUR ENERGY PLC"
+      },
+      "distanceNm": 0.062
+    },
+    {
+      "id": "uk-jasmine",
+      "name": "Harbour Jasmine",
+      "assetType": "Fixed Platform",
+      "appLat": 56.7243,
+      "appLon": 2.2059,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "JASMINE JLQ",
+        "id": "830b5751-c219-4d70-a2ec-b9c68534a1ce",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.72360896300006,
+        "lon": 2.2043961320000562,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "HARBOUR ENERGY PLC"
+      },
+      "distanceNm": 0.065
+    },
+    {
+      "id": "uk-fulmar-a",
+      "name": "Fulmar A",
+      "assetType": "Fixed Platform",
+      "appLat": 56.4833,
+      "appLon": 2.1667,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "FULMAR A",
+        "id": "58ee676f-4c9d-437f-ba21-0a62461b6b35",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.49296334500008,
+        "lon": 2.153171324000027,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.733
+    },
+    {
+      "id": "uk-clyde",
+      "name": "Clyde Platform",
+      "assetType": "Fixed Platform",
+      "appLat": 56.4526,
+      "appLon": 2.2885,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CLYDE",
+        "id": "70cd1087-a412-497b-9317-a6662da10cae",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.45196304700005,
+        "lon": 2.287001776000068,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.063
+    },
+    {
+      "id": "uk-auk",
+      "name": "Auk Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 56.4006,
+      "appLon": 2.0634,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "AUK A",
+        "id": "062004c9-0197-42f3-ba78-097357b5fe15",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 56.39992994800008,
+        "lon": 2.0619225290000713,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "REPSOL RESOURCES UK"
+      },
+      "distanceNm": 0.063
+    },
+    {
+      "id": "modu-stena-don",
+      "name": "Stena Don (MODU)",
+      "assetType": "Semi-Sub",
+      "appLat": 61.6303,
+      "appLon": 1.4939,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-deepsea-atlantic",
+      "name": "Deepsea Atlantic (MODU)",
+      "assetType": "Semi-Sub",
+      "appLat": 61.0624,
+      "appLon": -3.7073,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-noble-patriot",
+      "name": "Noble Patriot (MODU)",
+      "assetType": "Semi-Sub",
+      "appLat": 61.0328,
+      "appLon": 1.1276,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-cosl-innovator",
+      "name": "COSL Innovator (MODU)",
+      "assetType": "Semi-Sub",
+      "appLat": 61.0196,
+      "appLon": 2.1456,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-paul-b-loyd",
+      "name": "Paul B. Loyd Jr. (MODU)",
+      "assetType": "Semi-Sub",
+      "appLat": 58.22,
+      "appLon": 1.08,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-well-safe-guardian",
+      "name": "Well-Safe Guardian (MODU)",
+      "assetType": "Semi-Sub",
+      "appLat": 57.903,
+      "appLon": 0.0299,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-valaris-248",
+      "name": "Valaris 248 (MODU)",
+      "assetType": "Jack-Up",
+      "appLat": 54.9953,
+      "appLon": 2.2586,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-valaris-122",
+      "name": "Valaris 122 (MODU)",
+      "assetType": "Jack-Up",
+      "appLat": 54.5956,
+      "appLon": 0.4333,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-noble-intrepid",
+      "name": "Noble Intrepid (MODU)",
+      "assetType": "Jack-Up",
+      "appLat": 54.2011,
+      "appLon": 1.1132,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-ensco-92",
+      "name": "Ensco 92 (MODU)",
+      "assetType": "Jack-Up",
+      "appLat": 53.1183,
+      "appLon": 2.1058,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "modu-tsi-apollo",
+      "name": "TSI Apollo (MODU)",
+      "assetType": "Jack-Up",
+      "appLat": 53.5204,
+      "appLon": 0.8209,
+      "positionVerification": "mobile-static-fallback-not-current-position",
+      "imoChecksumValid": true
+    },
+    {
+      "id": "uk-south-morecambe-cpc1",
+      "name": "Morecambe Central (CPC-1)",
+      "assetType": "Fixed Platform",
+      "appLat": 53.846,
+      "appLon": -3.583,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "SOUTH MORECAMBE CPP1",
+        "id": "8d2f4ba6-ba4c-444d-ab5b-4c710b5a7ffb",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.845903503000045,
+        "lon": -3.58211648799994,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "SPIRIT ENERGY"
+      },
+      "distanceNm": 0.032
+    },
+    {
+      "id": "uk-north-morecambe-dppa",
+      "name": "North Morecambe (DPPA)",
+      "assetType": "Fixed Platform",
+      "appLat": 53.956,
+      "appLon": -3.6699,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "NORTH MORECAMBE DPPA",
+        "id": "8b8ff45c-f6d4-49a3-9b6a-448f74ac59e1",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.95969056500007,
+        "lon": -3.6721992979999527,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "SPIRIT ENERGY"
+      },
+      "distanceNm": 0.236
+    },
+    {
+      "id": "uk-douglas-complex",
+      "name": "Douglas Complex",
+      "assetType": "Fixed Platform",
+      "appLat": 53.538,
+      "appLon": -3.5768,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "DOUGLAS DA",
+        "id": "23ba3205-8730-4093-bb18-80049daba7f7",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.537234725000076,
+        "lon": -3.5794942239999727,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ENI UK LIMITED"
+      },
+      "distanceNm": 0.107
+    },
+    {
+      "id": "uk-hamilton-north",
+      "name": "Hamilton North",
+      "assetType": "Fixed Platform",
+      "appLat": 53.6472,
+      "appLon": -3.4765,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "HAMILTON NORTH",
+        "id": "818112e2-0161-433f-9d9a-b14e95e25788",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.64637598300004,
+        "lon": -3.47790036899994,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ENI UK LIMITED"
+      },
+      "distanceNm": 0.07
+    },
+    {
+      "id": "uk-lennox",
+      "name": "Lennox",
+      "assetType": "Fixed Platform",
+      "appLat": 53.6322,
+      "appLon": -3.175,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "LENNOX",
+        "id": "a9bc54ed-0c5d-4fbf-b257-bbdacfb7c713",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.631347335000044,
+        "lon": -3.1764040059999274,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ENI UK LIMITED"
+      },
+      "distanceNm": 0.072
+    },
+    {
+      "id": "uk-irish-osi",
+      "name": "Liverpool Bay OSI (FSO)",
+      "assetType": "FPSO",
+      "appLat": 53.6822,
+      "appLon": -3.5458,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "OSI (OFFSHORE STORAGE INST.)",
+        "id": "d24aac6c-1b84-4c25-b089-beba09c1595f",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.68274636900003,
+        "lon": -3.545995351999977,
+        "kind": "FPSO",
+        "phase": "ACTIVE",
+        "reportingGroup": "ENI UK LIMITED"
+      },
+      "distanceNm": 0.034
+    },
+    {
+      "id": "uk-irish-conwy",
+      "name": "Conwy Platform",
+      "assetType": "Fixed Platform",
+      "appLat": 53.6268,
+      "appLon": -3.6716,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CONWY PLATFORM",
+        "id": "4eb63552-e86a-4879-8946-e96ca70cf21b",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.625864781000075,
+        "lon": -3.6729419139999777,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ENI UK LIMITED"
+      },
+      "distanceNm": 0.074
+    },
+    {
+      "id": "uk-irish-hamilton",
+      "name": "Hamilton Main",
+      "assetType": "Fixed Platform",
+      "appLat": 53.5668,
+      "appLon": -3.453,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "HAMILTON",
+        "id": "4fe59ce4-602e-4525-8bba-9e8bb447c03a",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.56597537300007,
+        "lon": -3.454312940999955,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ENI UK LIMITED"
+      },
+      "distanceNm": 0.068
+    },
+    {
+      "id": "uk-sns-cygnus-alpha",
+      "name": "Cygnus Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 54.5706,
+      "appLon": 2.2911,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CYGNUS A (AUQ)",
+        "id": "179b172b-151c-4776-a52f-8b0886d33a88",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 54.56817152500008,
+        "lon": 2.2884003680000546,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ITHACA ENERGY"
+      },
+      "distanceNm": 0.173
+    },
+    {
+      "id": "uk-sns-clipper",
+      "name": "Clipper Complex",
+      "assetType": "Fixed Platform",
+      "appLat": 53.4603,
+      "appLon": 1.7322,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CLIPPER PC",
+        "id": "b5a60863-f367-4151-84f4-f2e08cf78ee2",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.45876323300007,
+        "lon": 1.7320256280000308,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "SHELL PLC"
+      },
+      "distanceNm": 0.092
+    },
+    {
+      "id": "uk-sns-leman-alpha",
+      "name": "Leman Alpha",
+      "assetType": "Fixed Platform",
+      "appLat": 53.0822,
+      "appLon": 2.1681,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "LEMAN AP",
+        "id": "f9afd31c-7d76-4235-b298-4692d64c81a9",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.08954357700003,
+        "lon": 2.129196542000045,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "SHELL PLC"
+      },
+      "distanceNm": 1.471
+    },
+    {
+      "id": "uk-sns-sean",
+      "name": "Sean Complex",
+      "assetType": "Fixed Platform",
+      "appLat": 53.2391,
+      "appLon": 2.7913,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "SEAN PP",
+        "id": "1aea6a34-2521-4297-8953-d32f196f0b07",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.188380909000045,
+        "lon": 2.8602487990000327,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ONE-DYAS"
+      },
+      "distanceNm": 3.927
+    },
+    {
+      "id": "uk-sns-cleeton",
+      "name": "Cleeton Hub",
+      "assetType": "Fixed Platform",
+      "appLat": 54.0333,
+      "appLon": 0.7578,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CLEETON PQ",
+        "id": "f9e35c1e-1624-4f37-8412-812b46c3e591",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 54.03260250100004,
+        "lon": 0.726357609000047,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "PERENCO OIL & GAS"
+      },
+      "distanceNm": 1.11
+    },
+    {
+      "id": "uk-sns-ravenspurn-n",
+      "name": "Ravenspurn North",
+      "assetType": "Fixed Platform",
+      "appLat": 54.0314,
+      "appLon": 1.1022,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "RAVENSPURN NORTH CC",
+        "id": "0c713031-46f2-4238-b262-fdebe6b7425f",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 54.03063116100003,
+        "lon": 1.1008357160000628,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "PERENCO OIL & GAS"
+      },
+      "distanceNm": 0.067
+    },
+    {
+      "id": "uk-sns-tolmount",
+      "name": "Harbour Tolmount",
+      "assetType": "Fixed Platform",
+      "appLat": 54.0409,
+      "appLon": 0.4413,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "TOLMOUNT",
+        "id": "b6fab6d1-8fa6-41a7-aba7-dea4d45ecc88",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 54.040142410000044,
+        "lon": 0.4400635230000489,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "KELLAS MIDSTREAM"
+      },
+      "distanceNm": 0.063
+    },
+    {
+      "id": "uk-sns-cygnus-b",
+      "name": "Cygnus Bravo",
+      "assetType": "Fixed Platform",
+      "appLat": 54.6006,
+      "appLon": 2.1963,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CYGNUS B (BWHP)",
+        "id": "62daf851-88c0-4ab9-9ac6-59a6aa952448",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 54.59991257300004,
+        "lon": 2.194861389000039,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "ITHACA ENERGY"
+      },
+      "distanceNm": 0.065
+    },
+    {
+      "id": "uk-sns-breagh",
+      "name": "INEOS Breagh",
+      "assetType": "Fixed Platform",
+      "appLat": 54.596,
+      "appLon": 0.428,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BREAGH ALPHA",
+        "id": "e9447b39-45ed-49eb-a9ff-433a011f2002",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 54.594811391000064,
+        "lon": 0.4322679420000668,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "INEOS INDUSTRIES"
+      },
+      "distanceNm": 0.165
+    },
+    {
+      "id": "uk-sns-babbage",
+      "name": "Babbage",
+      "assetType": "Fixed Platform",
+      "appLat": 53.9636,
+      "appLon": 1.2206,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BABBAGE",
+        "id": "a2480ab4-a44c-447b-b644-dbaa2f4ec403",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.963012313000036,
+        "lon": 1.2192293730000756,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "NEO ENERGY GROUP"
+      },
+      "distanceNm": 0.06
+    },
+    {
+      "id": "uk-sns-rough",
+      "name": "Centrica Rough",
+      "assetType": "Fixed Platform",
+      "appLat": 53.8283,
+      "appLon": 0.4539,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "ROUGH BP",
+        "id": "8650c995-7b36-44eb-a5a3-0633614ad4d5",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.83377205900007,
+        "lon": 0.4416030310000565,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "CENTRICA STORAGE HOLDINGS"
+      },
+      "distanceNm": 0.546
+    },
+    {
+      "id": "uk-sns-west-sole-a",
+      "name": "West Sole A",
+      "assetType": "Fixed Platform",
+      "appLat": 53.7034,
+      "appLon": 1.1491,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "WEST SOLE A PP",
+        "id": "895c7755-6592-4338-a5cb-1d83d49ae25e",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.70278135700005,
+        "lon": 1.1492650090000325,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "PERENCO OIL & GAS"
+      },
+      "distanceNm": 0.038
+    },
+    {
+      "id": "uk-sns-barque",
+      "name": "Shell Barque",
+      "assetType": "Fixed Platform",
+      "appLat": 53.6131,
+      "appLon": 1.5267,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BARQUE PB",
+        "id": "f9a3dbb0-5f79-4e2e-9891-23d3a2fae0c1",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.61242086000004,
+        "lon": 1.5251812310000332,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "SHELL PLC"
+      },
+      "distanceNm": 0.07
+    },
+    {
+      "id": "uk-sns-carrack",
+      "name": "Shell Carrack",
+      "assetType": "Fixed Platform",
+      "appLat": 53.5794,
+      "appLon": 2.7922,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "CARRACK QA",
+        "id": "82d4d1ba-1800-4864-8ffc-f8a9cc58447a",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.578798240000026,
+        "lon": 2.790897125000072,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "SHELL PLC"
+      },
+      "distanceNm": 0.059
+    },
+    {
+      "id": "uk-sns-excalibur",
+      "name": "Perenco Excalibur",
+      "assetType": "Fixed Platform",
+      "appLat": 53.4517,
+      "appLon": 1.3817,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "EXCALIBUR EA",
+        "id": "475e85a2-0c6c-4b9e-932f-d1e778ef4be6",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.46435214300004,
+        "lon": 1.3432205050000334,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "PERENCO OIL & GAS"
+      },
+      "distanceNm": 1.571
+    },
+    {
+      "id": "uk-sns-inde-23c",
+      "name": "Inde 23C",
+      "assetType": "Fixed Platform",
+      "appLat": 53.3072,
+      "appLon": 2.5667,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "INDE CP",
+        "id": "eb4caa48-0440-400d-95d3-6fb96dd38d78",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.30712173400008,
+        "lon": 2.5662897170000747,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "PERENCO OIL & GAS"
+      },
+      "distanceNm": 0.015
+    },
+    {
+      "id": "uk-sns-blythe",
+      "name": "Perenco Blythe",
+      "assetType": "Fixed Platform",
+      "appLat": 53.2341,
+      "appLon": 1.4463,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "BLYTHE JACKET",
+        "id": "b2396cd7-04dd-4e22-a751-5f3fe399cc4b",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.24125386000003,
+        "lon": 1.446125987000073,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "CALENERGY GAS (HOLDINGS)"
+      },
+      "distanceNm": 0.43
+    },
+    {
+      "id": "uk-sns-southwark",
+      "name": "Perenco Southwark",
+      "assetType": "Fixed Platform",
+      "appLat": 53.1833,
+      "appLon": 2.0969,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "SOUTHWARK JACKET",
+        "id": "3778d6a3-5f34-4cd2-9659-6f0f04c8ea44",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.183276996000075,
+        "lon": 2.0968929620000267,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "CALENERGY GAS (HOLDINGS)"
+      },
+      "distanceNm": 0.001
+    },
+    {
+      "id": "uk-sns-leman-27bc",
+      "name": "Leman 27BC",
+      "assetType": "Fixed Platform",
+      "appLat": 53.05,
+      "appLon": 2.283,
+      "positionVerification": "reference-compared",
+      "matchMethod": "manual-alias-or-name",
+      "source": {
+        "authority": "NSTA",
+        "name": "LEMAN 27 BC",
+        "id": "7aa63518-8981-4c77-a2e6-61c2a630dac8",
+        "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+        "lat": 53.05142168700007,
+        "lon": 2.2839511150000362,
+        "kind": "PLATFORM",
+        "phase": "ACTIVE",
+        "reportingGroup": "PERENCO OIL & GAS"
+      },
+      "distanceNm": 0.092
+    },
+    {
+      "id": "no-johan-sverdrup",
+      "name": "Johan Sverdrup",
+      "assetType": "Fixed Platform",
+      "appLat": 58.8339,
+      "appLon": 2.5514,
+      "positionVerification": "reference-compared",
+      "matchMethod": "complex-reference",
+      "source": {
+        "authority": "SODIR",
+        "name": "JOHAN SVERDRUP LQ",
+        "id": "451651",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/451651",
+        "lat": 58.835294726621186,
+        "lon": 2.5456272562902735,
+        "kind": "JACKET 4 LEGS",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.198
+    },
+    {
+      "id": "no-troll-a",
+      "name": "Troll A",
+      "assetType": "Fixed Platform",
+      "appLat": 60.6453,
+      "appLon": 3.7264,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "TROLL A",
+        "id": "278329",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/278329",
+        "lat": 60.64513353979442,
+        "lon": 3.724810286735098,
+        "kind": "CONDEEP 4 SHAFTS",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.048
+    },
+    {
+      "id": "no-statfjord-b",
+      "name": "Statfjord B",
+      "assetType": "Fixed Platform",
+      "appLat": 61.2064,
+      "appLon": 1.8303,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "STATFJORD B",
+        "id": "271301",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/271301",
+        "lat": 61.20640313853763,
+        "lon": 1.8288656889776338,
+        "kind": "CONDEEP 4 SHAFTS",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.041
+    },
+    {
+      "id": "no-gullfaks-c",
+      "name": "Gullfaks C",
+      "assetType": "Fixed Platform",
+      "appLat": 61.2153,
+      "appLon": 2.2739,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "GULLFAKS C",
+        "id": "272645",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/272645",
+        "lat": 61.21444251949155,
+        "lon": 2.2721115576255233,
+        "kind": "CONDEEP 4 SHAFTS",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.073
+    },
+    {
+      "id": "no-oseberg",
+      "name": "Oseberg",
+      "assetType": "Fixed Platform",
+      "appLat": 60.4919,
+      "appLon": 2.8264,
+      "positionVerification": "reference-compared",
+      "matchMethod": "complex-reference",
+      "source": {
+        "authority": "SODIR",
+        "name": "OSEBERG A",
+        "id": "271245",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/271245",
+        "lat": 60.491341233816605,
+        "lon": 2.825611371044581,
+        "kind": "CONDEEP 4 SHAFTS",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.041
+    },
+    {
+      "id": "no-ekofisk",
+      "name": "Ekofisk",
+      "assetType": "Fixed Platform",
+      "appLat": 56.5467,
+      "appLon": 3.2183,
+      "positionVerification": "reference-compared",
+      "matchMethod": "complex-reference",
+      "source": {
+        "authority": "SODIR",
+        "name": "EKOFISK J",
+        "id": "277937",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/277937",
+        "lat": 56.54653732015996,
+        "lon": 3.2197720532196734,
+        "kind": "JACKET 8 LEGS",
+        "phase": "IN SERVICE",
+        "operator": "ConocoPhillips Skandinavia AS"
+      },
+      "distanceNm": 0.05
+    },
+    {
+      "id": "no-valhall",
+      "name": "Aker BP Valhall",
+      "assetType": "Fixed Platform",
+      "appLat": 56.2781,
+      "appLon": 3.3944,
+      "positionVerification": "reference-compared",
+      "matchMethod": "complex-reference",
+      "source": {
+        "authority": "SODIR",
+        "name": "VALHALL PH",
+        "id": "406276",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/406276",
+        "lat": 56.27485213160307,
+        "lon": 3.394084625738037,
+        "kind": "JACKET 4 LEGS",
+        "phase": "IN SERVICE",
+        "operator": "Aker BP ASA"
+      },
+      "distanceNm": 0.195
+    },
+    {
+      "id": "no-alvheim-fpso",
+      "name": "Alvheim FPSO",
+      "assetType": "FPSO",
+      "appLat": 59.5669,
+      "appLon": 1.9642,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "ALVHEIM FPSO",
+        "id": "375206",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/375206",
+        "lat": 59.56694838317201,
+        "lon": 1.9967710690418554,
+        "kind": "FPSO",
+        "phase": "IN SERVICE",
+        "operator": "Aker BP ASA"
+      },
+      "distanceNm": 0.991
+    },
+    {
+      "id": "no-norne-fpso",
+      "name": "Norne FPSO",
+      "assetType": "FPSO",
+      "appLat": 66.03,
+      "appLon": 8.08,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "NORNE FPSO",
+        "id": "279589",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/279589",
+        "lat": 66.02705984291569,
+        "lon": 8.086489026800379,
+        "kind": "FPSO",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.237
+    },
+    {
+      "id": "no-heidrun",
+      "name": "Equinor Heidrun",
+      "assetType": "Fixed Platform",
+      "appLat": 65.33,
+      "appLon": 2.33,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "HEIDRUN",
+        "id": "272421",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/272421",
+        "lat": 65.32556217791254,
+        "lon": 7.315651943540175,
+        "kind": "TLP CONCRETE",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 124.921
+    },
+    {
+      "id": "no-snorre-b",
+      "name": "Equinor Snorre B",
+      "assetType": "Semi-Sub",
+      "appLat": 61.53,
+      "appLon": 2.22,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "SNORRE B",
+        "id": "280485",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/280485",
+        "lat": 61.52494830523717,
+        "lon": 2.2097283904263896,
+        "kind": "SEMISUB STEEL",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.422
+    },
+    {
+      "id": "no-snorre-a",
+      "name": "Equinor Snorre A",
+      "assetType": "Fixed Platform",
+      "appLat": 61.45,
+      "appLon": 2.15,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "SNORRE A",
+        "id": "272085",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/272085",
+        "lat": 61.448841659542225,
+        "lon": 2.1425695317330287,
+        "kind": "TLP STEEL",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.224
+    },
+    {
+      "id": "no-troll-c",
+      "name": "Equinor Troll C",
+      "assetType": "Semi-Sub",
+      "appLat": 60.88,
+      "appLon": 3.62,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "TROLL C",
+        "id": "279421",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/279421",
+        "lat": 60.88582469427505,
+        "lon": 3.6097441762453175,
+        "kind": "SEMISUB STEEL",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.461
+    },
+    {
+      "id": "no-heimdal",
+      "name": "Equinor Heimdal",
+      "assetType": "Fixed Platform",
+      "appLat": 59.57,
+      "appLon": 2.23,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "HEIMDAL",
+        "id": "271777",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/271777",
+        "lat": 59.57359598005079,
+        "lon": 2.2271327797725067,
+        "kind": "JACKET 8 LEGS",
+        "phase": "PARTLY REMOVED",
+        "operator": "Aker BP ASA"
+      },
+      "distanceNm": 0.233
+    },
+    {
+      "id": "no-sleipner-a",
+      "name": "Equinor Sleipner A",
+      "assetType": "Fixed Platform",
+      "appLat": 58.37,
+      "appLon": 1.9,
+      "positionVerification": "reference-compared",
+      "matchMethod": "name",
+      "source": {
+        "authority": "SODIR",
+        "name": "SLEIPNER A",
+        "id": "272365",
+        "url": "https://factpages.sodir.no/facility/pageview/fixed/all/272365",
+        "lat": 58.36670004667409,
+        "lon": 1.9069899086329807,
+        "kind": "CONDEEP 4 SHAFTS",
+        "phase": "IN SERVICE",
+        "operator": "Equinor Energy AS"
+      },
+      "distanceNm": 0.296
+    },
+    {
+      "id": "apt-egpd",
+      "name": "Aberdeen (EGPD)",
+      "code": "EGPD",
+      "assetType": "Shore Heliport",
+      "appLat": 57.2019,
+      "appLon": -2.1978,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPD"
+    },
+    {
+      "id": "apt-egpb",
+      "name": "Sumburgh (EGPB)",
+      "code": "EGPB",
+      "assetType": "SAR Base",
+      "appLat": 59.8789,
+      "appLon": -1.2956,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPB"
+    },
+    {
+      "id": "apt-egpk",
+      "name": "Prestwick (EGPK)",
+      "code": "EGPK",
+      "assetType": "SAR Base",
+      "appLat": 55.5094,
+      "appLon": -4.5944,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPK"
+    },
+    {
+      "id": "apt-egpe",
+      "name": "Inverness (EGPE)",
+      "code": "EGPE",
+      "assetType": "SAR Base",
+      "appLat": 57.5425,
+      "appLon": -4.0475,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPE"
+    },
+    {
+      "id": "apt-egpo",
+      "name": "Stornoway (EGPO)",
+      "code": "EGPO",
+      "assetType": "SAR Base",
+      "appLat": 58.2156,
+      "appLon": -6.3311,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPO"
+    },
+    {
+      "id": "apt-egnj",
+      "name": "Humberside (EGNJ)",
+      "code": "EGNJ",
+      "assetType": "Shore Heliport",
+      "appLat": 53.5744,
+      "appLon": -0.3508,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGNJ"
+    },
+    {
+      "id": "apt-egsh",
+      "name": "Norwich (EGSH)",
+      "code": "EGSH",
+      "assetType": "Shore Heliport",
+      "appLat": 52.6758,
+      "appLon": 1.2828,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGSH"
+    },
+    {
+      "id": "apt-egnh",
+      "name": "Blackpool (EGNH)",
+      "code": "EGNH",
+      "assetType": "Shore Heliport",
+      "appLat": 53.7717,
+      "appLon": -3.0286,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGNH"
+    },
+    {
+      "id": "apt-egsm",
+      "name": "Beccles (EGSM)",
+      "code": "EGSM",
+      "assetType": "Shore Heliport",
+      "appLat": 52.4353,
+      "appLon": 1.6183,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "sar-caernarfon",
+      "name": "Caernarfon SAR (EGCK)",
+      "code": "EGCK",
+      "assetType": "SAR Base",
+      "appLat": 53.1018,
+      "appLon": -4.3376,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGCK"
+    },
+    {
+      "id": "sar-newquay",
+      "name": "Newquay SAR (EGHQ)",
+      "code": "EGHQ",
+      "assetType": "SAR Base",
+      "appLat": 50.4406,
+      "appLon": -4.9954,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGHQ"
+    },
+    {
+      "id": "sar-st-athan",
+      "name": "St Athan SAR (EGDX)",
+      "code": "EGDX",
+      "assetType": "SAR Base",
+      "appLat": 51.4056,
+      "appLon": -3.4375,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "sar-lee-on-solent",
+      "name": "Lee-on-Solent SAR (EGHF)",
+      "code": "EGHF",
+      "assetType": "SAR Base",
+      "appLat": 50.8156,
+      "appLon": -1.2067,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGHF"
+    },
+    {
+      "id": "sar-lydd",
+      "name": "Lydd SAR (EGMD)",
+      "code": "EGMD",
+      "assetType": "SAR Base",
+      "appLat": 50.9562,
+      "appLon": 0.9391,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGMD"
+    },
+    {
+      "id": "apt-egpf",
+      "name": "Glasgow (EGPF)",
+      "code": "EGPF",
+      "assetType": "UK Airport",
+      "appLat": 55.8719,
+      "appLon": -4.4331,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPF"
+    },
+    {
+      "id": "apt-egph",
+      "name": "Edinburgh (EGPH)",
+      "code": "EGPH",
+      "assetType": "UK Airport",
+      "appLat": 55.95,
+      "appLon": -3.3725,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPH"
+    },
+    {
+      "id": "apt-egpa",
+      "name": "Kirkwall (EGPA)",
+      "code": "EGPA",
+      "assetType": "UK Airport",
+      "appLat": 58.9578,
+      "appLon": -2.905,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPA"
+    },
+    {
+      "id": "apt-egpc",
+      "name": "Wick (EGPC)",
+      "code": "EGPC",
+      "assetType": "UK Airport",
+      "appLat": 58.4589,
+      "appLon": -3.0931,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPC"
+    },
+    {
+      "id": "apt-egpn",
+      "name": "Dundee (EGPN)",
+      "code": "EGPN",
+      "assetType": "UK Airport",
+      "appLat": 56.4525,
+      "appLon": -3.0258,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPN"
+    },
+    {
+      "id": "apt-egnt",
+      "name": "Newcastle (EGNT)",
+      "code": "EGNT",
+      "assetType": "UK Airport",
+      "appLat": 55.0375,
+      "appLon": -1.6917,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGNT"
+    },
+    {
+      "id": "apt-egnv",
+      "name": "Teesside (EGNV)",
+      "code": "EGNV",
+      "assetType": "UK Airport",
+      "appLat": 54.5092,
+      "appLon": -1.4294,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGNV"
+    },
+    {
+      "id": "apt-egcc",
+      "name": "Manchester (EGCC)",
+      "code": "EGCC",
+      "assetType": "UK Airport",
+      "appLat": 53.3539,
+      "appLon": -2.275,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGCC"
+    },
+    {
+      "id": "apt-eggp",
+      "name": "Liverpool (EGGP)",
+      "code": "EGGP",
+      "assetType": "UK Airport",
+      "appLat": 53.3336,
+      "appLon": -2.8497,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGGP"
+    },
+    {
+      "id": "apt-egnm",
+      "name": "Leeds Bradford (EGNM)",
+      "code": "EGNM",
+      "assetType": "UK Airport",
+      "appLat": 53.8658,
+      "appLon": -1.6606,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGNM"
+    },
+    {
+      "id": "apt-egbb",
+      "name": "Birmingham (EGBB)",
+      "code": "EGBB",
+      "assetType": "UK Airport",
+      "appLat": 52.4539,
+      "appLon": -1.7481,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGBB"
+    },
+    {
+      "id": "apt-egll",
+      "name": "Heathrow (EGLL)",
+      "code": "EGLL",
+      "assetType": "UK Airport",
+      "appLat": 51.47,
+      "appLon": -0.4543,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGLL"
+    },
+    {
+      "id": "apt-egkk",
+      "name": "Gatwick (EGKK)",
+      "code": "EGKK",
+      "assetType": "UK Airport",
+      "appLat": 51.1481,
+      "appLon": -0.1903,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGKK"
+    },
+    {
+      "id": "apt-eggd",
+      "name": "Bristol (EGGD)",
+      "code": "EGGD",
+      "assetType": "UK Airport",
+      "appLat": 51.3828,
+      "appLon": -2.7192,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGGD"
+    },
+    {
+      "id": "apt-egaa",
+      "name": "Belfast Int (EGAA)",
+      "code": "EGAA",
+      "assetType": "UK Airport",
+      "appLat": 54.6575,
+      "appLon": -6.2158,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGAA"
+    },
+    {
+      "id": "apt-egac",
+      "name": "Belfast City (EGAC)",
+      "code": "EGAC",
+      "assetType": "UK Airport",
+      "appLat": 54.6181,
+      "appLon": -5.8725,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGAC"
+    },
+    {
+      "id": "apt-egns",
+      "name": "Isle of Man (EGNS)",
+      "code": "EGNS",
+      "assetType": "UK Airport",
+      "appLat": 54.0833,
+      "appLon": -4.6233,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGNS"
+    },
+    {
+      "id": "hosp-ari",
+      "name": "ARI Hospital Helipad",
+      "code": "EGAH",
+      "assetType": "Hospital Helipad",
+      "appLat": 57.1546,
+      "appLon": -2.1369,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "hosp-qeuh",
+      "name": "QEUH Glasgow Helipad",
+      "code": "EGEH",
+      "assetType": "Hospital Helipad",
+      "appLat": 55.8626,
+      "appLon": -4.3422,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "sar-goatfell-arran",
+      "name": "Arran / Goatfell MRT (ARRAN)",
+      "code": "ARRAN",
+      "assetType": "SAR Base",
+      "appLat": 55.6258,
+      "appLon": -5.1917,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "sar-galloway-merrick",
+      "name": "Galloway Hills MRT (MERR)",
+      "code": "MERR",
+      "assetType": "SAR Base",
+      "appLat": 55.1392,
+      "appLon": -4.4683,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "sar-ben-lomond-mrt",
+      "name": "Ben Lomond MRT (BLOM)",
+      "code": "BLOM",
+      "assetType": "SAR Base",
+      "appLat": 56.1903,
+      "appLon": -4.6331,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "sar-glencoe-mrt",
+      "name": "Glencoe MRT (GCOE)",
+      "code": "GCOE",
+      "assetType": "SAR Base",
+      "appLat": 56.6528,
+      "appLon": -4.96,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "sar-ben-nevis-mrt",
+      "name": "Ben Nevis MRT (BNEV)",
+      "code": "BNEV",
+      "assetType": "SAR Base",
+      "appLat": 56.7969,
+      "appLon": -5.0036,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "sar-ailsa-craig-clyde",
+      "name": "Firth of Clyde / Ailsa Craig (ACRG)",
+      "code": "ACRG",
+      "assetType": "SAR Base",
+      "appLat": 55.2519,
+      "appLon": -5.1156,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "apt-egpi",
+      "name": "Islay (EGPI)",
+      "code": "EGPI",
+      "assetType": "UK Airport",
+      "appLat": 55.6819,
+      "appLon": -6.2567,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPI"
+    },
+    {
+      "id": "apt-egec",
+      "name": "Campbeltown (EGEC)",
+      "code": "EGEC",
+      "assetType": "UK Airport",
+      "appLat": 55.4372,
+      "appLon": -5.6864,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGEC"
+    },
+    {
+      "id": "apt-egeo",
+      "name": "Oban (EGEO)",
+      "code": "EGEO",
+      "assetType": "UK Airport",
+      "appLat": 56.4636,
+      "appLon": -5.3997,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGEO"
+    },
+    {
+      "id": "apt-egpu",
+      "name": "Tiree (EGPU)",
+      "code": "EGPU",
+      "assetType": "UK Airport",
+      "appLat": 56.4992,
+      "appLon": -6.8692,
+      "positionVerification": "aip-reference-compared",
+      "aipCode": "EGPU"
+    },
+    {
+      "id": "apt-enzv",
+      "name": "Stavanger (ENZV)",
+      "code": "ENZV",
+      "assetType": "Norwegian Hub",
+      "appLat": 58.8767,
+      "appLon": 5.6378,
+      "positionVerification": "unverified"
+    },
+    {
+      "id": "apt-enbr",
+      "name": "Bergen (ENBR)",
+      "code": "ENBR",
+      "assetType": "Norwegian Hub",
+      "appLat": 60.2934,
+      "appLon": 5.2181,
+      "positionVerification": "unverified"
+    }
+  ],
+  "aipComparisons": [
+    {
+      "code": "EGAA",
+      "coords": [
+        54.6575,
+        -6.215833333333333
+      ],
+      "elevationFt": 268,
+      "runways": [
+        [
+          "07",
+          "065.07\u00b0",
+          "2780 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 670/R/B/X/U"
+        ],
+        [
+          "25",
+          "245.10\u00b0",
+          "2780 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 670/R/B/X/U"
+        ],
+        [
+          "17",
+          "161.95\u00b0",
+          "1891 x 45 M",
+          "RWY surface: Asphalt , Porous friction coat PCR 610/F/C/W/U"
+        ],
+        [
+          "35",
+          "341.96\u00b0",
+          "1891 x 45 M",
+          "RWY surface: Asphalt , Porous friction coat PCR 610/F/C/W/U"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egaa",
+          "distanceNm": 0.001,
+          "elevationFt": 268
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "07/25",
+          "hdg1": 65,
+          "hdg2": 245
+        },
+        {
+          "name": "17/35",
+          "hdg1": 162,
+          "hdg2": 342
+        }
+      ]
+    },
+    {
+      "code": "EGAC",
+      "coords": [
+        54.61805555555556,
+        -5.8725000000000005
+      ],
+      "elevationFt": 15,
+      "runways": [
+        [
+          "04",
+          "034.76\u00b0",
+          "1829 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 685/F/D/W/U PCN 69 / F / D / W / T"
+        ],
+        [
+          "22",
+          "214.77\u00b0",
+          "1829 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 685/F/D/W/U PCN 69 / F / D / W / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egac",
+          "distanceNm": 0.003,
+          "elevationFt": 15
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "04/22",
+          "hdg1": 35,
+          "hdg2": 215
+        }
+      ]
+    },
+    {
+      "code": "EGBB",
+      "coords": [
+        52.45388888888889,
+        -1.7480555555555557
+      ],
+      "elevationFt": 339,
+      "runways": [
+        [
+          "15",
+          "145.81\u00b0",
+          "3052 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 1550/R/C/W/T"
+        ],
+        [
+          "33",
+          "325.82\u00b0",
+          "3052 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 1550/R/C/W/T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egbb",
+          "distanceNm": 0.002,
+          "elevationFt": 327
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGCC",
+      "coords": [
+        53.353611111111114,
+        -2.275
+      ],
+      "elevationFt": 257,
+      "runways": [
+        [
+          "05L",
+          "051.06\u00b0",
+          "3048 x 45 M",
+          "RWY surface: Concrete and asphalt , Non grooved PCR 1178/F/C/X/U"
+        ],
+        [
+          "23R",
+          "231.09\u00b0",
+          "3048 x 45 M",
+          "RWY surface: Concrete and asphalt , Non grooved PCR 1178/F/C/X/U"
+        ],
+        [
+          "05R",
+          "051.04\u00b0",
+          "3050 x 45 M",
+          "RWY surface: Concrete and asphalt , Grooved PCR 1200/R/C/W/T"
+        ],
+        [
+          "23L",
+          "231.07\u00b0",
+          "3050 x 45 M",
+          "RWY surface: Concrete and asphalt , Grooved PCR 1200/R/C/W/T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egcc",
+          "distanceNm": 0.017,
+          "elevationFt": 257
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "05L/23R",
+          "hdg1": 51,
+          "hdg2": 231
+        }
+      ]
+    },
+    {
+      "code": "EGCK",
+      "coords": [
+        53.10194444444445,
+        -4.3374999999999995
+      ],
+      "elevationFt": 14,
+      "runways": [
+        [
+          "07",
+          "070.83\u00b0",
+          "932 x 23 M",
+          "RWY surface: Asphalt -"
+        ],
+        [
+          "25",
+          "250.83\u00b0",
+          "932 x 23 M",
+          "RWY surface: Asphalt -"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "sar-caernarfon",
+          "distanceNm": 0.009,
+          "elevationFt": 14
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "07/25",
+          "hdg1": 71,
+          "hdg2": 251
+        },
+        {
+          "name": "02/20",
+          "hdg1": 13,
+          "hdg2": 193
+        }
+      ]
+    },
+    {
+      "code": "EGEC",
+      "coords": [
+        55.4375,
+        -5.688055555555556
+      ],
+      "elevationFt": 39,
+      "runways": [
+        [
+          "11",
+          "106.07\u00b0",
+          "1412 x 30 M",
+          "RWY surface: Asphalt , Grooved PCR 238/R/C/W/U PCN 21 / R / C / W / T"
+        ],
+        [
+          "29",
+          "286.09\u00b0",
+          "1412 x 30 M",
+          "RWY surface: Asphalt , Grooved PCR 238/R/C/W/U PCN 21 / R / C / W / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egec",
+          "distanceNm": 0.059,
+          "elevationFt": 42
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "11/29",
+          "hdg1": 112,
+          "hdg2": 292
+        }
+      ]
+    },
+    {
+      "code": "EGEO",
+      "coords": [
+        56.46361111111111,
+        -5.4
+      ],
+      "elevationFt": 24,
+      "runways": [
+        [
+          "01",
+          "005.58\u00b0",
+          "1264 x 30 M",
+          "RWY surface: Asphalt PCN NIL 11 / F / C / Y / T SWY surface: Asphalt PCN NIL 11 / F / C / Y / T"
+        ],
+        [
+          "19",
+          "185.58\u00b0",
+          "1264 x 30 M",
+          "RWY surface: Asphalt PCN NIL 11 / F / C / Y / T SWY surface: Asphalt PCN NIL 11 / F / C / Y / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egeo",
+          "distanceNm": 0.01,
+          "elevationFt": 22
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "01/19",
+          "hdg1": 10,
+          "hdg2": 190
+        }
+      ]
+    },
+    {
+      "code": "EGGD",
+      "coords": [
+        51.382777777777775,
+        -2.7191666666666667
+      ],
+      "elevationFt": 622,
+      "runways": [
+        [
+          "09",
+          "086.43\u00b0",
+          "2011 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 481/F/A/X/U PCN 51 / F / C / W / T"
+        ],
+        [
+          "27",
+          "266.45\u00b0",
+          "2011 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 481/F/A/X/U PCN 51 / F / C / W / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-eggd",
+          "distanceNm": 0.002,
+          "elevationFt": 622
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGGP",
+      "coords": [
+        53.33361111111111,
+        -2.8497222222222223
+      ],
+      "elevationFt": 81,
+      "runways": [
+        [
+          "09",
+          "085.60\u00b0",
+          "2286 x 46 M",
+          "RWY surface: Asphalt , Grooved PCR 740/R/B/W/T PCN 77 / F / C / W / T"
+        ],
+        [
+          "27",
+          "265.62\u00b0",
+          "2286 x 46 M",
+          "RWY surface: Asphalt , Grooved PCR 740/R/B/W/T PCN 77 / F / C / W / T SWY surface: Asphalt PCR 126/R/B/W/T PCN 77 / F / C / W / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-eggp",
+          "distanceNm": 0.001,
+          "elevationFt": 80
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "09/27",
+          "hdg1": 86,
+          "hdg2": 266
+        }
+      ]
+    },
+    {
+      "code": "EGHF",
+      "coords": [
+        50.815555555555555,
+        -1.2066666666666666
+      ],
+      "elevationFt": 33,
+      "runways": [
+        [
+          "05",
+          "045.22\u00b0",
+          "1176 x 30 M",
+          "RWY surface: Asphalt PCR 41/F/B/Y/U PCN 11 / F / B / Y / T"
+        ],
+        [
+          "23",
+          "225.22\u00b0",
+          "1176 x 30 M",
+          "RWY surface: Asphalt PCR 41/F/B/Y/U PCN 11 / F / B / Y / T SWY surface: - -"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "sar-lee-on-solent",
+          "distanceNm": 0.003,
+          "elevationFt": 32
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "05/23",
+          "hdg1": 45,
+          "hdg2": 225
+        }
+      ]
+    },
+    {
+      "code": "EGHQ",
+      "coords": [
+        50.44083333333333,
+        -4.995277777777778
+      ],
+      "elevationFt": 390,
+      "runways": [
+        [
+          "12",
+          "120.51\u00b0",
+          "2744 x 45 M",
+          "RWY surface: Concrete . Grooved Asphalt . PCR 598/F/B/W/U"
+        ],
+        [
+          "30",
+          "300.54\u00b0",
+          "2744 x 45 M",
+          "RWY surface: Concrete . Grooved Asphalt . PCR 598/F/B/W/U"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "sar-newquay",
+          "distanceNm": 0.015,
+          "elevationFt": 390
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "12/30",
+          "hdg1": 117,
+          "hdg2": 297
+        }
+      ]
+    },
+    {
+      "code": "EGKK",
+      "coords": [
+        51.14805555555556,
+        -0.19027777777777777
+      ],
+      "elevationFt": 203,
+      "runways": [
+        [
+          "08L",
+          "077.63\u00b0",
+          "2561 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 1232/F/D/W/T"
+        ],
+        [
+          "26R",
+          "257.65\u00b0",
+          "2561 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 1232/F/D/W/T"
+        ],
+        [
+          "08R",
+          "077.63\u00b0",
+          "3317 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 1232/F/D/W/T SWY surface: Asphalt , Grooved PCR 1232/F/D/W/T"
+        ],
+        [
+          "26L",
+          "257.65\u00b0",
+          "3317 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 1232/F/D/W/T SWY surface: Asphalt , Grooved PCR 1232/F/D/W/T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egkk",
+          "distanceNm": 0.003,
+          "elevationFt": 202
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGLL",
+      "coords": [
+        51.4775,
+        -0.4613888888888889
+      ],
+      "elevationFt": 83,
+      "runways": [
+        [
+          "09L",
+          "089.67\u00b0",
+          "3901 x 50 M",
+          "RWY surface: Asphalt , Grooved PCR 1020/R/A/W/T"
+        ],
+        [
+          "27R",
+          "269.71\u00b0",
+          "3901 x 50 M",
+          "RWY surface: Asphalt , Grooved PCR 1020/R/A/W/T"
+        ],
+        [
+          "09R",
+          "089.68\u00b0",
+          "3658 x 50 M",
+          "RWY surface: Asphalt , Grooved PCR 820/R/A/W/T"
+        ],
+        [
+          "27L",
+          "269.72\u00b0",
+          "3658 x 50 M",
+          "RWY surface: Asphalt , Grooved PCR 820/R/A/W/T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egll",
+          "distanceNm": 0.523,
+          "elevationFt": 83
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGMD",
+      "coords": [
+        50.95611111111111,
+        0.9388888888888889
+      ],
+      "elevationFt": 13,
+      "runways": [
+        [
+          "03",
+          "032.71\u00b0",
+          "1505 x 32 M",
+          "RWY surface: Asphalt , Grooved PCR 101/F/C/X/U PCN 46 / F / C / X / T"
+        ],
+        [
+          "21",
+          "212.72\u00b0",
+          "1505 x 32 M",
+          "RWY surface: Asphalt , Grooved PCR 101/F/C/X/U PCN 46 / F / C / X / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "sar-lydd",
+          "distanceNm": 0.01,
+          "elevationFt": 13
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "03/21",
+          "hdg1": 31,
+          "hdg2": 211
+        }
+      ]
+    },
+    {
+      "code": "EGNH",
+      "coords": [
+        53.77166666666667,
+        -3.028611111111111
+      ],
+      "elevationFt": 34,
+      "runways": [
+        [
+          "10",
+          "094.63\u00b0",
+          "1868 x 45 M",
+          "RWY surface: Asphalt , Grooved PCN NIL 33 / F / A / W / T"
+        ],
+        [
+          "28",
+          "274.66\u00b0",
+          "1868 x 45 M",
+          "RWY surface: Asphalt , Grooved PCN NIL 33 / F / A / W / T"
+        ],
+        [
+          "13",
+          "127.30\u00b0",
+          "998 x 24 M",
+          "RWY surface: Asphalt PCN NIL 14 / F / A / W / T"
+        ],
+        [
+          "31",
+          "307.31\u00b0",
+          "998 x 24 M",
+          "RWY surface: Asphalt PCN NIL 14 / F / A / W / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egnh",
+          "distanceNm": 0.002,
+          "elevationFt": 34
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "10/28",
+          "hdg1": 95,
+          "hdg2": 275
+        },
+        {
+          "name": "13/31",
+          "hdg1": 127,
+          "hdg2": 307
+        }
+      ]
+    },
+    {
+      "code": "EGNJ",
+      "coords": [
+        53.57333333333334,
+        -0.35138888888888886
+      ],
+      "elevationFt": 121,
+      "runways": [
+        [
+          "02",
+          "022.37\u00b0",
+          "2200 x 45 M",
+          "RWY surface: Concrete and asphalt PCR 434/F/B/X/T PCN 47/F/B/X/T and PCN 54/R/B/X/T"
+        ],
+        [
+          "20",
+          "202.38\u00b0",
+          "2200 x 45 M",
+          "RWY surface: Concrete and asphalt PCR 434/F/B/X/T PCN 47/F/B/X/T and PCN 54/R/B/X/T"
+        ],
+        [
+          "08",
+          "082.41\u00b0",
+          "990 x 18 M",
+          "RWY surface: Asphalt PCR 38/F/B/X/U PCN 20 / F / B / X / U SWY surface: - -"
+        ],
+        [
+          "26",
+          "262.42\u00b0",
+          "990 x 18 M",
+          "RWY surface: Asphalt PCR 38/F/B/X/U PCN 20 / F / B / X / U"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egnj",
+          "distanceNm": 0.067,
+          "elevationFt": 121
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "02/20",
+          "hdg1": 24,
+          "hdg2": 204
+        }
+      ]
+    },
+    {
+      "code": "EGNM",
+      "coords": [
+        53.86611111111111,
+        -1.6608333333333332
+      ],
+      "elevationFt": 682,
+      "runways": [
+        [
+          "14",
+          "137.73\u00b0",
+          "2250 x 46 M",
+          "RWY surface: Concrete , Grooved PCR 523/R/B/W/U PCN 51 / R / B / W / T"
+        ],
+        [
+          "32",
+          "317.75\u00b0",
+          "2250 x 46 M",
+          "RWY surface: Concrete , Grooved PCR 523/R/B/W/U PCN 51 / R / B / W / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egnm",
+          "distanceNm": 0.02,
+          "elevationFt": 681
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGNS",
+      "coords": [
+        54.083333333333336,
+        -4.623333333333334
+      ],
+      "elevationFt": 53,
+      "runways": [
+        [
+          "03",
+          "027.96\u00b0",
+          "1199 x 46 M",
+          "RWY surface: Asphalt PCR 548/F/D/W/T"
+        ],
+        [
+          "21",
+          "207.97\u00b0",
+          "1199 x 46 M",
+          "RWY surface: Asphalt PCR 548/F/D/W/T"
+        ],
+        [
+          "08",
+          "077.94\u00b0",
+          "2110 x 46 M",
+          "RWY surface: Asphalt PCR 554/F/D/W/T"
+        ],
+        [
+          "26",
+          "257.96\u00b0",
+          "2110 x 46 M",
+          "RWY surface: Asphalt PCR 554/F/D/W/T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egns",
+          "distanceNm": 0.002,
+          "elevationFt": 52
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "08/26",
+          "hdg1": 79,
+          "hdg2": 259
+        },
+        {
+          "name": "03/21",
+          "hdg1": 29,
+          "hdg2": 209
+        }
+      ]
+    },
+    {
+      "code": "EGNT",
+      "coords": [
+        55.03805555555555,
+        -1.6897222222222223
+      ],
+      "elevationFt": 266,
+      "runways": [
+        [
+          "07",
+          "065.19\u00b0",
+          "2330 x 45 M",
+          "RWY surface: Asphalt PCR 805/F/C/W/T SWY surface: Asphalt PCR 805/F/C/W/T"
+        ],
+        [
+          "25",
+          "245.21\u00b0",
+          "2330 x 45 M",
+          "RWY surface: Asphalt PCR 805/F/C/W/T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egnt",
+          "distanceNm": 0.076,
+          "elevationFt": 266
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "07/25",
+          "hdg1": 65,
+          "hdg2": 245
+        }
+      ]
+    },
+    {
+      "code": "EGNV",
+      "coords": [
+        54.509166666666665,
+        -1.4294444444444445
+      ],
+      "elevationFt": 120,
+      "runways": [
+        [
+          "05",
+          "047.44\u00b0",
+          "2291 x 45 M",
+          "RWY surface: Asphalt PCR 717/F/C/W/U PCN 70 / F / C / W / T"
+        ],
+        [
+          "23",
+          "227.46\u00b0",
+          "2291 x 45 M",
+          "RWY surface: Asphalt PCR 717/F/C/W/U PCN 70 / F / C / W / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egnv",
+          "distanceNm": 0.003,
+          "elevationFt": 120
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "05/23",
+          "hdg1": 48,
+          "hdg2": 228
+        }
+      ]
+    },
+    {
+      "code": "EGPA",
+      "coords": [
+        58.95805555555556,
+        -2.9005555555555556
+      ],
+      "elevationFt": 58,
+      "runways": [
+        [
+          "09",
+          "087.40\u00b0",
+          "1424 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 163/F/D/Y/U PCN 15 / F / D / Y / T"
+        ],
+        [
+          "27",
+          "267.42\u00b0",
+          "1424 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 163/F/D/Y/U PCN 15 / F / D / Y / T"
+        ],
+        [
+          "14",
+          "140.39\u00b0",
+          "677 x 19 M",
+          "RWY surface: Asphalt -"
+        ],
+        [
+          "32",
+          "320.39\u00b0",
+          "677 x 19 M",
+          "RWY surface: Asphalt -"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpa",
+          "distanceNm": 0.138,
+          "elevationFt": 50
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGPB",
+      "coords": [
+        59.88138888888889,
+        -1.2938888888888889
+      ],
+      "elevationFt": 24,
+      "runways": [
+        [
+          "09",
+          "083.55\u00b0",
+          "1498 x 44 M",
+          "RWY surface: Asphalt , Grooved PCR 161/F/B/W/U PCN 20 / F / B / W / T"
+        ],
+        [
+          "27",
+          "263.57\u00b0",
+          "1498 x 44 M",
+          "RWY surface: Asphalt , Grooved PCR 161/F/B/W/U PCN 20 / F / B / W / T"
+        ],
+        [
+          "15",
+          "143.41\u00b0",
+          "1424 x 43 M",
+          "RWY surface: Asphalt , Grooved PCR 161/F/B/X/U PCN 31 / F / B / X / T"
+        ],
+        [
+          "33",
+          "323.42\u00b0",
+          "1424 x 43 M",
+          "RWY surface: Asphalt , Grooved PCR 161/F/B/X/U PCN 31 / F / B / X / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpb",
+          "distanceNm": 0.158,
+          "elevationFt": 20
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "09/27",
+          "hdg1": 90,
+          "hdg2": 270
+        },
+        {
+          "name": "15/33",
+          "hdg1": 148,
+          "hdg2": 328
+        }
+      ]
+    },
+    {
+      "code": "EGPC",
+      "coords": [
+        58.45888888888889,
+        -3.093055555555556
+      ],
+      "elevationFt": 126,
+      "runways": [
+        [
+          "13",
+          "126.97\u00b0",
+          "1831 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 206/F/B/W/U PCN 20 / F / B / W / T SWY surface: - NIL -"
+        ],
+        [
+          "31",
+          "306.98\u00b0",
+          "1831 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 206/F/B/W/U PCN 20 / F / B / W / T SWY surface: - NIL -"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpc",
+          "distanceNm": 0.002,
+          "elevationFt": 126
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGPD",
+      "coords": [
+        57.2025,
+        -2.1980555555555554
+      ],
+      "elevationFt": 215,
+      "runways": [
+        [
+          "05",
+          "046.47\u00b0",
+          "477 x 46 M",
+          "RWY surface: Asphalt PCR 165/R/C/X/U -"
+        ],
+        [
+          "23",
+          "226.48\u00b0",
+          "477 x 46 M",
+          "RWY surface: Asphalt PCR 165/R/C/X/U -"
+        ],
+        [
+          "14",
+          "139.13\u00b0",
+          "581 x 36 M",
+          "RWY surface: Asphalt PCR 170/R/D/X/U -"
+        ],
+        [
+          "32",
+          "319.13\u00b0",
+          "581 x 36 M",
+          "RWY surface: Asphalt PCR 170/R/D/X/U -"
+        ],
+        [
+          "16",
+          "158.17\u00b0",
+          "1953 x 46 M",
+          "RWY surface: Asphalt , Grooved PCR 500/F/B/X/U PCN 56 / F / B / X / T"
+        ],
+        [
+          "34",
+          "338.18\u00b0",
+          "1953 x 46 M",
+          "RWY surface: Asphalt , Grooved PCR 500/F/B/X/U PCN 56 / F / B / X / T"
+        ],
+        [
+          "36",
+          "359.00\u00b0",
+          "260 x 36 M",
+          "RWY surface: Asphalt PCR 52/R/C/W/U -"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpd",
+          "distanceNm": 0.037,
+          "elevationFt": 215
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "16/34",
+          "hdg1": 162,
+          "hdg2": 342
+        }
+      ]
+    },
+    {
+      "code": "EGPE",
+      "coords": [
+        57.5425,
+        -4.0475
+      ],
+      "elevationFt": 31,
+      "runways": [
+        [
+          "05",
+          "049.44\u00b0",
+          "1888 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 574/F/C/X/U PCN 40 / F / C / X / T"
+        ],
+        [
+          "23",
+          "229.46\u00b0",
+          "1888 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 574/F/C/X/U PCN 40 / F / C / X / T"
+        ],
+        [
+          "11",
+          "109.59\u00b0",
+          "701 x 18 M",
+          "RWY surface: Asphalt PCR 574/F/C/X/U PCN 39 / F / C / X / T"
+        ],
+        [
+          "29",
+          "289.60\u00b0",
+          "701 x 18 M",
+          "RWY surface: Asphalt PCR 574/F/C/X/U PCN 39 / F / C / X / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpe",
+          "distanceNm": 0.0,
+          "elevationFt": 31
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "05/23",
+          "hdg1": 49,
+          "hdg2": 229
+        },
+        {
+          "name": "11/29",
+          "hdg1": 110,
+          "hdg2": 290
+        }
+      ]
+    },
+    {
+      "code": "EGPF",
+      "coords": [
+        55.871944444444445,
+        -4.433055555555556
+      ],
+      "elevationFt": 26,
+      "runways": [
+        [
+          "05",
+          "046.40\u00b0",
+          "2661 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 750/R/B/X/U PCN 65 / R / B / W / T"
+        ],
+        [
+          "23",
+          "226.42\u00b0",
+          "2661 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 750/R/B/X/U PCN 65 / R / B / W / T SWY surface: - NIL -"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpf",
+          "distanceNm": 0.003,
+          "elevationFt": 26
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGPG",
+      "coords": [
+        55.974722222222226,
+        -3.9755555555555557
+      ],
+      "elevationFt": 348,
+      "runways": [
+        [
+          "07",
+          "072.53\u00b0",
+          "819 x 23 M",
+          "RWY surface: Asphalt PCN NIL 14 / F / C / Y / T"
+        ],
+        [
+          "25",
+          "252.54\u00b0",
+          "819 x 23 M",
+          "RWY surface: Asphalt PCN NIL 14 / F / C / Y / T"
+        ]
+      ],
+      "registryComparisons": [],
+      "storedRunways": null
+    },
+    {
+      "code": "EGPH",
+      "coords": [
+        55.95,
+        -3.3725
+      ],
+      "elevationFt": 112,
+      "runways": [
+        [
+          "06",
+          "058.85\u00b0",
+          "2558 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 925/R/B/X/T PCN 68 / R / B / W / T SWY surface: - -"
+        ],
+        [
+          "24",
+          "238.88\u00b0",
+          "2558 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 925/R/B/X/T PCN 68 / R / B / W / T SWY surface: - -"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egph",
+          "distanceNm": 0.0,
+          "elevationFt": 135
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGPI",
+      "coords": [
+        55.68333333333333,
+        -6.259722222222222
+      ],
+      "elevationFt": 56,
+      "runways": [
+        [
+          "07",
+          "070.49\u00b0",
+          "635 x 18 M",
+          "RWY surface: Asphalt , Grooved PCN NIL NIL / F / D / Y / T"
+        ],
+        [
+          "25",
+          "250.50\u00b0",
+          "635 x 18 M",
+          "RWY surface: Asphalt , Grooved PCN NIL NIL / F / D / Y / T"
+        ],
+        [
+          "12",
+          "120.87\u00b0",
+          "1550 x 30 M",
+          "RWY surface: Asphalt , Grooved PCN NIL NIL / F / D / Y / T"
+        ],
+        [
+          "30",
+          "300.88\u00b0",
+          "1550 x 30 M",
+          "RWY surface: Asphalt , Grooved PCN NIL NIL / F / D / Y / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpi",
+          "distanceNm": 0.134,
+          "elevationFt": 56
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "13/31",
+          "hdg1": 125,
+          "hdg2": 305
+        },
+        {
+          "name": "08/26",
+          "hdg1": 76,
+          "hdg2": 256
+        }
+      ]
+    },
+    {
+      "code": "EGPK",
+      "coords": [
+        55.50944444444445,
+        -4.594444444444444
+      ],
+      "elevationFt": 65,
+      "runways": [
+        [
+          "02",
+          "023.74\u00b0",
+          "1906 x 45 M",
+          "RWY surface: Asphalt PCR 1139/F/C/X/U PCN 60 / F / C / X / U"
+        ],
+        [
+          "20",
+          "203.75\u00b0",
+          "1906 x 45 M",
+          "RWY surface: Asphalt PCR 1139/F/C/X/U PCN 60 / F / C / X / U SWY surface: - PCN - 35 / F / C / X / T"
+        ],
+        [
+          "12",
+          "121.33\u00b0",
+          "2987 x 45 M",
+          "RWY surface: Concrete and asphalt PCR 1139/R/C/W/U PCN 90 / R / C / W / T"
+        ],
+        [
+          "30",
+          "301.36\u00b0",
+          "2987 x 45 M",
+          "RWY surface: Concrete and asphalt PCR 1139/R/C/W/U PCN 90 / R / C / W / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpk",
+          "distanceNm": 0.003,
+          "elevationFt": 65
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "12/30",
+          "hdg1": 121,
+          "hdg2": 301
+        },
+        {
+          "name": "02/20",
+          "hdg1": 24,
+          "hdg2": 204
+        }
+      ]
+    },
+    {
+      "code": "EGPN",
+      "coords": [
+        56.4525,
+        -3.0258333333333334
+      ],
+      "elevationFt": 17,
+      "runways": [
+        [
+          "09",
+          "090.52\u00b0",
+          "1400 x 30 M",
+          "RWY surface: Asphalt , Grooved PCN NIL 30 / F / C / Y / T"
+        ],
+        [
+          "27",
+          "270.54\u00b0",
+          "1400 x 30 M",
+          "RWY surface: Asphalt , Grooved PCN NIL 30 / F / C / Y / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpn",
+          "distanceNm": 0.001,
+          "elevationFt": 17
+        }
+      ],
+      "storedRunways": null
+    },
+    {
+      "code": "EGPO",
+      "coords": [
+        58.21555555555556,
+        -6.3311111111111105
+      ],
+      "elevationFt": 26,
+      "runways": [
+        [
+          "06",
+          "059.87\u00b0",
+          "1000 x 23 M",
+          "RWY surface: Asphalt PCR 24/F/B/Y/U PCN 9 / F / B / Y / U"
+        ],
+        [
+          "24",
+          "239.88\u00b0",
+          "1000 x 23 M",
+          "RWY surface: Asphalt PCR 24/F/B/Y/U PCN 9 / F / B / Y / U"
+        ],
+        [
+          "18",
+          "174.27\u00b0",
+          "2088 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 95/F/A/W/U PCN 47 / F / A / W / T"
+        ],
+        [
+          "36",
+          "354.28\u00b0",
+          "2088 x 45 M",
+          "RWY surface: Asphalt , Grooved PCR 95/F/A/W/U PCN 47 / F / A / W / T"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpo",
+          "distanceNm": 0.003,
+          "elevationFt": 26
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "18/36",
+          "hdg1": 178,
+          "hdg2": 358
+        },
+        {
+          "name": "06/24",
+          "hdg1": 64,
+          "hdg2": 244
+        }
+      ]
+    },
+    {
+      "code": "EGPU",
+      "coords": [
+        56.49916666666667,
+        -6.8691666666666675
+      ],
+      "elevationFt": 38,
+      "runways": [
+        [
+          "05",
+          "047.10\u00b0",
+          "1481 x 30 M",
+          "RWY surface: Asphalt , Grooved PCR 24/F/B/Y/U PCN 5"
+        ],
+        [
+          "23",
+          "227.11\u00b0",
+          "1481 x 30 M",
+          "RWY surface: Asphalt , Grooved PCR 24/F/B/Y/U PCN 5"
+        ],
+        [
+          "11",
+          "107.06\u00b0",
+          "799 x 19 M",
+          "RWY surface: Asphalt PCR 24/F/B/Y/U PCN 6"
+        ],
+        [
+          "29",
+          "287.07\u00b0",
+          "799 x 19 M",
+          "RWY surface: Asphalt PCR 24/F/B/Y/U PCN 6"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egpu",
+          "distanceNm": 0.002,
+          "elevationFt": 38
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "05/23",
+          "hdg1": 48,
+          "hdg2": 228
+        },
+        {
+          "name": "11/29",
+          "hdg1": 112,
+          "hdg2": 292
+        }
+      ]
+    },
+    {
+      "code": "EGSH",
+      "coords": [
+        52.67583333333333,
+        1.2827777777777778
+      ],
+      "elevationFt": 118,
+      "runways": [
+        [
+          "09",
+          "089.28\u00b0",
+          "1842 x 45 M",
+          "RWY surface: Concrete and asphalt PCR 447/F/C/W/U PCN 56 / R / D / W / U"
+        ],
+        [
+          "27",
+          "269.30\u00b0",
+          "1842 x 45 M",
+          "RWY surface: Concrete and asphalt PCR 447/F/C/W/U PCN 56 / R / D / W / U"
+        ]
+      ],
+      "registryComparisons": [
+        {
+          "id": "apt-egsh",
+          "distanceNm": 0.002,
+          "elevationFt": 117
+        }
+      ],
+      "storedRunways": [
+        {
+          "name": "09/27",
+          "hdg1": 90,
+          "hdg2": 270
+        }
+      ]
+    }
+  ],
+  "sarBases": [
+    {
+      "icao": "EGPB",
+      "callsign": "Rescue 900",
+      "name": "Sumburgh SAR (Shetland)",
+      "airframe": "S-92A",
+      "lat": 59.8789,
+      "lon": -1.2956,
+      "dashSpeedKts": 145
+    },
+    {
+      "icao": "EGPO",
+      "callsign": "Rescue 948",
+      "name": "Stornoway SAR (Hebrides)",
+      "airframe": "S-92A",
+      "lat": 58.2156,
+      "lon": -6.3311,
+      "dashSpeedKts": 145
+    },
+    {
+      "icao": "EGPE",
+      "callsign": "Rescue 151",
+      "name": "Inverness SAR (Moray Firth)",
+      "airframe": "AW189",
+      "lat": 57.5425,
+      "lon": -4.0475,
+      "dashSpeedKts": 150
+    },
+    {
+      "icao": "EGPK",
+      "callsign": "Rescue 199",
+      "name": "Prestwick SAR (Ayrshire)",
+      "airframe": "AW189",
+      "lat": 55.5094,
+      "lon": -4.5944,
+      "dashSpeedKts": 150
+    },
+    {
+      "icao": "EGNJ",
+      "callsign": "Rescue 912",
+      "name": "Humberside SAR (Humber / SNS)",
+      "airframe": "S-92A",
+      "lat": 53.5744,
+      "lon": -0.3508,
+      "dashSpeedKts": 145
+    },
+    {
+      "icao": "EGCK",
+      "callsign": "Rescue 936",
+      "name": "Caernarfon SAR (Irish Sea)",
+      "airframe": "S-92A",
+      "lat": 53.1018,
+      "lon": -4.3376,
+      "dashSpeedKts": 145
+    },
+    {
+      "icao": "EGDX",
+      "callsign": "Rescue 187",
+      "name": "St Athan SAR (South Wales)",
+      "airframe": "AW189",
+      "lat": 51.4056,
+      "lon": -3.4375,
+      "dashSpeedKts": 150
+    },
+    {
+      "icao": "EGHQ",
+      "callsign": "Rescue 924",
+      "name": "Newquay SAR (Cornwall / SW)",
+      "airframe": "S-92A",
+      "lat": 50.4406,
+      "lon": -4.9954,
+      "dashSpeedKts": 145
+    },
+    {
+      "icao": "EGHF",
+      "callsign": "Rescue 175",
+      "name": "Lee-on-Solent SAR (Channel)",
+      "airframe": "AW189",
+      "lat": 50.8156,
+      "lon": -1.2067,
+      "dashSpeedKts": 150
+    },
+    {
+      "icao": "EGMD",
+      "callsign": "Rescue 163",
+      "name": "Lydd SAR (Dover Strait)",
+      "airframe": "AW189",
+      "lat": 50.9562,
+      "lon": 0.9391,
+      "dashSpeedKts": 150
+    },
+    {
+      "icao": "EIDW",
+      "callsign": "Rescue 116",
+      "name": "Dublin SAR (Irish Coast Guard)",
+      "airframe": "S-92A",
+      "lat": 53.4213,
+      "lon": -6.2701,
+      "dashSpeedKts": 145
+    },
+    {
+      "icao": "EISG",
+      "callsign": "Rescue 118",
+      "name": "Sligo SAR (NW Ireland)",
+      "airframe": "S-92A",
+      "lat": 54.2802,
+      "lon": -8.5992,
+      "dashSpeedKts": 145
+    },
+    {
+      "icao": "EINN",
+      "callsign": "Rescue 115",
+      "name": "Shannon SAR (W Ireland)",
+      "airframe": "S-92A",
+      "lat": 52.7019,
+      "lon": -8.9248,
+      "dashSpeedKts": 145
+    },
+    {
+      "icao": "EIWF",
+      "callsign": "Rescue 117",
+      "name": "Waterford SAR (SE Ireland)",
+      "airframe": "S-92A",
+      "lat": 52.1872,
+      "lon": -7.0869,
+      "dashSpeedKts": 145
+    }
+  ],
+  "hospitals": [
+    {
+      "code": "ARI",
+      "name": "Aberdeen Royal Infirmary (Foresterhill MTC Pad)",
+      "city": "Aberdeen",
+      "lat": 57.1553,
+      "lon": -2.1378
+    },
+    {
+      "code": "GBH",
+      "name": "Gilbert Bain Hospital / Clickimin HLS (Lerwick)",
+      "city": "Lerwick, Shetland",
+      "lat": 60.1512,
+      "lon": -1.1614
+    },
+    {
+      "code": "RAIG",
+      "name": "Raigmore Hospital Helipad (Inverness)",
+      "city": "Inverness",
+      "lat": 57.4747,
+      "lon": -4.1911
+    },
+    {
+      "code": "QEUH",
+      "name": "Queen Elizabeth Univ. Hospital Roof Pad (Glasgow MTC)",
+      "city": "Glasgow",
+      "lat": 55.8622,
+      "lon": -4.3414
+    },
+    {
+      "code": "UHC",
+      "name": "Univ. Hospital Crosshouse Helipad (Ayrshire Trauma)",
+      "city": "Kilmarnock / Ayrshire",
+      "lat": 55.6164,
+      "lon": -4.5333
+    },
+    {
+      "code": "DGRI",
+      "name": "Dumfries & Galloway Royal Infirmary Helipad",
+      "city": "Dumfries",
+      "lat": 55.0558,
+      "lon": -3.6331
+    },
+    {
+      "code": "RVH",
+      "name": "Royal Victoria Hospital Helipad (Belfast MTC)",
+      "city": "Belfast, NI",
+      "lat": 54.5942,
+      "lon": -5.9553
+    },
+    {
+      "code": "BELF",
+      "name": "Belford Hospital HLS (Lochaber / Ben Nevis MRT)",
+      "city": "Fort William",
+      "lat": 56.8208,
+      "lon": -5.1056
+    },
+    {
+      "code": "LIH",
+      "name": "Lorn & Islands Hospital HLS (Argyll & Islands)",
+      "city": "Oban",
+      "lat": 56.4044,
+      "lon": -5.4686
+    },
+    {
+      "code": "RIE",
+      "name": "Royal Infirmary of Edinburgh Helipad (Little France MTC)",
+      "city": "Edinburgh",
+      "lat": 55.9217,
+      "lon": -3.1361
+    },
+    {
+      "code": "WIH",
+      "name": "Western Isles Hospital HLS (Stornoway)",
+      "city": "Stornoway",
+      "lat": 58.2158,
+      "lon": -6.3881
+    },
+    {
+      "code": "HRI",
+      "name": "Hull Royal Infirmary Helipad (Humber MTC)",
+      "city": "Hull",
+      "lat": 53.7442,
+      "lon": -0.3583
+    },
+    {
+      "code": "JCUH",
+      "name": "James Cook Univ. Hospital Pad (Teesside MTC)",
+      "city": "Middlesbrough",
+      "lat": 54.5514,
+      "lon": -1.215
+    },
+    {
+      "code": "NNUH",
+      "name": "Norfolk & Norwich Univ. Hospital Helipad",
+      "city": "Norwich",
+      "lat": 52.6181,
+      "lon": 1.2211
+    },
+    {
+      "code": "RPH",
+      "name": "Royal Preston Hospital Helipad (Lancashire MTC)",
+      "city": "Preston / Blackpool",
+      "lat": 53.7908,
+      "lon": -2.7047
+    },
+    {
+      "code": "AUH",
+      "name": "Aintree Univ. Hospital Helipad (Liverpool MTC)",
+      "city": "Liverpool",
+      "lat": 53.4672,
+      "lon": -2.9292
+    },
+    {
+      "code": "YGB",
+      "name": "Ysbyty Gwynedd Hospital Helipad (Bangor)",
+      "city": "Bangor, North Wales",
+      "lat": 53.2089,
+      "lon": -4.1597
+    }
+  ],
+  "aircraftDecoder": {
+    "S92": {
+      "fullName": "Sikorsky S-92",
+      "isRotary": true
+    },
+    "EC75": {
+      "fullName": "Airbus Helicopters H175",
+      "isRotary": true
+    },
+    "H175": {
+      "fullName": "Airbus Helicopters H175",
+      "isRotary": true
+    },
+    "A189": {
+      "fullName": "Leonardo AW189",
+      "isRotary": true
+    },
+    "A139": {
+      "fullName": "Leonardo AW139",
+      "isRotary": true
+    },
+    "A169": {
+      "fullName": "Leonardo AW169",
+      "isRotary": true
+    },
+    "A101": {
+      "fullName": "Leonardo AW101 (SAR Queen / Merlin)",
+      "isRotary": true
+    },
+    "EC25": {
+      "fullName": "Airbus H225 Super Puma",
+      "isRotary": true
+    },
+    "AS32": {
+      "fullName": "Airbus AS332 L2 Super Puma",
+      "isRotary": true
+    },
+    "EC55": {
+      "fullName": "Airbus EC155 B1 Dauphin",
+      "isRotary": true
+    },
+    "AS65": {
+      "fullName": "Airbus AS365 N3 Dauphin",
+      "isRotary": true
+    },
+    "EC35": {
+      "fullName": "Airbus H135 Helimed / Offshore Wind",
+      "isRotary": true
+    },
+    "EC45": {
+      "fullName": "Airbus H145 D3",
+      "isRotary": true
+    },
+    "S76": {
+      "fullName": "Sikorsky S-76C++",
+      "isRotary": true
+    },
+    "B412": {
+      "fullName": "Bell 412EP",
+      "isRotary": true
+    },
+    "R44": {
+      "fullName": "Robinson R44 Raven II",
+      "isRotary": true
+    },
+    "AT76": {
+      "fullName": "ATR 72-600 Regional Turboprop",
+      "isRotary": false
+    },
+    "AT45": {
+      "fullName": "ATR 42-500 Regional Turboprop",
+      "isRotary": false
+    },
+    "E145": {
+      "fullName": "Embraer ERJ-145 EP",
+      "isRotary": false
+    },
+    "E170": {
+      "fullName": "Embraer E170LR",
+      "isRotary": false
+    },
+    "E190": {
+      "fullName": "Embraer E190SR",
+      "isRotary": false
+    },
+    "DH8D": {
+      "fullName": "De Havilland Dash 8 Q400",
+      "isRotary": false
+    },
+    "SF34": {
+      "fullName": "Saab 340B Regional",
+      "isRotary": false
+    },
+    "DHC6": {
+      "fullName": "De Havilland DHC-6-400 Twin Otter",
+      "isRotary": false
+    },
+    "JS41": {
+      "fullName": "BAe Jetstream 41",
+      "isRotary": false
+    },
+    "B738": {
+      "fullName": "Boeing 737-800",
+      "isRotary": false
+    },
+    "B38M": {
+      "fullName": "Boeing 737 MAX 8",
+      "isRotary": false
+    },
+    "A319": {
+      "fullName": "Airbus A319",
+      "isRotary": false
+    },
+    "A320": {
+      "fullName": "Airbus A320",
+      "isRotary": false
+    },
+    "A20N": {
+      "fullName": "Airbus A320neo",
+      "isRotary": false
+    },
+    "A321": {
+      "fullName": "Airbus A321",
+      "isRotary": false
+    },
+    "A21N": {
+      "fullName": "Airbus A321neo",
+      "isRotary": false
+    },
+    "B77W": {
+      "fullName": "Boeing 777-300ER",
+      "isRotary": false
+    },
+    "B789": {
+      "fullName": "Boeing 787-9 Dreamliner",
+      "isRotary": false
+    },
+    "A35K": {
+      "fullName": "Airbus A350-1000",
+      "isRotary": false
+    },
+    "B748": {
+      "fullName": "Boeing 747-8",
+      "isRotary": false
+    },
+    "B744": {
+      "fullName": "Boeing 747-400",
+      "isRotary": false
+    },
+    "B77L": {
+      "fullName": "Boeing 777-F Cargo",
+      "isRotary": false
+    },
+    "C17": {
+      "fullName": "Boeing C-17A Globemaster III",
+      "isRotary": false
+    },
+    "A400": {
+      "fullName": "Airbus A400M Atlas",
+      "isRotary": false
+    },
+    "C130": {
+      "fullName": "Lockheed C-130J Super Hercules",
+      "isRotary": false
+    },
+    "P8": {
+      "fullName": "Boeing P-8A Poseidon MRA1",
+      "isRotary": false
+    },
+    "BE20": {
+      "fullName": "Beechcraft King Air 200",
+      "isRotary": false
+    }
+  },
+  "sourceResponses": [
+    {
+      "name": "nsta-services",
+      "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services?f=pjson",
+      "status": 200,
+      "sha256": "f7a82eac179a851f435558bf68fb609074448e145fb09366a6667c3dcd08813d",
+      "bytes": 86796
+    },
+    {
+      "name": "facility",
+      "url": "https://factmaps.sodir.no/api/rest/services/DataService/Data/FeatureServer/6000?f=pjson",
+      "status": 200,
+      "sha256": "bda6e393ecfc254d14ccdb9a7af39071965399bb349470a466f24f44378d96a4",
+      "bytes": 17936
+    },
+    {
+      "name": "aip-EGPA",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPA-en-GB.html",
+      "status": 200,
+      "sha256": "c182090b441dcfa683139a8984e6130a855de8726d77d644e5f6a4696b0bfecc",
+      "bytes": 225792
+    },
+    {
+      "name": "aip-EGPG",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPG-en-GB.html",
+      "status": 200,
+      "sha256": "bd61c4e828045342600161bd8efd7e3c91c65dbc5cfa09ad7918b55aadeada87",
+      "bytes": 133165
+    },
+    {
+      "name": "ndbc-stations",
+      "url": "https://www.ndbc.noaa.gov/data/stations/station_table.txt",
+      "status": 200,
+      "sha256": "7735244b197d7ea12602d99eaf27d8dcb2d8621e9ed386cfe1eb45a223808909",
+      "bytes": 366168
+    },
+    {
+      "name": "hca-hms.pdf",
+      "url": "https://www.helidecks.org/wp-content/uploads/2023/06/Standard-Helideck-Monitoring-Systems-Rev-9c-2023-06-02.pdf",
+      "status": 200,
+      "sha256": "934a05182f4590caefc3ddfd3de39a108f13d12c031589be7a74c7091b163cd6",
+      "bytes": 1262568
+    },
+    {
+      "name": "metar-small",
+      "url": "https://aviationweather.gov/api/data/metar?ids=EGPG,EGPA,EGPF&format=json&hours=3",
+      "status": 200,
+      "sha256": "b73303059a44397bae17397d69fd67ebb68e964e44544f62de54b0606f3cca99",
+      "bytes": 5753
+    },
+    {
+      "name": "nsta-layer",
+      "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer?f=json",
+      "status": 200,
+      "sha256": "80ec078b12712f003c4d73b8a592a5f6a357fd2b353d51ac473f51a2e33c1fb3",
+      "bytes": 3314
+    },
+    {
+      "name": "nsta-facilities",
+      "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/ArcGIS/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1/query?f=json&where=1%3D1&outFields=%2A&outSR=4326&returnGeometry=true&resultRecordCount=2000",
+      "status": 200,
+      "sha256": "4af1d2f47f4bb1f8968fdc0d7cc79eb1398d2437089e070c0b52a0b90e580d0d",
+      "bytes": 230127
+    },
+    {
+      "name": "sodir-facilities",
+      "url": "https://factmaps.sodir.no/api/rest/services/DataService/Data/FeatureServer/6000/query?f=json&where=fclSurface%3D%27YES%27&outFields=%2A&outSR=4326&returnGeometry=true&resultRecordCount=2000",
+      "status": 200,
+      "sha256": "a8698b1e320a8e6e5cf81e8b1526921cd93c0157c95b51546c49a87a31264aa5",
+      "bytes": 155
+    },
+    {
+      "name": "aip-EGAA",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGAA-en-GB.html",
+      "status": 200,
+      "sha256": "170f01f65c7e0d8a77ab46af09ef048231af70f26b4f07fedc86a979bc77ba18",
+      "bytes": 340239
+    },
+    {
+      "name": "aip-EGAC",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGAC-en-GB.html",
+      "status": 200,
+      "sha256": "645fe61d1e4c7db01f8e5500ab722c26f81499ee6c8f21792b7b260529a8cae3",
+      "bytes": 388754
+    },
+    {
+      "name": "aip-EGAH",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGAH-en-GB.html",
+      "status": 404,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "aip-EGBB",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGBB-en-GB.html",
+      "status": 200,
+      "sha256": "23f8ba7f27c12833ccf39afd3bda9c4d384cbedaabe73931ca577d4dcd29580c",
+      "bytes": 430095
+    },
+    {
+      "name": "aip-EGCC",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGCC-en-GB.html",
+      "status": 200,
+      "sha256": "cd110c45114466730fe4430a68e9ba40b106db719138d33437fb7f4a92e3b010",
+      "bytes": 457328
+    },
+    {
+      "name": "aip-EGCK",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGCK-en-GB.html",
+      "status": 200,
+      "sha256": "d07e1eb197e83b6726c747850a5fa7345fb190949ea1b2d5d7f4af7feb5d1180",
+      "bytes": 113980
+    },
+    {
+      "name": "aip-EGDX",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGDX-en-GB.html",
+      "status": 404,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "aip-EGEC",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGEC-en-GB.html",
+      "status": 200,
+      "sha256": "798781807f2fd68418131db33b108b5dba19760323b2aa8c5af06492677bf85c",
+      "bytes": 195868
+    },
+    {
+      "name": "aip-EGEH",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGEH-en-GB.html",
+      "status": 404,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "aip-EGEO",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGEO-en-GB.html",
+      "status": 200,
+      "sha256": "fc690f5bcea50c8b69c55802111506b632bcf72e06100ac581b9ddc400542aa4",
+      "bytes": 199285
+    },
+    {
+      "name": "aip-EGGD",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGGD-en-GB.html",
+      "status": 200,
+      "sha256": "fbfa8def11f37ef2b1501667d82622196aee54c78003a2e0457bc181b10e7737",
+      "bytes": 263888
+    },
+    {
+      "name": "aip-EGGP",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGGP-en-GB.html",
+      "status": 200,
+      "sha256": "f2e8f6c5939ee99b98a99c10413b3d4604ce5c188e1c0855fa1509ceac87006d",
+      "bytes": 446821
+    },
+    {
+      "name": "aip-EGHF",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGHF-en-GB.html",
+      "status": 200,
+      "sha256": "cecc308db39f816c55451c463d3f5a7b1dac09a4767deedf28ccf80eae51c540",
+      "bytes": 138348
+    },
+    {
+      "name": "aip-EGHQ",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGHQ-en-GB.html",
+      "status": 200,
+      "sha256": "706fd88f3cfc1d35ae9fafb2e594b955236165de5417f6435314e9ec1b9079d5",
+      "bytes": 193735
+    },
+    {
+      "name": "aip-EGKK",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGKK-en-GB.html",
+      "status": 200,
+      "sha256": "7a927edaf86aebc0b0c26bd5d336634600b55b9780878d3229919710a58c08e3",
+      "bytes": 581437
+    },
+    {
+      "name": "aip-EGLL",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGLL-en-GB.html",
+      "status": 200,
+      "sha256": "4569656ea848cacdedfaedd183d645c766494185b82197a9003e4e0104687ce9",
+      "bytes": 757048
+    },
+    {
+      "name": "aip-EGMD",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGMD-en-GB.html",
+      "status": 200,
+      "sha256": "6ae4193a9f2c04cc1fb0385a0cfa5d0a031d549408ac15e9aedd41791daa3da2",
+      "bytes": 201201
+    },
+    {
+      "name": "aip-EGNH",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGNH-en-GB.html",
+      "status": 200,
+      "sha256": "ad9cf428d85be128bd708b44533656a3a64f16f6b2c119a678f4a7984cd88f05",
+      "bytes": 220349
+    },
+    {
+      "name": "aip-EGNJ",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGNJ-en-GB.html",
+      "status": 200,
+      "sha256": "81931143839d98aa3df090e8280a04a31c36a9662aa594344da7463ab4f031b3",
+      "bytes": 320991
+    },
+    {
+      "name": "aip-EGNM",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGNM-en-GB.html",
+      "status": 200,
+      "sha256": "c0953877a9ad10c6f322b080acfb527edeb575750df1c0afbea83944306c366f",
+      "bytes": 274837
+    },
+    {
+      "name": "aip-EGNS",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGNS-en-GB.html",
+      "status": 200,
+      "sha256": "566a115881755723712e3a8bdbaa8e5bcf6c71f2828d2ec0f8d74db03393ca18",
+      "bytes": 234375
+    },
+    {
+      "name": "aip-EGNT",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGNT-en-GB.html",
+      "status": 200,
+      "sha256": "400b5723ee151e880164f8e5f70a5b0392c3184f26fb60229f6112aa6595e833",
+      "bytes": 256530
+    },
+    {
+      "name": "aip-EGNV",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGNV-en-GB.html",
+      "status": 200,
+      "sha256": "2e7840a7d502ae6b113582e1c9caaf00245c972442e7d29497a5d9658f8001da",
+      "bytes": 197465
+    },
+    {
+      "name": "aip-EGPB",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPB-en-GB.html",
+      "status": 200,
+      "sha256": "14a963b6f919a7bf4fd26c726096f8b345436551c0dee95848fb44b7277abe8e",
+      "bytes": 313493
+    },
+    {
+      "name": "aip-EGPC",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPC-en-GB.html",
+      "status": 200,
+      "sha256": "e2128d3f793da18fdf2fffb45f590a4a3754dc8003858e33a44c07429e9aa419",
+      "bytes": 222554
+    },
+    {
+      "name": "aip-EGPD",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPD-en-GB.html",
+      "status": 200,
+      "sha256": "6f6cd768b115856a9cb34e1638aa2cb7e92036d6c1ec13186bbb85086851679a",
+      "bytes": 313322
+    },
+    {
+      "name": "aip-EGPE",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPE-en-GB.html",
+      "status": 200,
+      "sha256": "114eeb617f447e1f94fa6096344cd24fcf3805220c206bb6e8a805d261920196",
+      "bytes": 246802
+    },
+    {
+      "name": "aip-EGPF",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPF-en-GB.html",
+      "status": 200,
+      "sha256": "2e1af775b2cdde74a53b27895b928bedadb8c057a2b3651556f6f02193fc2157",
+      "bytes": 326590
+    },
+    {
+      "name": "aip-EGPH",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPH-en-GB.html",
+      "status": 200,
+      "sha256": "e5f4b679c0bf082d7803962118ff0d9dff443a5ac2c71f6205e001b6352ab06f",
+      "bytes": 304077
+    },
+    {
+      "name": "aip-EGPI",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPI-en-GB.html",
+      "status": 200,
+      "sha256": "09938ca66962d26a0aadfd9ad42905ade1fbebec93b75a589eb163e952829751",
+      "bytes": 140552
+    },
+    {
+      "name": "aip-EGPK",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPK-en-GB.html",
+      "status": 200,
+      "sha256": "8a1a69a434577e541b00d7d6de760e54d66d73cee5b5500f8bf2f6f5975582fa",
+      "bytes": 393904
+    },
+    {
+      "name": "aip-EGPN",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPN-en-GB.html",
+      "status": 200,
+      "sha256": "8441f53c4062d8369ea436f41855149ef9c6630b3bf610d06d1b8dada4c95d7c",
+      "bytes": 162174
+    },
+    {
+      "name": "aip-EGPO",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPO-en-GB.html",
+      "status": 200,
+      "sha256": "13772797f8d3530815865e3a4555b5501ee20b093b336180513913978d72d261",
+      "bytes": 291863
+    },
+    {
+      "name": "aip-EGPU",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGPU-en-GB.html",
+      "status": 200,
+      "sha256": "e45e78b84fc548b93c20fd2a5b36b3c9c4f605e1023ea4544b50d19977aeeacf",
+      "bytes": 158260
+    },
+    {
+      "name": "aip-EGSH",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGSH-en-GB.html",
+      "status": 200,
+      "sha256": "9db86863dd4d29be52e34ec4be3f881ef57ad962c4cea895e6a9b75fbce63820",
+      "bytes": 285861
+    },
+    {
+      "name": "aip-EGSM",
+      "url": "https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGSM-en-GB.html",
+      "status": 404,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}

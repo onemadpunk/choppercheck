@@ -13,6 +13,8 @@ The project combines previous AI Studio and Claude work. The working application
 | [Operations](docs/OPERATIONS.md) | Local setup, deployments, credentials, Pi feeding and fault checks |
 | [Feature status](docs/FEATURES.md) | What is implemented, what was tested, and what remains unverified |
 | [30 November 2026 audit](docs/audits/2026-11-30.md) | Test results, live evidence and the ordered issue list |
+| [Factual review](docs/audits/2026-11-30-factual-review.md) | Source comparisons, verified corrections and remaining evidence gaps |
+| [Pooling repair](docs/audits/2026-11-30-pooling-fix.md) | Global collector, cache fixes, validation and deployment considerations |
 | [Relay setup](relay/README.md) | Worker setup and GitHub secret names |
 
 ## Current baseline
@@ -27,7 +29,9 @@ Audited on **30 November 2026**, against main commit `e79221da9b1607c939f7a34e4d
 - The five-second aircraft cache reuses completed responses but does not combine concurrent cache misses or enforce a global upstream quota. A local mocked 100-request cold-cache check made 100 FlyItaly calls; a warm-cache check made zero.
 - [Claude PR #27](https://github.com/onemadpunk/choppercheck/pull/27) remains open and unmerged. Its proposed SAR, rescue-location and first-visit changes are not part of this baseline.
 
-See the audit before treating any feature as fully verified. This documentation change does not repair or deploy those application issues.
+See the audit before treating any feature as fully verified. The initial documentation commit recorded these issues without repairing them.
+
+The subsequent [repair](docs/audits/2026-11-30-pooling-fix.md) implements a shared SQLite Durable Object collector, cache fixes and verified directory corrections. The baseline above remains a historical observation, not the status of that later implementation. Its tests and deployment verification are separate.
 
 ## Run locally
 

@@ -66,3 +66,11 @@ TheAirTraffic is already fed by the Pi but is not a ChopperCheck data source. AD
 This handover adds documentation and diagnostic tools. It does not merge old PRs, alter helideck limits, install feeders or deploy application fixes.
 
 A subsequent [focused PR #27 review](audits/2026-11-30-pr27-review.md) verified several source-backed corrections and found remaining contradictory base labels, dropped airport shortcuts and an over-specific B77L aircraft name. Read that review before approving the PR.
+
+## Subsequent authorised repair and factual review
+
+The user requested a site-wide factual check, identified missing smaller airfields and approved correcting the discovered location errors. The [factual ledger](audits/2026-11-30-factual-review.md) covers all baseline registry records with explicit verification gaps. Heidrun and Tern positions are corrected in code; Cumbernauld and Kirkwall details/nearby observations are updated. Current certificates and operational metadata are still required for many other facts. Additional island-airfield completeness candidates are recorded, not assumed to be ADS-B feeders or approved alternates.
+
+The user also explicitly prioritised helicopters visible on FR24 but missing here. The [HKS38N/HKS977 trace](audits/2026-11-30-helicopter-trace.json) established terrestrial ADS-B examples, a 45-second-cutoff case and a fresh OpenSky observation. Do not repeat a blanket satellite-only explanation. OpenSky's current terms require written agreement for live integration; the request is drafted but unsent.
+
+The [pooling repair](audits/2026-11-30-pooling-fix.md) adds global collection coordination, concurrent cache-miss sharing, persistent cooldown/reuse state, partial-source reporting and cache-order correction for weather. It has local tests and native runtime validation; check actual deployment and hosting/account state before describing it as live. It does not extend the existing geographic query regions or resolve every missing helicopter.

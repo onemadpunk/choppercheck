@@ -2013,6 +2013,9 @@ const VERIFIED_METAR_STATIONS: Array<{
   { icao: 'ENSE', label: 'Snorre A Platform (NO)', lat: 61.45, lon: 2.15 },
   { icao: 'ENHE', label: 'Heidrun Platform (NO)', lat: 65.32, lon: 7.32 },
   { icao: 'EGPB', label: 'Sumburgh Airport', lat: 59.88, lon: -1.29 },
+  // Current reports confirmed via AviationWeather.gov; positions from UK AIP AIRAC 2026-11-26.
+  { icao: 'EGPA', label: 'Kirkwall Airport (Orkney)', lat: 58.958056, lon: -2.900556 },
+  { icao: 'EGPF', label: 'Glasgow Airport', lat: 55.871944, lon: -4.433056 },
   { icao: 'EGPO', label: 'Stornoway (Hebrides)', lat: 58.21, lon: -6.33 },
   { icao: 'EGPL', label: 'Benbecula (Outer Hebrides)', lat: 57.48, lon: -7.36 },
   { icao: 'EKVG', label: 'Vágar (Faroe Islands)', lat: 62.06, lon: -7.28 },

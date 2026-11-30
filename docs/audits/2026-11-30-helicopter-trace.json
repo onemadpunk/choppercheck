@@ -1,0 +1,298 @@
+{
+  "scope": "Bounded point-in-time probes; snapshots are not a historical simultaneous FR24 export.",
+  "areaComparison": [
+    {
+      "source": "relay",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+      "checkedAt": "2026-11-30T13:41:15.679871+00:00",
+      "status": 200,
+      "cors": "*",
+      "retryAfter": null,
+      "feeds": [
+        {
+          "source": "flyitalyadsb",
+          "now": 1796046076502,
+          "count": 84,
+          "target": []
+        }
+      ]
+    },
+    {
+      "source": "airplanes.live",
+      "url": "https://api.airplanes.live/v2/point/58.7/-0.5/250",
+      "checkedAt": "2026-11-30T13:41:15.680339+00:00",
+      "status": 200,
+      "cors": "*",
+      "retryAfter": null,
+      "feeds": [
+        {
+          "source": "airplanes.live",
+          "now": 1796046077002,
+          "count": 94,
+          "target": []
+        }
+      ]
+    },
+    {
+      "source": "adsb.fi",
+      "url": "https://opendata.adsb.fi/api/v3/lat/58.7/lon/-0.5/dist/250",
+      "checkedAt": "2026-11-30T13:41:15.680629+00:00",
+      "status": 200,
+      "cors": null,
+      "retryAfter": null,
+      "feeds": [
+        {
+          "source": "adsb.fi",
+          "now": 1796046076001,
+          "count": 97,
+          "target": []
+        }
+      ]
+    },
+    {
+      "source": "adsb.lol",
+      "url": "https://api.adsb.lol/v2/point/58.7/-0.5/250",
+      "checkedAt": "2026-11-30T13:41:15.680822+00:00",
+      "status": 200,
+      "cors": null,
+      "retryAfter": null,
+      "feeds": [
+        {
+          "source": "adsb.lol",
+          "now": 1796046076503,
+          "count": 88,
+          "target": []
+        }
+      ]
+    }
+  ],
+  "hexComparison": [
+    {
+      "source": "airplanes.live",
+      "checkedAt": "2026-11-30T13:43:59.682898+00:00",
+      "status": 200,
+      "data": {
+        "ac": [],
+        "msg": "No error",
+        "now": 1796046240002,
+        "total": 0,
+        "ctime": 1796046240002,
+        "ptime": 0
+      }
+    },
+    {
+      "source": "adsb.fi",
+      "checkedAt": "2026-11-30T13:44:00.061874+00:00",
+      "status": 200,
+      "data": {
+        "ac": [],
+        "msg": "No error",
+        "now": 1796046240001,
+        "total": 0,
+        "ctime": 1796046240001,
+        "ptime": 0
+      }
+    },
+    {
+      "source": "adsb.lol",
+      "checkedAt": "2026-11-30T13:44:00.482897+00:00",
+      "status": 200,
+      "data": {
+        "ac": [],
+        "msg": "No error",
+        "now": 1796046241089,
+        "total": 0,
+        "ctime": 1796046241089,
+        "ptime": 0
+      }
+    },
+    {
+      "source": "relay-health",
+      "checkedAt": "2026-11-30T13:44:00.881815+00:00",
+      "status": 200,
+      "data": {
+        "ok": true,
+        "sources": [
+          "adsb.fi",
+          "airplanes.live",
+          "flyitalyadsb",
+          "adsb.lol"
+        ],
+        "lastResult": {
+          "barentswatch-ais": {
+            "result": "ok, 1/11 rigs",
+            "at": "2026-11-30T13:39:24.407Z"
+          },
+          "aisstream": {
+            "result": "ok, 0/10 rigs",
+            "at": "2026-11-30T13:39:24.407Z"
+          }
+        }
+      }
+    }
+  ],
+  "additionalSourceCheck": [
+    {
+      "source": "airplanes-hks977",
+      "url": "https://api.airplanes.live/v2/hex/4783f0",
+      "checkedAt": "2026-11-30T13:45:44.220198+00:00",
+      "status": 200,
+      "data": {
+        "ac": [
+          {
+            "hex": "4783f0",
+            "type": "adsb_icao",
+            "r": "LN-OQC",
+            "t": "S92",
+            "desc": "Sikorsky S-92 Helibus",
+            "ownOp": "CHC Helikopter Service AS",
+            "year": "2005",
+            "alt_baro": 5100,
+            "calc_track": 89,
+            "lat": 60.510864,
+            "lon": 3.153455,
+            "nic": 8,
+            "rc": 186,
+            "seen_pos": 47.769,
+            "version": 0,
+            "nac_p": 8,
+            "sil": 2,
+            "sil_type": "perhour",
+            "alert": 0,
+            "spi": 0,
+            "mlat": [],
+            "tisb": [],
+            "messages": 16,
+            "seen": 2.8,
+            "rssi": -27.3
+          }
+        ],
+        "msg": "No error",
+        "now": 1796046345002,
+        "total": 1,
+        "ctime": 1796046345002,
+        "ptime": 0
+      }
+    },
+    {
+      "source": "fi-hks977",
+      "url": "https://opendata.adsb.fi/api/v2/hex/4783f0",
+      "checkedAt": "2026-11-30T13:45:44.667962+00:00",
+      "status": 200,
+      "data": {
+        "ac": [],
+        "msg": "No error",
+        "now": 1796046344001,
+        "total": 0,
+        "ctime": 1796046344001,
+        "ptime": 0
+      }
+    },
+    {
+      "source": "lol-hks977",
+      "url": "https://api.adsb.lol/v2/hex/4783f0",
+      "checkedAt": "2026-11-30T13:45:45.231514+00:00",
+      "status": 200,
+      "data": {
+        "ac": [],
+        "msg": "No error",
+        "now": 1796046345504,
+        "total": 0,
+        "ctime": 1796046345504,
+        "ptime": 0
+      }
+    },
+    {
+      "source": "opensky",
+      "url": "https://opensky-network.org/api/states/all?icao24=4783f0&icao24=407540",
+      "checkedAt": "2026-11-30T13:45:45.836880+00:00",
+      "status": 200,
+      "data": {
+        "time": 1796046330,
+        "states": [
+          [
+            "4783f0",
+            "HKS977  ",
+            "Norway",
+            1796046330,
+            1796046330,
+            3.2021,
+            60.511,
+            1554.48,
+            false,
+            82.83,
+            90,
+            0.33,
+            null,
+            1501.14,
+            "2566",
+            false,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "source": "relay-north-sea",
+      "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+      "checkedAt": "2026-11-30T13:45:46.434450+00:00",
+      "status": 200,
+      "data": {
+        "source": "flyitalyadsb",
+        "feeds": [
+          {
+            "source": "flyitalyadsb",
+            "now": 1796046342502,
+            "aircraft": 87,
+            "targets": []
+          }
+        ]
+      }
+    },
+    {
+      "source": "airplanes-terms",
+      "url": "https://airplanes.live/api-guide/",
+      "checkedAt": "2026-11-30T13:45:46.994117+00:00",
+      "status": 404,
+      "data": null
+    }
+  ],
+  "browserObservations": [
+    {
+      "at": "2026-11-30T13:42Z",
+      "source": "https://www.flightradar24.com/HKS38N/42c988e3",
+      "callsign": "HKS38N",
+      "registration": "G-EMEC",
+      "hex": "407540",
+      "altitudeFt": 0,
+      "groundspeedKts": 0,
+      "dataSourceLabel": "Terrestrial ADS-B",
+      "lat": 59.87727,
+      "lon": -1.28718
+    },
+    {
+      "at": "2026-11-30T13:43Z",
+      "source": "https://www.flightradar24.com/HKS977/42c9baaf",
+      "callsign": "HKS977",
+      "registration": "LN-OQC",
+      "hex": "4783F0",
+      "altitudeFt": 5100,
+      "groundspeedKts": 157,
+      "dataSourceLabel": "Terrestrial ADS-B",
+      "lat": 60.51046,
+      "lon": 2.99142
+    },
+    {
+      "at": "2026-11-30T13:43Z",
+      "source": "https://choppercheck.com/?rig=apt-egpb",
+      "filters": [
+        "All",
+        "All Operators"
+      ],
+      "feed": "airplanes.live + flyitalyadsb",
+      "tracked": 82,
+      "hks977Present": false
+    }
+  ],
+  "interpretation": "Neither missing example establishes satellite-only reception. HKS38N was displayed stationary at Sumburgh. OpenSky later returned a fresh HKS977 position; airplanes.live returned an older position. Public API accessibility is not permission for live-product integration."
+}
