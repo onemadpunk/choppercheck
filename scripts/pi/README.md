@@ -106,3 +106,48 @@ Do not publish receiver serials, location, credentials or unredacted setup logs.
 Official references: [Debian packages](https://opensky-network.org/feed/debian),
 [receiver setup](https://opensky-network.org/feed/raspberry),
 [API authentication/quotas](https://openskynetwork.github.io/opensky-api/rest.html).
+
+## ADSB IQ contribution and private evaluation
+
+This is a feeder/API-access setup only. Public regional-buffer permission was
+requested with the user's approval and is pending; do not enable a website
+collector until clarified. See the [dated access report](../../docs/audits/2026-12-01-adsbiq-access.md).
+
+Use the existing readsb binary and local Beast output. First check that a vendor
+ADSB IQ installation is absent, that readsb supports `--uuid-file` and
+`beast_reduce_plus_out`, and that forwarded MLAT is disabled. Do not feed another
+network's aggregate into this contribution. Copy `adsbiq-access.py` into
+`~/.local/share/choppercheck-feeders/` and its three `choppercheck-adsbiq-*` unit
+files into `~/.config/systemd/user/`. The supplied unit uses `/usr/bin/readsb` and
+loopback port 30005; verify these on the actual receiver before enabling it.
+
+Run `python3 ~/.local/share/choppercheck-feeders/adsbiq-access.py init` to prepare
+the persistent private identity. Verify the units with `systemd-analyze --user
+verify`, reload the user manager, and enable/start
+`choppercheck-adsbiq-feed.service`. Then run the helper's `register` action once;
+it saves credentials privately and does not print them. Registration grants the
+provider rights over contributed aircraft data under its current terms. This
+setup does not send precise antenna coordinates, enable ADSB IQ MLAT, subscribe
+to alerts or install an automatic updater.
+
+Start `choppercheck-adsbiq-heartbeat.service` and require a successful result,
+then enable/start `choppercheck-adsbiq-heartbeat.timer`. The timer runs every five
+minutes. The unit verifies server HMAC acceptance, not just HTTP status. Check
+the feed's restart count and all existing feeders. User lingering is required
+for startup after reboot and operation after logout.
+
+Private state is under `~/.config/choppercheck-feeders/adsbiq/` (0700); `uuid` and
+`registration.json` are owner-readable only (0600). Registration can contain a
+credential-bearing statistics URL as well as API/HMAC keys: never print or
+commit the response. The manual `probe` action makes one Shetland/North Sea
+query, saves `evaluation.json` privately and prints only counts and quota
+headers. It does not upload anything to the website. Its persistent 30-second
+minimum cooldown honours longer 429 waits. Do not infer a daily allowance from
+the absence of quota headers, or automate repeated probes as a collector.
+
+Stop this contribution with `systemctl --user disable --now
+choppercheck-adsbiq-feed.service choppercheck-adsbiq-heartbeat.timer` and stop
+`choppercheck-adsbiq-heartbeat.service` if running. This does not affect readsb,
+other contributions or the shared website collector. Retain the UUID for a
+later restart; provider account/data deletion is a separate action. Stopping
+the contribution does not revoke the provider's licence to data already sent.

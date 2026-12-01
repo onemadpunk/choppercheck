@@ -122,3 +122,16 @@ The user supplied a further FR24 example at about 16:01 UTC on 1 December. The [
 At 16:12 UTC the Pi collector was enabled, active and uploading successfully. Temporary setup SSH authorisation was then removed, and a key-only retry was denied. Normal public relay queries work from the PC using an honest ChopperCheck User-Agent; future read-only traces need not require another Pi login. Both new sources continued reporting healthy ages after cleanup.
 
 The later Pages publish for receipt/metadata commit `02fb583` failed artifact lookup twice despite successful builds/uploads. The [readiness repair](audits/2026-12-01-pages-artifact-readiness.md) waits for the exact artifact in the same runtime index used by deploy-pages. The earlier app/relay release remained live; check this repair’s PR for its actual publish result.
+
+## ADSB IQ access setup
+
+The user next requested ADSB IQ setup and explicitly approved a website-use
+permission email. Its [access report](audits/2026-12-01-adsbiq-access.md) records
+the enabled Pi contribution, private registration/API credentials and verified
+authenticated heartbeats. Contributor API access now works. The setup uses a
+separate unprivileged readsb network process; existing feeds remain active.
+Precise antenna coordinates were not shared and ADSB IQ MLAT was not enabled.
+The provider's redistribution restriction needs clarification before regional
+positions are added to ChopperCheck's public buffer. The approved email was
+sent; no public ADSB IQ collector/source was deployed. Two bounded evaluation
+samples do not demonstrate extra offshore helicopters or resolve FR24 parity.

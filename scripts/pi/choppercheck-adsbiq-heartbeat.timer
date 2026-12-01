@@ -1,0 +1,10 @@
+[Unit]
+Description=ChopperCheck ADSB IQ five-minute heartbeat
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=300
+Unit=choppercheck-adsbiq-heartbeat.service
+
+[Install]
+WantedBy=timers.target
