@@ -67,11 +67,22 @@ try {
     });
     await page.goto(base+'/?new=1&rig=wos-glen-lyon-fpso');
     await page.getByRole('button',{name:'Flights',exact:true}).waitFor();
-    await page.getByRole('button',{name:/Weather detail Seven-day outlook.*Forecast checked/}).waitFor({timeout:15000});
+    await page.getByRole('button',{name:/Weather detail Full rig.*Forecast checked/}).waitFor({timeout:15000});
     assert.equal(entry.gridRequestsBeforeMap,0);
     entry.checks.push('Explicit crew link opens the crew view despite a saved Pro preference; no background map-grid requests.');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
     await page.screenshot({path:`${output}/${name}-today.png`,fullPage:true});
+    // Open details before the map has ever been visible: the original route mounted a hidden Leaflet
+    // viewport and crashed in flyTo with Invalid LatLng (NaN, NaN).
+    onCrewLanding = false;
+    await page.getByRole('button',{name:'Full rig details for Glen Lyon FPSO',exact:true}).click();
+    await page.getByRole('button',{name:'Deck Restrictions / Hdg',exact:true}).waitFor();
+    assert.match(await page.locator('aside').innerText(),/SAR REFERENCE/);
+    assert.match(await page.locator('aside').innerText(),/5-Model Agreement/);
+    assert.match(await page.locator('aside').innerText(),/ESTIMATED DECK MOTION/i);
+    assert.deepEqual(entry.errors,[]);
+    entry.checks.push('Glen Lyon title opens full weather, deck motion, five-model and SAR-reference details directly, before visiting the map, without a hidden-map crash.');
+    await page.getByRole('button',{name:'Today',exact:true}).click();
     await page.getByRole('button',{name:'Flights',exact:true}).click();
     await page.getByRole('button',{name:/TEST101.*Details/}).waitFor();
     await page.getByRole('button',{name:/TEST202.*Report/}).click();
@@ -93,9 +104,11 @@ try {
     assert.equal(await page.getByLabel('Show last seen helicopter reports').getAttribute('aria-pressed'),'true');
     entry.checks.push('Crew map uses full width and offers a separate last-seen layer.');
     await page.screenshot({path:`${output}/${name}-map.png`,fullPage:true});
-    await page.getByRole('button',{name:'Pro view',exact:true}).filter({visible:true}).click();
-    const weather = page.getByRole('button',{name: name === 'phone' ? 'Weather' : 'Weather & Marine',exact:true});
-    await weather.click();
+    // Leaflet's icon wrapper is zero-sized; the visible label inside it is the pointer target.
+    await page.getByRole('button',{name:'Glen Lyon FPSO (GL)',exact:true}).getByText('Glen Lyon FPSO (GL)',{exact:true}).click();
+    await page.getByRole('button',{name:'Deck Restrictions / Hdg',exact:true}).waitFor();
+    assert.match(await page.locator('aside').innerText(),/SAR REFERENCE/);
+    entry.checks.push('Tapping the Glen Lyon map marker opens its full details; crew navigation remains available.');
     await page.getByRole('button',{name:'Deck Restrictions / Hdg',exact:true}).click();
     for (const [label,value,field] of [['Min Cloud Ceiling (ft)','500','minCeilingFt'],['Max Pitch/Roll (±°)','1','maxPitchRollDeg'],['Max Inclination INC (°)','1.5','maxInclinationDeg'],['Max Heave SHR (m/s)','0.4','maxShrMs']]) {
       const reset = page.getByRole('button',{name:'Reset All',exact:true});

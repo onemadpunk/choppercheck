@@ -79,6 +79,7 @@ interface RadarMapProps {
   flights: AircraftTarget[];
   lastSeenFlights?: AircraftTarget[];
   compactCrewMap?: boolean;
+  isVisible?: boolean;
   installations: InstallationOrAirport[];
   selectedFlight: AircraftTarget | null;
   onSelectFlight: (flight: AircraftTarget) => void;
@@ -275,6 +276,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   flights,
   lastSeenFlights = [],
   compactCrewMap = false,
+  isVisible = true,
   installations,
   selectedFlight,
   onSelectFlight,
@@ -644,11 +646,15 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+    // Leaflet flyTo divides by the viewport size. A mounted, hidden weather-map has size zero.
+    if (!isVisible) { map.stop(); return; }
+    if (!containerRef.current?.clientWidth || !containerRef.current?.clientHeight) return;
+    map.invalidateSize();
     if (mapViewTarget.seq <= 1) return;
     map.flyTo([mapViewTarget.lat, mapViewTarget.lon], mapViewTarget.zoom, {
       duration: 0.7,
     });
-  }, [mapViewTarget.seq]);
+  }, [mapViewTarget.seq, isVisible]);
 
   // Draw Concentric Helideck Range Rings (5 NM, 10 NM, 25 NM) around activeFacility
   useEffect(() => {
@@ -1097,9 +1103,9 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       <div className="map-top-left-stack map-floating absolute top-2.5 left-2.5 right-[68px] lg:right-auto z-[400] flex flex-col items-start gap-1.5 pointer-events-none max-h-[calc(100%-7rem)] overflow-y-auto no-scrollbar">
         {rigCardCollapsed ? (
           <button
-            onClick={() => setRigCardCollapsed(false)}
-            aria-expanded={false}
-            title="Show rig card"
+            onClick={() => compactCrewMap ? onOpenWeather() : setRigCardCollapsed(false)}
+            aria-expanded={compactCrewMap ? undefined : false}
+            title={compactCrewMap ? 'Open full rig details' : 'Show rig card'}
             className="pointer-events-auto min-h-[36px] max-w-full px-2.5 py-1.5 rounded-full bg-slate-950/92 backdrop-blur-md border border-slate-700 shadow-xl flex items-center gap-1.5 text-[11px] font-mono text-slate-200 cursor-pointer hover:border-cyan-500/60"
           >
             <MapPin className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
@@ -1115,7 +1121,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
                     : 'text-rose-400'
               }`}
             >
-              {compactCrewMap ? 'Weather outlook' : <>● {viewMode === 'simple'
+              {compactCrewMap ? 'Full rig details' : <>● {viewMode === 'simple'
                 ? hudStatus === 'NODATA'
                   ? 'LOADING'
                   : hudStatus === 'GO'

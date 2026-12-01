@@ -390,6 +390,13 @@ export default function App() {
   // New look: the Today screen, or the map and panels behind it
   const [homeTab, setHomeTab] = useState<'today' | 'flights' | 'rigs' | 'map'>('today');
   const crewMode = newLook && viewMode === 'simple';
+  const [crewWeatherView, setCrewWeatherView] = useState<'simple' | 'detailed'>('detailed');
+  const openRigDetails = useCallback(() => {
+    setCrewWeatherView('detailed');
+    setHomeTab('map');
+    setDockTab('weather');
+    setActiveTab('weather');
+  }, []);
   // A first-time visitor picks their rig instead of being shown someone else's
   const [hasChosenRig, setHasChosenRig] = useState<boolean>(() => {
     try {
@@ -1228,6 +1235,11 @@ export default function App() {
   );
 
 
+  const handleRigMapSelection = useCallback((facility: InstallationOrAirport) => {
+    handleSelectFacility(facility);
+    if (crewMode) openRigDetails();
+  }, [handleSelectFacility, crewMode, openRigDetails]);
+
   if (crewMode && homeTab !== 'map') {
     return (
       <SimpleHome
@@ -1252,11 +1264,12 @@ export default function App() {
         shoreBase={shoreBaseFacility}
         shoreBases={availableShoreBases}
         onRefreshWeather={loadWeather}
-        onOpenWeather={() => { setHomeTab('map'); setDockTab('weather'); setActiveTab('weather'); }}
+        onOpenWeather={openRigDetails}
         onSelectFacility={(f) => {
           handleSelectFacility(f);
           setHasChosenRig(true);
           if (!favoriteFacilityIds.includes(f.id)) handleToggleFavoriteFacility(f.id);
+          openRigDetails();
         }}
         onOpenMap={() => {
           setHomeTab('map');
@@ -1314,8 +1327,8 @@ export default function App() {
       {crewMode && <header className="z-30 flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-slate-950 px-4 py-3">
         <button onClick={() => setHomeTab('today')} className="min-w-0 text-left cursor-pointer"><span className="block text-sm font-bold text-white">ChopperCheck</span><span className="block truncate text-xs text-slate-400">{activeFacility.shortName}</span></button>
         <div className="flex items-center gap-2">
-          <select aria-label="Map aircraft filter" value={categoryFilter} onChange={event => setCategoryFilter(event.target.value as typeof categoryFilter)} className="min-h-10 max-w-36 rounded-lg border border-slate-700 bg-slate-900 px-2 text-xs text-white"><option value="offshore_heli">Helicopters</option><option value="all">All aircraft</option><option value="coastguard_sar">Coastguard</option></select>
-          <button onClick={() => handleSetViewMode('detailed')} className="min-h-10 px-2 text-xs text-slate-400 cursor-pointer">Pro view</button>
+          {activeTab === 'radar' && <select aria-label="Map aircraft filter" value={categoryFilter} onChange={event => setCategoryFilter(event.target.value as typeof categoryFilter)} className="min-h-10 max-w-36 rounded-lg border border-slate-700 bg-slate-900 px-2 text-xs text-white"><option value="offshore_heli">Helicopters</option><option value="all">All aircraft</option><option value="coastguard_sar">Coastguard</option></select>}
+          <button onClick={activeTab === 'weather' ? () => setActiveTab('radar') : openRigDetails} className="min-h-10 px-2 text-xs text-cyan-300 cursor-pointer">{activeTab === 'weather' ? 'Back to map' : 'Full rig details'}</button>
         </div>
       </header>}
       <header className={crewMode ? 'hidden' : 'min-h-13 px-2.5 sm:px-3 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] bg-slate-950/95 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-30'}>
@@ -1680,11 +1693,12 @@ export default function App() {
             flights={visibleFlights}
             lastSeenFlights={lastSeenFlights}
             compactCrewMap={crewMode}
+            isVisible={activeTab !== 'weather'}
             installations={visibleInstallations}
             selectedFlight={selectedFlight}
             onSelectFlight={handleSelectFlight}
             activeFacility={activeFacility}
-            onSelectFacility={handleSelectFacility}
+            onSelectFacility={handleRigMapSelection}
             pinnedFlightHex={pinnedFlightHex}
             showRangeRings={showRangeRings}
             onToggleRangeRings={() => setShowRangeRings((prev) => !prev)}
@@ -1703,8 +1717,7 @@ export default function App() {
               setDockTab('directory');
             }}
             onOpenWeather={() => {
-              setActiveTab('weather');
-              setDockTab('weather');
+              openRigDetails();
             }}
             weatherOverlayMode={weatherOverlayMode}
             onChangeWeatherOverlayMode={setWeatherOverlayMode}
@@ -1874,8 +1887,8 @@ export default function App() {
                   onToggleFullScreen={() =>
                     setActiveTab((prev) => (prev === 'weather' ? 'radar' : 'weather'))
                   }
-                  viewMode={viewMode}
-                  onChangeViewMode={handleSetViewMode}
+                  viewMode={crewMode ? crewWeatherView : viewMode}
+                  onChangeViewMode={crewMode ? setCrewWeatherView : handleSetViewMode}
                   allFacilities={facilities}
                   onSelectFacility={handleSelectFacility}
                 />

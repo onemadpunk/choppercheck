@@ -1,0 +1,11 @@
+# Restore direct access to full rig details
+
+The user reported that selecting Glen Lyon no longer exposed the information available before the crew-dashboard release. The simplified Today title opened the rig picker, map selections only changed the reference, and the weather panel inherited Simple mode, hiding the detailed motion/limits and SAR reference behind a mode switch.
+
+During actual production browser reproduction, opening the Today weather card also blanked the application with Leaflet `Invalid LatLng object: (NaN, NaN)`. The weather route mounted the map inside a hidden container and its target-change effect called `flyTo` with a zero-sized viewport. Previous browser smoke visited the map before weather and missed that path.
+
+The correction makes the selected rig's Today name and a separate **Full rig & weather details** card open the complete panel. **Change** remains a separate rig-picker action. Selecting a rig from the picker or a map marker opens that rig's details. The compact map's rig chip and header also expose **Full rig details** directly. Crew navigation remains available, with **Back to map** in the details header. Full weather is the initial panel mode without changing the overall app into legacy Pro layout; its Simple/Pro selector still works locally.
+
+Hidden/zero-sized maps no longer call `flyTo`; a restored visible viewport is invalidated before navigation. Existing observations, forecasts, estimate labels and the correction excluding routine winching recommendations remain in place. No operating thresholds, data providers or quotas are changed.
+
+TypeScript, hook-order lint, all 111 existing tests, a production build and the existing crash smoke passed. The crew browser regression now opens full details directly from a fresh shared Glen Lyon Today page **before any map visit**, verifies deck-motion estimates, five-model information and SAR reference, returns through crew navigation and selects the actual map label. Both phone and desktop cases passed all seven check groups without page errors. See the [dated smoke receipt](../audits/2026-11-30-rig-details-smoke.json) and PR deployment follow-up for the browser/release results. Passing UI checks does not validate the remaining factual ledger.
