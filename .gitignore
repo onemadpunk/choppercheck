@@ -2,6 +2,7 @@ node_modules/
 build/
 dist/
 coverage/
+__pycache__/
 public/assets/aistudio/
 .aistudio/
 .DS_Store

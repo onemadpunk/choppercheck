@@ -526,7 +526,8 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     const credits = feedCredits([...new Set(displayed.map((f) => f.provider).filter(Boolean))].join(' + '));
     const notice = credits.length
       ? 'Aircraft: ' + credits.map((c) => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>` +
-          (c.licence ? ` · <a href="${c.licence.url}" target="_blank" rel="noopener">${c.licence.name}</a>` : '')).join(' + ')
+          (c.licence ? ` · <a href="${c.licence.url}" target="_blank" rel="noopener">${c.licence.name}</a>` : '') +
+          (c.citation ? ` · <a href="${c.citation.url}" target="_blank" rel="noopener">${c.citation.name}</a>` : '')).join(' + ')
       : '';
     if (notice === aircraftAttributionRef.current) return;
     if (aircraftAttributionRef.current)

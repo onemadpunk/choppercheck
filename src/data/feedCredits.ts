@@ -1,7 +1,10 @@
 /** Credit lines required by each aircraft-data provider's own terms. */
-export interface FeedCredit { name: string; url: string; licence?: { name: string; url: string } }
+export interface FeedCredit { name: string; url: string; licence?: { name: string; url: string }; citation?: { name: string; url: string } }
 
 const CREDITS: Record<string, FeedCredit> = {
+  adsbhub: { name: 'ADSBHub contributors', url: 'https://www.adsbhub.org/' },
+  opensky: { name: 'OpenSky Network', url: 'https://opensky-network.org/',
+    citation: { name: 'Schäfer et al., IPSN 2014', url: 'https://opensky-network.org/data/aircraft' } },
   'adsb.fi': { name: 'adsb.fi', url: 'https://adsb.fi/' },
   'airplanes.live': { name: 'airplanes.live', url: 'https://airplanes.live/' },
   'adsb.lol': { name: 'adsb.lol', url: 'https://www.adsb.lol/',
@@ -32,5 +35,6 @@ export function feedCredits(provider: string | undefined): FeedCredit[] {
 export function feedCreditText(provider: string | undefined): string {
   const credits = feedCredits(provider);
   if (!credits.length) return provider || 'ADS-B';
-  return credits.map(c => c.name + (c.licence ? ' — ' + c.licence.name + ' (' + c.licence.url + ')' : '')).join(' + ');
+  return credits.map(c => c.name + (c.licence ? ' — ' + c.licence.name + ' (' + c.licence.url + ')' : '') +
+    (c.citation ? ' (' + c.citation.name + ')' : '')).join(' + ');
 }

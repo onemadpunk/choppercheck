@@ -15,6 +15,7 @@ import { scheduleSupported, validScheduleDate } from './schedules';
 import type { ScheduleOperator } from '../../src/types/schedules';
 
 export interface Env {
+  SUPPLEMENTAL_FEED_PUBLIC_KEY?: string;
   FLYITALY_API_KEY?: string;
   ADSB_LOL_API_KEY?: string;
   BARENTSWATCH_CLIENT_ID?: string;

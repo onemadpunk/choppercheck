@@ -31,6 +31,19 @@ test('details reported earlier fill a later poll where no source sends them', ()
   assert.equal(later.operator, 'Gama Aviation');
 });
 
+test('a fresher untyped supplemental position keeps verified helicopter classification without changing its time', () => {
+  const full = base({ typeCode: 'S92', isRotary: true, category: 'offshore_heli' });
+  const thin = base({ typeCode: 'ACFT', isRotary: false, observedAt: 2000 });
+  const out = keepIdentity(thin, full, 5000);
+  assert.equal(out.isRotary, true);
+  assert.equal(out.category, 'offshore_heli');
+  assert.equal(out.observedAt, 2000);
+  const remembered = keepIdentity(thin, undefined, 6000);
+  assert.equal(remembered.isRotary, true);
+  const explicitlyFixed = keepIdentity(base({ isRotary: false }), undefined, 7000);
+  assert.equal(explicitlyFixed.isRotary, false);
+});
+
 test('old details are not reused after 20 minutes, and real values are never overwritten', () => {
   keepIdentity(base({ operator: 'Old Operator' }), undefined, 0);
   const late = keepIdentity(base({ operator: 'Operator not reported' }), undefined, 21 * 60_000);

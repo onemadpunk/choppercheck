@@ -4,6 +4,46 @@ These files support the existing readsb receiver; they do not replace its OS,
 SDR configuration or other feeder services. Private receiver details and keys
 belong on the receiver, not in this repository.
 
+## Shared website collector
+
+`collect-supplemental.py` reads ADSBHub's aggregate SBS stream, polls OpenSky every
+120 seconds and uploads signed snapshots to the relay every ten seconds. One
+collector serves all website visitors. Provider calls do not depend on visitor
+count. The four-credit OpenSky query costs at most 2,880 credits/day; the next
+allowed request and remaining balance persist across restarts. A 429 uses the
+provider's wait time or the next UTC day. No faster feeder entitlement is assumed.
+
+The Pi requires Python 3 and `python3-cryptography` (already present at setup).
+Its private `~/.config/choppercheck-feeders/` directory contains
+`opensky-credentials.json` and an Ed25519 `ingest-key.pem`, both owner-readable
+only. Only the public SPKI verifier is published in `relay/wrangler.toml`.
+The Worker checks signatures, bounded payloads, signed timestamps and duplicate
+uploads; the endpoint does not confer administrative access. Rotate the signing
+key by replacing the private Pi key and deploying its matching public verifier.
+
+Copy the Python file to `~/.local/share/choppercheck-feeders/` and the
+`choppercheck-supplemental.service` unit to `~/.config/systemd/user/`. Verify the
+unit, reload the user manager and enable/start it after the Worker is deployed.
+Inspect `collector-status.json` in the data directory, the user service and the
+relay's `/health` → `flightPool.supplemental`. Stop with
+`systemctl --user disable --now choppercheck-supplemental.service`.
+
+The Durable Object stores one latest supplemental batch, separately from its
+existing source state. Upload failure does not bypass collection budgets or
+disable existing providers. Original position times determine live/last-seen
+expiry even through cache reads, restarts or Pi outages. The website receives
+the usual readsb-shaped feeds, separately credited, filtered to existing circles.
+
+SBS identity/velocity messages do not renew position timestamps. OpenSky uses
+`time_position`, not `last_contact`, with metres/second converted to feet/knots.
+Unknown values stay absent. Known helicopter-operator callsigns select a bounded
+ADSBDB aircraft lookup (at most one per 30 seconds, cached seven days); only the
+returned type or reported rotorcraft category determines classification. Callsign
+alone never makes an aircraft a helicopter. No route lookup or route database is
+copied. The existing [ADSBDB API](https://github.com/mrjackwills/adsbdb) credits
+PlaneBase for aircraft metadata. Aircraft not identified by category, cached
+metadata or a current source can remain unclassified.
+
 ## ADSBHub contribution
 
 `choppercheck-adsbhub-feed.service` uses the existing `socat` package to send

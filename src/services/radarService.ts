@@ -30,7 +30,7 @@ const finite = (value: unknown): value is number => typeof value === 'number' &&
  * details flipped between sources every few seconds ("Operator not reported", no registration), which also
  * restarted the photo lookup before it could finish.
  */
-type Identity = Pick<AircraftTarget, 'callsign' | 'flightNumber' | 'registration' | 'typeCode' | 'typeFullName' | 'operator' | 'helicopterOperator'>;
+type Identity = Pick<AircraftTarget, 'callsign' | 'flightNumber' | 'registration' | 'typeCode' | 'typeFullName' | 'operator' | 'helicopterOperator' | 'isRotary'>;
 const identities = new Map<string, Identity & { seenAt: number }>();
 const IDENTITY_TTL_MS = 20 * 60 * 1000;
 const knownCallsign = (f: AircraftTarget) => f.callsign !== f.hex && f.callsign !== f.registration;
@@ -55,9 +55,12 @@ export function keepIdentity(flight: AircraftTarget, other?: AircraftTarget, now
   }
   out.operator = pick(flight.operator, knownOperator, other?.operator, prior?.operator);
   out.helicopterOperator = pick(flight.helicopterOperator, (v) => !!v && v !== 'Unknown', other?.helicopterOperator, prior?.helicopterOperator);
+  out.isRotary = flight.isRotary || decodeAircraftType(out.typeCode).isRotary ||
+    (!knownType(flight) && (!!other?.isRotary || !!prior?.isRotary));
+  if (out.isRotary && out.category === 'commercial_fixed_wing') out.category = 'offshore_heli';
   identities.set(flight.hex, {
     callsign: out.callsign, flightNumber: out.flightNumber, registration: out.registration, typeCode: out.typeCode,
-    typeFullName: out.typeFullName, operator: out.operator, helicopterOperator: out.helicopterOperator, seenAt: now,
+    typeFullName: out.typeFullName, operator: out.operator, helicopterOperator: out.helicopterOperator, isRotary: out.isRotary, seenAt: now,
   });
   if (identities.size > 3000) identities.delete(identities.keys().next().value as string);
   return out;
@@ -289,7 +292,8 @@ export async function fetchHybridRadarTraffic(lat: number, lon: number, facility
         const providerTime = feed.now < 1e12 ? feed.now * 1000 : feed.now;
         const checkedAt = Date.now();
         for (const raw of feed.ac) {
-          const report = classifyLiveAircraft(raw, facility, providerTime, String(feed.source || 'ADS-B'), checkedAt, { retainOlderReport: true });
+          const classified = classifyLiveAircraft(raw, facility, providerTime, String(feed.source || 'ADS-B'), checkedAt, { retainOlderReport: true });
+          const report = classified ? keepIdentity(classified) : null;
           if (!report || !report.isRotary || checkedAt - report.observedAt! <= MAX_POSITION_AGE_MS) continue;
           const prior = lastSeen.get(report.hex);
           if (!prior || report.observedAt! > prior.observedAt!) lastSeen.set(report.hex, keepIdentity(report));
