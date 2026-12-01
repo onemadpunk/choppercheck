@@ -4,6 +4,7 @@ import {
 } from './relay';
 import { collectSchedule, scheduleSupported, validScheduleDate } from './schedules';
 import type { ScheduleOperator } from '../../src/types/schedules';
+import { IngestError, readSupplemental, supplementalHealth, supplementRegion, type SupplementalState } from './supplemental';
 
 interface PoolContext {
   storage: { get<T>(key: string): Promise<T | undefined>; put<T>(key: string, value: T): Promise<void> };
@@ -24,6 +25,8 @@ const STORAGE_KEY = 'pool-v1';
 /** One named object for all visitors/regions. The edge Worker never collects aircraft itself. */
 export class FlightPool {
   private sourceState = createFlightSourceState();
+  private supplemental?: SupplementalState;
+  private ingestQueue: Promise<void> = Promise.resolve();
   private answers = new Map<string, Answer>();
   private pending = new Map<string, Promise<Answer>>();
   private nextStarts = new Map<string, number>();
@@ -41,6 +44,7 @@ export class FlightPool {
     this.sleep = options.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
     this.ready = ctx.blockConcurrencyWhile(async () => {
       const stored = await ctx.storage.get<StoredPool>(STORAGE_KEY);
+      this.supplemental = await ctx.storage.get<SupplementalState>('supplemental-v1');
       if (stored?.version === 1) {
         this.answers = new Map(stored.answers);
         this.sourceState = restoreFlightSourceState(stored.sources);
@@ -75,18 +79,41 @@ export class FlightPool {
     if (start > now) await this.sleep(start - now);
   }
 
-  private response(answer: Answer): Response {
+  private response(answer: Answer, region?: string): Response {
     const ttl = Math.max(0, Math.ceil((answer.expires - this.now()) / 1000));
-    return new Response(answer.body, { status: answer.status, headers: {
-      ...HEADERS, 'Cache-Control': `public, max-age=${ttl}`, ...(answer.status === 503 ? { 'Retry-After': '10' } : {}),
+    const body = region ? supplementRegion(answer.status === 200 ? JSON.parse(answer.body) : null, this.supplemental, region, this.now()) : null;
+    const status = body ? 200 : answer.status;
+    return new Response(body ? JSON.stringify(body) : answer.body, { status, headers: {
+      ...HEADERS, 'Cache-Control': `public, max-age=${ttl}`, ...(status === 503 ? { 'Retry-After': '10' } : {}),
     } });
   }
 
   async fetch(request: Request): Promise<Response> {
-    if (request.method !== 'GET') return new Response('GET only', { status: 405, headers: HEADERS });
     await this.ready;
     const url = new URL(request.url);
+    if (url.pathname === '/api/ingest/supplemental') {
+      if (request.method !== 'POST') return new Response('POST only', { status: 405 });
+      try {
+        const next = await readSupplemental(request, this.env.SUPPLEMENTAL_FEED_PUBLIC_KEY, this.now());
+        const write = this.ingestQueue.then(async () => {
+          if (this.supplemental && next.sentAt <= this.supplemental.sentAt) throw new IngestError('Upload already processed', 409);
+          if (this.supplemental && this.now() - this.supplemental.receivedAt < 8_000) throw new IngestError('Upload too soon', 429);
+          for (const prior of this.supplemental?.feeds ?? []) {
+            if (!next.feeds.some(f => f.source === prior.source) && this.now() - prior.collectedAt <= 600_000) next.feeds.push(prior);
+          }
+          await this.ctx.storage.put('supplemental-v1', next);
+          this.supplemental = next;
+        });
+        this.ingestQueue = write.catch(() => {}); await write;
+        return Response.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
+      } catch (e) {
+        return Response.json({ error: e instanceof IngestError ? e.message : 'Supplemental storage unavailable' },
+          { status: e instanceof IngestError ? e.status : 503, headers: { 'Cache-Control': 'no-store' } });
+      }
+    }
+    if (request.method !== 'GET') return new Response('GET only', { status: 405, headers: HEADERS });
     if (url.pathname === '/health') return Response.json({ coordinator: 'global',
+      supplemental: supplementalHealth(this.supplemental, this.now()),
       storageAvailable: !this.persistenceFailed,
       lastResult: Object.fromEntries(this.sourceState.outcomes),
       regions: Object.fromEntries([...this.answers].filter(([id]) => Object.hasOwn(REGIONS, id)).map(([id, answer]) => [id, { status: answer.status, expiresAt: answer.expires }])),
@@ -131,7 +158,7 @@ export class FlightPool {
     if (url.pathname !== '/api/flights' || !Object.hasOwn(REGIONS, region))
       return new Response('Unknown region', { status: 400, headers: HEADERS });
     const cached = this.answers.get(region);
-    if (cached && cached.expires > this.now()) return this.response(cached);
+    if (cached && cached.expires > this.now()) return this.response(cached, region);
 
     let pending = this.pending.get(region);
     if (!pending) {
@@ -148,7 +175,7 @@ export class FlightPool {
       })();
       this.pending.set(region, pending);
     }
-    try { return this.response(await pending); }
+    try { return this.response(await pending, region); }
     finally { if (this.pending.get(region) === pending) this.pending.delete(region); }
   }
 }

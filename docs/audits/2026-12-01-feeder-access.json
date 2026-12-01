@@ -1,0 +1,78 @@
+{
+  "startedAt": "2026-12-01T12:53:07.212414+00:00",
+  "durationSeconds": 18.1,
+  "messages": 54679,
+  "regionalAircraft": 266,
+  "relayAircraft": 508,
+  "candidates": [
+    {
+      "hex": "40113c",
+      "flight": "BHL76E",
+      "generatedDate": "2026/12/01",
+      "generatedTime": "12:53:24.000",
+      "type": "S92",
+      "inRelay": true,
+      "freshInRelay": true
+    },
+    {
+      "hex": "407c23",
+      "flight": "BHL51F",
+      "generatedDate": "2026/12/01",
+      "generatedTime": "12:53:24.000",
+      "type": "S92",
+      "inRelay": true,
+      "freshInRelay": true
+    },
+    {
+      "hex": "407f56",
+      "flight": "HKS16B",
+      "generatedDate": "2026/12/01",
+      "generatedTime": "12:53:24.000",
+      "type": "EC75",
+      "inRelay": true,
+      "freshInRelay": true
+    },
+    {
+      "hex": "478cc8",
+      "flight": "DOC03",
+      "generatedDate": "2026/12/01",
+      "generatedTime": "12:53:24.000",
+      "type": null,
+      "inRelay": false,
+      "freshInRelay": false
+    },
+    {
+      "hex": "47a3bb",
+      "flight": "DOC33",
+      "generatedDate": "2026/12/01",
+      "generatedTime": "12:53:07.000",
+      "type": "EC45",
+      "inRelay": true,
+      "freshInRelay": true
+    }
+  ],
+  "errors": [],
+  "interpretation": "A bounded sample, not proof of coverage parity. Four helicopter candidates were already fresh in the relay; DOC03 was outside the configured query circles. Callsign prefix alone is not helicopter classification.",
+  "opensky": {
+    "checkedAt": "2026-12-01T12:55:14Z",
+    "oauthSucceeded": true,
+    "regionalStates": 1022,
+    "remainingCredits": 3996,
+    "rotorcraftCategoryCount": 0,
+    "notes": "Known helicopter callsigns occurred with category 0. Some had old position times despite newer contact times. Preserve time_position; enrich verified identity separately."
+  },
+  "pi": {
+    "adsbhubUserServiceEnabled": true,
+    "userManagerLinger": true,
+    "openskySystemServiceEnabled": true,
+    "openskySerialAssigned": true,
+    "openskyAccountSensorStatus": "Online / Approved",
+    "existingFeedServicesActive": true,
+    "receiverForwardsMlat": false,
+    "osArchitecture": "arm64",
+    "openskyPackageVersion": "2.1.7-1",
+    "adsbhubStationLocallyReceivedAircraftObserved": 4,
+    "temporarySshAuthorisationRemoved": true,
+    "apiCredentialFileMode": "0600"
+  }
+}

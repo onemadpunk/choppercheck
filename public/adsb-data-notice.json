@@ -1,6 +1,6 @@
 {
   "title": "ChopperCheck aircraft-data attribution and alteration method",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "source": {
     "name": "adsb.lol",
     "url": "https://www.adsb.lol/",
@@ -22,22 +22,22 @@
     "browserAdditions": "Calculate observation time from the provider timestamp minus seen_pos; decode type names using the linked public lookup table; identify operators only from reported owner/callsign rules in the linked source; otherwise retain unknowns. Calculate great-circle distance and bearing to the chosen reference. Do not infer routes or departure/arrival times.",
     "prediction": "Estimate displacement from reported position, speed and track for at most ten seconds for moving aircraft. Preserve original observation time. Remove from live traffic after 45 seconds. Retained helicopter reports stay at their original position, outside live alerts and ETAs; the optional grey map layer is off by default.",
     "history": "Keep up to 120 received trail points per aircraft, within the latest 20 minutes of the page session. Predictions do not add observed history.",
-    "retention": "The global collector stores the latest answer for each of four regions, provider cooldown/reuse state and coordination counters. It does not maintain a visitor-location or historical-flight database. Region snapshots over 45 seconds old are not served as live data. Separate browser memory retains recent helicopter reports for at most ten minutes and observed trails as described above.",
+    "retention": "The global collector stores latest regional answers, source cooldown/reuse state and one latest supplemental batch. Original position times govern the 45-second live limit and ten-minute separate last-seen limit. New envelopes, identity/velocity updates, cache reads, restarts and collector outages do not renew position time. No visitor-location or historical-flight database is maintained.",
     "sourceFiles": [
       "https://github.com/onemadpunk/choppercheck/blob/main/src/services/radarService.ts",
       "https://github.com/onemadpunk/choppercheck/blob/main/src/data/aircraftDecoder.ts",
       "https://github.com/onemadpunk/choppercheck/blob/main/src/utils/dataQuality.ts"
     ]
   },
-  "status": "The relay pools every eligible answering source from adsb.fi, airplanes.live, FlyItalyADSB and adsb.lol, retaining separate timestamps and attribution. The browser can also query airplanes.live directly. HTTP refusal, rate limits and missing reception can reduce coverage; no source guarantees complete positions.",
+  "status": "The relay pools eligible answers from adsb.fi, airplanes.live, FlyItalyADSB and adsb.lol with signed, shared Pi snapshots from ADSBHub and OpenSky. Each source retains its own attribution and original position time. The browser can also query airplanes.live directly. Refusal, rate limits and missing reception can reduce coverage; no source guarantees complete positions.",
   "activeFeed": {
     "name": "Multiple community networks",
     "url": "https://adsb.fi/",
     "terms": "https://github.com/adsbfi/opendata#terms",
     "coverage": "Four overlapping 250 NM query regions for the UK/Ireland, North Sea and central Norway. Query geometry does not guarantee reception, particularly at low altitude offshore.",
     "processing": "Preserve provider fields and timestamps, filter invalid positions/ground transmitters, and use the same public browser decoding, expiry and prediction methods described below. The ODbL statements below do not apply to adsb.fi data.",
-    "refresh": "On demand, with a globally coordinated five-second regional response cache. Provider cooldowns, per-source pacing and persisted state apply. FlyItaly refreshes conservatively unless its whitelisted minute/monthly limit headers support five-second collection across all four regions. adsb.lol uses at least 60 seconds per region with a configured feeder key, or 780 seconds without one. Hidden pages stop aircraft polls; no scheduled background collection runs.",
-    "retention": "The global collector stores the latest answer for each of four regions, provider cooldown/reuse state and coordination counters. It does not maintain a visitor-location or historical-flight database. Region snapshots over 45 seconds old are not served as live data. Separate browser memory retains recent helicopter reports for at most ten minutes and observed trails as described above.",
+    "refresh": "The site reads a globally coordinated five-second regional cache. Existing providers retain their source pacing and cooldowns. One Pi collector reads the ADSBHub aggregate continuously, polls OpenSky every 120 seconds within its verified standard allowance, and uploads signed batches every ten seconds, independently of visitor count. Hidden browser pages stop aircraft polls; the Pi collector continues. Restart-safe OpenSky scheduling and provider rate-limit waits apply.",
+    "retention": "The global collector stores latest regional answers, source cooldown/reuse state and one latest supplemental batch. Original position times govern the 45-second live limit and ten-minute separate last-seen limit. New envelopes, identity/velocity updates, cache reads, restarts and collector outages do not renew position time. No visitor-location or historical-flight database is maintained.",
     "backup": {
       "name": "adsb.lol",
       "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
@@ -74,5 +74,26 @@
       "Ireland": "CGI (COASTGUARD IRELAND), from FAA ICAO designators; https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html",
       "limitation": "Callsign/operator identification does not confirm an active rescue mission. Aircraft category and physical rotary/fixed-wing type are separate."
     }
+  },
+  "supplementalFeeds": [
+    {
+      "name": "ADSBHub contributors",
+      "url": "https://www.adsbhub.org/",
+      "terms": "https://www.adsbhub.org/howtogetdata.php",
+      "method": "Local receiver contributes independently; the shared aggregate is collected on its authorised home network. Only valid six-character aircraft identifiers and original dated position reports are accepted."
+    },
+    {
+      "name": "OpenSky Network",
+      "url": "https://opensky-network.org/",
+      "terms": "https://opensky-network.org/about/terms-of-use",
+      "permission": "Personal non-commercial public site while actively feeding, as confirmed by OpenSky; no commercial entity, payments, donations or advertising. Subject to API credit limits.",
+      "citation": "Matthias Schäfer, Martin Strohmeier, Vincent Lenders, Ivan Martinovic, Matthias Wilhelm. Bringing Up OpenSky: A Large-scale ADS-B Sensor Network for Research. IPSN 2014, pp. 83–94.",
+      "method": "OAuth credentials stay on the Pi. Actual time_position dates positions; last_contact does not. Original missing values and converted units are preserved."
+    }
+  ],
+  "aircraftMetadata": {
+    "name": "ADSBDB / PlaneBase",
+    "url": "https://www.adsbdb.com/",
+    "method": "Bounded, cached aircraft identity/type lookup for helicopter-operator callsigns; the callsign itself does not establish physical type. No route dataset is copied."
   }
 }

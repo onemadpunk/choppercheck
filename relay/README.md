@@ -67,3 +67,7 @@ need verification. See the [budget calculation](../docs/OPERATIONS.md#aircraft-b
    production default in `src/services/apiOrigin.ts`. The Vite development proxy has a separate target.
 
 Keys stay in Cloudflare and are never sent to the browser or stored in this repository.
+
+## Signed supplemental snapshots
+
+The existing shared FlightPool also accepts bounded signed batches from the home Pi at `POST /api/ingest/supplemental`. The Worker publishes only an Ed25519 public verifier; provider OAuth and signing keys stay on the Pi. ADSBHub/OpenSky remain separate feeds in regional answers with original position times and source credits. The Pi uploads every ten seconds; OpenSky collection is every 120 seconds with persisted credit pacing. `/health` → `flightPool.supplemental` reports upload age, collection age, source status and remaining OpenSky credits. See the [receiver guide](../scripts/pi/README.md#shared-website-collector) and [integration report](../docs/audits/2026-12-01-supplemental-buffer.md).

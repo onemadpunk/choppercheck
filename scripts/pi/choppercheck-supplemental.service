@@ -1,0 +1,14 @@
+[Unit]
+Description=ChopperCheck shared ADSBHub and OpenSky collector
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/share/choppercheck-feeders/collect-supplemental.py
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
