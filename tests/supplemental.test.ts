@@ -69,6 +69,39 @@ test('additional feeds pool alongside current sources and respect configured cir
   assert.equal(body.feeds[1].ac[0].seen_pos, 2);
 });
 
+test('three signed feeds are accepted; duplicate and unrelated sources are rejected', async () => {
+  const body = { version: 1, sentAt: NOW, feeds: ['adsbhub', 'opensky', 'adsb.fi'].map(source => ({
+    source, collectedAt: NOW, ac: [report()] })) };
+  assert.equal((await readSupplemental(upload(body), publicKey, NOW)).feeds.length, 3);
+  body.feeds[2].source = 'opensky';
+  await assert.rejects(readSupplemental(upload(body), publicKey, NOW), /Invalid supplemental feed/);
+  body.feeds[2].source = 'unapproved';
+  await assert.rejects(readSupplemental(upload(body), publicKey, NOW), /Invalid supplemental feed/);
+});
+
+test('adsb.fi cloud and Pi reports merge once by original time and keep other providers', async () => {
+  const state = await readSupplemental(upload({ version: 1, sentAt: NOW, feeds: [{ source: 'adsb.fi',
+    collectedAt: NOW - 30_000, ac: [report({ observedAt: NOW - 90_000 }), report({ hex: '407abd', observedAt: NOW - 35_000 })] }] }), publicKey, NOW);
+  const base = { now: NOW - 5_000, unavailableSources: ['adsb.fi', 'another'], partial: true,
+    feeds: [{ source: 'adsb.fi', now: NOW - 5_000, ac: [{ hex: '407abc', lat: 60, lon: -2, seen_pos: 1, r: 'G-TEST' }] },
+      { source: 'other', now: NOW, ac: [] }], feedAvailable: true };
+  const answer = supplementRegion(base, state, 'north-sea', NOW);
+  assert.equal(answer.feeds.filter((f: any) => f.source === 'adsb.fi').length, 1);
+  const fi = answer.feeds.find((f: any) => f.source === 'adsb.fi');
+  assert.equal(fi.ac.length, 2);
+  assert.equal(fi.ac.find((a: any) => a.hex === '407abc').seen_pos, 6);
+  assert.equal(fi.ac.find((a: any) => a.hex === '407abc').lon, -2);
+  assert.equal(fi.ac.find((a: any) => a.hex === '407abc').t, 'S92');
+  assert.equal(fi.ac.find((a: any) => a.hex === '407abd').seen_pos, 35);
+  assert.deepEqual(answer.unavailableSources, ['another']);
+  const later = supplementRegion(null, state, 'north-sea', NOW + 60_000);
+  assert.equal(later.feeds[0].ac[1].seen_pos, 95);
+  assert.equal(later.feedAvailable, false);
+  state.feeds[0].collectedAt = NOW - 120_000;
+  const cloudOnlyHealthy = supplementRegion(base, state, 'north-sea', NOW);
+  assert.deepEqual(cloudOnlyHealthy.unavailableSources, ['another']);
+});
+
 test('a failed supplemental write leaves the existing aircraft collector usable', async () => {
   const ctx = context(); const put = ctx.storage.put;
   ctx.storage.put = async (key, value) => { if (key === 'supplemental-v1') throw new Error('write failed'); await put(key, value); };

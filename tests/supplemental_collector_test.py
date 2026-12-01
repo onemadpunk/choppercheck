@@ -2,6 +2,8 @@ import datetime as dt
 import importlib.util
 import tempfile
 import unittest
+import urllib.error
+from unittest.mock import patch, Mock
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("collector", Path(__file__).parents[1] / "scripts/pi/collect-supplemental.py")
@@ -21,6 +23,49 @@ def sbs(stamp, **fields):
 
 
 class NormalisationTests(unittest.TestCase):
+    def test_adsbfi_preserves_millisecond_snapshot_and_position_age(self):
+        raw = {"hex": "407ABC", "lat": 60, "lon": -1, "seen_pos": 90, "seen": 0,
+               "flight": "HKS100 ", "t": "S92", "gs": None, "alt_baro": "ground"}
+        stamp, ac = collector.adsbfi_aircraft({"now": (NOW - 5) * 1000, "ac": [raw]}, NOW)
+        self.assertEqual(stamp, (NOW - 5) * 1000)
+        self.assertEqual(ac["407abc"]["observedAt"], (NOW - 95) * 1000)
+        self.assertNotIn("gs", ac["407abc"])
+        self.assertEqual(ac["407abc"]["alt_baro"], "ground")
+        for invalid in ({"seen_pos": None}, {"seen_pos": -1}, {"hex": "~407abc"}, {"lat": 20}, {"seen_pos": 601},
+                        {"type": "adsb_icao_nt"}, {"category": "C1"}, {"t": "TWR"}):
+            self.assertEqual(collector.adsbfi_aircraft({"now": NOW * 1000, "ac": [{**raw, **invalid}]}, NOW)[1], {})
+        for invalid_stamp in (NOW, (NOW - 91) * 1000, (NOW + 6) * 1000, None):
+            with self.assertRaises(ValueError):
+                collector.adsbfi_aircraft({"now": invalid_stamp, "ac": [raw]}, NOW)
+
+    def test_adsbfi_budget_is_reserved_before_request_and_survives_restart(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            c = collector.Collector(root, root)
+            def answer(*args, **kwargs):
+                self.assertEqual(collector.read_json(root / "adsbfi-budget.json", {})["nextAt"], NOW + 30)
+                return {"now": NOW * 1000, "ac": []}, {}
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.subprocess, "run", return_value=Mock(returncode=0)), \
+                 patch.object(collector, "request_json", side_effect=answer) as request:
+                c.poll_adsbfi()
+                collector.Collector(root, root).poll_adsbfi()
+                self.assertEqual(request.call_count, 1)
+
+    def test_adsbfi_honours_retry_after_and_backs_off_refused_access(self):
+        for code, retry, expected in ((429, "180", 180), (403, None, 900),
+            (429, dt.datetime.fromtimestamp(NOW + 240, dt.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT"), 240)):
+            with self.subTest(code=code, retry=retry), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                c = collector.Collector(root, root)
+                error = urllib.error.HTTPError("https://provider", code, "limited", {"Retry-After": retry}, None)
+                with patch.object(collector.time, "time", return_value=NOW), \
+                     patch.object(collector.subprocess, "run", return_value=Mock(returncode=0)), \
+                     patch.object(collector, "request_json", side_effect=error):
+                    c.poll_adsbfi()
+                self.assertEqual(collector.Collector(root, root).adsbfi_budget["nextAt"], NOW + expected)
+                self.assertEqual(c.feeds["adsb.fi"]["collectedAt"], 0)
+
     def test_identity_and_velocity_cannot_refresh_a_position(self):
         aircraft = {}
         collector.sbs_update(sbs(NOW - 90, f14=60, f15=-1, f11=2000), aircraft, NOW)

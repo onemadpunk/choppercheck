@@ -1,5 +1,5 @@
 [Unit]
-Description=ChopperCheck shared ADSBHub and OpenSky collector
+Description=ChopperCheck shared ADSBHub, OpenSky and adsb.fi collector
 StartLimitIntervalSec=0
 
 [Service]

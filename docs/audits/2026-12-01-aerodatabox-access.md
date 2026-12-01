@@ -77,8 +77,10 @@ status and credited position count, then the conversion dialog's actual rate
 and eligibility. Only evaluate paid-unit endpoints after earned credits are
 available and the account remains unsubscribed. Keep a fixed small request
 budget, stop on 429 or insufficient credits and never add payment details.
-If the balance is below the 500-credit conversion minimum, document that
-specific blocker and leave the contribution accumulating naturally.
+The guide initially stated a 500-credit minimum, but the actual account's
+conversion dialog subsequently required **100 credits**, with zero convertible
+credits and a disabled Convert button. Use the live account requirement rather
+than the guide's older figure. Leave the contribution accumulating naturally.
 
 The user's adsb.lol upgrade is separately planned for review on 15 December;
 its reported qualifying period and station entitlement must be verified then.
@@ -86,3 +88,11 @@ its reported qualifying period and station entitlement must be verified then.
 Local TypeScript, lint, all 122 normal tests, build and documentation
 link/private-detail checks passed. No app or relay source is changed by this
 setup. The release PR records subsequent CI, account and cleanup results.
+
+Release follow-up: [PR #36](https://github.com/onemadpunk/choppercheck/pull/36)
+merged and passed CI/Pages publication. At approximately 21:13 UTC the station
+was successfully assigned and the account showed 1/1 Feeding, initially 15
+received positions and later 25, with zero convertible credits. No active
+subscription or API activation was added. Two duplicate temporary SSH setup
+authorisations were removed; a key-only retry was denied. These observations
+establish ingestion, not a credit earning rate or extra offshore positions.

@@ -3,7 +3,7 @@ import { REGIONS } from './relay';
 export const SUPPLEMENTAL_MAX_BYTES = 750_000;
 export const SUPPLEMENTAL_RETENTION_MS = 600_000;
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
-export interface SupplementalFeed { source: 'adsbhub' | 'opensky'; collectedAt: number; ac: any[]; remainingCredits?: number }
+export interface SupplementalFeed { source: 'adsbhub' | 'opensky' | 'adsb.fi'; collectedAt: number; ac: any[]; remainingCredits?: number }
 export interface SupplementalState { sentAt: number; receivedAt: number; feeds: SupplementalFeed[] }
 export class IngestError extends Error { constructor(message: string, public status: number) { super(message); } }
 
@@ -34,10 +34,10 @@ export async function readSupplemental(request: Request, publicKey: string | und
   let body: any;
   try { body = JSON.parse(new TextDecoder().decode(bytes)); } catch { throw new IngestError('Invalid JSON', 400); }
   if (body?.version !== 1 || !finite(body.sentAt) || Math.abs(now - body.sentAt) > 30_000 ||
-    !Array.isArray(body.feeds) || body.feeds.length > 2) throw new IngestError('Invalid collector envelope', 400);
+    !Array.isArray(body.feeds) || body.feeds.length > 3) throw new IngestError('Invalid collector envelope', 400);
   const seen = new Set<string>();
   const feeds: SupplementalFeed[] = body.feeds.map((feed: any) => {
-    if (!feed || !['adsbhub', 'opensky'].includes(feed.source) || seen.has(feed.source) ||
+    if (!feed || !['adsbhub', 'opensky', 'adsb.fi'].includes(feed.source) || seen.has(feed.source) ||
       !finite(feed.collectedAt) || feed.collectedAt > now + 30_000 || now - feed.collectedAt > SUPPLEMENTAL_RETENTION_MS ||
       !Array.isArray(feed.ac) || feed.ac.length > 2000) throw new IngestError('Invalid supplemental feed', 400);
     seen.add(feed.source);
@@ -75,10 +75,12 @@ function distanceNm(lat: number, lon: number, lat2: number, lon2: number) {
 export function supplementalHealth(state: SupplementalState | undefined, now: number) {
   return { lastUploadAt: state?.receivedAt ?? null, uploadAgeSeconds: state ? Math.max(0, (now - state.receivedAt) / 1000) : null,
     sources: Object.fromEntries((state?.feeds ?? []).map(f => [f.source, { collectedAt: f.collectedAt,
-      status: now - state!.receivedAt <= 30_000 && now - f.collectedAt <= (f.source === 'opensky' ? 180_000 : 45_000) ? 'ok' : 'stale',
+      status: now - state!.receivedAt <= 30_000 && now - f.collectedAt <= sourceMaxAge(f.source) ? 'ok' : 'stale',
       collectionAgeSeconds: Math.max(0, (now - f.collectedAt) / 1000), aircraft: f.ac.length,
       ...(f.remainingCredits === undefined ? {} : { remainingCredits: f.remainingCredits }) }])) };
 }
+
+const sourceMaxAge = (source: string) => source === 'opensky' ? 180_000 : source === 'adsb.fi' ? 75_000 : 45_000;
 
 /** Generate a current envelope, but derive every aircraft's age from its original position time. */
 export function supplementRegion(base: any, state: SupplementalState | undefined, regionId: string, now: number) {
@@ -88,21 +90,44 @@ export function supplementRegion(base: any, state: SupplementalState | undefined
   const metadata = new Map<string, any>();
   for (const f of feeds) for (const a of f.ac ?? []) if (a.hex) metadata.set(a.hex.toLowerCase(), a);
   const degraded: string[] = [];
+  const healthy = new Set<string>();
   for (const f of state.feeds) {
     if (now - f.collectedAt > SUPPLEMENTAL_RETENTION_MS) continue;
-    if (now - state.receivedAt > 30_000 || now - f.collectedAt > (f.source === 'opensky' ? 180_000 : 45_000)) degraded.push(f.source);
+    if (now - state.receivedAt > 30_000 || now - f.collectedAt > sourceMaxAge(f.source)) degraded.push(f.source);
+    else healthy.add(f.source);
     const ac = f.ac.filter(a => now - a.observedAt <= SUPPLEMENTAL_RETENTION_MS &&
       distanceNm(region.lat, region.lon, a.lat, a.lon) <= region.radiusNm).map(a => {
       const { observedAt, ...raw } = a; const identity = metadata.get(a.hex);
       for (const key of ['r', 't', 'category', 'ownOp']) if (!raw[key] && identity?.[key]) raw[key] = identity[key];
       return { ...raw, seen_pos: Math.max(0, (now - observedAt) / 1000) };
     });
+    // The cloud and Pi can supply the same provider. Pool original observation times,
+    // keeping one source entry; never let a stale Pi snapshot replace a fresher cloud fix.
+    const index = feeds.findIndex(feed => feed.source === f.source);
+    if (index >= 0) {
+      const existing = feeds.splice(index, 1)[0];
+      const existingTime = finite(existing.now) ? (existing.now > 1e12 ? existing.now : existing.now * 1000) : 0;
+      if (existingTime <= now + 5_000 && now - existingTime <= sourceMaxAge(f.source)) healthy.add(f.source);
+      const merged = new Map<string, any>();
+      for (const a of existing.ac ?? []) {
+        if (!finite(existing.now) || !finite(a.seen_pos) || a.seen_pos < 0 || !a.hex) continue;
+        merged.set(a.hex.toLowerCase(), { ...a, seen_pos: Math.max(0, (now - existingTime) / 1000 + a.seen_pos) });
+      }
+      for (const a of ac) {
+        const prior = merged.get(a.hex);
+        const latest = !prior || a.seen_pos < prior.seen_pos ? { ...a } : { ...prior };
+        for (const key of ['flight', 'r', 't', 'category', 'ownOp']) if (!latest[key]) latest[key] = a[key] || prior?.[key];
+        merged.set(a.hex, latest);
+      }
+      ac.splice(0, ac.length, ...merged.values());
+    }
     feeds.push({ source: f.source, now, ac, total: ac.length, collectedAt: f.collectedAt,
       attribution: f.source === 'adsbhub' ? 'ADSBHub contributors (adsbhub.org); aircraft metadata: adsbdb / PlaneBase' :
+        f.source === 'adsb.fi' ? 'adsb.fi contributors (https://adsb.fi/)' :
         'OpenSky Network (opensky-network.org), Schäfer et al., IPSN 2014; aircraft metadata: adsbdb / PlaneBase' });
   }
   if (!feeds.length) return base;
-  const unavailableSources = [...new Set([...(base?.unavailableSources ?? []), ...degraded])];
+  const unavailableSources = [...new Set([...(base?.unavailableSources ?? []), ...degraded])].filter(source => !healthy.has(source));
   return { ...base, ac: [], now: Math.max(...feeds.map(f => f.now)), total: feeds.reduce((n, f) => n + f.ac.length, 0),
     source: feeds.map(f => f.source).join(' + '), attribution: feeds.map(f => f.attribution).join(' · '), feeds,
     region: regionId, feedAvailable: base?.feedAvailable === true || state.feeds.some(f => !degraded.includes(f.source)),

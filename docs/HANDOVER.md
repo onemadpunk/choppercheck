@@ -144,7 +144,7 @@ setup for two weeks. Review on **15 December 2026**, checking the provider's
 recorded station age and actual key entitlement first; the local service's
 uptime alone does not establish eligibility. The Pi already has an adsb.lol
 contribution configured. No upgrade, faster polling or automatic follow-up was
-enabled by this note. AeroDataBox setup remains the active task.
+enabled by this note. AeroDataBox contribution setup subsequently completed.
 
 ## AeroDataBox free-only contribution
 
@@ -160,3 +160,18 @@ the release PR for subsequent claim and temporary SSH cleanup evidence.
 There is no public AeroDataBox collector/source, paid subscription, payment
 setup or verified offshore-coverage improvement. The API supports optional
 targeted-flight locations, not a documented whole-region aircraft endpoint.
+
+PR #36's release follow-up confirms that the receiver was successfully claimed
+and shown Feeding, with 25 received positions at the later check and zero
+convertible credits. The actual conversion dialog required 100 credits (the
+published guide said 500); no earning rate is established. Temporary SSH access
+was removed and key-only denial verified. No paid plan or API query was enabled.
+
+## adsb.fi feeder snapshot
+
+The user next authorised the existing free adsb.fi feeder entitlement for the
+shared Pi collector. The [integration report](audits/2026-12-01-adsbfi-snapshot.md)
+records its 30-second durable budget, regional reduction, original position
+timestamps and shared-source merge. Initial home-network access succeeded;
+installation, deployment and live comparison remain pending. Check the release
+receipt before claiming this path is live or provides extra helicopters.

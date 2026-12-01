@@ -1,0 +1,100 @@
+{
+  "checkedAtUtc": "2026-12-01T22:23:36.366Z",
+  "scope": "One paired regional relay comparison; browser-only airplanes.live path not sampled. Nighttime sample does not establish daytime/offshore parity.",
+  "snapshotAgeSeconds": 2.4,
+  "regionalRecords": 310,
+  "recognisedRotaryInCoverage": 3,
+  "freshRotaryInCoverage": 3,
+  "uniqueFreshRotaryVersusRelay": [
+    {
+      "hex": "4062d2",
+      "flight": "UKP028",
+      "registration": "G-POLA",
+      "type": "EC35",
+      "ageSeconds": 15.7,
+      "lat": 54.800379,
+      "lon": -1.43171
+    }
+  ],
+  "overlappingFreshRotary": [
+    {
+      "hex": "406ceb",
+      "flight": "GGALI",
+      "registration": "G-GALI",
+      "type": "A109",
+      "ageSeconds": 3.8,
+      "lat": 53.737265,
+      "lon": -1.566588,
+      "existingSource": "flyitalyadsb"
+    },
+    {
+      "hex": "4062d8",
+      "flight": "UKP042",
+      "registration": "G-TVHB",
+      "type": "EC35",
+      "ageSeconds": 5.4,
+      "lat": 53.621014,
+      "lon": -1.273674,
+      "existingSource": "flyitalyadsb"
+    }
+  ],
+  "existingRecognisedFreshRotary": 2,
+  "relaySources": {
+    "north-sea": [
+      {
+        "source": "flyitalyadsb",
+        "records": 16
+      },
+      {
+        "source": "adsbhub",
+        "records": 20
+      },
+      {
+        "source": "opensky",
+        "records": 17
+      }
+    ],
+    "uk-ireland": [
+      {
+        "source": "flyitalyadsb",
+        "records": 64
+      },
+      {
+        "source": "adsbhub",
+        "records": 77
+      },
+      {
+        "source": "opensky",
+        "records": 65
+      }
+    ],
+    "south-uk": [
+      {
+        "source": "flyitalyadsb",
+        "records": 128
+      },
+      {
+        "source": "adsbhub",
+        "records": 132
+      },
+      {
+        "source": "opensky",
+        "records": 130
+      }
+    ],
+    "norway-central": [
+      {
+        "source": "flyitalyadsb",
+        "records": 1
+      },
+      {
+        "source": "adsbhub",
+        "records": 1
+      },
+      {
+        "source": "opensky",
+        "records": 1
+      }
+    ]
+  }
+}
