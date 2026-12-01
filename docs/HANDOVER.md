@@ -135,3 +135,28 @@ The provider's redistribution restriction needs clarification before regional
 positions are added to ChopperCheck's public buffer. The approved email was
 sent; no public ADSB IQ collector/source was deployed. Two bounded evaluation
 samples do not demonstrate extra offshore helicopters or resolve FR24 parity.
+
+## Planned adsb.lol feeder upgrade
+
+On 1 December the user reported that adsb.lol requires two weeks of recognised
+feeding before granting the higher API allowance, and asked to defer that
+setup for two weeks. Review on **15 December 2026**, checking the provider's
+recorded station age and actual key entitlement first; the local service's
+uptime alone does not establish eligibility. The Pi already has an adsb.lol
+contribution configured. No upgrade, faster polling or automatic follow-up was
+enabled by this note. AeroDataBox setup remains the active task.
+
+## AeroDataBox free-only contribution
+
+The user authorised AeroDataBox and explicitly required zero spending. After
+the user completed account registration, its billing page was verified as
+**No active subscription**; the free feeder-credit option was present. The
+dedicated Pi contribution is installed, enabled and connected alongside the
+existing services. The [access report](audits/2026-12-01-aerodatabox-access.md)
+separates this from station recognition, claiming, earned-credit conversion
+and actual position availability. The first assignment attempt was too early
+for the provider to find the new UUID; the page permits up to 15 minutes. See
+the release PR for subsequent claim and temporary SSH cleanup evidence.
+There is no public AeroDataBox collector/source, paid subscription, payment
+setup or verified offshore-coverage improvement. The API supports optional
+targeted-flight locations, not a documented whole-region aircraft endpoint.
