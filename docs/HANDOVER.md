@@ -172,6 +172,15 @@ was removed and key-only denial verified. No paid plan or API query was enabled.
 The user next authorised the existing free adsb.fi feeder entitlement for the
 shared Pi collector. The [integration report](audits/2026-12-01-adsbfi-snapshot.md)
 records its 30-second durable budget, regional reduction, original position
-timestamps and shared-source merge. Initial home-network access succeeded;
-installation, deployment and live comparison remain pending. Check the release
-receipt before claiming this path is live or provides extra helicopters.
+timestamps and shared-source merge. [PR #37](https://github.com/onemadpunk/choppercheck/pull/37)
+merged as `d3b9c66`; CI, relay and Pages deployments succeeded. The Pi collector
+is installed, enabled and uploading successfully; all four regional buffers
+include adsb.fi alongside the existing sources. The actual Crew/Flights view
+displayed HKS403 / LN-OQU / S92 with a 33-second-old adsb.fi report. The earlier
+UKP028 relay-only example also appeared through browser airplanes.live, so it
+does not establish a new aircraft versus the full browser pool. The
+[release receipt](audits/2026-12-01-adsbfi-release.json) records checks, source
+health and limits. No FR24 parity or broad offshore improvement is established.
+One temporary setup SSH key line was removed at 22:36 UTC and a subsequent
+key-only connection was rejected. Other feeds and their credentials remain in
+place; this uses existing free feeder access, without payments or subscription.

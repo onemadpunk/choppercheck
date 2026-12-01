@@ -61,7 +61,12 @@ Passing software checks does not resolve the factual ledger's remaining operatio
 
 ADSBHub/OpenSky now enter the same shared buffer through signed Pi uploads. Both were verified in live regional replies; the current browser listed the new providers. Original position dates, separate live/last-seen expiry and existing sources remain in use. This adds working data paths; the [release samples](audits/2026-12-01-supplemental-release.json) did not establish an extra recognised fresh helicopter or FR24 parity.
 
-The [adsb.fi feeder snapshot addition](audits/2026-12-01-adsbfi-snapshot.md) has
-working home-network access and implementation tests. Deployment and paired
-live comparison are pending; the initial five rotary records were not verified
-as fresh or unique. The existing linked adsb.fi credit also covers this path.
+The [adsb.fi feeder snapshot addition](audits/2026-12-01-adsbfi-snapshot.md) is
+released through PR #37, with successful CI, relay and Pages publication. The
+enabled Pi collector supplies all four regional buffers, and the actual
+Crew/Flights view displayed HKS403 / LN-OQU / S92 using adsb.fi with a
+33-second-old position. See the [release receipt](audits/2026-12-01-adsbfi-release.json).
+The initial five rotary records were not verified as fresh or unique; the later
+relay-only UKP028 example also appeared through browser airplanes.live. These
+samples do not establish FR24 parity or broad offshore improvement. The existing
+linked adsb.fi credit also covers this path.

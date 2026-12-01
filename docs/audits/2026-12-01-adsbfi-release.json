@@ -1,0 +1,203 @@
+{
+  "checkedAtUtc": "2026-12-01T22:34:03.489Z",
+  "mainCommit": "d3b9c66dd7baade6c77f331c0149426b57156cca",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/37",
+  "regionalSources": {
+    "north-sea": [
+      {
+        "source": "flyitalyadsb",
+        "aircraft": 16
+      },
+      {
+        "source": "adsbhub",
+        "aircraft": 16
+      },
+      {
+        "source": "opensky",
+        "aircraft": 16
+      },
+      {
+        "source": "adsb.fi",
+        "aircraft": 17
+      }
+    ],
+    "uk-ireland": [
+      {
+        "source": "flyitalyadsb",
+        "aircraft": 58
+      },
+      {
+        "source": "adsbhub",
+        "aircraft": 56
+      },
+      {
+        "source": "opensky",
+        "aircraft": 60
+      },
+      {
+        "source": "adsb.fi",
+        "aircraft": 58
+      }
+    ],
+    "south-uk": [
+      {
+        "source": "flyitalyadsb",
+        "aircraft": 111
+      },
+      {
+        "source": "adsbhub",
+        "aircraft": 92
+      },
+      {
+        "source": "opensky",
+        "aircraft": 120
+      },
+      {
+        "source": "adsb.fi",
+        "aircraft": 108
+      }
+    ],
+    "norway-central": [
+      {
+        "source": "flyitalyadsb",
+        "aircraft": 1
+      },
+      {
+        "source": "adsbhub",
+        "aircraft": 1
+      },
+      {
+        "source": "opensky",
+        "aircraft": 1
+      },
+      {
+        "source": "adsb.fi",
+        "aircraft": 3
+      }
+    ]
+  },
+  "supplementalHealth": {
+    "lastUploadAt": 1796164436365,
+    "uploadAgeSeconds": 7.429,
+    "sources": {
+      "adsbhub": {
+        "collectedAt": 1796164432426.3467,
+        "status": "ok",
+        "collectionAgeSeconds": 11.3676533203125,
+        "aircraft": 250
+      },
+      "opensky": {
+        "collectedAt": 1796164401000,
+        "status": "ok",
+        "collectionAgeSeconds": 42.794,
+        "aircraft": 298,
+        "remainingCredits": 2892
+      },
+      "adsb.fi": {
+        "collectedAt": 1796164390000,
+        "status": "ok",
+        "collectionAgeSeconds": 53.794,
+        "aircraft": 292
+      }
+    }
+  },
+  "adsbfiRecognisedFreshRotary": [],
+  "uniqueFreshRotaryVersusOtherRelayFeeds": [],
+  "browser": {
+    "view": "Crew / Flights / Loaded coverage",
+    "sourceList": [
+      "airplanes.live",
+      "flyitalyadsb",
+      "adsbhub",
+      "opensky",
+      "adsb.fi"
+    ],
+    "recentReports": 5,
+    "adsbfiExample": {
+      "flight": "HKS403",
+      "registration": "LN-OQU",
+      "type": "S92",
+      "displayedAgeSeconds": 33
+    },
+    "laterRecentReports": 4,
+    "limitations": "The list changed with live expiry; UKP028 also appeared through airplanes.live, so the earlier relay-only example was not unique versus the full browser pool. No extra offshore coverage or FR24 parity is established. The Today screen separately showed a weather-service outage and retained forecast.",
+    "observedDuringReleaseCheck": true
+  },
+  "validation": {
+    "nodeTests": 124,
+    "pythonCollectorCases": 8,
+    "localCheck": true,
+    "localLint": true,
+    "localBuild": true,
+    "workerDryRun": true,
+    "phoneDesktopCrewSmoke": true,
+    "phoneDesktopNormalSmoke": true,
+    "piPythonSyntax": true,
+    "piSystemdUnitVerify": true
+  },
+  "pi": {
+    "installedAtUtc": "2026-12-01T22:33:04Z",
+    "collectorSha256": "962f1dd4a0fddfa6504cb5a7cb0bb085d4d6745c8ba231ec94b758a9019d37dd",
+    "enabled": true,
+    "restarts": 0,
+    "upload": "ok",
+    "existingServicesPreserved": true,
+    "rollbackFilesPreserved": true,
+    "temporarySetupKeyRemoved": true,
+    "cleanup": {
+      "atUtc": "2026-12-01T22:36:21Z",
+      "removedLines": 1,
+      "otherKeysPreserved": true,
+      "newKeyOnlyConnectionRejected": true
+    },
+    "lastVerifiedAtUtc": "2026-12-01T22:36:15Z",
+    "allSevenExistingSystemFeedServicesActive": true,
+    "allExistingUserFeedServicesAndHeartbeatActive": true,
+    "privateDirectoryMode": "0700",
+    "privateCredentialModes": "0600"
+  },
+  "workflows": {
+    "checks": {
+      "id": 46759550004,
+      "conclusion": "success"
+    },
+    "relay": {
+      "id": 46760630480,
+      "conclusion": "success"
+    },
+    "pages": {
+      "id": 46760630435,
+      "conclusion": "success"
+    }
+  },
+  "finalCanary": {
+    "atUtc": "2026-12-01T22:37:25Z",
+    "siteStatus": 200,
+    "expectedBundlePresent": true,
+    "supplemental": {
+      "lastUploadAt": 1796164644737,
+      "uploadAgeSeconds": 0.348,
+      "sources": {
+        "adsbhub": {
+          "collectedAt": 1796164644437.4568,
+          "status": "ok",
+          "collectionAgeSeconds": 0.647543212890625,
+          "aircraft": 273
+        },
+        "opensky": {
+          "collectedAt": 1796164636000,
+          "status": "ok",
+          "collectionAgeSeconds": 9.085,
+          "aircraft": 284,
+          "remainingCredits": 2884
+        },
+        "adsb.fi": {
+          "collectedAt": 1796164598000,
+          "status": "ok",
+          "collectionAgeSeconds": 47.085,
+          "aircraft": 286
+        }
+      }
+    }
+  }
+}

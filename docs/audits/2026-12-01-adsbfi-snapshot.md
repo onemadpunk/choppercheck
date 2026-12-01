@@ -50,5 +50,32 @@ Local TypeScript, lint, all 124 Node tests (including eight Python collector
 cases), production build and Worker dry run passed. The Playwright-managed
 binary was absent; phone/desktop Crew and normal smoke checks passed using the
 already installed Chrome instead.
-Deployment and Pi installation are pending; temporary SSH access has not yet
-been restored. Do not describe the source as live from this preparation alone.
+## Release follow-up
+
+[PR #37](https://github.com/onemadpunk/choppercheck/pull/37) merged as `d3b9c66`.
+GitHub Checks `46759550004`, relay deployment `46760630480` and Pages publication
+`46760630435` all succeeded. The user restored temporary Pi access. The staged
+file's SHA-256 matched the tested local file; Python syntax and the systemd user
+unit verified on the Pi before activation at **22:33:04 UTC**. Existing files
+were backed up for rollback. Only the supplemental collector was restarted;
+all seven existing system feed services and the other user contributions and
+heartbeat remained active. Private directory/credential modes were 0700/0600.
+
+The [release receipt](2026-12-01-adsbfi-release.json) records live source health,
+one adsb.fi entry in each regional reply and original position ages. The
+22:34 regional sample had no recognised fresh adsb.fi helicopter. During the
+subsequent actual Crew/Flights check, Loaded coverage listed five fresh
+helicopters, including **HKS403 / LN-OQU / S92** attributed to adsb.fi with a
+33-second-old report. The list later showed four as live reports changed;
+the existing 45-second expiry was not extended. UKP028 also appeared through
+browser airplanes.live, so the earlier relay-only uniqueness result must not be
+presented as a new helicopter versus the full browser pool. This confirms the
+new path reaches the UI, not complete offshore coverage or FR24 parity. A
+daytime paired offshore comparison remains useful.
+
+The live Today screen separately showed a weather-service outage with a cached
+forecast; this flight-source change does not resolve that existing availability
+issue. At **22:36:21 UTC**, the single temporary setup SSH key line was removed,
+other keys preserved, and a new key-only connection rejected. Collection and
+signed uploads continued successfully after cleanup. No subscription, payment
+details or paid API calls were enabled.
