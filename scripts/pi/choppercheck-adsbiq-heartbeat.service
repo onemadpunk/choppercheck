@@ -1,0 +1,9 @@
+[Unit]
+Description=ChopperCheck ADSB IQ authenticated heartbeat
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/share/choppercheck-feeders/adsbiq-access.py heartbeat
+TimeoutStartSec=35
+NoNewPrivileges=yes
+UMask=0077
