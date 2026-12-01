@@ -18,7 +18,7 @@ from pathlib import Path
 RETENTION = 600
 OPEN_SKY_INTERVAL = 120  # Four credits/query: <= 2,880/day, leaving standard-tier headroom.
 HEX = re.compile(r"^[0-9a-f]{6}$", re.I)
-LOOKUP_CANDIDATE = re.compile(r"^(BHL|HKS|NHZ|OHS|ULR|SRD|SRG|CGI|RESCUE|UKP|HLE|DOC|LIFE)", re.I)
+LOOKUP_CANDIDATE = re.compile(r"^(BHL|HKS|NHZ|OHS|ULR|NOR|BNO|LTR|SRD|SRG|CGI|RESCUE|UKP|HLE|DOC|LIFE)", re.I)
 USER_AGENT = "ChopperCheck supplemental collector (choppercheck.com)"
 
 
