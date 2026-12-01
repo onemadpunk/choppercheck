@@ -1,6 +1,8 @@
-# Unsent OpenSky agreement request
+# OpenSky agreement request — sent, awaiting reply
 
-**Draft only. No message has been sent.** Destination published in OpenSky's [terms](https://opensky-network.org/about/terms-of-use): contact@opensky-network.org.
+**Sent on 1 December 2026, following the user's explicit request.** Gmail's compose-only view confirmed **Message sent**; that result was recorded at 12:15 UTC. No inbox was read. Destination published in OpenSky's [terms](https://opensky-network.org/about/terms-of-use): contact@opensky-network.org.
+
+**Permission remains pending.** This enquiry does not itself grant a licence or enable OpenSky integration. The existing filename is retained so earlier documentation links continue working. The text below records the request; the sent message was signed Steven and used “The website screen” in the final paragraph.
 
 Subject: Permission and no-cost access enquiry for ChopperCheck helicopter tracking
 
