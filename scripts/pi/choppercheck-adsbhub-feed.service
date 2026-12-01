@@ -1,0 +1,15 @@
+[Unit]
+Description=ChopperCheck local SBS contribution to ADSBHub
+Documentation=https://www.adsbhub.org/howtofeed.php
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/socat -d -d -u -T 120 TCP4:127.0.0.1:30003,connect-timeout=10 TCP4:data.adsbhub.org:5001,connect-timeout=15
+Restart=always
+RestartSec=20
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
