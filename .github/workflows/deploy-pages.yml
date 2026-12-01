@@ -62,6 +62,26 @@ jobs:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: './dist'
 
+      - name: Install GitHub artifact client for readiness check
+        run: npm install --prefix "$RUNNER_TEMP/pages-artifact-client" --ignore-scripts --no-audit --no-fund --package-lock=false @actions/artifact@2.3.2
+
+      - name: Wait for this attempt's artifact to appear in the runtime index
+        timeout-minutes: 2
+        uses: actions/github-script@v8
+        env:
+          PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        with:
+          script: |
+            const { DefaultArtifactClient } = require(`${process.env.RUNNER_TEMP}/pages-artifact-client/node_modules/@actions/artifact`);
+            const { waitForArtifact } = require(`${process.env.GITHUB_WORKSPACE}/scripts/wait-pages-artifact.cjs`);
+            const client = new DefaultArtifactClient();
+            const artifact = await waitForArtifact({
+              listArtifacts: () => client.listArtifacts(),
+              name: process.env.PAGES_ARTIFACT_NAME,
+              onWait: attempt => core.info(`Artifact index has not caught up (check ${attempt}); waiting five seconds.`),
+            });
+            core.info(`Current attempt's artifact is visible: ${artifact.id}`);
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
