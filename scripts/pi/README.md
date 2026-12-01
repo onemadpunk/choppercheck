@@ -151,3 +151,51 @@ choppercheck-adsbiq-feed.service choppercheck-adsbiq-heartbeat.timer` and stop
 other contributions or the shared website collector. Retain the UUID for a
 later restart; provider account/data deletion is a separate action. Stopping
 the contribution does not revoke the provider's licence to data already sent.
+
+## AeroDataBox contribution and free-only access
+
+The user requires **zero spending**. Use a direct AeroDataBox account with no
+active paid subscription, payment method or chargeable overages. Feeding can
+earn API credits without a subscription; credits do not establish useful
+offshore coverage or permission to expose a competing data feed. Do not choose
+Starter/Growth/Scale or a marketplace paid plan to get past an empty balance.
+If earned credits are insufficient, API collection must remain off.
+
+`choppercheck-aerodatabox-feed.service` runs the existing readsb binary in a
+separate unprivileged network process. It takes local Beast on loopback port
+30005 and contributes only the receiver's own observations to the documented
+`feed.aerodatabox.com:30004` transport with `beast_reduce_plus_out` and UUID
+attribution. It does not open the SDR, replace the main decoder, scan precise
+coordinates or install an AeroDataBox MLAT client. Keep forwarded MLAT disabled.
+
+Prepare a new persistent UUID under
+`~/.config/choppercheck-feeders/aerodatabox/uuid` (directory 0700, file 0600),
+preserving it on later installs. Copy the unit into `~/.config/systemd/user/`,
+verify it with `systemd-analyze --user verify`, reload the user manager and
+enable/start `choppercheck-aerodatabox-feed.service`. Verify the local source,
+connector, restart count, lingering and all previous services. A running unit
+alone does not prove server ingestion. Do not publish the station UUID or its
+home connection details.
+
+Once the station is recognised, claim that UUID in the direct account's **My
+Receivers** page. The provider says this may take up to 15 minutes after feeding
+starts. Verify online status and received positions there. The conversion
+dialog shows the actual exchange rate and requires at least 500 credits before
+conversion. Do not invent a qualification date or guaranteed earning rate.
+
+The current API contract supports targeted flight and airport-board lookups
+with `withLocation=true`. A location is optional and must be tested; preserve
+its `reportedAtUtc`, not the flight-status `lastUpdatedUtc`, as position time.
+There is no documented whole-region live-aircraft endpoint in the inspected
+contract. Account credits, helicopter availability and public-map terms still
+need checking before implementing any scheduled API collector. Keep any API
+key private, use fixed request budgets and stop on unavailable credit/429.
+
+Rollback: `systemctl --user disable --now
+choppercheck-aerodatabox-feed.service`. This leaves the main receiver and other
+feeds alone. Preserve the private UUID for a later restart; account unlinking
+and provider data deletion are separate actions.
+
+References: [feeding and credits](https://aerodatabox.com/feed),
+[direct API contract](https://doc.aerodatabox.com/docs/openapi-direct-v1.json),
+[pricing](https://aerodatabox.com/pricing), [terms](https://aerodatabox.com/terms).

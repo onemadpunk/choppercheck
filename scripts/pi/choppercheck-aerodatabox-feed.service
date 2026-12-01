@@ -1,0 +1,16 @@
+[Unit]
+Description=ChopperCheck local ADS-B contribution to AeroDataBox
+Documentation=https://aerodatabox.com/feed
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/test -s %h/.config/choppercheck-feeders/aerodatabox/uuid
+ExecStart=/usr/bin/readsb --net-only --quiet --net-connector 127.0.0.1,30005,beast_in --net-connector feed.aerodatabox.com,30004,beast_reduce_plus_out --net-beast-reduce-interval 250 --net-heartbeat 60 --uuid-file %h/.config/choppercheck-feeders/aerodatabox/uuid
+Restart=always
+RestartSec=20
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
