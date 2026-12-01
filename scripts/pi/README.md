@@ -7,11 +7,24 @@ belong on the receiver, not in this repository.
 ## Shared website collector
 
 `collect-supplemental.py` reads ADSBHub's aggregate SBS stream, polls OpenSky every
-120 seconds and uploads signed snapshots to the relay every ten seconds. One
+120 seconds, fetches adsb.fi's full feeder snapshot at most once per 30 seconds,
+and uploads signed regional snapshots to the relay every ten seconds. One
 collector serves all website visitors. Provider calls do not depend on visitor
 count. The four-credit OpenSky query costs at most 2,880 credits/day; the next
 allowed request and remaining balance persist across restarts. A 429 uses the
 provider's wait time or the next UTC day. No faster feeder entitlement is assumed.
+
+adsb.fi uses `https://opendata.adsb.fi/api/v2/snapshot` from the contributing
+receiver's network, with an active `adsbfi-feed.service` required. Its 30-second
+reservation persists in `adsbfi-budget.json` before each request. HTTP 429 waits
+at least 60 seconds and honours a longer numeric/date `Retry-After`; refused or
+invalid requests back off 15 minutes. Replies are bounded to 32 MB and only
+positions within 49–70°N, 12°W–20°E enter uploads. The full worldwide response is
+not written to disk. Its millisecond `now` minus `seen_pos` dates each position;
+`seen` cannot refresh it. Unknown position age is rejected. See the provider's
+[feeder endpoint, limits and personal non-commercial terms](https://github.com/adsbfi/opendata/blob/main/README.md).
+The site links and credits adsb.fi. Neither paid access nor a new subscription
+is required; loss of entitlement backs off rather than switching plans.
 
 The Pi requires Python 3 and `python3-cryptography` (already present at setup).
 Its private `~/.config/choppercheck-feeders/` directory contains
@@ -180,8 +193,9 @@ home connection details.
 Once the station is recognised, claim that UUID in the direct account's **My
 Receivers** page. The provider says this may take up to 15 minutes after feeding
 starts. Verify online status and received positions there. The conversion
-dialog shows the actual exchange rate and requires at least 500 credits before
-conversion. Do not invent a qualification date or guaranteed earning rate.
+dialog must be checked for the actual exchange rate and conversion minimum. The
+published guide said 500 credits; the live account on 1 December required 100.
+Do not invent a qualification date or guaranteed earning rate.
 
 The current API contract supports targeted flight and airport-board lookups
 with `withLocation=true`. A location is optional and must be tested; preserve

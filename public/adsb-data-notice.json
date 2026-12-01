@@ -29,7 +29,7 @@
       "https://github.com/onemadpunk/choppercheck/blob/main/src/utils/dataQuality.ts"
     ]
   },
-  "status": "The relay pools eligible answers from adsb.fi, airplanes.live, FlyItalyADSB and adsb.lol with signed, shared Pi snapshots from ADSBHub and OpenSky. Each source retains its own attribution and original position time. The browser can also query airplanes.live directly. Refusal, rate limits and missing reception can reduce coverage; no source guarantees complete positions.",
+  "status": "The relay pools eligible answers from adsb.fi, airplanes.live, FlyItalyADSB and adsb.lol with signed, shared Pi snapshots from ADSBHub, OpenSky and adsb.fi's feeder endpoint. Each source retains its own attribution and original position time. The browser can also query airplanes.live directly. Refusal, rate limits and missing reception can reduce coverage; no source guarantees complete positions.",
   "activeFeed": {
     "name": "Multiple community networks",
     "url": "https://adsb.fi/",
@@ -76,6 +76,12 @@
     }
   },
   "supplementalFeeds": [
+    {
+      "name": "adsb.fi contributors",
+      "url": "https://adsb.fi/",
+      "terms": "https://github.com/adsbfi/opendata/blob/main/README.md",
+      "method": "One full feeder snapshot per 30 seconds at most, through the contributing Pi's authorised network; only regional positions are uploaded to the shared buffer. Millisecond snapshot time minus seen_pos dates positions. Cloud and Pi reports merge by original position time. Personal non-commercial use with attribution."
+    },
     {
       "name": "ADSBHub contributors",
       "url": "https://www.adsbhub.org/",

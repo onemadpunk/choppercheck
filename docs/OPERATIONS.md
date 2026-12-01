@@ -161,4 +161,12 @@ For a bounded live release check, inspect `/health` → `flightPool`, one region
 
 ### Recorded live entitlement
 
+The Pi's additional adsb.fi snapshot path uses the contributing home network,
+with one persisted request reservation per 30 seconds for all regions/visitors.
+Check `collector-status.json` → `adsbfiBudget` and the relay's supplemental
+source health. Do not make ad-hoc snapshot probes while the collector is running:
+they share the feeder IP's allowance. Use the uploaded regional data instead.
+See [Pi operations](../scripts/pi/README.md) and the
+[integration report](audits/2026-12-01-adsbfi-snapshot.md) for release status.
+
 The [30 November crew-release receipt](audits/2026-11-30-crew-release.json) confirms the deployed key returned FlyItaly plan `feeder`, minute limit `300` and monthly quota `10000000`. These are actual response headers, not an inference from Pi feeder status. They establish the recorded allowance; usage and future provider changes still need monitoring. The same receipt records a healthy global collector and successful schedule/region canaries. Pages' first artifact-metadata lookup failed immediately after upload; rerunning the failed job succeeded without code changes.

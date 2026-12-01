@@ -3,6 +3,7 @@
 import argparse
 import base64
 import datetime as dt
+import email.utils
 import json
 import math
 import re
@@ -17,12 +18,15 @@ from pathlib import Path
 
 RETENTION = 600
 OPEN_SKY_INTERVAL = 120  # Four credits/query: <= 2,880/day, leaving standard-tier headroom.
+ADSB_FI_INTERVAL = 30  # One full feeder snapshot; never one request per region/visitor.
 HEX = re.compile(r"^[0-9a-f]{6}$", re.I)
 LOOKUP_CANDIDATE = re.compile(r"^(BHL|HKS|NHZ|OHS|ULR|NOR|BNO|LTR|SRD|SRG|CGI|RESCUE|UKP|HLE|DOC|LIFE)", re.I)
 USER_AGENT = "ChopperCheck supplemental collector (choppercheck.com)"
 
 
 def number(value):
+    if isinstance(value, bool):
+        return None
     try:
         n = float(value)
         return n if math.isfinite(n) else None
@@ -49,10 +53,13 @@ def read_json(path, default):
         return default
 
 
-def request_json(url, headers=None, data=None):
+def request_json(url, headers=None, data=None, max_bytes=32_000_000):
     req = urllib.request.Request(url, data=data, headers={"User-Agent": USER_AGENT, **(headers or {})})
     with urllib.request.urlopen(req, timeout=20) as response:
-        return json.load(response), response.headers
+        body = response.read(max_bytes + 1)
+        if len(body) > max_bytes:
+            raise ValueError("Oversized JSON response")
+        return json.loads(body), response.headers
 
 
 def sbs_update(line, aircraft, now):
@@ -118,14 +125,61 @@ def opensky_aircraft(data, now):
     return result
 
 
+def adsbfi_aircraft(data, now):
+    """Snapshot now is milliseconds; seen_pos dates the position, never seen/contact."""
+    stamp = number(data.get("now"))
+    if stamp is None or stamp > (now + 5) * 1000 or now * 1000 - stamp > 90_000:
+        raise ValueError("Invalid adsb.fi snapshot time")
+    if not isinstance(data.get("ac"), list) or len(data["ac"]) > 100_000:
+        raise ValueError("Invalid adsb.fi aircraft list")
+    result = {}
+    for raw in data["ac"]:
+        if not isinstance(raw, dict) or not isinstance(raw.get("hex"), str) or not HEX.fullmatch(raw["hex"]):
+            continue
+        if raw.get("type") in ("adsb_icao_nt", "tisb_other") or raw.get("t") == "TWR" or raw.get("r") == "TWR" or \
+                str(raw.get("category", "")).startswith("C"):
+            continue
+        lat, lon, age = number(raw.get("lat")), number(raw.get("lon")), number(raw.get("seen_pos"))
+        if not regional(lat, lon) or age is None or age < 0:
+            continue
+        observed = stamp - age * 1000
+        if observed > (now + 5) * 1000 or now * 1000 - observed > RETENTION * 1000:
+            continue
+        a = {"hex": raw["hex"].lower(), "lat": lat, "lon": lon, "observedAt": observed}
+        for key in ("flight", "r", "t", "ownOp", "category", "squawk"):
+            if isinstance(raw.get(key), str):
+                a[key] = raw[key].strip()[:100 if key == "ownOp" else 16]
+        for key in ("alt_baro", "alt_geom", "gs", "track", "baro_rate", "geom_rate"):
+            value = number(raw.get(key))
+            if value is not None:
+                a[key] = value
+        if raw.get("alt_baro") == "ground":
+            a["alt_baro"] = "ground"
+        prior = result.get(a["hex"])
+        if prior is None or observed > prior["observedAt"]:
+            result[a["hex"]] = a
+    return stamp, result
+
+
+def retry_after_seconds(value, now):
+    delay = number(value)
+    if delay is not None:
+        return max(0, delay)
+    try:
+        return max(0, email.utils.parsedate_to_datetime(value).timestamp() - now)
+    except (TypeError, ValueError, AttributeError, OverflowError):
+        return 0
+
+
 class Collector:
     def __init__(self, config_dir, data_dir):
         self.config_dir, self.data_dir = config_dir, data_dir
         self.lock = threading.Lock()
         self.stop = threading.Event()
-        self.feeds = {s: {"source": s, "collectedAt": 0, "aircraft": {}} for s in ("adsbhub", "opensky")}
+        self.feeds = {s: {"source": s, "collectedAt": 0, "aircraft": {}} for s in ("adsbhub", "opensky", "adsb.fi")}
         self.metadata = read_json(data_dir / "metadata.json", {})
         self.budget = read_json(data_dir / "opensky-budget.json", {})
+        self.adsbfi_budget = read_json(data_dir / "adsbfi-budget.json", {})
         self.token, self.token_until = None, 0
         self.last_upload = None
 
@@ -203,6 +257,37 @@ class Collector:
             except (OSError, ValueError, KeyError):
                 pass
 
+    def poll_adsbfi(self):
+        """Reserve durably before any I/O; all failures and restarts retain the limit."""
+        now = time.time()
+        if now < self.adsbfi_budget.get("nextAt", 0):
+            return
+        self.adsbfi_budget["nextAt"] = now + ADSB_FI_INTERVAL
+        write_json(self.data_dir / "adsbfi-budget.json", self.adsbfi_budget)
+        try:
+            if subprocess.run(["systemctl", "is-active", "--quiet", "adsbfi-feed.service"]).returncode:
+                self.adsbfi_budget["status"] = "feeder inactive"
+                return
+            data, _ = request_json("https://opendata.adsb.fi/api/v2/snapshot")
+            stamp, ac = adsbfi_aircraft(data, time.time())
+            with self.lock:
+                self.feeds["adsb.fi"] = {"source": "adsb.fi", "collectedAt": stamp, "aircraft": ac}
+            self.adsbfi_budget["status"] = "ok"
+        except urllib.error.HTTPError as e:
+            self.adsbfi_budget["status"] = "HTTP " + str(e.code)
+            delay = 900 if e.code in (400, 401, 403, 404) else 60 if e.code == 429 else ADSB_FI_INTERVAL
+            self.adsbfi_budget["nextAt"] = max(self.adsbfi_budget["nextAt"], time.time() +
+                max(delay, retry_after_seconds(e.headers.get("Retry-After"), time.time())))
+        except (OSError, ValueError, TypeError, AttributeError):
+            self.adsbfi_budget["status"] = "unavailable"
+        finally:
+            write_json(self.data_dir / "adsbfi-budget.json", self.adsbfi_budget)
+
+    def read_adsbfi(self):
+        while not self.stop.is_set():
+            self.poll_adsbfi()
+            self.stop.wait(max(1, min(30, self.adsbfi_budget.get("nextAt", 0) - time.time())))
+
     def enrich(self):
         """A callsign only selects a lookup; the returned aircraft type determines classification."""
         while not self.stop.is_set():
@@ -248,7 +333,7 @@ class Collector:
                             raw.pop(key, None)
                     for key in ("r", "t", "ownOp"):
                         value = self.metadata.get(a["hex"], {}).get(key)
-                        if value:
+                        if value and not raw.get(key):
                             raw[key] = value
                     ac.append(raw)
                 feeds.append({"source": f["source"], "collectedAt": f["collectedAt"], "ac": ac[:2000],
@@ -266,7 +351,7 @@ class Collector:
         self.last_upload = time.time()
 
     def run(self, endpoint):
-        for target in (self.read_sbs, self.read_opensky, self.enrich):
+        for target in (self.read_sbs, self.read_opensky, self.read_adsbfi, self.enrich):
             threading.Thread(target=target, daemon=True).start()
         try:
             while not self.stop.wait(10):
@@ -280,7 +365,7 @@ class Collector:
                 data = self.payload()
                 write_json(self.data_dir / "collector-status.json", {"at": time.time(), "upload": status, "lastUploadAt": self.last_upload,
                            "sources": {f["source"]: {"aircraft": len(f["ac"]), "collectedAt": f["collectedAt"]} for f in data["feeds"]},
-                           "openskyBudget": self.budget.copy()})
+                           "openskyBudget": self.budget.copy(), "adsbfiBudget": self.adsbfi_budget.copy()})
         finally:
             self.stop.set()
 
