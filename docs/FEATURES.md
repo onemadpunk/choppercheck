@@ -56,3 +56,7 @@ The table above is the preserved `e79221d` baseline. The [crew-dashboard report]
 - Public metadata/data notice updated to the current app and pooling contract.
 
 Passing software checks does not resolve the factual ledger's remaining operational limits, motion estimates, aircraft equipment, AIS freshness or weather-model labelling findings.
+
+## Supplemental feeds, 1 December 2026
+
+ADSBHub/OpenSky now enter the same shared buffer through signed Pi uploads. Both were verified in live regional replies; the current browser listed the new providers. Original position dates, separate live/last-seen expiry and existing sources remain in use. This adds working data paths; the [release samples](audits/2026-12-01-supplemental-release.json) did not establish an extra recognised fresh helicopter or FR24 parity.

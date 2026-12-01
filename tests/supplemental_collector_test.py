@@ -59,6 +59,22 @@ class NormalisationTests(unittest.TestCase):
             self.assertEqual(c.budget["nextAt"], NOW + 120)
             self.assertEqual(c.budget["remainingCredits"], 3996)
 
+    def test_norwegian_candidate_gets_lookup_type_and_is_not_classified_by_callsign(self):
+        from unittest.mock import patch
+        for fields in ({"icao_type": "S92", "registration": "G-TEST"}, {}):
+            with self.subTest(fields=fields), tempfile.TemporaryDirectory() as folder:
+                c = collector.Collector(Path(folder), Path(folder))
+                c.feeds["opensky"].update(collectedAt=NOW * 1000, aircraft={"407abc": {
+                    "hex": "407abc", "flight": "NOR248", "lat": 60, "lon": 1, "observedAt": NOW * 1000}})
+                answer = {"response": {"aircraft": {"mode_s": "407ABC", **fields}}}
+                with patch.object(collector, "request_json", return_value=(answer, {})), \
+                     patch.object(collector.time, "time", return_value=NOW), \
+                     patch.object(c.stop, "wait", side_effect=lambda _: c.stop.set()):
+                    c.enrich()
+                    position = c.payload()["feeds"][0]["ac"][0]
+                self.assertEqual(position.get("t"), fields.get("icao_type"))
+                self.assertNotIn("category", position)
+
 
 if __name__ == "__main__":
     unittest.main()

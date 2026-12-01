@@ -67,3 +67,9 @@ Do not infer production activation merely from this implementation report.
 
 Operational paths, private configuration, key rotation, status and rollback are
 in [the receiver guide](../../scripts/pi/README.md#shared-website-collector).
+
+## Released and checked live
+
+PR #32 is merged at `891041a`. [CI](https://github.com/onemadpunk/choppercheck/actions/runs/46655637706), [relay](https://github.com/onemadpunk/choppercheck/actions/runs/46656152874) and [Pages](https://github.com/onemadpunk/choppercheck/actions/runs/46656152808) succeeded. The collector is enabled and its uploads return success. The [live receipt](2026-12-01-supplemental-release.json) records both sources in all four regions, two healthy samples, standard-credit pacing and the current browser bundle. The desktop flight list displayed 19 fresh helicopters with no page errors/overflow. No unique additional recognised fresh helicopter was established in these relay-only samples; the existing direct browser source is separate.
+
+The follow-up lookup selection includes Norwegian NOR callsigns seen in production, with BNO/LTR also eligible for metadata lookup. A fifth Python case verifies returned type enrichment and that an unknown result cannot become a helicopter merely from its callsign. Source-position freshness and the collection/upload schedule are unchanged.

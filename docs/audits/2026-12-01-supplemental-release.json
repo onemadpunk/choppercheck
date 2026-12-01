@@ -1,0 +1,3325 @@
+{
+  "mainCommit": "891041acccb73179fb67ef49ee1e4e34706bf673",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/32",
+  "workflows": {
+    "checks": {
+      "id": 46655637706,
+      "conclusion": "success"
+    },
+    "relay": {
+      "id": 46656152874,
+      "conclusion": "success"
+    },
+    "pages": {
+      "id": 46656152808,
+      "conclusion": "success"
+    }
+  },
+  "liveBrowser": {
+    "bundle": "index-H0AZboWJ.js",
+    "view": "Crew / Flights / Loaded coverage",
+    "freshHelicoptersVisible": 19,
+    "lastSeenVisible": 1,
+    "sourceLabelIncludes": [
+      "airplanes.live",
+      "flyitalyadsb",
+      "adsbhub",
+      "opensky"
+    ],
+    "errorLogEntries": 0,
+    "horizontalOverflow": false,
+    "phoneVerification": "Local synthetic crew and normal smoke passed; this live DOM check was desktop."
+  },
+  "samples": [
+    {
+      "checkedAt": "2026-12-01T13:28:00.616Z",
+      "regions": [
+        {
+          "region": "north-sea",
+          "status": 200,
+          "feedAvailable": true,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "aircraft": 81,
+              "freshPositions": 79,
+              "freshHelicopters": [
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z  ",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.463Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 56.269272,
+                  "lon": -3.542668
+                },
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E  ",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.073Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.402554,
+                  "lon": -2.313733
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C  ",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:46.985Z",
+                  "positionAgeSeconds": 14,
+                  "lat": 57.430342,
+                  "lon": -1.869992
+                },
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681  ",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.282718,
+                  "lon": -1.859353
+                },
+                {
+                  "hex": "407b2c",
+                  "flight": "NHZ653  ",
+                  "registration": "G-NHVG",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 58.017472,
+                  "lon": -1.854747
+                },
+                {
+                  "hex": "407154",
+                  "flight": "ULR1    ",
+                  "registration": "G-MCSD",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.299615,
+                  "lon": -1.85261
+                },
+                {
+                  "hex": "407c0f",
+                  "flight": "HKS17D  ",
+                  "registration": "G-EMEF",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.791519,
+                  "lon": -1.814259
+                },
+                {
+                  "hex": "407c68",
+                  "flight": "ULR91Y  ",
+                  "registration": "G-MCSP",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.740699,
+                  "lon": -1.292906
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X  ",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.262137,
+                  "lon": -1.081884
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H  ",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.171265,
+                  "lon": -1.078698
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F  ",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.142318,
+                  "lon": -0.861317
+                },
+                {
+                  "hex": "401139",
+                  "flight": "BHL43G  ",
+                  "registration": "G-IACE",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.593994,
+                  "lon": 0.226598
+                },
+                {
+                  "hex": "47c039",
+                  "flight": "NOR591  ",
+                  "registration": "LN-OII",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 58.969758,
+                  "lon": 5.360593
+                }
+              ]
+            },
+            {
+              "source": "adsbhub",
+              "aircraft": 75,
+              "freshPositions": 75,
+              "freshHelicopters": [
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.406078,
+                  "lon": -2.311382
+                },
+                {
+                  "hex": "407154",
+                  "flight": "ULR1",
+                  "registration": "G-MCSD",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.299744,
+                  "lon": -1.852484
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.261486,
+                  "lon": -1.078432
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.430298,
+                  "lon": -1.8748
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.142044,
+                  "lon": -0.853844
+                },
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:45.000Z",
+                  "positionAgeSeconds": 16,
+                  "lat": 57.275452,
+                  "lon": -1.879637
+                },
+                {
+                  "hex": "407b2c",
+                  "flight": "NHZ653",
+                  "registration": "G-NHVG",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 58.015045,
+                  "lon": -1.855449
+                },
+                {
+                  "hex": "407c68",
+                  "flight": "ULR91Y",
+                  "registration": "G-MCSP",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.73645,
+                  "lon": -1.299133
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.170525,
+                  "lon": -1.07223
+                },
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 56.267899,
+                  "lon": -3.553162
+                },
+                {
+                  "hex": "401139",
+                  "flight": "BHL43G",
+                  "registration": "G-IACE",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.594955,
+                  "lon": 0.235691
+                },
+                {
+                  "hex": "407c0f",
+                  "flight": "HKS17D",
+                  "registration": "G-EMEF",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.794815,
+                  "lon": -1.811061
+                },
+                {
+                  "hex": "47c039",
+                  "flight": "NOR591",
+                  "registration": "LN-OII",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 58.969025,
+                  "lon": 5.356659
+                }
+              ]
+            },
+            {
+              "source": "opensky",
+              "aircraft": 82,
+              "freshPositions": 69,
+              "freshHelicopters": [
+                {
+                  "hex": "47c039",
+                  "flight": "NOR591",
+                  "registration": "LN-OII",
+                  "type": "S92",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 58.9619,
+                  "lon": 5.3162
+                },
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 57.2633,
+                  "lon": -1.9142
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 57.1666,
+                  "lon": -1.0395
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 57.1405,
+                  "lon": -0.8155
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 57.4307,
+                  "lon": -1.8339
+                },
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 56.2614,
+                  "lon": -3.5993
+                }
+              ]
+            }
+          ],
+          "additionalFreshHelicopters": []
+        },
+        {
+          "region": "uk-ireland",
+          "status": 200,
+          "feedAvailable": true,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "aircraft": 208,
+              "freshPositions": 205,
+              "freshHelicopters": [
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z  ",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.463Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 56.269272,
+                  "lon": -3.542668
+                },
+                {
+                  "hex": "43c8e3",
+                  "flight": "SYS90   ",
+                  "registration": "ZM509",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:45.870Z",
+                  "positionAgeSeconds": 15,
+                  "lat": 52.780647,
+                  "lon": -3.005313
+                },
+                {
+                  "hex": "43c06e",
+                  "flight": "ARTIC094",
+                  "registration": "ZJ119",
+                  "type": "EH10",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 51.00668,
+                  "lon": -2.660596
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29   ",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:57.733Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 52.796957,
+                  "lon": -2.488176
+                },
+                {
+                  "hex": "43c8fa",
+                  "flight": "SYS25   ",
+                  "registration": "ZM532",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:54.623Z",
+                  "positionAgeSeconds": 6,
+                  "lat": 52.813703,
+                  "lon": -2.435682
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100  ",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.943Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.920828,
+                  "lon": -2.415776
+                },
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E  ",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.073Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.402554,
+                  "lon": -2.313733
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C  ",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:46.985Z",
+                  "positionAgeSeconds": 14,
+                  "lat": 57.430342,
+                  "lon": -1.869992
+                },
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681  ",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.282718,
+                  "lon": -1.859353
+                },
+                {
+                  "hex": "407154",
+                  "flight": "ULR1    ",
+                  "registration": "G-MCSD",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.299615,
+                  "lon": -1.85261
+                },
+                {
+                  "hex": "407af6",
+                  "flight": "HLE54   ",
+                  "registration": "G-DRLA",
+                  "type": "A109",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:47.000Z",
+                  "positionAgeSeconds": 14,
+                  "lat": 52.702201,
+                  "lon": -1.08749
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X  ",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.262137,
+                  "lon": -1.081884
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H  ",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.171265,
+                  "lon": -1.078698
+                },
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY   ",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.847Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.931335,
+                  "lon": -1.052095
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F  ",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.142318,
+                  "lon": -0.861317
+                },
+                {
+                  "hex": "424b7e",
+                  "flight": "MINES   ",
+                  "registration": "M-INES",
+                  "type": "A109",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.145Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.562563,
+                  "lon": -0.691314
+                },
+                {
+                  "hex": "406415",
+                  "flight": "GPACO   ",
+                  "registration": "G-PACO",
+                  "type": "S76",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:56.495Z",
+                  "positionAgeSeconds": 4,
+                  "lat": 51.716755,
+                  "lon": -0.508504
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74   ",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:57.451Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 53.706397,
+                  "lon": 0.065131
+                }
+              ]
+            },
+            {
+              "source": "adsbhub",
+              "aircraft": 191,
+              "freshPositions": 191,
+              "freshHelicopters": [
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 52.927986,
+                  "lon": -1.049037
+                },
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.406078,
+                  "lon": -2.311382
+                },
+                {
+                  "hex": "407154",
+                  "flight": "ULR1",
+                  "registration": "G-MCSD",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.299744,
+                  "lon": -1.852484
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.261486,
+                  "lon": -1.078432
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.430298,
+                  "lon": -1.8748
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.142044,
+                  "lon": -0.853844
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 53.706619,
+                  "lon": 0.070391
+                },
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:45.000Z",
+                  "positionAgeSeconds": 16,
+                  "lat": 57.275452,
+                  "lon": -1.879637
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 57.170525,
+                  "lon": -1.07223
+                },
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 56.267899,
+                  "lon": -3.553162
+                },
+                {
+                  "hex": "424b7e",
+                  "flight": "MINES",
+                  "registration": "M-INES",
+                  "type": "A109",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:39.000Z",
+                  "positionAgeSeconds": 22,
+                  "lat": 52.548569,
+                  "lon": -0.679474
+                },
+                {
+                  "hex": "43c06e",
+                  "flight": "ARTIC094",
+                  "registration": "ZJ119",
+                  "type": "EH10",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 51.007,
+                  "lon": -2.6603
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 52.921188,
+                  "lon": -2.412755
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:39.000Z",
+                  "positionAgeSeconds": 22,
+                  "lat": 52.791401,
+                  "lon": -2.500331
+                },
+                {
+                  "hex": "43c8fa",
+                  "flight": "SYS25",
+                  "registration": "ZM532",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 52.811604,
+                  "lon": -2.434884
+                },
+                {
+                  "hex": "407af6",
+                  "flight": "HLE54",
+                  "registration": "G-DRLA",
+                  "type": "A109",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:45.000Z",
+                  "positionAgeSeconds": 16,
+                  "lat": 52.702068,
+                  "lon": -1.087097
+                },
+                {
+                  "hex": "43c8e3",
+                  "flight": "SYS90",
+                  "registration": "ZM509",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:45.000Z",
+                  "positionAgeSeconds": 16,
+                  "lat": 52.780655,
+                  "lon": -3.005066
+                }
+              ]
+            },
+            {
+              "source": "opensky",
+              "aircraft": 199,
+              "freshPositions": 171,
+              "freshHelicopters": [
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 57.2633,
+                  "lon": -1.9142
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 57.1666,
+                  "lon": -1.0395
+                },
+                {
+                  "hex": "43c8fa",
+                  "flight": "SYS25",
+                  "registration": "ZM532",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 52.7988,
+                  "lon": -2.4226
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 52.7865,
+                  "lon": -2.5169
+                },
+                {
+                  "hex": "43c8e3",
+                  "flight": "SYS90",
+                  "registration": "ZM509",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 52.7803,
+                  "lon": -2.987
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 52.9145,
+                  "lon": -2.4079
+                },
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 52.9123,
+                  "lon": -1.057
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 53.7079,
+                  "lon": 0.0979
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 57.1405,
+                  "lon": -0.8155
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 57.4307,
+                  "lon": -1.8339
+                },
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 56.2614,
+                  "lon": -3.5993
+                }
+              ]
+            }
+          ],
+          "additionalFreshHelicopters": []
+        },
+        {
+          "region": "south-uk",
+          "status": 200,
+          "feedAvailable": true,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "aircraft": 421,
+              "freshPositions": 412,
+              "freshHelicopters": [
+                {
+                  "hex": "43c8e3",
+                  "flight": "SYS90   ",
+                  "registration": "ZM509",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:45.870Z",
+                  "positionAgeSeconds": 15,
+                  "lat": 52.780647,
+                  "lon": -3.005313
+                },
+                {
+                  "hex": "43c06e",
+                  "flight": "ARTIC094",
+                  "registration": "ZJ119",
+                  "type": "EH10",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 51.00668,
+                  "lon": -2.660596
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29   ",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:57.733Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 52.796957,
+                  "lon": -2.488176
+                },
+                {
+                  "hex": "43c8fa",
+                  "flight": "SYS25   ",
+                  "registration": "ZM532",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:54.623Z",
+                  "positionAgeSeconds": 6,
+                  "lat": 52.813703,
+                  "lon": -2.435682
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100  ",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.943Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.920828,
+                  "lon": -2.415776
+                },
+                {
+                  "hex": "407af6",
+                  "flight": "HLE54   ",
+                  "registration": "G-DRLA",
+                  "type": "A109",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:47.000Z",
+                  "positionAgeSeconds": 14,
+                  "lat": 52.702201,
+                  "lon": -1.08749
+                },
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY   ",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.847Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.931335,
+                  "lon": -1.052095
+                },
+                {
+                  "hex": "424b7e",
+                  "flight": "MINES   ",
+                  "registration": "M-INES",
+                  "type": "A109",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.145Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.562563,
+                  "lon": -0.691314
+                },
+                {
+                  "hex": "407e84",
+                  "flight": "FLJ27   ",
+                  "registration": "G-FXVA",
+                  "type": "S76",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.001Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 51.332219,
+                  "lon": -0.574855
+                },
+                {
+                  "hex": "406415",
+                  "flight": "GPACO   ",
+                  "registration": "G-PACO",
+                  "type": "S76",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:56.495Z",
+                  "positionAgeSeconds": 4,
+                  "lat": 51.716755,
+                  "lon": -0.508504
+                },
+                {
+                  "hex": "440597",
+                  "flight": "EJU45CZ ",
+                  "registration": "OE-XPE",
+                  "type": "AS50",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.733Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 51.805669,
+                  "lon": -0.067996
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74   ",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:57.451Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 53.706397,
+                  "lon": 0.065131
+                },
+                {
+                  "hex": "399e61",
+                  "flight": "STH75   ",
+                  "registration": "F-HHTB",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:53.994Z",
+                  "positionAgeSeconds": 7,
+                  "lat": 49.504212,
+                  "lon": 0.441695
+                },
+                {
+                  "hex": "407a3a",
+                  "flight": "NHZ24   ",
+                  "registration": "G-NHVC",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.734Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.675852,
+                  "lon": 1.249149
+                },
+                {
+                  "hex": "40809a",
+                  "flight": "GPJCN   ",
+                  "registration": "G-PJCN",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:59.001Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.676417,
+                  "lon": 1.361367
+                },
+                {
+                  "hex": "44ba74",
+                  "flight": "NHX01A  ",
+                  "registration": "OO-NST",
+                  "type": "EC45",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 51.385526,
+                  "lon": 2.926257
+                },
+                {
+                  "hex": "484456",
+                  "flight": "HNL14A  ",
+                  "registration": "PH-SHK",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.870Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.678613,
+                  "lon": 4.158474
+                },
+                {
+                  "hex": "4845c0",
+                  "flight": "HNL24B  ",
+                  "registration": "PH-SHP",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.666Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.270702,
+                  "lon": 4.163138
+                },
+                {
+                  "hex": "484bac",
+                  "flight": "HNL50B  ",
+                  "registration": "PH-EUA",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:54.584Z",
+                  "positionAgeSeconds": 6,
+                  "lat": 53.148375,
+                  "lon": 4.314723
+                },
+                {
+                  "hex": "485b2f",
+                  "flight": "ZXP24   ",
+                  "registration": "PH-PXX",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.054Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 52.175818,
+                  "lon": 4.325792
+                },
+                {
+                  "hex": "484a96",
+                  "flight": "ZXP06   ",
+                  "registration": "PH-PXF",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.924Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 51.919099,
+                  "lon": 4.485855
+                },
+                {
+                  "hex": "44a465",
+                  "flight": "OOICE   ",
+                  "registration": "OO-ICE",
+                  "type": "R44",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:58.616Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 50.569973,
+                  "lon": 4.84367
+                }
+              ]
+            },
+            {
+              "source": "adsbhub",
+              "aircraft": 304,
+              "freshPositions": 304,
+              "freshHelicopters": [
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 52.927986,
+                  "lon": -1.049037
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 53.706619,
+                  "lon": 0.070391
+                },
+                {
+                  "hex": "424b7e",
+                  "flight": "MINES",
+                  "registration": "M-INES",
+                  "type": "A109",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:39.000Z",
+                  "positionAgeSeconds": 22,
+                  "lat": 52.548569,
+                  "lon": -0.679474
+                },
+                {
+                  "hex": "43c06e",
+                  "flight": "ARTIC094",
+                  "registration": "ZJ119",
+                  "type": "EH10",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 51.007,
+                  "lon": -2.6603
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 52.921188,
+                  "lon": -2.412755
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:39.000Z",
+                  "positionAgeSeconds": 22,
+                  "lat": 52.791401,
+                  "lon": -2.500331
+                },
+                {
+                  "hex": "43c8fa",
+                  "flight": "SYS25",
+                  "registration": "ZM532",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 52.811604,
+                  "lon": -2.434884
+                },
+                {
+                  "hex": "440597",
+                  "flight": "EJU45CZ",
+                  "registration": "OE-XPE",
+                  "type": "AS50",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:45.000Z",
+                  "positionAgeSeconds": 16,
+                  "lat": 51.829926,
+                  "lon": -0.099548
+                },
+                {
+                  "hex": "44a465",
+                  "flight": "OOICE",
+                  "registration": "OO-ICE",
+                  "type": "R44",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 50.571808,
+                  "lon": 4.847067
+                },
+                {
+                  "hex": "484456",
+                  "flight": "HNL14A",
+                  "registration": "PH-SHK",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 52.681824,
+                  "lon": 4.166794
+                },
+                {
+                  "hex": "4845c0",
+                  "flight": "HNL24B",
+                  "registration": "PH-SHP",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:45.000Z",
+                  "positionAgeSeconds": 16,
+                  "lat": 52.26004,
+                  "lon": 4.151077
+                },
+                {
+                  "hex": "484a96",
+                  "flight": "ZXP06",
+                  "registration": "PH-PXF",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 51.920082,
+                  "lon": 4.483677
+                },
+                {
+                  "hex": "407af6",
+                  "flight": "HLE54",
+                  "registration": "G-DRLA",
+                  "type": "A109",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:45.000Z",
+                  "positionAgeSeconds": 16,
+                  "lat": 52.702068,
+                  "lon": -1.087097
+                },
+                {
+                  "hex": "43c8e3",
+                  "flight": "SYS90",
+                  "registration": "ZM509",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:45.000Z",
+                  "positionAgeSeconds": 16,
+                  "lat": 52.780655,
+                  "lon": -3.005066
+                },
+                {
+                  "hex": "44ba74",
+                  "flight": "NHX01A",
+                  "registration": "OO-NST",
+                  "type": "EC45",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 51.381241,
+                  "lon": 2.925949
+                },
+                {
+                  "hex": "485b2f",
+                  "flight": "ZXP24",
+                  "registration": "PH-PXX",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:27:51.000Z",
+                  "positionAgeSeconds": 10,
+                  "lat": 52.178448,
+                  "lon": 4.325945
+                }
+              ]
+            },
+            {
+              "source": "opensky",
+              "aircraft": 364,
+              "freshPositions": 292,
+              "freshHelicopters": [
+                {
+                  "hex": "484bac",
+                  "flight": "HNL50B",
+                  "registration": "PH-EUA",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 53.1306,
+                  "lon": 4.3428
+                },
+                {
+                  "hex": "440597",
+                  "flight": "EJU45CZ",
+                  "registration": "OE-XPE",
+                  "type": "AS50",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 51.876,
+                  "lon": -0.1591
+                },
+                {
+                  "hex": "4845c0",
+                  "flight": "HNL24B",
+                  "registration": "PH-SHP",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 52.2432,
+                  "lon": 4.1302
+                },
+                {
+                  "hex": "40809a",
+                  "flight": "GPJCN",
+                  "registration": "G-PJCN",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 52.6768,
+                  "lon": 1.3969
+                },
+                {
+                  "hex": "484456",
+                  "flight": "HNL14A",
+                  "registration": "PH-SHK",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 52.6891,
+                  "lon": 4.1858
+                },
+                {
+                  "hex": "43c8fa",
+                  "flight": "SYS25",
+                  "registration": "ZM532",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 52.7988,
+                  "lon": -2.4226
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 52.7865,
+                  "lon": -2.5169
+                },
+                {
+                  "hex": "43c8e3",
+                  "flight": "SYS90",
+                  "registration": "ZM509",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 52.7803,
+                  "lon": -2.987
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 52.9145,
+                  "lon": -2.4079
+                },
+                {
+                  "hex": "484a96",
+                  "flight": "ZXP06",
+                  "registration": "PH-PXF",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 51.9119,
+                  "lon": 4.4732
+                },
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 52.9123,
+                  "lon": -1.057
+                },
+                {
+                  "hex": "485b2f",
+                  "flight": "ZXP24",
+                  "registration": "PH-PXX",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:17.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 52.1756,
+                  "lon": 4.3382
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 53.7079,
+                  "lon": 0.0979
+                },
+                {
+                  "hex": "44a465",
+                  "flight": "OOICE",
+                  "registration": "OO-ICE",
+                  "type": "R44",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:27:16.000Z",
+                  "positionAgeSeconds": 45,
+                  "lat": 50.5797,
+                  "lon": 4.8633
+                }
+              ]
+            }
+          ],
+          "additionalFreshHelicopters": []
+        },
+        {
+          "region": "norway-central",
+          "status": 200,
+          "feedAvailable": true,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "aircraft": 17,
+              "freshPositions": 17,
+              "freshHelicopters": [
+                {
+                  "hex": "47807d",
+                  "flight": "NOR112  ",
+                  "registration": "LN-ONA",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:27:25.569Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 65.426196,
+                  "lon": 11.384581
+                }
+              ]
+            },
+            {
+              "source": "adsbhub",
+              "aircraft": 10,
+              "freshPositions": 10,
+              "freshHelicopters": []
+            },
+            {
+              "source": "opensky",
+              "aircraft": 22,
+              "freshPositions": 18,
+              "freshHelicopters": []
+            }
+          ],
+          "additionalFreshHelicopters": []
+        }
+      ],
+      "supplementalHealth": {
+        "lastUploadAt": 1796131673990,
+        "uploadAgeSeconds": 6.572,
+        "sources": {
+          "adsbhub": {
+            "collectedAt": 1796131672530.3198,
+            "status": "ok",
+            "collectionAgeSeconds": 8.03168017578125,
+            "aircraft": 821
+          },
+          "opensky": {
+            "collectedAt": 1796131637000,
+            "status": "ok",
+            "collectionAgeSeconds": 43.562,
+            "aircraft": 994,
+            "remainingCredits": 3988
+          }
+        }
+      },
+      "note": "Paired point-in-time relay feeds; not proof of universal reception or FR24 parity."
+    },
+    {
+      "checkedAt": "2026-12-01T13:31:51.454Z",
+      "regions": [
+        {
+          "region": "north-sea",
+          "status": 200,
+          "feedAvailable": true,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "aircraft": 82,
+              "freshPositions": 82,
+              "freshHelicopters": [
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z  ",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:47.001Z",
+                  "positionAgeSeconds": 4,
+                  "lat": 56.310096,
+                  "lon": -3.246639
+                },
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E  ",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:43.560Z",
+                  "positionAgeSeconds": 8,
+                  "lat": 57.296449,
+                  "lon": -2.268072
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C  ",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:46.524Z",
+                  "positionAgeSeconds": 5,
+                  "lat": 57.395608,
+                  "lon": -2.12488
+                },
+                {
+                  "hex": "407c0f",
+                  "flight": "HKS17D  ",
+                  "registration": "G-EMEF",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:42.000Z",
+                  "positionAgeSeconds": 9,
+                  "lat": 57.686735,
+                  "lon": -1.914114
+                },
+                {
+                  "hex": "407154",
+                  "flight": "ULR1    ",
+                  "registration": "G-MCSD",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:42.000Z",
+                  "positionAgeSeconds": 9,
+                  "lat": 57.363342,
+                  "lon": -1.823198
+                },
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681  ",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:42.000Z",
+                  "positionAgeSeconds": 9,
+                  "lat": 57.391189,
+                  "lon": -1.572029
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X  ",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:42.000Z",
+                  "positionAgeSeconds": 9,
+                  "lat": 57.310133,
+                  "lon": -1.326772
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H  ",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:42.000Z",
+                  "positionAgeSeconds": 9,
+                  "lat": 57.199672,
+                  "lon": -1.311408
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F  ",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:42.000Z",
+                  "positionAgeSeconds": 9,
+                  "lat": 57.151709,
+                  "lon": -1.116228
+                },
+                {
+                  "hex": "407c68",
+                  "flight": "ULR91Y  ",
+                  "registration": "G-MCSP",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:42.000Z",
+                  "positionAgeSeconds": 9,
+                  "lat": 57.89854,
+                  "lon": -1.060978
+                },
+                {
+                  "hex": "401139",
+                  "flight": "BHL43G  ",
+                  "registration": "G-IACE",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:42.000Z",
+                  "positionAgeSeconds": 9,
+                  "lat": 57.57226,
+                  "lon": 0.017548
+                },
+                {
+                  "hex": "47c039",
+                  "flight": "NOR591  ",
+                  "registration": "LN-OII",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:46.937Z",
+                  "positionAgeSeconds": 5,
+                  "lat": 58.984432,
+                  "lon": 5.633715
+                },
+                {
+                  "hex": "47c272",
+                  "flight": "LTR86S  ",
+                  "registration": "LN-OEC",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:42.000Z",
+                  "positionAgeSeconds": 9,
+                  "lat": 58.872205,
+                  "lon": 5.658053
+                }
+              ]
+            },
+            {
+              "source": "adsbhub",
+              "aircraft": 79,
+              "freshPositions": 73,
+              "freshHelicopters": [
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.299103,
+                  "lon": -2.269964
+                },
+                {
+                  "hex": "407154",
+                  "flight": "ULR1",
+                  "registration": "G-MCSD",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.360992,
+                  "lon": -1.823301
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.308807,
+                  "lon": -1.320248
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.396908,
+                  "lon": -2.117792
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.151531,
+                  "lon": -1.112366
+                },
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.389832,
+                  "lon": -1.574855
+                },
+                {
+                  "hex": "407c68",
+                  "flight": "ULR91Y",
+                  "registration": "G-MCSP",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.896851,
+                  "lon": -1.063459
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.199245,
+                  "lon": -1.307905
+                },
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 56.308731,
+                  "lon": -3.257294
+                },
+                {
+                  "hex": "401139",
+                  "flight": "BHL43G",
+                  "registration": "G-IACE",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.572754,
+                  "lon": 0.022144
+                },
+                {
+                  "hex": "407c0f",
+                  "flight": "HKS17D",
+                  "registration": "G-EMEF",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.688187,
+                  "lon": -1.912773
+                },
+                {
+                  "hex": "47c039",
+                  "flight": "NOR591",
+                  "registration": "LN-OII",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 58.988663,
+                  "lon": 5.632416
+                },
+                {
+                  "hex": "47c272",
+                  "flight": "LTR86S",
+                  "registration": "LN-OEC",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 58.872803,
+                  "lon": 5.657501
+                }
+              ]
+            },
+            {
+              "source": "opensky",
+              "aircraft": 88,
+              "freshPositions": 76,
+              "freshHelicopters": [
+                {
+                  "hex": "47c272",
+                  "flight": "LTR86S",
+                  "registration": "LN-OEC",
+                  "type": "S92",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 58.8758,
+                  "lon": 5.6451
+                },
+                {
+                  "hex": "47c039",
+                  "flight": "NOR591",
+                  "registration": "LN-OII",
+                  "type": "S92",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 58.9979,
+                  "lon": 5.6208
+                },
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:13.000Z",
+                  "positionAgeSeconds": 38,
+                  "lat": 57.3108,
+                  "lon": -2.2781
+                },
+                {
+                  "hex": "407c0f",
+                  "flight": "HKS17D",
+                  "registration": "G-EMEF",
+                  "type": "S92",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 57.6991,
+                  "lon": -1.9023
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 57.1962,
+                  "lon": -1.2838
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 57.1506,
+                  "lon": -1.086
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:07.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 57.3024,
+                  "lon": -1.2886
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 57.4013,
+                  "lon": -2.094
+                },
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 56.3048,
+                  "lon": -3.2856
+                }
+              ]
+            }
+          ],
+          "additionalFreshHelicopters": []
+        },
+        {
+          "region": "uk-ireland",
+          "status": 200,
+          "feedAvailable": true,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "aircraft": 212,
+              "freshPositions": 212,
+              "freshHelicopters": [
+                {
+                  "hex": "407b02",
+                  "flight": "NHZ31   ",
+                  "registration": "G-NHVD",
+                  "type": "A169",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.502Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 53.557094,
+                  "lon": -3.515301
+                },
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z  ",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.502Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 56.310651,
+                  "lon": -3.243214
+                },
+                {
+                  "hex": "43c8f1",
+                  "flight": "SYS129  ",
+                  "registration": "ZM523",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.502Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.780921,
+                  "lon": -2.666069
+                },
+                {
+                  "hex": "43c06e",
+                  "flight": "JNGLY35 ",
+                  "registration": "ZJ119",
+                  "type": "EH10",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 51.126696,
+                  "lon": -2.665328
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100  ",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:46.265Z",
+                  "positionAgeSeconds": 5,
+                  "lat": 52.92128,
+                  "lon": -2.408441
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29   ",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:10.000Z",
+                  "positionAgeSeconds": 41,
+                  "lat": 52.825475,
+                  "lon": -2.407833
+                },
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E  ",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.311Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 57.293798,
+                  "lon": -2.266102
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C  ",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:47.544Z",
+                  "positionAgeSeconds": 4,
+                  "lat": 57.395375,
+                  "lon": -2.125944
+                },
+                {
+                  "hex": "407c0f",
+                  "flight": "HKS17D  ",
+                  "registration": "G-EMEF",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.684037,
+                  "lon": -1.916681
+                },
+                {
+                  "hex": "407154",
+                  "flight": "ULR1    ",
+                  "registration": "G-MCSD",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.366607,
+                  "lon": -1.823021
+                },
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681  ",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.392998,
+                  "lon": -1.568218
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X  ",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.311277,
+                  "lon": -1.332356
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H  ",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.200362,
+                  "lon": -1.316945
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F  ",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 57.151883,
+                  "lon": -1.122402
+                },
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY   ",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.162Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.909871,
+                  "lon": -1.092045
+                },
+                {
+                  "hex": "424b7e",
+                  "flight": "MINES   ",
+                  "registration": "M-INES",
+                  "type": "A109",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:46.794Z",
+                  "positionAgeSeconds": 5,
+                  "lat": 52.719008,
+                  "lon": -0.824552
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74   ",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.068Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 53.699931,
+                  "lon": -0.123984
+                },
+                {
+                  "hex": "406703",
+                  "flight": "HKS51   ",
+                  "registration": "G-PERD",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 53.812054,
+                  "lon": 0.362144
+                }
+              ]
+            },
+            {
+              "source": "adsbhub",
+              "aircraft": 212,
+              "freshPositions": 196,
+              "freshHelicopters": [
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.910706,
+                  "lon": -1.089706
+                },
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.299103,
+                  "lon": -2.269964
+                },
+                {
+                  "hex": "407154",
+                  "flight": "ULR1",
+                  "registration": "G-MCSD",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.360992,
+                  "lon": -1.823301
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.308807,
+                  "lon": -1.320248
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.396908,
+                  "lon": -2.117792
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.151531,
+                  "lon": -1.112366
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 53.699249,
+                  "lon": -0.115592
+                },
+                {
+                  "hex": "4078f8",
+                  "flight": "NHZ681",
+                  "registration": "G-NHVV",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.389832,
+                  "lon": -1.574855
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.199245,
+                  "lon": -1.307905
+                },
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 56.308731,
+                  "lon": -3.257294
+                },
+                {
+                  "hex": "424b7e",
+                  "flight": "MINES",
+                  "registration": "M-INES",
+                  "type": "A109",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.709702,
+                  "lon": -0.817304
+                },
+                {
+                  "hex": "43c06e",
+                  "flight": "ARTIC094",
+                  "registration": "ZJ119",
+                  "type": "EH10",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 51.125717,
+                  "lon": -2.665787
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.921234,
+                  "lon": -2.407104
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:10.000Z",
+                  "positionAgeSeconds": 41,
+                  "lat": 52.82547,
+                  "lon": -2.407837
+                },
+                {
+                  "hex": "407c0f",
+                  "flight": "HKS17D",
+                  "registration": "G-EMEF",
+                  "type": "S92",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 57.688187,
+                  "lon": -1.912773
+                },
+                {
+                  "hex": "407b02",
+                  "flight": "NHZ31",
+                  "registration": "G-NHVD",
+                  "type": "A169",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 53.55267,
+                  "lon": -3.5254
+                },
+                {
+                  "hex": "406703",
+                  "flight": "HKS51",
+                  "registration": "G-PERD",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 53.812943,
+                  "lon": 0.36578
+                },
+                {
+                  "hex": "43c8f1",
+                  "flight": "SYS129",
+                  "registration": "ZM523",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.783447,
+                  "lon": -2.666168
+                }
+              ]
+            },
+            {
+              "source": "opensky",
+              "aircraft": 209,
+              "freshPositions": 184,
+              "freshHelicopters": [
+                {
+                  "hex": "407b02",
+                  "flight": "NHZ31",
+                  "registration": "G-NHVD",
+                  "type": "A169",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 53.5435,
+                  "lon": -3.5454
+                },
+                {
+                  "hex": "406703",
+                  "flight": "HKS51",
+                  "registration": "G-PERD",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 53.8165,
+                  "lon": 0.3797
+                },
+                {
+                  "hex": "40113c",
+                  "flight": "BHL76E",
+                  "registration": "G-IACD",
+                  "type": "S92",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:13.000Z",
+                  "positionAgeSeconds": 38,
+                  "lat": 57.3108,
+                  "lon": -2.2781
+                },
+                {
+                  "hex": "407c0f",
+                  "flight": "HKS17D",
+                  "registration": "G-EMEF",
+                  "type": "S92",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 57.6991,
+                  "lon": -1.9023
+                },
+                {
+                  "hex": "408268",
+                  "flight": "BHL48H",
+                  "registration": "G-OEND",
+                  "type": "A189",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 57.1962,
+                  "lon": -1.2838
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 52.8239,
+                  "lon": -2.4076
+                },
+                {
+                  "hex": "43c8f1",
+                  "flight": "SYS129",
+                  "registration": "ZM523",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 52.7887,
+                  "lon": -2.6662
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 52.9227,
+                  "lon": -2.4026
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 53.6986,
+                  "lon": -0.0954
+                },
+                {
+                  "hex": "407356",
+                  "flight": "ULR85F",
+                  "registration": "G-MCSN",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 57.1506,
+                  "lon": -1.086
+                },
+                {
+                  "hex": "4071d0",
+                  "flight": "HKS36X",
+                  "registration": "G-EMEK",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:07.000Z",
+                  "positionAgeSeconds": 44,
+                  "lat": 57.3024,
+                  "lon": -1.2886
+                },
+                {
+                  "hex": "4071d1",
+                  "flight": "ULR84C",
+                  "registration": "G-MCSF",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 57.4013,
+                  "lon": -2.094
+                },
+                {
+                  "hex": "4082a2",
+                  "flight": "HLE94Z",
+                  "registration": "G-WSAS",
+                  "type": "EC45",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 56.3048,
+                  "lon": -3.2856
+                }
+              ]
+            }
+          ],
+          "additionalFreshHelicopters": []
+        },
+        {
+          "region": "south-uk",
+          "status": 200,
+          "feedAvailable": true,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "aircraft": 430,
+              "freshPositions": 427,
+              "freshHelicopters": [
+                {
+                  "hex": "407b02",
+                  "flight": "NHZ31   ",
+                  "registration": "G-NHVD",
+                  "type": "A169",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.502Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 53.557094,
+                  "lon": -3.515301
+                },
+                {
+                  "hex": "43c8f1",
+                  "flight": "SYS129  ",
+                  "registration": "ZM523",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.502Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.780921,
+                  "lon": -2.666069
+                },
+                {
+                  "hex": "43c06e",
+                  "flight": "JNGLY35 ",
+                  "registration": "ZJ119",
+                  "type": "EH10",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 51.126696,
+                  "lon": -2.665328
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100  ",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:46.265Z",
+                  "positionAgeSeconds": 5,
+                  "lat": 52.92128,
+                  "lon": -2.408441
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29   ",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:10.000Z",
+                  "positionAgeSeconds": 41,
+                  "lat": 52.825475,
+                  "lon": -2.407833
+                },
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY   ",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.162Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.909871,
+                  "lon": -1.092045
+                },
+                {
+                  "hex": "424b7e",
+                  "flight": "MINES   ",
+                  "registration": "M-INES",
+                  "type": "A109",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:46.794Z",
+                  "positionAgeSeconds": 5,
+                  "lat": 52.719008,
+                  "lon": -0.824552
+                },
+                {
+                  "hex": "407e84",
+                  "flight": "FLJ27   ",
+                  "registration": "G-FXVA",
+                  "type": "S76",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.731Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 51.235415,
+                  "lon": -0.604637
+                },
+                {
+                  "hex": "406415",
+                  "flight": "GPACO   ",
+                  "registration": "G-PACO",
+                  "type": "S76",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:46.808Z",
+                  "positionAgeSeconds": 5,
+                  "lat": 51.619202,
+                  "lon": -0.355088
+                },
+                {
+                  "hex": "40832f",
+                  "flight": "GNPAS   ",
+                  "registration": "G-NPAS",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:24.068Z",
+                  "positionAgeSeconds": 27,
+                  "lat": 51.209331,
+                  "lon": -0.149724
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74   ",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.068Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 53.699931,
+                  "lon": -0.123984
+                },
+                {
+                  "hex": "400f86",
+                  "flight": "GWOFM   ",
+                  "registration": "G-WOFM",
+                  "type": "A109",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.420Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 51.32812,
+                  "lon": 0.012434
+                },
+                {
+                  "hex": "406703",
+                  "flight": "HKS51   ",
+                  "registration": "G-PERD",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 53.812054,
+                  "lon": 0.362144
+                },
+                {
+                  "hex": "399e61",
+                  "flight": "STH75   ",
+                  "registration": "F-HHTB",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:44.985Z",
+                  "positionAgeSeconds": 6,
+                  "lat": 49.490561,
+                  "lon": 0.472788
+                },
+                {
+                  "hex": "440597",
+                  "flight": "EJU45CZ ",
+                  "registration": "OE-XPE",
+                  "type": "AS50",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.502Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 51.491574,
+                  "lon": 0.553368
+                },
+                {
+                  "hex": "407a3a",
+                  "flight": "NHZ24   ",
+                  "registration": "G-NHVC",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:45.581Z",
+                  "positionAgeSeconds": 6,
+                  "lat": 52.800291,
+                  "lon": 1.420974
+                },
+                {
+                  "hex": "407d0f",
+                  "flight": "GRICE   ",
+                  "registration": "G-RICE",
+                  "type": "R22",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:38.699Z",
+                  "positionAgeSeconds": 13,
+                  "lat": 52.432383,
+                  "lon": 1.637571
+                },
+                {
+                  "hex": "44ba74",
+                  "flight": "NHX01A  ",
+                  "registration": "OO-NST",
+                  "type": "EC45",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 51.548872,
+                  "lon": 2.960051
+                },
+                {
+                  "hex": "484456",
+                  "flight": "HNL14A  ",
+                  "registration": "PH-SHK",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.395Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.620895,
+                  "lon": 4.009092
+                },
+                {
+                  "hex": "4845c0",
+                  "flight": "HNL24B  ",
+                  "registration": "PH-SHP",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.464Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.43115,
+                  "lon": 4.315875
+                },
+                {
+                  "hex": "485b2f",
+                  "flight": "ZXP24   ",
+                  "registration": "PH-PXX",
+                  "type": "A139",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.310Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 52.158876,
+                  "lon": 4.336319
+                },
+                {
+                  "hex": "484a96",
+                  "flight": "ZXP06   ",
+                  "registration": "PH-PXF",
+                  "type": "EC35",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.155Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 51.905507,
+                  "lon": 4.54086
+                },
+                {
+                  "hex": "44a465",
+                  "flight": "OOICE   ",
+                  "registration": "OO-ICE",
+                  "type": "R44",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:48.000Z",
+                  "positionAgeSeconds": 3,
+                  "lat": 50.497546,
+                  "lon": 4.781579
+                }
+              ]
+            },
+            {
+              "source": "adsbhub",
+              "aircraft": 340,
+              "freshPositions": 310,
+              "freshHelicopters": [
+                {
+                  "hex": "400ccd",
+                  "flight": "GGSPY",
+                  "registration": "G-GSPY",
+                  "type": "R44",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.910706,
+                  "lon": -1.089706
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 53.699249,
+                  "lon": -0.115592
+                },
+                {
+                  "hex": "424b7e",
+                  "flight": "MINES",
+                  "registration": "M-INES",
+                  "type": "A109",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.709702,
+                  "lon": -0.817304
+                },
+                {
+                  "hex": "43c06e",
+                  "flight": "ARTIC094",
+                  "registration": "ZJ119",
+                  "type": "EH10",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 51.125717,
+                  "lon": -2.665787
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.921234,
+                  "lon": -2.407104
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:10.000Z",
+                  "positionAgeSeconds": 41,
+                  "lat": 52.82547,
+                  "lon": -2.407837
+                },
+                {
+                  "hex": "440597",
+                  "flight": "EJU45CZ",
+                  "registration": "OE-XPE",
+                  "type": "AS50",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 51.501114,
+                  "lon": 0.514056
+                },
+                {
+                  "hex": "44a465",
+                  "flight": "OOICE",
+                  "registration": "OO-ICE",
+                  "type": "R44",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 50.500488,
+                  "lon": 4.783606
+                },
+                {
+                  "hex": "484456",
+                  "flight": "HNL14A",
+                  "registration": "PH-SHK",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.623581,
+                  "lon": 4.015974
+                },
+                {
+                  "hex": "4845c0",
+                  "flight": "HNL24B",
+                  "registration": "PH-SHP",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.421078,
+                  "lon": 4.305071
+                },
+                {
+                  "hex": "484a96",
+                  "flight": "ZXP06",
+                  "registration": "PH-PXF",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 51.90564,
+                  "lon": 4.534302
+                },
+                {
+                  "hex": "44ba74",
+                  "flight": "NHX01A",
+                  "registration": "OO-NST",
+                  "type": "EC45",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:33.000Z",
+                  "positionAgeSeconds": 18,
+                  "lat": 51.541809,
+                  "lon": 2.967199
+                },
+                {
+                  "hex": "485b2f",
+                  "flight": "ZXP24",
+                  "registration": "PH-PXX",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.15773,
+                  "lon": 4.329163
+                },
+                {
+                  "hex": "407b02",
+                  "flight": "NHZ31",
+                  "registration": "G-NHVD",
+                  "type": "A169",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 53.55267,
+                  "lon": -3.5254
+                },
+                {
+                  "hex": "406703",
+                  "flight": "HKS51",
+                  "registration": "G-PERD",
+                  "type": "A139",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 53.812943,
+                  "lon": 0.36578
+                },
+                {
+                  "hex": "40832f",
+                  "flight": "GNPAS",
+                  "registration": "G-NPAS",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:27.000Z",
+                  "positionAgeSeconds": 24,
+                  "lat": 51.209335,
+                  "lon": -0.149726
+                },
+                {
+                  "hex": "400f86",
+                  "flight": "GWOFM",
+                  "registration": "G-WOFM",
+                  "type": "A109",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 51.324463,
+                  "lon": 0.019375
+                },
+                {
+                  "hex": "43c8f1",
+                  "flight": "SYS129",
+                  "registration": "ZM523",
+                  "type": "EC35",
+                  "source": "adsbhub",
+                  "observedAt": "2026-12-01T13:31:39.000Z",
+                  "positionAgeSeconds": 12,
+                  "lat": 52.783447,
+                  "lon": -2.666168
+                }
+              ]
+            },
+            {
+              "source": "opensky",
+              "aircraft": 375,
+              "freshPositions": 315,
+              "freshHelicopters": [
+                {
+                  "hex": "407a3a",
+                  "flight": "NHZ24",
+                  "registration": "G-NHVC",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 52.7835,
+                  "lon": 1.3865
+                },
+                {
+                  "hex": "407b02",
+                  "flight": "NHZ31",
+                  "registration": "G-NHVD",
+                  "type": "A169",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 53.5435,
+                  "lon": -3.5454
+                },
+                {
+                  "hex": "406703",
+                  "flight": "HKS51",
+                  "registration": "G-PERD",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 53.8165,
+                  "lon": 0.3797
+                },
+                {
+                  "hex": "400f86",
+                  "flight": null,
+                  "registration": "G-WOFM",
+                  "type": "A109",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 51.3233,
+                  "lon": 0.0291
+                },
+                {
+                  "hex": "407d0f",
+                  "flight": "GRICE",
+                  "registration": "G-RICE",
+                  "type": "R22",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 52.4246,
+                  "lon": 1.6415
+                },
+                {
+                  "hex": "440597",
+                  "flight": "EJU45CZ",
+                  "registration": "OE-XPE",
+                  "type": "AS50",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 51.5196,
+                  "lon": 0.4375
+                },
+                {
+                  "hex": "4845c0",
+                  "flight": "HNL24B",
+                  "registration": "PH-SHP",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 52.4085,
+                  "lon": 4.2917
+                },
+                {
+                  "hex": "484456",
+                  "flight": "HNL14A",
+                  "registration": "PH-SHK",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 52.6292,
+                  "lon": 4.0305
+                },
+                {
+                  "hex": "43c8f7",
+                  "flight": "SYS29",
+                  "registration": "ZM529",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 52.8239,
+                  "lon": -2.4076
+                },
+                {
+                  "hex": "43c8f1",
+                  "flight": "SYS129",
+                  "registration": "ZM523",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 52.7887,
+                  "lon": -2.6662
+                },
+                {
+                  "hex": "43c8e5",
+                  "flight": "SYS100",
+                  "registration": "ZM511",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 52.9227,
+                  "lon": -2.4026
+                },
+                {
+                  "hex": "484a96",
+                  "flight": "ZXP06",
+                  "registration": "PH-PXF",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 51.906,
+                  "lon": 4.5181
+                },
+                {
+                  "hex": "485b2f",
+                  "flight": "ZXP24",
+                  "registration": "PH-PXX",
+                  "type": "A139",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 52.1628,
+                  "lon": 4.327
+                },
+                {
+                  "hex": "407460",
+                  "flight": "HKS74",
+                  "registration": "G-EMEB",
+                  "type": "EC75",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:16.000Z",
+                  "positionAgeSeconds": 35,
+                  "lat": 53.6986,
+                  "lon": -0.0954
+                },
+                {
+                  "hex": "44a465",
+                  "flight": "OOICE",
+                  "registration": "OO-ICE",
+                  "type": "R44",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 50.5091,
+                  "lon": 4.7879
+                },
+                {
+                  "hex": "40832f",
+                  "flight": null,
+                  "registration": "G-NPAS",
+                  "type": "EC35",
+                  "source": "opensky",
+                  "observedAt": "2026-12-01T13:31:15.000Z",
+                  "positionAgeSeconds": 36,
+                  "lat": 51.2093,
+                  "lon": -0.1497
+                }
+              ]
+            }
+          ],
+          "additionalFreshHelicopters": []
+        },
+        {
+          "region": "norway-central",
+          "status": 200,
+          "feedAvailable": true,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "aircraft": 19,
+              "freshPositions": 18,
+              "freshHelicopters": [
+                {
+                  "hex": "47807d",
+                  "flight": "NOR112  ",
+                  "registration": "LN-ONA",
+                  "type": "S92",
+                  "source": "flyitalyadsb",
+                  "observedAt": "2026-12-01T13:31:49.292Z",
+                  "positionAgeSeconds": 2,
+                  "lat": 65.456582,
+                  "lon": 11.798973
+                }
+              ]
+            },
+            {
+              "source": "adsbhub",
+              "aircraft": 13,
+              "freshPositions": 12,
+              "freshHelicopters": []
+            },
+            {
+              "source": "opensky",
+              "aircraft": 21,
+              "freshPositions": 19,
+              "freshHelicopters": []
+            }
+          ],
+          "additionalFreshHelicopters": []
+        }
+      ],
+      "supplementalHealth": {
+        "lastUploadAt": 1796131904990,
+        "uploadAgeSeconds": 6.42,
+        "sources": {
+          "adsbhub": {
+            "collectedAt": 1796131900893.8364,
+            "status": "ok",
+            "collectionAgeSeconds": 10.51616357421875,
+            "aircraft": 918
+          },
+          "opensky": {
+            "collectedAt": 1796131876000,
+            "status": "ok",
+            "collectionAgeSeconds": 35.41,
+            "aircraft": 1009,
+            "remainingCredits": 3980
+          }
+        }
+      },
+      "note": "Paired point-in-time relay feeds; not proof of universal reception or FR24 parity."
+    }
+  ],
+  "interpretation": "Both supplemental feeds were healthy in live regional responses. No additional recognised fresh helicopter was present only in a supplemental feed in these two relay comparisons. This comparison excludes the browser direct airplanes.live path and does not establish FR24 parity. Missing type metadata can initially leave an aircraft unclassified. Extra reception is not guaranteed."
+}
