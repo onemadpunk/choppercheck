@@ -1,0 +1,174 @@
+{
+  "aircraft": {
+    "callsign": "ULR83J",
+    "registration": "G-CGYW",
+    "hex": "406683",
+    "type": "S92"
+  },
+  "fr24": {
+    "url": "https://www.flightradar24.com/ULR83J/42cd8ee8",
+    "displayedSource": "Terrestrial ADS-B; GPS positions via terrestrial receivers",
+    "observations": [
+      {
+        "displayedClockUtc": "16:01",
+        "lat": 60.00197,
+        "lon": -0.5246,
+        "altitudeFt": 2550,
+        "groundSpeedKt": 97
+      },
+      {
+        "displayedClockUtc": "16:03",
+        "lat": 59.96191,
+        "lon": -0.53341,
+        "groundSpeedKt": 98
+      }
+    ],
+    "lastReceiverTimestampVerified": false,
+    "note": "These are observations of the public UI, not a licensed raw FR24 feed or proof of the exact receiver/location. No FR24 positions were injected into ChopperCheck."
+  },
+  "bufferTrace": {
+    "checkedAt": "2026-12-01T16:02:29.235758+00:00",
+    "regions": [
+      {
+        "region": "north-sea",
+        "sources": [
+          {
+            "source": "flyitalyadsb",
+            "now": 1796140935002,
+            "matches": []
+          },
+          {
+            "source": "adsbhub",
+            "now": 1796140936632,
+            "matches": []
+          },
+          {
+            "source": "opensky",
+            "now": 1796140936632,
+            "matches": []
+          }
+        ]
+      },
+      {
+        "region": "uk-ireland",
+        "sources": [
+          {
+            "source": "flyitalyadsb",
+            "now": 1796140939502,
+            "matches": []
+          },
+          {
+            "source": "adsbhub",
+            "now": 1796140940661,
+            "matches": []
+          },
+          {
+            "source": "opensky",
+            "now": 1796140940661,
+            "matches": []
+          }
+        ]
+      },
+      {
+        "region": "south-uk",
+        "sources": [
+          {
+            "source": "flyitalyadsb",
+            "now": 1796140939502,
+            "matches": []
+          },
+          {
+            "source": "adsbhub",
+            "now": 1796140948492,
+            "matches": []
+          },
+          {
+            "source": "opensky",
+            "now": 1796140948492,
+            "matches": []
+          }
+        ]
+      },
+      {
+        "region": "norway-central",
+        "sources": [
+          {
+            "source": "flyitalyadsb",
+            "now": 1796140936502,
+            "matches": []
+          },
+          {
+            "source": "adsbhub",
+            "now": 1796140936898,
+            "matches": []
+          },
+          {
+            "source": "opensky",
+            "now": 1796140936898,
+            "matches": []
+          }
+        ]
+      }
+    ]
+  },
+  "directChecks": {
+    "airplanes.live": {
+      "ac": [],
+      "msg": "No error",
+      "now": 1796140948001,
+      "total": 0,
+      "ctime": 1796140948001,
+      "ptime": 0
+    },
+    "adsb.lol": {
+      "ac": [],
+      "msg": "No error",
+      "now": 1796140947525,
+      "total": 0,
+      "ctime": 1796140947525,
+      "ptime": 0
+    },
+    "adsb.fi": {
+      "now": 1796141090000,
+      "total": 5,
+      "matches": []
+    },
+    "opensky": {
+      "data": {
+        "time": 1796141090,
+        "states": null
+      },
+      "remainingCredits": "3672"
+    },
+    "checkedAt": "2026-12-01T16:04:51.963725+00:00",
+    "separateAdsbHubProbe": {
+      "messages": 0,
+      "usableAbsenceSample": false,
+      "note": "Separate connection returned no records; not used as proof of raw-feed absence. The running collector and regional buffer were healthy."
+    }
+  },
+  "otherPublicMaps": [
+    {
+      "url": "https://globe.theairtraffic.com/?icao=406683",
+      "airframeMetadata": "G-CGYW / S92",
+      "position": "not available",
+      "callsign": "not available",
+      "lastPositionTime": "not available"
+    },
+    {
+      "url": "https://globe.adsbexchange.com/?icao=406683",
+      "airframeMetadata": "G-CGYW / S92",
+      "position": "not available",
+      "callsign": "not available",
+      "lastPositionTime": "not available"
+    }
+  ],
+  "filterCheck": {
+    "offlineOnly": true,
+    "freshS92SampleAccepted": true,
+    "rotaryClassification": true,
+    "northSeaCenterDistanceNm": 75.8,
+    "within250NmQueryCircle": true
+  },
+  "interpretation": "The queried sources supplied no usable position for this aircraft while FR24 displayed it. This establishes a data-availability gap, not a demonstrated client filter defect. The exact receiver/sharing arrangement and FR24 last-received timestamp are not established. Do not use this to promise FR24 parity or assume satellite-only reception."
+}
