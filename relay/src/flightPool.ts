@@ -3,7 +3,7 @@ import {
   type Env,
 } from './relay';
 import { collectSchedule, scheduleSupported, validScheduleDate } from './schedules';
-import { supportsScheduleDate, type ScheduleSource } from '../../src/types/schedules';
+import { SCHEDULE_BOARDS, supportsScheduleDate, ukScheduleDate, type ScheduleSource } from '../../src/types/schedules';
 import { IngestError, readSupplemental, supplementalHealth, supplementRegion, type SupplementalState } from './supplemental';
 
 interface PoolContext {
@@ -113,6 +113,7 @@ export class FlightPool {
     }
     if (request.method !== 'GET') return new Response('GET only', { status: 405, headers: HEADERS });
     if (url.pathname === '/health') return Response.json({ coordinator: 'global',
+      scheduleCalendar: { day: ukScheduleDate(this.now()), sources: SCHEDULE_BOARDS.filter(board => board.bases.length).map(board => board.operator) },
       supplemental: supplementalHealth(this.supplemental, this.now()),
       storageAvailable: !this.persistenceFailed,
       lastResult: Object.fromEntries(this.sourceState.outcomes),
@@ -129,8 +130,9 @@ export class FlightPool {
     if (url.pathname === '/api/schedules') {
       const operator = url.searchParams.get('operator') as ScheduleSource;
       const base = url.searchParams.get('base') ?? '', date = url.searchParams.get('date') ?? '';
-      if (!scheduleSupported(operator, base) || !validScheduleDate(date, this.now()) || !supportsScheduleDate(operator, date, this.now()))
-        return new Response('Unsupported schedule', { status: 400, headers: HEADERS });
+      if (!scheduleSupported(operator, base)) return Response.json({ error: 'Unsupported schedule source or base' }, { status: 400, headers: HEADERS });
+      if (!validScheduleDate(date, this.now()) || !supportsScheduleDate(operator, date, this.now()))
+        return Response.json({ error: 'Unsupported schedule date', currentDay: ukScheduleDate(this.now()) }, { status: 400, headers: HEADERS });
       const key = `schedule:${operator}:${base}:${date}`;
       const hit = this.answers.get(key);
       if (hit && hit.expires > this.now()) return this.response(hit);

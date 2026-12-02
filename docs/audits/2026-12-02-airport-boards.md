@@ -80,3 +80,34 @@ status and actual live observations will be recorded after deployment.
 `codex/airport-operator-boards`. The locally tested implementation is
 `d1b7ee3cc2bd4c9264c885e194a0fb15c03e23e8`. The user authorised merging and
 publication after checks; actual deployment remains to be verified.
+
+## Initial publication and live validation failure
+
+PR #39 merged as `fe9d6c77890c2e0783bf91059d021f2474b5bf8a`. Manually
+triggered Checks run `46933882655` passed on `ec7b53c`. An earlier run failed
+at npm install with a registry tarball 404, before application checks; the
+tarball subsequently returned 200. Its retry stayed queued and a fresh run
+completed successfully. Pages `46934101439` and relay `46934122402` completed
+successfully. The actual browser loaded `index-BGovzDPF.js` and the new boards.
+
+The live Sumburgh/NHV requests then returned HTTP 400 `Unsupported schedule`
+from the shared collector; the existing Bristow request still returned 200.
+Tomorrow's NHV request was rejected by the edge's current-day guard, showing
+that the edge and collector rejection paths differ. Cloudflare's code view
+confirmed the deployed source includes the new board metadata. An isolated
+local workerd edge/DO date probe returned the expected ISO day and accepted
+the request; it did not reproduce the production rejection. Deployment success
+therefore did not establish a working airport integration.
+
+The follow-up assembles UK date keys explicitly from year/month/day parts,
+avoiding an implicit locale punctuation/order contract. The collector health
+response adds its public calendar day and supported source names, and invalid
+source/base versus date errors are distinguished. These expose no credentials,
+receiver details or private location. Verification must establish the actual
+live outcome; do not assume a root cause or claim the failure resolved merely
+because local checks pass.
+
+Follow-up local checks: TypeScript, lint, **136 tests**, build and all thirteen
+phone/desktop Crew checks passed. The new regression exercises a locale whose
+formatted date uses slash punctuation while its calendar parts are valid,
+and checks the collector calendar diagnostics and dated rejection response.
