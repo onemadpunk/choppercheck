@@ -236,3 +236,19 @@ from the Today rig summary, and generic context/unknown-assignment copy was
 visible. Glen Lyon was restored as the reference. No Pi, relay, subscription
 or polling-budget changes were needed. The earlier missing-source problem is
 not resolved by this display change.
+
+## Airport and operator movement boards, 2 December 2026
+
+The user authorised importing published Sumburgh airport movements and improving
+Aberdeen operator information. The [board report](audits/2026-12-02-airport-boards.md)
+records source checks, scope and release verification. Sumburgh arrivals and
+departures are separate dated movements; Bristow/OHS imports remain separate
+from them. NHV Aberdeen's public current-day endpoint was verified returning
+an empty array; populated ETD/ETA parsing uses the official frontend contract
+and strict tests, not a populated live observation. CHC's official page timed
+out and remains an explicit external fallback. Current-only sources never
+populate another date, and On Time does not become an actual departure/landing.
+The same searchable boards are available from Crew and Pro flight panels,
+with the existing shared cache. No aircraft/rig match or reception improvement
+is inferred, and no paid service or Pi change is involved. Check the report
+for actual publication status rather than treating this note as a release.

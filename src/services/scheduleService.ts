@@ -1,17 +1,10 @@
 import { FLIGHT_API_ORIGIN } from './apiOrigin';
-import type { OperatorSchedule, ScheduleOperator } from '../types/schedules';
-export const OPERATOR_BOARDS = [
-  { operator: 'Bristow', url: 'https://www.bristowgroup.com/flight-status' },
-  { operator: 'OHS', url: 'https://ultimate-aviation.net/flight-times/' },
-  { operator: 'CHC', url: 'https://aims-scheduler.chc.ca/FlightDisplay.aspx' },
-  { operator: 'NHV', url: 'https://flights.nhv.be/' },
-] as const;
-export const supportsSchedule = (operator: string, base: string) => operator === 'Bristow'
-  ? ['EGPD','EGPB','EGSH','ENBR','ENZV','ENFL','ENHF','ENSS'].includes(base)
-  : operator === 'OHS' && ['EGPD','EGPB'].includes(base);
+import { SCHEDULE_BOARDS, type OperatorSchedule, type ScheduleSource } from '../types/schedules';
+export { supportsSchedule } from '../types/schedules';
+export const OPERATOR_BOARDS = SCHEDULE_BOARDS;
 const memory = new Map<string, OperatorSchedule>();
 const pending = new Map<string, Promise<OperatorSchedule>>();
-export function fetchOperatorSchedule(operator: ScheduleOperator, base: string, date: string,
+export function fetchOperatorSchedule(operator: ScheduleSource, base: string, date: string,
   fetcher: typeof fetch = fetch, now = Date.now()): Promise<OperatorSchedule> {
   const key = new URLSearchParams({ operator, base, date }).toString();
   const hit = memory.get(key);
@@ -26,6 +19,10 @@ export function fetchOperatorSchedule(operator: ScheduleOperator, base: string, 
       !Number.isFinite(data.fetchedAt) || data.fetchedAt > now + 30_000 || now - data.fetchedAt > 15 * 60_000 ||
       data.sourceUrl !== OPERATOR_BOARDS.find(board => board.operator === operator)?.url ||
       !Array.isArray(data.flights) || data.flights.length > 500 || data.flights.some(row => !row || typeof row.id !== 'string' || typeof row.flightNumber !== 'string' ||
+        (row.direction !== undefined && row.direction !== 'departure' && row.direction !== 'arrival') ||
+        ['scheduledArrival','estimatedDeparture'].some(field => {
+          const value = row[field as keyof typeof row]; return value !== undefined && value !== null && typeof value !== 'string';
+        }) ||
         ['route','scheduledDeparture','actualDeparture','estimatedArrival','actualArrival','status','notes'].some(field => {
           const value = row[field as keyof typeof row]; return value !== null && typeof value !== 'string';
         })))

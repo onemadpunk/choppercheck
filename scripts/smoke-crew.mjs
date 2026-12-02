@@ -52,9 +52,15 @@ try {
       ] });
       if (url.pathname === '/api/schedules') {
         const operator = url.searchParams.get('operator');
+        const sourceUrls = { 'Sumburgh Airport':'https://www.hial.co.uk/sumburgh-airport', Bristow:'https://www.bristowgroup.com/flight-status', OHS:'https://ultimate-aviation.net/flight-times/', NHV:'https://flights.nhv.be/' };
+        const airportFlights = [
+          { id:'airport-out', flightNumber:'BHL60A', route:'Sumburgh → Glen Lyon', direction:'departure', scheduledDeparture:'08:00', scheduledArrival:null, actualDeparture:null, estimatedArrival:null, actualArrival:null, status:'On Time', notes:null },
+          { id:'airport-in', flightNumber:'BHL60A', route:'Glen Lyon → Sumburgh', direction:'arrival', scheduledDeparture:null, scheduledArrival:'09:00', actualDeparture:null, estimatedArrival:null, actualArrival:null, status:'On Time', notes:null },
+          { id:'airport-actual', flightNumber:'ULR81A', route:'Sumburgh → Ninian Central', direction:'departure', scheduledDeparture:'08:45', scheduledArrival:null, actualDeparture:'08:49', estimatedArrival:null, actualArrival:null, status:'Departed at 08:49', notes:null },
+        ];
         return json({ operator, base:url.searchParams.get('base'), date:url.searchParams.get('date'), fetchedAt:Date.now(), sourceUpdatedLabel:null,
-          sourceUrl:operator === 'OHS' ? 'https://ultimate-aviation.net/flight-times/' : 'https://www.bristowgroup.com/flight-status',
-          flights:[{id:'synthetic-1',flightNumber:'TEST64B',route:'Sumburgh / Glen Lyon / Sumburgh',scheduledDeparture:'10:00',actualDeparture:null,estimatedArrival:'12:00',actualArrival:null,status:'Delayed',notes:null}] });
+          sourceUrl:sourceUrls[operator],
+          flights:operator === 'Sumburgh Airport' ? airportFlights : operator === 'NHV' ? [] : [{id:'synthetic-1',flightNumber:'TEST64B',route:'Sumburgh / Glen Lyon / Sumburgh',scheduledDeparture:'10:00',actualDeparture:null,estimatedArrival:'12:00',actualArrival:null,status:'Delayed',notes:null}] });
       }
       if (url.pathname === '/api/weather') return json({});
       if (url.pathname.startsWith('/api/om/') || /open-meteo\.com$/.test(url.hostname)) {
@@ -105,12 +111,47 @@ try {
     await page.getByRole('searchbox',{name:'Find a helicopter'}).fill('TEST-OLD');
     assert.equal(await page.getByRole('button',{name:/TEST101.*Details/}).count(),0);
     entry.checks.push('Search by registration works; a 90-second report is separate from fresh traffic and opens only historical report details.');
-    await page.getByRole('button',{name:'Operator board',exact:true}).click();
+    await page.getByRole('button',{name:'Flight boards',exact:true}).click();
     await page.getByText('TEST64B',{exact:true}).first().waitFor();
     assert.match(await page.getByRole('region',{name:'Operator departures'}).innerText(),/Delayed/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
     entry.checks.push('Operator schedule row, route, status and published times render without horizontal overflow.');
     await page.screenshot({path:`${output}/${name}-schedule.png`,fullPage:true});
+    const boardRegion = page.getByRole('region',{name:'Operator departures'});
+    const airport = page.locator('article').filter({has:page.getByRole('heading',{name:'Sumburgh Airport',exact:true})});
+    await airport.getByText('Departure from Sumburgh',{exact:true}).first().waitFor();
+    assert.equal(await airport.getByText('BHL60A',{exact:true}).count(),2);
+    const returnRow = airport.locator('li').filter({hasText:'Arrival at Sumburgh'});
+    assert.match(await returnRow.innerText(),/Scheduled arrival\s+09:00/);
+    assert.match(await returnRow.innerText(),/Actual arrival\s+—/);
+    assert.doesNotMatch(await returnRow.innerText(),/Scheduled departure/);
+    assert.match(await boardRegion.innerText(),/Sources may disagree/);
+    await page.getByRole('searchbox',{name:'Find a published flight or destination'}).fill('Glen Lyon');
+    await page.getByRole('button',{name:'Airport arrivals',exact:true}).click();
+    assert.equal(await airport.locator('li').count(),1);
+    assert.equal(await page.getByRole('heading',{name:'Bristow',exact:true}).count(),0);
+    await page.screenshot({path:`${output}/${name}-airport-arrivals.png`,fullPage:true});
+    await page.getByRole('button',{name:'Bristow',exact:true}).click();
+    await page.getByText('TEST64B',{exact:true}).waitFor();
+    assert.match(await boardRegion.innerText(),/Delayed/);
+    entry.checks.push('Airport arrival/departure rows stay separate; destination search works and source filtering preserves conflicting operator status.');
+    await page.getByRole('button',{name:'Sumburgh Airport',exact:true}).click();
+    // Date inputs have no textbox role in Chromium.
+    const selectedDate = await page.getByLabel('Schedule date',{exact:true}).inputValue();
+    const previousDate = new Date(Date.parse(selectedDate+'T12:00:00Z')-86400_000).toISOString().slice(0,10);
+    await page.getByLabel('Schedule date',{exact:true}).fill(previousDate);
+    await airport.getByText('Current-day board only · no board imported for this date',{exact:true}).waitFor();
+    assert.equal(await airport.locator('li').count(),0);
+    await page.getByLabel('Schedule date',{exact:true}).fill(selectedDate);
+    await page.getByLabel('Schedule shore base',{exact:true}).selectOption('EGPD');
+    const nhv = page.locator('article').filter({has:page.getByRole('heading',{name:'NHV',exact:true})});
+    await nhv.getByText(/No helicopter entries returned/).waitFor();
+    assert.match(await boardRegion.innerText(),/CHC board is not imported/);
+    assert.equal(await airport.count(),0);
+    await page.getByRole('searchbox',{name:'Find a published flight or destination'}).fill('');
+    await page.screenshot({path:`${output}/${name}-aberdeen-boards.png`,fullPage:true});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+    entry.checks.push('Other-day airport data is hidden, Aberdeen NHV empty data is explicit, and CHC retains an honest official-source fallback.');
     onCrewLanding = false;
     await page.getByRole('button',{name:'Map',exact:true}).click();
     await page.getByLabel('Show last seen helicopter reports').waitFor();
@@ -137,6 +178,14 @@ try {
       assert.equal(await page.getByLabel(label,{exact:true}).inputValue(),value);
     }
     entry.checks.push('Ceiling, pitch/roll, inclination and heave restrictions each persist when edited alone.');
+    await page.goto(base+'/?new=0&rig=wos-glen-lyon-fpso',{waitUntil:'domcontentloaded'});
+    const proFlights = page.getByRole('button',{name:/^(?:\d+\s+)?Flights(?:\s+\(\d+\))?$/}).first();
+    await proFlights.click();
+    await page.getByRole('button',{name:'Flight boards',exact:true}).click();
+    await page.getByRole('region',{name:'Operator departures'}).getByRole('heading',{name:'Sumburgh Airport',exact:true}).waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+    await page.screenshot({path:`${output}/${name}-pro-boards.png`,fullPage:true});
+    entry.checks.push('The same published boards are reachable from the existing Pro flight panel on phone and desktop.');
     assert.deepEqual(entry.errors,[]);
     report.cases.push(entry);
     console.log(JSON.stringify({name,passed:true,checks:entry.checks.length}));

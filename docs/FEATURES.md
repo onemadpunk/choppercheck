@@ -98,3 +98,16 @@ fresh HLE60 ground reports with the new labels. Ground sections were absent
 from the rig summary. See the [release receipt](audits/2026-12-02-ground-reports-release.json).
 Visibility depends on an actual provider report; flight/rig assignment remains
 unconfirmed and ground history stays page-local for up to ten minutes.
+
+## Published airport and operator boards, 2 December 2026
+
+The [board report](audits/2026-12-02-airport-boards.md) covers the Sumburgh HIAL
+movement import, NHV current-day Aberdeen adapter and searchable boards in
+Crew and Pro. Existing Bristow/OHS imports remain separate sources. Airport
+arrivals and departures have distinct scheduled and actual fields; On Time
+is not an actual event. Wrong-day pages and changed schemas fail closed.
+NHV's live response was empty; populated mapping is based on its official
+frontend and synthetic tests. CHC remains an official link after its public
+page timed out. The shared two-minute cache is reused; no paid services,
+radar positions or automatic flight/rig matches are added. See the report
+for actual release verification.

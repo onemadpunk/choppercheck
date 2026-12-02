@@ -1,7 +1,7 @@
 /**
  * ChopperCheck flight relay. Same API as the old relay so the site needs no other change:
  *   GET /api/flights?regions=<north-sea|uk-ireland|south-uk|norway-central>
- *   GET /api/schedules?operator=<Bristow|OHS>&base=<ICAO>&date=<YYYY-MM-DD>
+ *   GET /api/schedules?operator=<Bristow|OHS|NHV|Sumburgh Airport>&base=<ICAO>&date=<YYYY-MM-DD>
  *   GET /api/weather?lat=<lat>&lon=<lon>&icao=<ICAO>
  *   GET /api/rigs?mmsis=<comma-separated 9-digit MMSIs>  (cached 30 min; optional free BarentsWatch + AISStream AIS)
  *   GET /api/vessels?lat=<lat>&lon=<lon>  (cached 5 min; nearby ERRV / supply vessels via BarentsWatch + AISStream)
@@ -12,7 +12,7 @@
  */
 
 import { scheduleSupported, validScheduleDate } from './schedules';
-import type { ScheduleOperator } from '../../src/types/schedules';
+import { supportsScheduleDate, type ScheduleSource } from '../../src/types/schedules';
 
 export interface Env {
   SUPPLEMENTAL_FEED_PUBLIC_KEY?: string;
@@ -934,10 +934,10 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     });
   }
   if (url.pathname === '/api/schedules') {
-    const operator = url.searchParams.get('operator') as ScheduleOperator;
+    const operator = url.searchParams.get('operator') as ScheduleSource;
     const base = url.searchParams.get('base') ?? '';
     const date = url.searchParams.get('date') ?? '';
-    if (!scheduleSupported(operator, base) || !validScheduleDate(date, (deps.now ?? Date.now)()))
+    if (!scheduleSupported(operator, base) || !validScheduleDate(date, (deps.now ?? Date.now)()) || !supportsScheduleDate(operator, date, (deps.now ?? Date.now)()))
       return json({ error: 'Unsupported operator, base or date' }, 400);
     const query = new URLSearchParams({ operator, base, date }).toString();
     return cached(deps, 'https://relay.cache/schedules?' + query, 120, () => deps.collectSchedule

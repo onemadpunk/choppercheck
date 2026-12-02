@@ -12,6 +12,7 @@ import { ArrowRight, Pin, Search, ShieldAlert, Undo2 } from 'lucide-react';
 import { getRecentTurnbacks } from '../services/radarService';
 import { describeTurnback } from '../utils/turnbackDetection';
 import { GroundReports } from './GroundReports';
+import { ScheduleBoard } from './ScheduleBoard';
 
 const hhmm = (t: number) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
@@ -19,6 +20,8 @@ interface CrewAndFlightBoardProps {
   flights: AircraftTarget[];
   groundReports?: AircraftTarget[];
   activeFacility: InstallationOrAirport;
+  shoreBase: InstallationOrAirport;
+  shoreBases: InstallationOrAirport[];
   selectedFlight: AircraftTarget | null;
   onSelectFlight: (flight: AircraftTarget) => void;
   pinnedFlightHex: string | null;
@@ -33,6 +36,8 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
   flights,
   groundReports = [],
   activeFacility,
+  shoreBase,
+  shoreBases,
   selectedFlight,
   onSelectFlight,
   pinnedFlightHex,
@@ -43,6 +48,7 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
   onChangeHeliOpFilter,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [showSchedule, setShowSchedule] = useState(false);
 
   const { airborne: filteredFlights, ground: filteredGroundReports } = useMemo(() => {
     const match = (f: AircraftTarget) => {
@@ -87,8 +93,13 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
     'Unknown',
   ];
 
+  const boardTabs = <div className="grid grid-cols-2 gap-1 border-b border-slate-800 p-2">
+    {[false, true].map(schedule => <button key={String(schedule)} onClick={() => setShowSchedule(schedule)} aria-pressed={showSchedule === schedule} className={`min-h-10 rounded-lg text-sm font-semibold cursor-pointer ${showSchedule === schedule ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{schedule ? 'Flight boards' : 'Helicopters'}</button>)}
+  </div>;
+  if (showSchedule) return <div className="flex h-full min-h-0 flex-col bg-slate-950 text-slate-100">{boardTabs}<div className="min-h-0 flex-1 overflow-y-auto p-3"><ScheduleBoard base={shoreBase} bases={shoreBases} /></div></div>;
   return (
     <div className="flex flex-col h-full bg-slate-950 text-slate-100">
+      {boardTabs}
       {/* Search & Traffic Filter Controls */}
       <div className="p-3 border-b border-slate-800 space-y-2.5"><OperatorStatusLinks />
         <div className="relative">
