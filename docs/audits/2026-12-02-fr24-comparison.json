@@ -1,0 +1,305 @@
+{
+  "date": "2026-12-02",
+  "baselineCommit": "664508dfe41d7c759bc3a4216b88b8b96317793b",
+  "scope": "Four selected aircraft observed through FR24 public UI, matched against four ChopperCheck regional buffers plus direct airplanes.live. A hand-picked sample, not a total-count or percentage-coverage study. No paid FR24 API, raw backend extraction or data ingestion into ChopperCheck.",
+  "fr24LastReceiverTimestampsVerified": false,
+  "aircraft": [
+    {
+      "callsign": "NOR940",
+      "registration": "LN-OID",
+      "hex": "47c1ab",
+      "type": "S92",
+      "fr24": {
+        "url": "https://www.flightradar24.com/NOR940/42d02dab",
+        "sourceLabel": "Terrestrial ADS-B",
+        "observations": [
+          {
+            "clockUtc": "08:38",
+            "lat": 60.43598,
+            "lon": 3.90387,
+            "altitudeFt": 2075,
+            "speedKt": 115
+          },
+          {
+            "clockUtc": "08:39",
+            "lat": 60.44101,
+            "lon": 3.87135
+          },
+          {
+            "clockUtc": "08:45",
+            "lat": 60.49841,
+            "lon": 3.5016,
+            "altitudeFt": 2050,
+            "speedKt": 115
+          }
+        ],
+        "subsequentState": "FR24 subsequently displayed Live flight not found. A later ChopperCheck UI search showed a separate last-seen report about 107 seconds old."
+      },
+      "matchedAtUtc": "2026-12-02T08:39:49.945046+00:00",
+      "matches": [
+        {
+          "region": "north-sea",
+          "source": "airplanes.live",
+          "ageSeconds": 3.9,
+          "liveWithin45Seconds": true,
+          "lat": 60.444031,
+          "lon": 3.852318,
+          "altitudeFt": 2050
+        },
+        {
+          "region": "north-sea",
+          "source": "opensky",
+          "ageSeconds": 30.9,
+          "liveWithin45Seconds": true,
+          "lat": 60.4397,
+          "lon": 3.8799,
+          "altitudeFt": 2049.9999999918
+        }
+      ],
+      "errors": {},
+      "inputSha256": "98aaa360e82c267fb0aa198b43406c610f2db119a1e77d9b6d9e7cc681691907"
+    },
+    {
+      "callsign": "ULR91X",
+      "registration": "G-MCSN",
+      "hex": "407356",
+      "type": "EC75",
+      "fr24": {
+        "url": "https://www.flightradar24.com/ULR91X/42d006b1",
+        "sourceLabel": "Terrestrial ADS-B",
+        "observations": [
+          {
+            "clockUtc": "08:40",
+            "lat": 59.60609,
+            "lon": 1.52492,
+            "altitudeFt": 425,
+            "speedKt": 54
+          },
+          {
+            "clockUtc": "08:41",
+            "lat": 59.60944,
+            "lon": 1.51081,
+            "altitudeFt": 300,
+            "speedKt": 8
+          },
+          {
+            "clockUtc": "08:43",
+            "lat": 59.60975,
+            "lon": 1.51074,
+            "altitudeFt": 0,
+            "speedKt": 0
+          }
+        ],
+        "subsequentState": "FR24 subsequently displayed zero altitude and speed. No operational landing/task/location inference is made."
+      },
+      "matchedAtUtc": "2026-12-02T08:40:41.186584+00:00",
+      "matches": [],
+      "errors": {},
+      "inputSha256": "cb81a5001ef30f74ebb6213f7f2e70a086a1002d5ccaf82f2b2d3b9485392f34"
+    },
+    {
+      "callsign": "NHZ680",
+      "registration": "G-NHVV",
+      "hex": "4078f8",
+      "type": "EC75",
+      "fr24": {
+        "url": "https://www.flightradar24.com/NHZ680/42d02744",
+        "sourceLabel": "Space based ADS-B; Tracked via satellite by",
+        "observations": [
+          {
+            "clockUtc": "08:42",
+            "lat": 58.29257,
+            "lon": 0.25129,
+            "altitudeFt": 3000,
+            "speedKt": 160
+          }
+        ],
+        "subsequentState": "At 08:43 FR24 displayed Live flight not found. The matched feed sample completed around the same minute, so this is not a stable confirmed simultaneous airborne gap."
+      },
+      "matchedAtUtc": "2026-12-02T08:43:00.737649+00:00",
+      "matches": [],
+      "errors": {},
+      "inputSha256": "d4e826c6720378babdcd5491122438d20133b7ebff8bd72f9a8af99b7790928f"
+    },
+    {
+      "callsign": "HKS36H",
+      "registration": "G-EMEH",
+      "hex": "407f56",
+      "type": "EC75",
+      "fr24": {
+        "url": "https://www.flightradar24.com/HKS36H/42d0336d",
+        "sourceLabel": "Terrestrial ADS-B",
+        "observations": [
+          {
+            "clockUtc": "08:49",
+            "lat": 57.46935,
+            "lon": -1.41415,
+            "altitudeFt": 1875,
+            "speedKt": 127
+          }
+        ],
+        "subsequentState": "A later actual ChopperCheck UI search displayed HKS36H / G-EMEH / EC75 with a 3-second-old airplanes.live report."
+      },
+      "matchedAtUtc": "2026-12-02T08:50:18.818514+00:00",
+      "matches": [
+        {
+          "region": "north-sea",
+          "source": "airplanes.live",
+          "ageSeconds": 3.0,
+          "liveWithin45Seconds": true,
+          "lat": 57.467062,
+          "lon": -1.439475,
+          "altitudeFt": 1875
+        },
+        {
+          "region": "north-sea",
+          "source": "flyitalyadsb",
+          "ageSeconds": 8.8,
+          "liveWithin45Seconds": true,
+          "lat": 57.467698,
+          "lon": -1.432851,
+          "altitudeFt": 1875
+        },
+        {
+          "region": "north-sea",
+          "source": "adsbhub",
+          "ageSeconds": 9.8,
+          "liveWithin45Seconds": true,
+          "lat": 57.467712,
+          "lon": -1.432298,
+          "altitudeFt": 1875
+        },
+        {
+          "region": "north-sea",
+          "source": "opensky",
+          "ageSeconds": 64.8,
+          "liveWithin45Seconds": false,
+          "lat": 57.473,
+          "lon": -1.3724,
+          "altitudeFt": 1899.9999999924
+        },
+        {
+          "region": "north-sea",
+          "source": "adsb.fi",
+          "ageSeconds": 25.0,
+          "liveWithin45Seconds": true,
+          "lat": 57.469208,
+          "lon": -1.415606,
+          "altitudeFt": 1875
+        },
+        {
+          "region": "uk-ireland",
+          "source": "airplanes.live",
+          "ageSeconds": 1.9,
+          "liveWithin45Seconds": true,
+          "lat": 57.466969,
+          "lon": -1.440538,
+          "altitudeFt": 1875
+        },
+        {
+          "region": "uk-ireland",
+          "source": "flyitalyadsb",
+          "ageSeconds": 3.8,
+          "liveWithin45Seconds": true,
+          "lat": 57.467153,
+          "lon": -1.43841,
+          "altitudeFt": 1875
+        },
+        {
+          "region": "uk-ireland",
+          "source": "adsbhub",
+          "ageSeconds": 9.8,
+          "liveWithin45Seconds": true,
+          "lat": 57.467712,
+          "lon": -1.432298,
+          "altitudeFt": 1875
+        },
+        {
+          "region": "uk-ireland",
+          "source": "opensky",
+          "ageSeconds": 64.8,
+          "liveWithin45Seconds": false,
+          "lat": 57.473,
+          "lon": -1.3724,
+          "altitudeFt": 1899.9999999924
+        },
+        {
+          "region": "uk-ireland",
+          "source": "adsb.fi",
+          "ageSeconds": 25.0,
+          "liveWithin45Seconds": true,
+          "lat": 57.469208,
+          "lon": -1.415606,
+          "altitudeFt": 1875
+        }
+      ],
+      "errors": {},
+      "inputSha256": "0c037bb3d8a1cb493bfde1b5f89e14373f8751511385ff417b69eb8d018ad516"
+    }
+  ],
+  "ulr91xTargetedPublicChecks": {
+    "target": {
+      "hex": "407356",
+      "flight": "ULR91X",
+      "registration": "G-MCSN"
+    },
+    "queries": {
+      "airplanes.live": {
+        "checkedAtUtc": "2026-12-02T08:41:58Z",
+        "httpStatus": 200,
+        "matches": []
+      },
+      "adsb.fi": {
+        "checkedAtUtc": "2026-12-02T08:41:58Z",
+        "httpStatus": 200,
+        "matches": []
+      },
+      "adsb.lol": {
+        "checkedAtUtc": "2026-12-02T08:41:58Z",
+        "httpStatus": 200,
+        "matches": []
+      },
+      "relay": {
+        "checkedAtUtc": "2026-12-02T08:41:58Z",
+        "httpStatus": 200,
+        "matches": []
+      }
+    }
+  },
+  "ulr91xOfflineFilterCheck": {
+    "assumption": "A fresh EC75 report at the displayed 08:40 position, not an actual free-feed report. Local diagnostic only.",
+    "passesRotaryFilter": true,
+    "insideRegion": "north-sea",
+    "distanceFromQueryCentreNm": 82.7,
+    "queryRadiusNm": 250
+  },
+  "excludedTarget": {
+    "callsign": "HKS311",
+    "registration": "LN-OQN",
+    "reason": "A clicked marker immediately produced Live flight not found, without observed flight position details; not counted as an airborne comparison."
+  },
+  "savedChoppersApp": {
+    "htmlFileName": "CHOPPERS APP - North Sea.html",
+    "fileLastWrittenLocal": "2026-12-02 08:42:47 Europe/London",
+    "htmlSha256": "a7019877e27a8aa21259b4c45e249836ec64c9b2348f3b9216f90a99f5e6600e",
+    "observedMarkerLabels": {
+      "ULR91X": "On ground",
+      "NOR940": "Airborne",
+      "HKS36H": "Airborne"
+    },
+    "totalSavedAircraftLabels": 20,
+    "groundLabels": 5,
+    "savedPositionAgesAvailable": false,
+    "estimateCodeMaxMinutes": 11,
+    "publicPositionCodeMaxAgeMinutes": 12,
+    "estimateSourceFile": "estimated-position.js.download",
+    "positionAgeSourceFile": "app.js.download",
+    "sourceCodeHashes": {
+      "estimated-position.js.download": "c81b78955aedcb3ef0dc25e09a5c0d5d3ec62c3e859512ac056f0d4714b30276",
+      "app.js.download": "bb62ca9120aaa07c14e5c20449bb89e4d12e6aff56e8f8a636bc46bb483fb4c7",
+      "aberdeen-position-attribution.js.download": "fe84d501407e7e33bc9875344e6d1c1ddf89e5141243c2d258bd418ffe774051"
+    },
+    "providerAttributionObserved": "ABZ positions credited to adsb.lol; the regional backend provider is not established by the saved frontend.",
+    "limitations": "Capability in saved code does not prove every displayed marker was estimated. Ground and retained/estimated markers are not directly comparable with the ChopperCheck live-airborne set. No supplied JavaScript was executed or copied into ChopperCheck; no private account configuration was read."
+  }
+}

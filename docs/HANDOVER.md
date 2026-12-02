@@ -202,3 +202,14 @@ including HKS251 and NOR781 (S-92s). Their reports were 34–42 seconds old. Thi
 demonstrates some shared-buffer backup value when the direct browser source is
 unavailable; all actual direct requests succeeded, so no outage was observed.
 It does not change the zero-addition result for the fully working pool.
+
+The subsequent [direct FR24 comparison](audits/2026-12-02-fr24-comparison.md)
+matched NOR940 and HKS36H, and documented ULR91X's displayed low-altitude
+offshore segment absent from all current inputs. ULR91X later showed zero
+altitude/speed on FR24. NHZ680 was explicitly satellite-labelled on FR24 but
+then became untracked there, so it is not a stable simultaneous gap. Do not
+convert these selected examples into a coverage percentage. The supplied
+Choppers App saved page contains ground markers (including ULR91X), and its
+frontend supports flagged estimates up to 11 minutes / position retention up
+to 12 minutes; this does not prove its backend has better fresh coverage.
+The receipt preserves timestamps and limitations. No live service changed.
