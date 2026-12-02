@@ -37,6 +37,16 @@ The subsequent [repair](docs/audits/2026-11-30-pooling-fix.md) implements a shar
 
 The [crew dashboard report](docs/audits/2026-11-30-crew-dashboard.md) describes the subsequent implementation and its release checks. Open **Crew view** from the existing header, or use [`?new=1`](https://choppercheck.com/?new=1). It adds Today, Flights, Map and Rigs navigation, integrated public Bristow/OHS boards, and separately labelled retained helicopter reports. The existing Pro view remains available. Central Norway is a fourth query region; this is a geographic query improvement, not a guarantee of receiver coverage.
 
+## Published flight boards
+
+Published flight information is available under **Flights → Flight boards**
+in Crew view and the Pro flight panel. It combines separate Sumburgh airport
+movements and supported operator boards, with source links, date, search and
+distinct scheduled/estimated/actual fields. See the
+[airport-board release report](docs/audits/2026-12-02-airport-boards.md) for
+verified sources and remaining limits; these boards do not supply aircraft
+positions or automatic flight-to-rig matches.
+
 ## Run locally
 
 ```sh

@@ -111,3 +111,11 @@ frontend and synthetic tests. CHC remains an official link after its public
 page timed out. The shared two-minute cache is reused; no paid services,
 radar positions or automatic flight/rig matches are added. See the report
 for actual release verification.
+
+PRs #39/#40 are merged and published. The actual Crew and Pro browser views
+displayed Sumburgh movements and Glen Lyon's published return; Aberdeen
+Bristow/OHS imports worked. NHV's live response remained empty and CHC remains
+an official-link fallback. The
+[release receipt](audits/2026-12-02-airport-boards-release.json) records tests,
+canaries, source counts and the initial live validation failure separately.
+This is a flight-information improvement, not new measured position coverage.

@@ -1,0 +1,250 @@
+{
+  "pullRequests": [
+    "https://github.com/onemadpunk/choppercheck/pull/39",
+    "https://github.com/onemadpunk/choppercheck/pull/40"
+  ],
+  "mainCodeCommit": "fa9de14f56d623f0c6d7da15320d35efefb82e23",
+  "testedHead": "0f970cff762de2456d81907e3e452c80592e744b",
+  "workflows": {
+    "featureChecks": {
+      "id": 46933882655,
+      "conclusion": "success"
+    },
+    "followUpChecks": {
+      "id": 46934811016,
+      "conclusion": "success"
+    },
+    "relay": {
+      "id": 46934990745,
+      "conclusion": "success"
+    },
+    "pages": {
+      "id": 46935057435,
+      "conclusion": "success"
+    },
+    "supersededPages": {
+      "id": 46935014273,
+      "conclusion": "cancelled"
+    }
+  },
+  "verification": {
+    "typeScript": true,
+    "lint": true,
+    "nodeTests": 136,
+    "crewChecksPerViewport": 13,
+    "proAccessChecked": true,
+    "normalPhoneDesktopSmoke": "Passed in GitHub Checks",
+    "actualBrowser": "Desktop Chrome; phone tests were synthetic",
+    "newPaidService": false,
+    "piAccess": false
+  },
+  "site": {
+    "status": 200,
+    "scripts": [
+      "./assets/index-ZsBLwq7k.js",
+      "./registerSW.js"
+    ],
+    "atUtc": "2026-12-02T18:00:23.994429+00:00"
+  },
+  "collectorCalendarDiagnostic": {
+    "day": "2026-12-02",
+    "sources": [
+      "Sumburgh Airport",
+      "Bristow",
+      "OHS",
+      "NHV"
+    ]
+  },
+  "boardProbe": {
+    "atUtc": "2026-12-02T17:57:52.390159+00:00",
+    "date": "2026-12-02",
+    "site": {
+      "status": 200,
+      "scripts": [
+        "./assets/index-BGovzDPF.js",
+        "./registerSW.js"
+      ]
+    },
+    "boards": [
+      {
+        "source": "Sumburgh Airport",
+        "base": "EGPB",
+        "status": 200,
+        "date": "2026-12-02",
+        "fetchedAt": 1796234273397,
+        "sourceUrl": "https://www.hial.co.uk/sumburgh-airport",
+        "rows": 13,
+        "sourceUpdatedLabel": null,
+        "examples": [
+          {
+            "id": "Sumburgh-departure-2",
+            "flightNumber": "BHL60A",
+            "direction": "departure",
+            "route": "Sumburgh → Glen Lyon",
+            "scheduledDeparture": "08:00",
+            "scheduledArrival": null,
+            "estimatedDeparture": null,
+            "estimatedArrival": null,
+            "actualDeparture": "12:45",
+            "actualArrival": null,
+            "status": "Departed at 12:45",
+            "notes": null
+          },
+          {
+            "id": "Sumburgh-departure-5",
+            "flightNumber": "ULR81A",
+            "direction": "departure",
+            "route": "Sumburgh → Ninian Central",
+            "scheduledDeparture": "08:45",
+            "scheduledArrival": null,
+            "estimatedDeparture": null,
+            "estimatedArrival": null,
+            "actualDeparture": "08:49",
+            "actualArrival": null,
+            "status": "Departed at 08:49",
+            "notes": null
+          },
+          {
+            "id": "Sumburgh-arrival-5",
+            "flightNumber": "BHL60A",
+            "direction": "arrival",
+            "route": "Glen Lyon → Sumburgh",
+            "scheduledDeparture": null,
+            "scheduledArrival": "09:00",
+            "estimatedDeparture": null,
+            "estimatedArrival": null,
+            "actualDeparture": null,
+            "actualArrival": "14:25",
+            "status": "Landed at 14:25",
+            "notes": null
+          },
+          {
+            "id": "Sumburgh-arrival-7",
+            "flightNumber": "ULR81A",
+            "direction": "arrival",
+            "route": "Ninian Central → Sumburgh",
+            "scheduledDeparture": null,
+            "scheduledArrival": "10:45",
+            "estimatedDeparture": null,
+            "estimatedArrival": null,
+            "actualDeparture": null,
+            "actualArrival": "10:37",
+            "status": "Landed at 10:37",
+            "notes": null
+          }
+        ]
+      },
+      {
+        "source": "Bristow",
+        "base": "EGPB",
+        "status": 200,
+        "date": "2026-12-02",
+        "fetchedAt": 1796234273867,
+        "sourceUrl": "https://www.bristowgroup.com/flight-status",
+        "rows": 4,
+        "sourceUpdatedLabel": null,
+        "examples": [
+          {
+            "id": "Bristow-0",
+            "flightNumber": "60A",
+            "route": "EGPB / GL / EGPB",
+            "scheduledDeparture": "08:30",
+            "actualDeparture": "12:41",
+            "estimatedArrival": "14:25",
+            "actualArrival": null,
+            "status": "Landed",
+            "notes": null
+          }
+        ]
+      },
+      {
+        "source": "Bristow",
+        "base": "EGPD",
+        "status": 200,
+        "date": "2026-12-02",
+        "fetchedAt": 1796234274846,
+        "sourceUrl": "https://www.bristowgroup.com/flight-status",
+        "rows": 11,
+        "sourceUpdatedLabel": null,
+        "examples": [
+          {
+            "id": "Bristow-0",
+            "flightNumber": "51A",
+            "route": "EGPD / MONTA / ARBTH / EGPD",
+            "scheduledDeparture": "07:00",
+            "actualDeparture": "07:13",
+            "estimatedArrival": "10:00",
+            "actualArrival": null,
+            "status": "Landed",
+            "notes": null
+          }
+        ]
+      },
+      {
+        "source": "OHS",
+        "base": "EGPD",
+        "status": 200,
+        "date": "2026-12-02",
+        "fetchedAt": 1796234275802,
+        "sourceUrl": "https://ultimate-aviation.net/flight-times/",
+        "rows": 36,
+        "sourceUpdatedLabel": "Wednesday 02 December 2026 at 19:00:09",
+        "examples": [
+          {
+            "id": "OHS-0",
+            "flightNumber": "84A",
+            "route": "Abz-Buzzard-Abz",
+            "scheduledDeparture": null,
+            "actualDeparture": "06:37",
+            "estimatedArrival": null,
+            "actualArrival": "07:45",
+            "status": "Arrived",
+            "notes": "T2"
+          }
+        ]
+      },
+      {
+        "source": "NHV",
+        "base": "EGPD",
+        "status": 200,
+        "date": "2026-12-02",
+        "fetchedAt": 1796234277845,
+        "sourceUrl": "https://flights.nhv.be/",
+        "rows": 0,
+        "sourceUpdatedLabel": null,
+        "examples": []
+      }
+    ],
+    "notice": {
+      "status": 200,
+      "hasPublishedFlightBoards": true
+    },
+    "collector": {
+      "status": 200,
+      "scheduleCalendar": null
+    }
+  },
+  "browser": {
+    "glenLyonSearch": true,
+    "airportArrivalFilter": true,
+    "sumburghPublishedDeparture": "12:45",
+    "sumburghPublishedReturn": "14:25",
+    "aberdeenBristowRows": 11,
+    "aberdeenOhsRows": 36,
+    "nhvEmptyExplicit": true,
+    "chcOfficialLinkFallback": true,
+    "proBoardVerified": true,
+    "horizontalOverflow": false,
+    "verifiedBundle": "index-ZsBLwq7k.js",
+    "finalGlenLyonArrivalFiltered": true,
+    "finalScheduledArrival": "09:00",
+    "finalActualArrival": "14:25",
+    "cacheNote": "Hard refresh loaded the final follow-up bundle; the prior functional service-worker build had remained cached."
+  },
+  "limitations": [
+    "No additional measured helicopter positions or FR24 parity established.",
+    "Initial production collector rejection recovered during redeployment; exact cause not proven.",
+    "NHV populated live schema remains unobserved; strict official-frontend-based adapter fails closed.",
+    "HIAL and operator status/times can disagree; reports are kept separate."
+  ]
+}

@@ -252,3 +252,21 @@ The same searchable boards are available from Crew and Pro flight panels,
 with the existing shared cache. No aircraft/rig match or reception improvement
 is inferred, and no paid service or Pi change is involved. Check the report
 for actual publication status rather than treating this note as a release.
+
+PR #39 merged as `fe9d6c7`; the live current-day collector rejection required
+the follow-up PR #40 (`fa9de14`). Its checks and final Pages/relay workflows
+passed. Actual live requests now return Sumburgh movements and the existing
+Bristow/OHS boards; NHV Aberdeen remains empty and CHC an external fallback.
+The browser displayed the Glen Lyon BHL60A published departure at 12:45 and
+Sumburgh arrival at 14:25, and the different Bristow report stayed separate.
+Crew and Pro boards were verified. See the
+[receipt](audits/2026-12-02-airport-boards-release.json) for exact code/workflow
+versions and the unresolved cause of the initial production rejection.
+
+The missing-position investigation remains open. Keep the earlier daytime
+ULR91X evidence; the user explicitly noted that evening offshore traffic is
+quieter and should not be asked to reproduce that comparison at night. A
+single 17:32 UTC anonymous AvioADSB 100 NM Shetland query returned zero records,
+so it demonstrated no additional helicopters and says nothing conclusive
+about daytime coverage. No new feeder/account/payment/integration was added,
+and no future monitoring or reminder was scheduled.

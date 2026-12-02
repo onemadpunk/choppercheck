@@ -111,3 +111,40 @@ Follow-up local checks: TypeScript, lint, **136 tests**, build and all thirteen
 phone/desktop Crew checks passed. The new regression exercises a locale whose
 formatted date uses slash punctuation while its calendar parts are valid,
 and checks the collector calendar diagnostics and dated rejection response.
+
+## Verified live result
+
+[PR #40](https://github.com/onemadpunk/choppercheck/pull/40) merged as
+`fa9de14f56d623f0c6d7da15320d35efefb82e23`; Checks `46934811016` passed on
+`0f970cff762de2456d81907e3e452c80592e744b`. Relay `46934990745` succeeded.
+The manual Pages run `46935014273` was superseded by the automatic push run
+`46935057435`, whose build, tests, smoke checks and deployment all succeeded.
+An uncached 17:58 UTC site read returned `index-ZsBLwq7k.js`.
+
+All five release board lookups returned HTTP 200 with the requested date:
+Sumburgh airport 13 movements, Bristow Sumburgh 4, Bristow Aberdeen 11, OHS
+Aberdeen 36 and NHV Aberdeen 0. HIAL's BHL60A row now explicitly published
+Departed at 12:45 and Landed at 14:25. Bristow's 60A separately published
+ATD 12:41, ETA 14:25 and Landed; its ETA remains estimated and no actual arrival
+time is manufactured from its status. The different sources remain visible.
+
+The actual browser displayed both Sumburgh movement directions, the Glen Lyon
+search/arrival filter, the Aberdeen Bristow/OHS rows, NHV's explicit empty-board
+message and CHC's official-link fallback. The same Sumburgh rows appeared in
+the Pro panel, without horizontal overflow. Phone coverage is from synthetic
+local/CI checks, not an actual mobile-network observation.
+
+The new sources recovered during redeployment, but the original production
+rejection was not reproduced locally and its exact cause is not established.
+The collector calendar health field was absent in the initial successful
+board probes, so those observations do not establish its exact running code
+revision. Do not claim the locale formatting hypothesis as a proven root cause.
+At 18:00 UTC the live health response did include the expected calendar day
+`2026-12-02` and all four imported source names. The actual browser then loaded
+`index-ZsBLwq7k.js` after a hard refresh and displayed the Glen Lyon arrival
+filter with scheduled arrival 09:00 and actual arrival 14:25. The initial
+cached app build remained functional; a refresh can be needed for the new
+service-worker build.
+The [release receipt](2026-12-02-airport-boards-release.json) preserves the final
+canary and verification scope. No Pi access, paid service or new account was
+needed. Published boards do not resolve the earlier ULR91X position gap.
