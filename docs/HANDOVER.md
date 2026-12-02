@@ -333,3 +333,20 @@ records activation/cost boundaries and corrects the overstated Bristow lead.
 No FR24 account/feeder setup or coordinate sharing was performed. The remaining
 missing-position gap is still open; do not equate comparison access with a new
 public website data source.
+
+## FR24 contribution and account perks, 2 December 2026
+
+The user requested installation and approved the chosen Gmail account and the
+Pi's configured antenna location for FR24 registration. The
+[setup report](audits/2026-12-02-fr24-contributor-setup.md) records the official
+standalone ARM64 binary, network-only user service, disabled FR24 MLAT/duplicate
+outputs, ingestion checks and management-interface limitation. FR24 showed the
+receiver **Online** and the authenticated Gmail account **Contributor**, with
+billing linked to the feed and **No transactions to show**. Google sign-in
+completed without a new FR24 password or paid trial.
+
+Existing decoder/collector process identities were unchanged and the other
+feeds remained active. OpenSky stayed disabled in website uploads. This adds
+manual FR24 comparison/history benefits, not API access, redistribution rights
+or measured additional ChopperCheck helicopter coverage. Temporary Pi access
+revocation is recorded in the setup report's final follow-up.

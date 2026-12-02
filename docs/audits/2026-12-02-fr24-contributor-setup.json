@@ -1,0 +1,127 @@
+{
+  "checkedAtUtc": "2026-12-02T21:48:50.904764+00:00",
+  "vendorVersion": "1.0.57-1",
+  "architecture": "arm64",
+  "packageSha256": "67ab7c998a4675de572ff759f80b43e8ca0b22cf1985c19a8b09ad101584963a",
+  "accountUi": {
+    "plan": "Contributor",
+    "billingMessage": "Your subscription is connected to your feed account.",
+    "billingHistory": "No transactions to show.",
+    "receiverStatus": "Online",
+    "loginMethod": "Google sign-in"
+  },
+  "piChecks": [
+    {
+      "checkedAtUnix": 1796248130.84393,
+      "monitorPresent": true,
+      "monitor": {
+        "time_update_utc_s": "2026-12-02 21:48:21",
+        "feed_status": "connected",
+        "feed_current_mode": "UDP",
+        "feed_num_ac_tracked": "2",
+        "rx_connected": "1",
+        "num_messages": "2419",
+        "num_resyncs": "0"
+      },
+      "services": {
+        "readsb": "active",
+        "opensky-feeder": "active",
+        "adsbfi-feed": "active",
+        "adsblol-feed": "active",
+        "airplanes-feed": "active",
+        "theairtraffic-feed": "active",
+        "flyitalyadsb-feed": "active",
+        "choppercheck-fr24-feed": "active",
+        "choppercheck-supplemental": "active",
+        "choppercheck-adsbhub-feed": "active",
+        "choppercheck-adsbiq-feed": "active",
+        "choppercheck-adsbiq-heartbeat": "activating",
+        "choppercheck-aerodatabox-feed": "active"
+      },
+      "decoderUnrestarted": true,
+      "collectorUnrestarted": true,
+      "websiteCollectorSources": [
+        "adsb.fi",
+        "adsbhub"
+      ],
+      "websiteCollectorUpload": "ok",
+      "disabledWebsiteSources": [
+        "opensky"
+      ],
+      "networkOnlyConfigMatches": true,
+      "sharingKeyPresent": true,
+      "configMode": "0o600",
+      "configDirectoryMode": "0o700",
+      "fr24Process": {
+        "MainPID": "584651",
+        "ActiveEnterTimestampMonotonic": "424113519700"
+      }
+    },
+    {
+      "checkedAtUnix": 1796248268.8231983,
+      "monitorPresent": true,
+      "monitor": {
+        "time_update_utc_s": "2026-12-02 21:50:21",
+        "feed_status": "connected",
+        "feed_current_mode": "UDP",
+        "feed_num_ac_tracked": "1",
+        "rx_connected": "1",
+        "num_messages": "2731",
+        "num_resyncs": "0"
+      },
+      "services": {
+        "readsb": "active",
+        "opensky-feeder": "active",
+        "adsbfi-feed": "active",
+        "adsblol-feed": "active",
+        "airplanes-feed": "active",
+        "theairtraffic-feed": "active",
+        "flyitalyadsb-feed": "active",
+        "choppercheck-fr24-feed": "active",
+        "choppercheck-supplemental": "active",
+        "choppercheck-adsbhub-feed": "active",
+        "choppercheck-adsbiq-feed": "active",
+        "choppercheck-adsbiq-heartbeat": "inactive",
+        "choppercheck-aerodatabox-feed": "active"
+      },
+      "decoderUnrestarted": true,
+      "collectorUnrestarted": true,
+      "websiteCollectorSources": [
+        "adsb.fi",
+        "adsbhub"
+      ],
+      "websiteCollectorUpload": "ok",
+      "disabledWebsiteSources": [
+        "opensky"
+      ],
+      "networkOnlyConfigMatches": true,
+      "sharingKeyPresent": true,
+      "configMode": "0o600",
+      "configDirectoryMode": "0o700",
+      "fr24Process": {
+        "MainPID": "584651",
+        "ActiveEnterTimestampMonotonic": "424113519700"
+      },
+      "fr24Enabled": "enabled",
+      "adsbiqHeartbeatTimer": "active",
+      "readsbForwardsMlat": false
+    }
+  ],
+  "managementListener": {
+    "port": 8754,
+    "lanReachable": true,
+    "localhostRestrictionEffective": false
+  },
+  "limitations": [
+    "Contributor benefits provide manual comparison tools, not API access or aircraft positions for the public ChopperCheck buffer.",
+    "This installation is not a daylight helicopter coverage comparison."
+  ],
+  "messageGrowthVerified": true,
+  "feederVerified": true,
+  "cleanup": {
+    "temporaryRegistrationScratchRemoved": true,
+    "temporarySshKeyRemoved": true,
+    "newKeyLoginDenied": true,
+    "activeFeederConfigPreserved": true
+  }
+}

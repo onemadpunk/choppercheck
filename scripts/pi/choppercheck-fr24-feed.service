@@ -1,0 +1,17 @@
+[Unit]
+Description=ChopperCheck local receiver contribution to Flightradar24
+ConditionPathExists=%h/.config/choppercheck-feeders/fr24feed.ini
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/choppercheck-feeders/fr24-official-1.0.57-1
+ExecStart=%h/.local/share/choppercheck-feeders/fr24-official-1.0.57-1/vendor/usr/bin/fr24feed --config-file=%h/.config/choppercheck-feeders/fr24feed.ini --bind-interface=127.0.0.1 --monitor-file=%h/.local/share/choppercheck-feeders/fr24-monitor.txt --logmode=0
+Restart=always
+RestartSec=30
+NoNewPrivileges=yes
+UMask=0077
+LimitCORE=0
+
+[Install]
+WantedBy=default.target

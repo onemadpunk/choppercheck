@@ -216,3 +216,31 @@ and provider data deletion are separate actions.
 References: [feeding and credits](https://aerodatabox.com/feed),
 [direct API contract](https://doc.aerodatabox.com/docs/openapi-direct-v1.json),
 [pricing](https://aerodatabox.com/pricing), [terms](https://aerodatabox.com/terms).
+
+## Flightradar24 contributor benefit
+
+FR24 is a receiver contribution for a free **Contributor** website account,
+used for manual comparisons/history. It is not a website aircraft-data source
+and does not include API access. The
+[setup record](../../docs/audits/2026-12-02-fr24-contributor-setup.md) contains
+the verified account outcome, pinned vendor package/checksum and current limits.
+
+`choppercheck-fr24-feed.service` is a user unit using an extracted official
+ARM64 binary under the versioned private feeder application directory. No
+vendor maintainer scripts, second decoder or system updater cron are installed.
+It reads readsb's existing loopback port 30005 as `beast-tcp`, with FR24 MLAT,
+RAW, BaseStation and MPX outputs off. Its key/config remain in the private
+`~/.config/choppercheck-feeders/fr24feed.ini`; never add that file to Git.
+
+Check `systemctl --user status choppercheck-fr24-feed.service` and FR24's
+**My data sharing** Online status. The local monitor file is
+`~/.local/share/choppercheck-feeders/fr24-monitor.txt`. A running process alone
+does not prove ingestion or account benefits. Stop only FR24 with
+`systemctl --user disable --now choppercheck-fr24-feed.service`.
+
+The status/configuration web server is reachable on the home LAN at port 8754.
+In the installed vendor version, `bind-interface=127.0.0.1` did not restrict
+that listener, and port zero selected a random port. Do not claim localhost
+isolation from those settings. No router/firewall changes were made. An upgrade
+requires a verified official package and deliberate versioned unit-path change;
+this standalone binary is not updated by apt.

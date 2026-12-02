@@ -132,6 +132,15 @@ There are two browser fallback stores: raw responses up to twelve hours old and 
 
 ## Receiver operations
 
+The FR24 comparison account is supported by the independent user unit
+`choppercheck-fr24-feed.service`; see its
+[setup/operations record](audits/2026-12-02-fr24-contributor-setup.md).
+It consumes local readsb data only, with FR24 MLAT off. The vendor binary is
+pinned/extracted without system installation, so apt does not update it.
+Its web management port is reachable from the home LAN; the documented bind
+setting did not provide localhost isolation in the installed version. Do not
+copy private sharing keys, configuration, station IDs or antenna details into Git.
+
 OpenSky API collection/public integration is removed following its later
 licensing reply and the user's free-only requirement. The separate
 `opensky-feeder.service` is only an outward receiver contribution. Do not restore
