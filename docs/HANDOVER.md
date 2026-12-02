@@ -315,3 +315,21 @@ collector was installed and verified uploading only ADSBHub/adsb.fi; the separat
 OpenSky contribution and other feeds remain active. The earlier active-input
 observation is historical. Check the report's release follow-up for public relay
 and notice deployment before declaring the removal complete.
+
+PR #41 is now merged as `7ef71e7`; Checks and automatic Pages/relay deployments
+passed. The [21:03 UTC receipt](audits/2026-12-02-opensky-removal-release.json)
+confirms OpenSky disabled/absent from the public relay, healthy ADSBHub/adsb.fi,
+a usable North Sea response, and the corrected public notice. This supersedes
+the pending-publication wording above. The separate outward OpenSky receiver
+contribution remains active, and temporary Pi setup access was revoked and
+verified denied. No paid agreement was accepted or provider message sent.
+
+The user then identified FR24 contributor perks as a useful manual-comparison
+tool. Its current offer is a free Contributor plan while feeding (renamed from
+the former feeder/Business-labelled benefit), with history/playback and other
+premium tools; it explicitly excludes API access. The
+[updated research](audits/2026-12-02-additional-position-sources.md)
+records activation/cost boundaries and corrects the overstated Bristow lead.
+No FR24 account/feeder setup or coordinate sharing was performed. The remaining
+missing-position gap is still open; do not equate comparison access with a new
+public website data source.

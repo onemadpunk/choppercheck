@@ -1,0 +1,62 @@
+{
+  "checkedAtUtc": "2026-12-02T21:03:20.855520+00:00",
+  "checks": {
+    "health": {
+      "httpStatus": 200,
+      "supplemental": {
+        "lastUploadAt": 1796245399671,
+        "uploadAgeSeconds": 1.641,
+        "disabledSources": [
+          "opensky"
+        ],
+        "sources": {
+          "adsbhub": {
+            "collectedAt": 1796245398965.1216,
+            "status": "ok",
+            "collectionAgeSeconds": 2.34687841796875,
+            "aircraft": 625
+          },
+          "adsb.fi": {
+            "collectedAt": 1796245384000,
+            "status": "ok",
+            "collectionAgeSeconds": 17.312,
+            "aircraft": 577
+          }
+        }
+      }
+    },
+    "northSea": {
+      "httpStatus": 200,
+      "feedAvailable": true,
+      "feeds": [
+        {
+          "source": "adsbhub",
+          "aircraft": 33
+        },
+        {
+          "source": "adsb.fi",
+          "aircraft": 31
+        }
+      ]
+    },
+    "notice": {
+      "httpStatus": 200,
+      "status": "The relay pools eligible answers from adsb.fi, airplanes.live, FlyItalyADSB and adsb.lol with signed, shared Pi snapshots from ADSBHub and adsb.fi's feeder endpoint. Each source retains its own attribution and original position time. The browser can also query airplanes.live directly. OpenSky API collection and public display are disabled because free public-website permission is not established. Refusal, rate limits and missing reception can reduce coverage; no source guarantees complete positions.",
+      "refresh": "The site reads a globally coordinated five-second regional cache. Existing providers retain their source pacing and cooldowns. One Pi collector reads the ADSBHub aggregate continuously, fetches adsb.fi's feeder snapshot at most once per 30 seconds, and uploads signed batches every ten seconds, independently of visitor count. Hidden browser pages stop aircraft polls; the Pi collector continues. Restart-safe adsb.fi pacing and provider rate-limit waits apply. OpenSky is not collected.",
+      "opensky": [
+        {
+          "name": "OpenSky Network",
+          "url": "https://opensky-network.org/",
+          "terms": "https://opensky-network.org/about/terms-of-use",
+          "status": "Disabled on 2 December 2026 following a later licensing reply that declined no-cost public-website use. No paid licence accepted. Listed here for historical attribution only.",
+          "citation": "Matthias Sch\u00e4fer, Martin Strohmeier, Vincent Lenders, Ivan Martinovic, Matthias Wilhelm. Bringing Up OpenSky: A Large-scale ADS-B Sensor Network for Research. IPSN 2014, pp. 83\u201394.",
+          "method": "The collector no longer calls OpenSky. The relay discards OpenSky entries in older signed uploads and removes persisted OpenSky batches on startup. The separate receiver contribution does not enable website access."
+        }
+      ]
+    },
+    "site": {
+      "httpStatus": 200
+    }
+  },
+  "passed": true
+}

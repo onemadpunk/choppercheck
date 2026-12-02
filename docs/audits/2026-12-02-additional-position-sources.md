@@ -8,12 +8,15 @@ or proof that a missing aircraft is available from another provider. Preserve
 the earlier daytime [ULR91X comparison](2026-12-02-fr24-comparison.md); no new
 night-time coverage census was attempted.
 
-The strongest new position lead is an operator-authorised satellite feed.
-Airframes is a different technical channel worth checking for relevant
+Operator-authorised satellite sharing is a speculative partnership possibility,
+not a verified available free source. The user challenged the earlier ranking
+of Bristow as our strongest lead, and that description was withdrawn: no
+independent-tracker programme was found. Airframes is a different technical
+channel worth checking for relevant
 aircraft before considering receiver changes. Avinor has a working, explicitly
 free helicopter movement feed, but it does not supply aircraft coordinates.
 
-## Bristow Global Tracking: relevant positions, restricted access
+## Bristow Global Tracking: speculative partnership, no tracker programme found
 
 [Bristow's official description](https://www.bristowgroup.com/flight-status/satellite-flight-tracking)
 confirms that Bristow GT displays its aircraft using satellite tracking and
@@ -105,10 +108,32 @@ The local diagnostic receipt is
 
 ## Decision and next evidence needed
 
-Prioritise proof of relevant positions over another feeder installation:
-operator-approved satellite sharing is the most directly relevant lead;
-Airframes needs an aircraft-specific capability check and suitable permission.
+Prioritise proof of relevant positions over another feeder installation.
+Operator satellite tracking is physically relevant, but no independent public
+tracker access or no-cost sharing offer was found; do not count it as an
+available source. Airframes needs an aircraft-specific capability check and suitable permission.
 Avinor is a concrete free board-data opportunity. SafeSky needs a specifically
 compatible no-cost agreement. No new source has yet been shown to fill the
 recorded ULR91X position gap. No account, feeder, paid plan, email or deployment
 was created by this research.
+
+## FR24 contributor perks as a comparison tool
+
+The user identified a separate benefit of contributing to FR24: premium access
+for manual comparison rather than API ingestion. FR24's
+[current contributor page](https://www.flightradar24.com/add-coverage) confirms
+a complimentary Contributor plan while feeding, now renamed from its former
+feeder/Business-labelled benefit. Its listed tools include longer flight and
+aircraft history/playback, saved filters and additional flight details. These
+could help revisit daytime gaps instead of requiring a night-time reproduction.
+The page explicitly excludes API access; the perk supplies no ChopperCheck
+buffer licence or new positions for our website.
+
+The [activation guidance](https://support.fr24.com/support/solutions/articles/3000115332-complimentary-contributor-plan-when-sharing-data)
+says a Free account upgrades when contributions arrive, using the receiver's
+account email. It says not to start a paid trial or buy a subscription. An
+existing paid subscription is not automatically cancelled by upgrading to the
+Contributor plan. No FR24 account, installation, payment, cancellation or
+coordinate sharing was performed during this research. Before any setup,
+check whether an existing FR24 feeder/account is already present and preserve
+the current readsb decoder and other feeds.

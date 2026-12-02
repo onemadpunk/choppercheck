@@ -45,14 +45,44 @@ collector. No credential values are included here.
   budget timestamp remained unchanged. Temporary setup access was removed and
   a fresh key-based SSH login was denied as expected.
 
-## Release status
+## State before relay publication
 
-Pi collection is stopped for OpenSky. The relay/public-notice changes still need
-publication and live verification. Until the new relay runs, its earlier retention
-logic can retain the last uploaded OpenSky batch for up to ten minutes. Do not
-describe that as a new OpenSky API request, and do not claim public removal is
-complete until the published regional responses and health have been checked.
+Pi collection was stopped before the relay/public-notice changes were published.
+The old relay could retain its last uploaded OpenSky batch for up to ten minutes;
+that was not a new OpenSky API request. The completed release below supersedes
+that intermediate state.
 
 The separate [additional-source research](2026-12-02-additional-position-sources.md)
 records conditional leads. None has yet been proved to replace the missing
 ULR91X offshore position. No future task or monitoring automation was scheduled.
+
+## Released and verified at 21:03 UTC
+
+[PR #41](https://github.com/onemadpunk/choppercheck/pull/41) merged as
+`7ef71e7673dee58788239ff4a7368c58f7efc404`.
+
+- [Manual Checks #29](https://github.com/onemadpunk/choppercheck/actions/runs/46950045786)
+  passed on the exact PR head `7dce0937e0b547784e2f373dbaf59fb4e1636a2b`;
+  the later automatic [PR check](https://github.com/onemadpunk/choppercheck/actions/runs/46951654263)
+  also succeeded. These cover the Worker bundle, TypeScript/lint, 138 tests,
+  build and synthetic phone/desktop smoke checks.
+- The automatic [relay deployment](https://github.com/onemadpunk/choppercheck/actions/runs/46969524415)
+  and [Pages deployment](https://github.com/onemadpunk/choppercheck/actions/runs/46969524581)
+  both succeeded at the merged code revision. No duplicate deployment was needed.
+- The [production receipt](2026-12-02-opensky-removal-release.json) records HTTP
+  200 for health, North Sea flights, the data notice and site. Health explicitly
+  reported OpenSky disabled, with ADSBHub and adsb.fi healthy. The regional reply
+  contained those sources and no OpenSky entry. The preceding relay-only probe
+  also contained FlyItalyADSB; individual upstream availability varies.
+- The published notice marks OpenSky disabled and removes the former free-use
+  claim. The frontend JavaScript asset is unchanged because this is a relay,
+  Pi collector and static-notice change. UI verification is from local/CI smoke,
+  not a new actual browser session or a daytime missing-helicopter comparison.
+- The separate OpenSky outward receiver feed remains active; no OpenSky API
+  licence, subscription or payment was accepted. Temporary setup access remains
+  revoked. No message to OpenSky or another provider was sent.
+
+The user also identified FR24's contributor perks as useful for comparisons.
+The [source research](2026-12-02-additional-position-sources.md#fr24-contributor-perks-as-a-comparison-tool)
+now distinguishes the free Contributor subscription, which can help manual
+historical comparisons, from paid API access. No FR24 setup was performed.
