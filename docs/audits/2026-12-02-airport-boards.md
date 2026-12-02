@@ -75,3 +75,8 @@ readers sharing one source request. These are local tests, not upstream load.
 Synthetic phone/desktop checks cover search, source conflicts, airport return
 fields, current-only dates, NHV empty data, CHC fallback and Pro access. Release
 status and actual live observations will be recorded after deployment.
+
+[PR #39](https://github.com/onemadpunk/choppercheck/pull/39) is published from
+`codex/airport-operator-boards`. The locally tested implementation is
+`d1b7ee3cc2bd4c9264c885e194a0fb15c03e23e8`. The user authorised merging and
+publication after checks; actual deployment remains to be verified.
