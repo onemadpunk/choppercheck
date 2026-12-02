@@ -1,0 +1,95 @@
+{
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/38",
+  "mainCommit": "24d73445addc5151a1b0496dcd186961b662f772",
+  "testedHead": "4217a59ef90a3b21d0cb92acf7494b0363ba570a",
+  "scope": "General ground-helicopter context in Flights, Pro flight panel and map. Explicitly excluded from the Today rig summary; no departure, readiness, user-flight or rig assignment inferred.",
+  "workflows": {
+    "checks": {
+      "id": 46848549683,
+      "conclusion": "success"
+    },
+    "pages": {
+      "id": 46849028551,
+      "conclusion": "success"
+    }
+  },
+  "canary": {
+    "atUtc": "2026-12-02T09:18:00Z",
+    "siteStatus": 200,
+    "scriptAssets": [
+      "./assets/index-FVMkcyvP.js",
+      "./registerSW.js"
+    ],
+    "expectedBundlePresent": true,
+    "noticeStatus": 200,
+    "noticeHasGroundPolicy": true,
+    "relayStatus": 200,
+    "directStatus": 200
+  },
+  "verification": {
+    "typeScript": true,
+    "lint": true,
+    "nodeTestsPassed": 129,
+    "phoneDesktopCrewChecksPerViewport": 10,
+    "phoneDesktopNormalSmoke": true,
+    "phoneLayoutScreenshotInspected": true,
+    "groundAbsentFromTodayRigSummary": true,
+    "generalContextCopyVisible": true,
+    "groundDetailsExpandedSuccessfully": true,
+    "fixedGroundMapLabelsObserved": true,
+    "newBundleObservedInActualBrowser": true
+  },
+  "actualBrowserObservations": [
+    {
+      "callsign": "HKS36H",
+      "registration": "G-EMEH",
+      "type": "EC75",
+      "source": "opensky",
+      "label": "Last reported on ground",
+      "displayedReportAgeSeconds": 257,
+      "recordedAtUtc": "09:14:57",
+      "lat": 57.206,
+      "lon": -2.2066,
+      "currentStatus": "unknown"
+    },
+    {
+      "callsign": "HLE98",
+      "registration": "G-YORX",
+      "type": "EC45",
+      "source": "opensky",
+      "label": "Last reported on ground",
+      "displayedReportAgeSeconds": 192,
+      "currentStatus": "unknown"
+    },
+    {
+      "callsign": "HLE60",
+      "registration": "G-KSSC",
+      "type": "A169",
+      "source": "flyitalyadsb",
+      "label": "Reported on ground",
+      "displayedReportAgeSeconds": 2
+    }
+  ],
+  "browserObservationScope": "These are separate UI observations during release verification, not one synchronised raw-feed snapshot. Ground marker labels and original report details were observed; assignments were not inferred.",
+  "restoredReference": "Glen Lyon FPSO",
+  "leftOpen": "Crew / Flights / Loaded coverage",
+  "retention": {
+    "freshGroundLabelSeconds": 45,
+    "maximumGroundReportSeconds": 600,
+    "predictionForGround": false,
+    "airborneAlertsOrEtaForGround": false
+  },
+  "unchangedCostsAndAccess": {
+    "newSubscriptions": false,
+    "newPaidApiCalls": false,
+    "providerRequestBudgetsChanged": false,
+    "piLoginUsed": false,
+    "relayRedeployed": false
+  },
+  "limitations": [
+    "A provider must supply an explicit ground position; none is fabricated for missing aircraft.",
+    "A reported ground state does not confirm flight purpose, readiness, a deck landing or the user flight.",
+    "Ground history is held in page memory; reports age normally and expire after ten minutes.",
+    "No automatic flight-to-rig matching is implemented. Any future match must validate current flight identity and published assignment, not just proximity or remembered callsign metadata."
+  ]
+}

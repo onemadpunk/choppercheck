@@ -227,3 +227,12 @@ The user explicitly clarified that ground status is general crew context, not
 rig-specific information without an actual flight-to-rig match. Ground reports
 are therefore excluded from the Today rig summary; no flight assignment or
 readiness is inferred from ground status, location or low speed.
+
+PR #38 merged as `24d7344`; CI and Pages publication succeeded. The
+[release receipt](audits/2026-12-02-ground-reports-release.json) records the
+actual browser loading `index-FVMkcyvP.js`, a retained HKS36H ground report,
+fresh HLE60 ground status and fixed map labels. Ground sections were absent
+from the Today rig summary, and generic context/unknown-assignment copy was
+visible. Glen Lyon was restored as the reference. No Pi, relay, subscription
+or polling-budget changes were needed. The earlier missing-source problem is
+not resolved by this display change.

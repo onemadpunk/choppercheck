@@ -57,5 +57,25 @@ for NHZ735 / G-NHVU / EC75 and HKS36J / G-EMEK / EC75, approximately 300 and
 observations, not current ground status. This input check does not establish
 publication or a confirmed upcoming crew-change flight.
 
-CI, publication and actual live browser verification remain pending. No Pi
-access or relay redeploy is required by this browser change.
+## Release
+
+[PR #38](https://github.com/onemadpunk/choppercheck/pull/38) merged as `24d7344`.
+GitHub Checks `46848549683` and Pages publication `46849028551` succeeded. The
+09:18 UTC HTTP canary and actual browser loaded `index-FVMkcyvP.js`; the updated
+public data notice was also present. The
+[release receipt](2026-12-02-ground-reports-release.json) records validation
+and live observations.
+
+The actual Crew/Flights view displayed HKS36H / G-EMEH as last reported on
+ground, with its original 09:14:57 UTC position and current status unknown.
+General loaded coverage also displayed a fresh HLE60 / G-KSSC ground report
+from FlyItaly and a retained HLE98 / G-YORX report. Fixed ground labels were
+observed in Pro/map. The Today rig summary contained zero ground-report
+sections; general-context copy explicitly left flight and rig assignment
+unconfirmed. The Glen Lyon reference was restored after map verification.
+These are separate UI observations, not one synchronised network sample.
+
+No Pi access, relay redeploy, new subscription or request-budget change was
+needed. Ground history remains page-local and expires after ten minutes.
+Future flight-to-rig matching must validate current identity and a published
+assignment; proximity or remembered callsign metadata alone is insufficient.

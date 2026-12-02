@@ -92,5 +92,9 @@ The user wants ground positions retained for crew-change progress. The
 ground cards and fixed map markers, explicit provider state, original ages,
 ten-minute retention and latest-state transitions. Ground reports are excluded
 from airborne alerts, prediction, ETAs and turnback updates. TypeScript, lint,
-129 tests and synthetic phone/desktop Crew cases passed; publication/live
-verification is still pending. Visibility depends on an actual provider report.
+129 tests and synthetic phone/desktop Crew cases passed. PR #38's CI and Pages
+publication succeeded, and the actual browser displayed retained HKS36H and
+fresh HLE60 ground reports with the new labels. Ground sections were absent
+from the rig summary. See the [release receipt](audits/2026-12-02-ground-reports-release.json).
+Visibility depends on an actual provider report; flight/rig assignment remains
+unconfirmed and ground history stays page-local for up to ten minutes.
