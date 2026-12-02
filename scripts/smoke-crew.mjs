@@ -47,6 +47,8 @@ try {
       if (url.pathname === '/api/flights' || url.hostname === 'api.airplanes.live') return json({ source:'airplanes.live', now: Date.now(), ac:[
         {hex:'A00101',flight:'TEST101',r:'TEST-FRESH',t:'S92',lat:60.37,lon:-4.06,seen_pos:1,alt_baro:2000,gs:120,track:90},
         {hex:'A00202',flight:'TEST202',r:'TEST-OLD',t:'S92',lat:60.38,lon:-4.06,seen_pos:90,alt_baro:2000,gs:120,track:90},
+        {hex:'A00303',flight:'TEST303',r:'TEST-GROUND',t:'S92',lat:60.365,lon:-4.065,seen_pos:1,alt_baro:'ground',gs:0,track:0},
+        {hex:'A00404',flight:'TEST404',r:'TEST-OLD-GROUND',t:'EC75',lat:60.39,lon:-4.07,seen_pos:90,alt_baro:'ground',gs:0,track:0},
       ] });
       if (url.pathname === '/api/schedules') {
         const operator = url.searchParams.get('operator');
@@ -69,6 +71,8 @@ try {
     await page.getByRole('button',{name:'Flights',exact:true}).waitFor();
     await page.getByRole('button',{name:/Weather detail Full rig.*Forecast checked/}).waitFor({timeout:15000});
     assert.equal(entry.gridRequestsBeforeMap,0);
+    assert.equal(await page.getByRole('region',{name:'Ground helicopter reports'}).count(),0);
+    entry.checks.push('The Today rig summary does not assign general ground helicopter reports to the selected rig.');
     entry.checks.push('Explicit crew link opens the crew view despite a saved Pro preference; no background map-grid requests.');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
     await page.screenshot({path:`${output}/${name}-today.png`,fullPage:true});
@@ -85,6 +89,17 @@ try {
     await page.getByRole('button',{name:'Today',exact:true}).click();
     await page.getByRole('button',{name:'Flights',exact:true}).click();
     await page.getByRole('button',{name:/TEST101.*Details/}).waitFor();
+    const ground = page.getByRole('region',{name:'Ground helicopter reports'});
+    await ground.getByRole('button',{name:/TEST303/}).waitFor();
+    assert.match(await ground.innerText(),/Reported on ground/);
+    assert.match(await ground.innerText(),/Last reported on ground/);
+    assert.match(await ground.innerText(),/Current status unknown/);
+    assert.match(await ground.innerText(),/does not confirm a departure, your flight or a rig assignment/);
+    await ground.getByRole('button',{name:/TEST404/}).click();
+    assert.match(await ground.innerText(),/not a current position/);
+    entry.checks.push('Fresh and retained ground reports are separate from airborne and last-seen aircraft, with ages and fixed report details.');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+    await page.screenshot({path:`${output}/${name}-positions.png`,fullPage:true});
     await page.getByRole('button',{name:/TEST202.*Report/}).click();
     assert.match(await page.getByRole('region',{name:'Helicopter positions'}).innerText(),/This report is not a live position/);
     await page.getByRole('searchbox',{name:'Find a helicopter'}).fill('TEST-OLD');
@@ -99,6 +114,9 @@ try {
     onCrewLanding = false;
     await page.getByRole('button',{name:'Map',exact:true}).click();
     await page.getByLabel('Show last seen helicopter reports').waitFor();
+    await page.locator('.leaflet-tooltip').filter({hasText:/TEST303.*reported on ground/}).waitFor();
+    await page.locator('.leaflet-tooltip').filter({hasText:/TEST404.*last reported on ground/}).waitFor();
+    entry.checks.push('Fixed fresh and retained ground markers are visible on the map without enabling the airborne last-seen layer.');
     assert.equal(await page.locator('aside').isVisible(),false);
     await page.getByLabel('Show last seen helicopter reports').click();
     assert.equal(await page.getByLabel('Show last seen helicopter reports').getAttribute('aria-pressed'),'true');

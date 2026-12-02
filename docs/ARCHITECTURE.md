@@ -53,6 +53,20 @@ Position age is calculated using the provider time minus `seen_pos`. Positions o
 
 Aircraft polling starts immediately when visible and waits at least five seconds **after the request finishes** before repeating. Hidden pages abort the current aircraft poll and stop that timer. Turnback history exists only while the app runs; it is not a flight-history archive.
 
+Ground helicopter observations now use a separate display path. Only the
+provider's explicit `alt_baro: 'ground'` sets `onGround`; zero numeric altitude,
+low speed and proximity do not establish ground status or a rig landing. Pool
+all states by original observation time before splitting airborne and ground
+arrays (ground wins equal-time ties). Page memory shares the same latest-state
+decision, so an older airborne fix cannot revive a helicopter after a newer
+ground report, and a newer departure removes the ground marker. Ground reports
+are fixed observations for up to ten minutes; after 45 seconds they are labelled
+last reported on ground, current status unknown. They are visible in
+Crew/Flights, the Pro flight panel and map, outside airborne prediction, alerts,
+ETAs and turnback updates. Ground vehicles/towers remain excluded. No ground
+position is created when providers have supplied none. These are general traffic
+reports, not rig-summary information or a confirmed departure/flight assignment.
+
 ## Cache boundaries and upstream usage
 
 The Worker has an instance-local `Map` plus `caches.default`. Relevant successful-response TTLs are:

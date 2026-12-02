@@ -19,7 +19,7 @@ test('a report moves from live to last-seen without movement, timestamp changes 
   assert.equal(result.lastSeen[0].observedAt, now);
   assert.deepEqual(advanceAircraftPositionsSmoothly(result.lastSeen, 2, facility, now + 46_000), []);
   assert.deepEqual(annotateTurnbacks(result.fresh), []);
-  assert.deepEqual(rememberAircraftReports(memory, [], now + LAST_SEEN_LIMIT_MS + 1), { fresh: [], lastSeen: [] });
+  assert.deepEqual(rememberAircraftReports(memory, [], now + LAST_SEEN_LIMIT_MS + 1), { fresh: [], lastSeen: [], groundReports: [] });
 });
 test('an older provider report cannot replace a newer fix or revive a stale aircraft', () => {
   const fresh = classifyLiveAircraft({ ...raw, hex: 'retained-order' }, facility, now, 'new', now)!;

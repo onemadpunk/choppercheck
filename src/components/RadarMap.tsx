@@ -78,6 +78,7 @@ const escapeHtml = (s: string) =>
 interface RadarMapProps {
   flights: AircraftTarget[];
   lastSeenFlights?: AircraftTarget[];
+  groundReports?: AircraftTarget[];
   compactCrewMap?: boolean;
   isVisible?: boolean;
   installations: InstallationOrAirport[];
@@ -275,6 +276,7 @@ const writeStoredFlag = (key: string, value: boolean): void => {
 export const RadarMap: React.FC<RadarMapProps> = ({
   flights,
   lastSeenFlights = [],
+  groundReports = [],
   compactCrewMap = false,
   isVisible = true,
   installations,
@@ -522,7 +524,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const displayed = showLastSeen ? [...flights, ...lastSeenFlights] : flights;
+    const displayed = [...flights, ...groundReports, ...(showLastSeen ? lastSeenFlights : [])];
     const credits = feedCredits([...new Set(displayed.map((f) => f.provider).filter(Boolean))].join(' + '));
     const notice = credits.length
       ? 'Aircraft: ' + credits.map((c) => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>` +
@@ -534,7 +536,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       map.attributionControl.removeAttribution(aircraftAttributionRef.current);
     if (notice) map.attributionControl.addAttribution(notice);
     aircraftAttributionRef.current = notice;
-  }, [flights, lastSeenFlights, showLastSeen]);
+  }, [flights, lastSeenFlights, groundReports, showLastSeen]);
 
   // Switch Map Tile Layer
   useEffect(() => {
@@ -758,28 +760,34 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   const onSelectFlightRef = useRef(onSelectFlight);
   onSelectFlightRef.current = onSelectFlight;
 
-  // Separate fixed historical reports: no extrapolation, live selection, alert or ETA path.
+  // Fixed ground and historical reports have no extrapolation, airborne selection, alert or ETA path.
   useEffect(() => {
     if (!mapInstance) return;
     const wanted = new Set<string>();
-    if (showLastSeen) for (const report of lastSeenFlights) {
+    for (const report of [...groundReports, ...(showLastSeen ? lastSeenFlights : [])]) {
       if (report.observedAt === undefined || Date.now() - report.observedAt > LAST_SEEN_LIMIT_MS) continue;
       wanted.add(report.hex);
       let marker = retainedMarkers.current.get(report.hex);
-      const label = escapeHtml(`${report.callsign} · last report ${reportAge(report.observedAt)} · current position unknown`);
+      const freshGround = report.onGround && Date.now() - report.observedAt <= 45_000;
+      const state = report.onGround ? freshGround ? 'reported on ground' : 'last reported on ground; current status unknown' : 'last report; current position unknown';
+      const label = escapeHtml(`${report.callsign} · ${state} · ${reportAge(report.observedAt)}`);
       const detail = `${label}<br>${escapeHtml(report.registration)} · ${escapeHtml(report.provider ?? 'ADS-B')}<br>Recorded ${escapeHtml(new Date(report.observedAt).toISOString())}`;
       if (!marker) {
-        marker = L.circleMarker([report.reportedLat ?? report.lat, report.reportedLon ?? report.lon], { radius: 8, color: '#a8b0bf', weight: 2, fillOpacity: 0.06, dashArray: '3 3' }).addTo(mapInstance);
-        marker.bindTooltip(label, { className: 'radar-hover-tooltip' });
+        marker = L.circleMarker([report.reportedLat ?? report.lat, report.reportedLon ?? report.lon], { radius: 8, color: freshGround ? '#fbbf24' : '#a8b0bf', weight: 2, fillOpacity: freshGround ? 0.35 : 0.06, dashArray: freshGround ? '' : '3 3' }).addTo(mapInstance);
+        marker.bindTooltip(label, { className: 'radar-hover-tooltip', permanent: !!report.onGround && showFacilityLabels, direction: 'top', offset: [0, -8] });
         marker.bindPopup(detail);
         retainedMarkers.current.set(report.hex, marker);
       } else {
         marker.setLatLng([report.reportedLat ?? report.lat, report.reportedLon ?? report.lon]);
         marker.setTooltipContent(label); marker.setPopupContent(detail);
+        marker.setStyle({ color: freshGround ? '#fbbf24' : '#a8b0bf', fillOpacity: freshGround ? 0.35 : 0.06, dashArray: freshGround ? '' : '3 3' });
+        if (marker.getTooltip()?.options.permanent !== (!!report.onGround && showFacilityLabels)) {
+          marker.unbindTooltip(); marker.bindTooltip(label, { className: 'radar-hover-tooltip', permanent: !!report.onGround && showFacilityLabels, direction: 'top', offset: [0, -8] });
+        }
       }
     }
     for (const [hex, marker] of retainedMarkers.current) if (!wanted.has(hex)) { marker.remove(); retainedMarkers.current.delete(hex); }
-  }, [lastSeenFlights, showLastSeen, mapInstance]);
+  }, [lastSeenFlights, groundReports, showLastSeen, showFacilityLabels, mapInstance]);
   useEffect(() => () => { retainedMarkers.current.forEach(marker => marker.remove()); retainedMarkers.current.clear(); }, [mapInstance]);
 
   useEffect(() => {

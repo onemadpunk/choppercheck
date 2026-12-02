@@ -11,11 +11,13 @@ import { OperatorStatusLinks } from './OperatorStatusLinks';
 import { ArrowRight, Pin, Search, ShieldAlert, Undo2 } from 'lucide-react';
 import { getRecentTurnbacks } from '../services/radarService';
 import { describeTurnback } from '../utils/turnbackDetection';
+import { GroundReports } from './GroundReports';
 
 const hhmm = (t: number) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
 interface CrewAndFlightBoardProps {
   flights: AircraftTarget[];
+  groundReports?: AircraftTarget[];
   activeFacility: InstallationOrAirport;
   selectedFlight: AircraftTarget | null;
   onSelectFlight: (flight: AircraftTarget) => void;
@@ -29,6 +31,7 @@ interface CrewAndFlightBoardProps {
 
 export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
   flights,
+  groundReports = [],
   activeFacility,
   selectedFlight,
   onSelectFlight,
@@ -41,8 +44,8 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredFlights = useMemo(() => {
-    return [...flights].sort((a,b) => a.distanceFromRefNm - b.distanceFromRefNm).filter((f) => {
+  const { airborne: filteredFlights, ground: filteredGroundReports } = useMemo(() => {
+    const match = (f: AircraftTarget) => {
       if (categoryFilter === 'active_facility') {
         const matchesActive =
           f.destinationCode === activeFacility.code ||
@@ -65,8 +68,10 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
       }
 
       return true;
-    });
-  }, [flights, categoryFilter, heliOpFilter, searchQuery, activeFacility]);
+    };
+    return { airborne: [...flights].sort((a,b) => a.distanceFromRefNm - b.distanceFromRefNm).filter(match),
+      ground: groundReports.filter(match) };
+  }, [flights, groundReports, categoryFilter, heliOpFilter, searchQuery, activeFacility]);
 
   // Re-read whenever the flight list refreshes.
   const recentTurnbacks = useMemo(() => getRecentTurnbacks(), [flights]);
@@ -170,6 +175,7 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
 
       {/* Flight Board List */}
       <div className="flex-1 overflow-y-auto divide-y divide-slate-800/80">
+        <div className="p-3"><GroundReports reports={filteredGroundReports} facility={activeFacility} /></div>
         {filteredFlights.length === 0 ? (
           <div className="p-8 text-center">
             <p className="text-sm text-slate-400">
