@@ -184,3 +184,21 @@ health and limits. No FR24 parity or broad offshore improvement is established.
 One temporary setup SSH key line was removed at 22:36 UTC and a subsequent
 key-only connection was rejected. Other feeds and their credentials remain in
 place; this uses existing free feeder access, without payments or subscription.
+
+The user requested a morning comparison on 2 December. Three matched samples
+at 08:06–08:09 UTC, including direct browser airplanes.live, contained 18–19
+fresh helicopters with or without adsb.fi: zero added helicopters and zero
+fresher helicopter positions. Active Bristow, CHC, OHS and NHV examples were
+present. One adsb.fi sample was entirely beyond the 45-second live cutoff;
+its other fresh reports overlapped existing sources. The
+[morning comparison](audits/2026-12-02-adsbfi-daytime.md) and JSON receipt
+preserve the limits and actual UI check. No live configuration was changed;
+the source remains a free additional path, without demonstrated incremental
+offshore coverage in this short window. No simultaneous FR24 gap was measured.
+
+An offline fallback comparison of the same data, excluding airplanes.live,
+showed adsb.fi restoring two helicopters in one sample and three in another,
+including HKS251 and NOR781 (S-92s). Their reports were 34–42 seconds old. This
+demonstrates some shared-buffer backup value when the direct browser source is
+unavailable; all actual direct requests succeeded, so no outage was observed.
+It does not change the zero-addition result for the fully working pool.

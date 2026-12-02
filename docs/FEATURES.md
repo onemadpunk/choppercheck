@@ -70,3 +70,17 @@ The initial five rotary records were not verified as fresh or unique; the later
 relay-only UKP028 example also appeared through browser airplanes.live. These
 samples do not establish FR24 parity or broad offshore improvement. The existing
 linked adsb.fi credit also covers this path.
+
+The [2 December morning comparison](audits/2026-12-02-adsbfi-daytime.md) found
+18–19 fresh helicopters in each of three four-region samples, including the
+browser's direct source. Removing adsb.fi changed neither the helicopter count
+nor freshest positions. It added zero unique/fresher helicopters in this short
+active window; collection age also caused one sample to contribute no live
+positions. The feed remains working, but incremental offshore coverage is not
+demonstrated by these samples.
+
+In the same data replayed without airplanes.live, adsb.fi restored two then
+three helicopter reports, including HKS251 and NOR781 S-92s. These were 34–42
+seconds old. This is a measured conditional fallback benefit; direct browser
+requests actually succeeded, and the full pool gained no extra/fresher
+helicopters in the paired samples.

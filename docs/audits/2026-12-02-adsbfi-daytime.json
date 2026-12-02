@@ -1,0 +1,1060 @@
+{
+  "scope": "Bounded daytime matched samples across four regions, including browser airplanes.live; same production normalization, expiry and identity merge in independent with/without-adsb.fi passes; no prior 20-minute browser identity memory. Candidate type/operator does not confirm an offshore mission or destination.",
+  "samples": [
+    {
+      "atUtc": "2026-12-02T08:06:27.902Z",
+      "errors": {},
+      "fullFreshHelicopters": 18,
+      "withoutAdsbfiFreshHelicopters": 18,
+      "offshoreCandidates": 12,
+      "addedHelicopters": [],
+      "fresherPositions": [],
+      "perSource": {
+        "airplanes.live": {
+          "freshAircraft": 403,
+          "freshHelicopters": 18,
+          "offshoreCandidates": 12
+        },
+        "flyitalyadsb": {
+          "freshAircraft": 404,
+          "freshHelicopters": 14,
+          "offshoreCandidates": 8
+        },
+        "adsbhub": {
+          "freshAircraft": 361,
+          "freshHelicopters": 10,
+          "offshoreCandidates": 8
+        },
+        "opensky": {
+          "freshAircraft": 0,
+          "freshHelicopters": 0,
+          "offshoreCandidates": 0
+        },
+        "adsb.fi": {
+          "freshAircraft": 0,
+          "freshHelicopters": 0,
+          "offshoreCandidates": 0
+        }
+      },
+      "perRegion": {
+        "north-sea": {
+          "freshHelicopters": 11,
+          "withoutAdsbfi": 11,
+          "added": []
+        },
+        "uk-ireland": {
+          "freshHelicopters": 7,
+          "withoutAdsbfi": 7,
+          "added": []
+        },
+        "south-uk": {
+          "freshHelicopters": 7,
+          "withoutAdsbfi": 7,
+          "added": []
+        },
+        "norway-central": {
+          "freshHelicopters": 0,
+          "withoutAdsbfi": 0,
+          "added": []
+        }
+      },
+      "helicopters": [
+        {
+          "hex": "40820A",
+          "callsign": "OOK03",
+          "registration": "G-KLCK",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 2.2,
+          "lat": 55.641935,
+          "lon": -3.631496,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "408276",
+          "callsign": "ULR412A",
+          "registration": "G-OHSE",
+          "type": "EC75",
+          "operator": "OHS",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.9,
+          "lat": 57.1875,
+          "lon": -2.17495,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4078F8",
+          "callsign": "NHZ680",
+          "registration": "G-NHVV",
+          "type": "EC75",
+          "operator": "NHV",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 2.1,
+          "lat": 57.325653,
+          "lon": -2.057533,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "40789E",
+          "callsign": "BHL62D",
+          "registration": "G-CLHW",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 2.4,
+          "lat": 57.474014,
+          "lon": -1.301451,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4070FF",
+          "callsign": "ULR94D",
+          "registration": "G-VINT",
+          "type": "S92",
+          "operator": "OHS",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3,
+          "lat": 57.61235,
+          "lon": -1.206779,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4076C5",
+          "callsign": "ULR85E",
+          "registration": "G-MCSH",
+          "type": "EC75",
+          "operator": "OHS",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.8,
+          "lat": 57.124329,
+          "lon": 0.21286,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "407C23",
+          "callsign": "BHL43B",
+          "registration": "G-CMBH",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.3,
+          "lat": 57.714432,
+          "lon": 0.379715,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "478052",
+          "callsign": "HKS251",
+          "registration": "LN-OQH",
+          "type": "S92",
+          "operator": "CHC",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 24.4,
+          "lat": 60.727707,
+          "lon": 3.759881,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR781",
+          "registration": "LN-OIG",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.4,
+          "lat": 60.545105,
+          "lon": 4.487252,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "47A711",
+          "callsign": "LN-OXH",
+          "registration": "LN-OXH",
+          "type": "A169",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 8.3,
+          "lat": 60.302792,
+          "lon": 5.214974,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR502",
+          "registration": "LN-OII",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3,
+          "lat": 58.758235,
+          "lon": 5.617493,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4CA335",
+          "callsign": "WOLF",
+          "registration": "278",
+          "type": "A139",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.3,
+          "lat": 53.404029,
+          "lon": -6.300821,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "406EAF",
+          "callsign": "GOJDB",
+          "registration": "G-OJDB",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1,
+          "lat": 53.429433,
+          "lon": -2.196131,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "43F7E1",
+          "callsign": "VLZ06",
+          "registration": "2-SPSP",
+          "type": "A109",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 4.5,
+          "lat": 52.853843,
+          "lon": -1.725096,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "40809A",
+          "callsign": "GPJCN",
+          "registration": "G-PJCN",
+          "type": "A139",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1,
+          "lat": 52.904663,
+          "lon": 1.294268,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "395D2F",
+          "callsign": "FGXJP",
+          "registration": "F-GXJP",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.3,
+          "lat": 48.830383,
+          "lon": 2.281776,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "44AE74",
+          "callsign": "OOKST",
+          "registration": "OO-KST",
+          "type": "R44",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3,
+          "lat": 51.10768,
+          "lon": 4.164931,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "44004D",
+          "callsign": "OEXXK",
+          "registration": "OE-XXK",
+          "type": "R44",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 13.3,
+          "lat": 51.197815,
+          "lon": 4.805215,
+          "offshoreTypeOrOperatorCandidate": false
+        }
+      ],
+      "supplemental": {
+        "lastUploadAt": 1796198785016,
+        "uploadAgeSeconds": 3.693,
+        "sources": {
+          "adsbhub": {
+            "collectedAt": 1796198781938.9153,
+            "status": "ok",
+            "collectionAgeSeconds": 6.770084716796875,
+            "aircraft": 914
+          },
+          "opensky": {
+            "collectedAt": 1796198718000,
+            "status": "ok",
+            "collectionAgeSeconds": 70.709,
+            "aircraft": 919,
+            "remainingCredits": 7432
+          },
+          "adsb.fi": {
+            "collectedAt": 1796198740000,
+            "status": "ok",
+            "collectionAgeSeconds": 48.709,
+            "aircraft": 879
+          }
+        }
+      },
+      "relayOnly": {
+        "withAdsbfi": 14,
+        "withoutAdsbfi": 14,
+        "additional": []
+      }
+    },
+    {
+      "atUtc": "2026-12-02T08:07:57.906Z",
+      "errors": {},
+      "fullFreshHelicopters": 18,
+      "withoutAdsbfiFreshHelicopters": 18,
+      "offshoreCandidates": 12,
+      "addedHelicopters": [],
+      "fresherPositions": [],
+      "perSource": {
+        "airplanes.live": {
+          "freshAircraft": 398,
+          "freshHelicopters": 17,
+          "offshoreCandidates": 11
+        },
+        "flyitalyadsb": {
+          "freshAircraft": 183,
+          "freshHelicopters": 12,
+          "offshoreCandidates": 9
+        },
+        "adsbhub": {
+          "freshAircraft": 360,
+          "freshHelicopters": 11,
+          "offshoreCandidates": 9
+        },
+        "opensky": {
+          "freshAircraft": 345,
+          "freshHelicopters": 10,
+          "offshoreCandidates": 8
+        },
+        "adsb.fi": {
+          "freshAircraft": 353,
+          "freshHelicopters": 15,
+          "offshoreCandidates": 11
+        }
+      },
+      "perRegion": {
+        "north-sea": {
+          "freshHelicopters": 11,
+          "withoutAdsbfi": 11,
+          "added": []
+        },
+        "uk-ireland": {
+          "freshHelicopters": 6,
+          "withoutAdsbfi": 6,
+          "added": []
+        },
+        "south-uk": {
+          "freshHelicopters": 7,
+          "withoutAdsbfi": 7,
+          "added": []
+        },
+        "norway-central": {
+          "freshHelicopters": 0,
+          "withoutAdsbfi": 0,
+          "added": []
+        }
+      },
+      "helicopters": [
+        {
+          "hex": "40820A",
+          "callsign": "OOK03",
+          "registration": "G-KLCK",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 2.1,
+          "lat": 55.611099,
+          "lon": -3.68816,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "4078F8",
+          "callsign": "NHZ680",
+          "registration": "G-NHVV",
+          "type": "EC75",
+          "operator": "NHV",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 2,
+          "lat": 57.366165,
+          "lon": -1.964922,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "40789E",
+          "callsign": "BHL62D",
+          "registration": "G-CLHW",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3,
+          "lat": 57.499834,
+          "lon": -1.197687,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4070FF",
+          "callsign": "ULR94D",
+          "registration": "G-VINT",
+          "type": "S92",
+          "operator": "OHS",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3,
+          "lat": 57.646912,
+          "lon": -1.112881,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4076C5",
+          "callsign": "ULR85E",
+          "registration": "G-MCSH",
+          "type": "EC75",
+          "operator": "OHS",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.4,
+          "lat": 57.116318,
+          "lon": 0.338945,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "407C23",
+          "callsign": "BHL43B",
+          "registration": "G-CMBH",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 6.8,
+          "lat": 57.733017,
+          "lon": 0.487651,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "478052",
+          "callsign": "HKS251",
+          "registration": "LN-OQH",
+          "type": "S92",
+          "operator": "CHC",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3,
+          "lat": 60.686234,
+          "lon": 3.909049,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR781",
+          "registration": "LN-OIG",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.3,
+          "lat": 60.521667,
+          "lon": 4.600998,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "47A711",
+          "callsign": "ALI01",
+          "registration": "LN-OXH",
+          "type": "A169",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.2,
+          "lat": 60.330862,
+          "lon": 5.136305,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR502",
+          "registration": "LN-OII",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 4.3,
+          "lat": 58.800876,
+          "lon": 5.640747,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "408276",
+          "callsign": "ULR412A",
+          "registration": "G-OHSE",
+          "type": "EC75",
+          "operator": "OHS",
+          "source": "flyitalyadsb",
+          "positionAgeSeconds": 42.9,
+          "lat": 57.196367,
+          "lon": -2.189738,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4CA335",
+          "callsign": "WOLF",
+          "registration": "278",
+          "type": "A139",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.1,
+          "lat": 53.407837,
+          "lon": -6.253653,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "406EAF",
+          "callsign": "GOJDB",
+          "registration": "G-OJDB",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 2,
+          "lat": 53.474947,
+          "lon": -2.186146,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "43F7E1",
+          "callsign": "VLZ06",
+          "registration": "2-SPSP",
+          "type": "A109",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 0.9,
+          "lat": 52.906756,
+          "lon": -1.67726,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "40809A",
+          "callsign": "GPJCN",
+          "registration": "G-PJCN",
+          "type": "A139",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.3,
+          "lat": 52.969711,
+          "lon": 1.304474,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "395D2F",
+          "callsign": "FGXJP",
+          "registration": "F-GXJP",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1,
+          "lat": 48.816376,
+          "lon": 2.358046,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "44AE74",
+          "callsign": "OOKST",
+          "registration": "OO-KST",
+          "type": "R44",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.3,
+          "lat": 51.111434,
+          "lon": 4.172249,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "44CE9A",
+          "callsign": "OOSTZ",
+          "registration": "OO-STZ",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.2,
+          "lat": 50.495305,
+          "lon": 4.745277,
+          "offshoreTypeOrOperatorCandidate": false
+        }
+      ],
+      "supplemental": {
+        "lastUploadAt": 1796198870162,
+        "uploadAgeSeconds": 8.549,
+        "sources": {
+          "adsbhub": {
+            "collectedAt": 1796198867153.6643,
+            "status": "ok",
+            "collectionAgeSeconds": 11.557335693359375,
+            "aircraft": 923
+          },
+          "opensky": {
+            "collectedAt": 1796198839000,
+            "status": "ok",
+            "collectionAgeSeconds": 39.711,
+            "aircraft": 919,
+            "remainingCredits": 7428
+          },
+          "adsb.fi": {
+            "collectedAt": 1796198844000,
+            "status": "ok",
+            "collectionAgeSeconds": 34.711,
+            "aircraft": 887
+          }
+        }
+      },
+      "relayOnly": {
+        "withAdsbfi": 16,
+        "withoutAdsbfi": 14,
+        "additional": [
+          {
+            "hex": "40809A",
+            "callsign": "GPJCN",
+            "registration": "G-PJCN",
+            "type": "A139",
+            "operator": "Unknown",
+            "source": "adsb.fi",
+            "positionAgeSeconds": 34.4,
+            "lat": 52.946228,
+            "lon": 1.300659,
+            "offshoreTypeOrOperatorCandidate": true
+          },
+          {
+            "hex": "44AE74",
+            "callsign": "OOKST",
+            "registration": "OO-KST",
+            "type": "R44",
+            "operator": "Unknown",
+            "source": "adsb.fi",
+            "positionAgeSeconds": 36.1,
+            "lat": 51.117609,
+            "lon": 4.190252,
+            "offshoreTypeOrOperatorCandidate": false
+          }
+        ]
+      }
+    },
+    {
+      "atUtc": "2026-12-02T08:08:59.096Z",
+      "errors": {},
+      "fullFreshHelicopters": 19,
+      "withoutAdsbfiFreshHelicopters": 19,
+      "offshoreCandidates": 12,
+      "addedHelicopters": [],
+      "fresherPositions": [],
+      "perSource": {
+        "airplanes.live": {
+          "freshAircraft": 400,
+          "freshHelicopters": 19,
+          "offshoreCandidates": 12
+        },
+        "flyitalyadsb": {
+          "freshAircraft": 406,
+          "freshHelicopters": 16,
+          "offshoreCandidates": 9
+        },
+        "adsbhub": {
+          "freshAircraft": 363,
+          "freshHelicopters": 12,
+          "offshoreCandidates": 9
+        },
+        "opensky": {
+          "freshAircraft": 0,
+          "freshHelicopters": 0,
+          "offshoreCandidates": 0
+        },
+        "adsb.fi": {
+          "freshAircraft": 354,
+          "freshHelicopters": 14,
+          "offshoreCandidates": 10
+        }
+      },
+      "perRegion": {
+        "north-sea": {
+          "freshHelicopters": 11,
+          "withoutAdsbfi": 11,
+          "added": []
+        },
+        "uk-ireland": {
+          "freshHelicopters": 6,
+          "withoutAdsbfi": 6,
+          "added": []
+        },
+        "south-uk": {
+          "freshHelicopters": 8,
+          "withoutAdsbfi": 8,
+          "added": []
+        },
+        "norway-central": {
+          "freshHelicopters": 0,
+          "withoutAdsbfi": 0,
+          "added": []
+        }
+      },
+      "helicopters": [
+        {
+          "hex": "40820A",
+          "callsign": "OOK03",
+          "registration": "G-KLCK",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 2.3,
+          "lat": 55.590683,
+          "lon": -3.726945,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "407B4D",
+          "callsign": "NHZ630",
+          "registration": "G-NHVJ",
+          "type": "EC75",
+          "operator": "NHV",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 2.1,
+          "lat": 57.22769,
+          "lon": -2.209935,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4078F8",
+          "callsign": "NHZ680",
+          "registration": "G-NHVV",
+          "type": "EC75",
+          "operator": "NHV",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 2.4,
+          "lat": 57.39323,
+          "lon": -1.903293,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "40789E",
+          "callsign": "BHL62D",
+          "registration": "G-CLHW",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.1,
+          "lat": 57.517431,
+          "lon": -1.126099,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4070FF",
+          "callsign": "ULR94D",
+          "registration": "G-VINT",
+          "type": "S92",
+          "operator": "OHS",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.1,
+          "lat": 57.67012,
+          "lon": -1.04928,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "408268",
+          "callsign": "BHL78C",
+          "registration": "G-OEND",
+          "type": "A189",
+          "operator": "Bristow",
+          "source": "flyitalyadsb",
+          "positionAgeSeconds": 16.1,
+          "lat": 57.282483,
+          "lon": -0.165859,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4076C5",
+          "callsign": "ULR85E",
+          "registration": "G-MCSH",
+          "type": "EC75",
+          "operator": "OHS",
+          "source": "flyitalyadsb",
+          "positionAgeSeconds": 10.1,
+          "lat": 57.111729,
+          "lon": 0.409681,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "478052",
+          "callsign": "HKS251",
+          "registration": "LN-OQH",
+          "type": "S92",
+          "operator": "CHC",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.2,
+          "lat": 60.664032,
+          "lon": 3.988132,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR781",
+          "registration": "LN-OIG",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.2,
+          "lat": 60.506149,
+          "lon": 4.675156,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "47A711",
+          "callsign": "ALI01",
+          "registration": "LN-OXH",
+          "type": "A169",
+          "operator": "Unknown",
+          "source": "flyitalyadsb",
+          "positionAgeSeconds": 5.1,
+          "lat": 60.355406,
+          "lon": 5.098037,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR502",
+          "registration": "LN-OII",
+          "type": "S92",
+          "operator": "Bristow",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 3.5,
+          "lat": 58.833847,
+          "lon": 5.63891,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "4CA335",
+          "callsign": "WOLF",
+          "registration": "278",
+          "type": "A139",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.2,
+          "lat": 53.391087,
+          "lon": -6.241042,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "406EAF",
+          "callsign": "GOJDB",
+          "registration": "G-OJDB",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.7,
+          "lat": 53.510381,
+          "lon": -2.179056,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "43F7E1",
+          "callsign": "VLZ06",
+          "registration": "2-SPSP",
+          "type": "A109",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.4,
+          "lat": 52.941354,
+          "lon": -1.647791,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "40809A",
+          "callsign": "GPJCN",
+          "registration": "G-PJCN",
+          "type": "A139",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.5,
+          "lat": 53.012878,
+          "lon": 1.311035,
+          "offshoreTypeOrOperatorCandidate": true
+        },
+        {
+          "hex": "395D2F",
+          "callsign": "FGXJP",
+          "registration": "F-GXJP",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.2,
+          "lat": 48.817982,
+          "lon": 2.412005,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "44AE74",
+          "callsign": "OOKST",
+          "registration": "OO-KST",
+          "type": "R44",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.1,
+          "lat": 51.124889,
+          "lon": 4.168677,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "44CE9A",
+          "callsign": "OOSTZ",
+          "registration": "OO-STZ",
+          "type": "AS50",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 1.5,
+          "lat": 50.513443,
+          "lon": 4.757008,
+          "offshoreTypeOrOperatorCandidate": false
+        },
+        {
+          "hex": "44004D",
+          "callsign": "OEXXK",
+          "registration": "OE-XXK",
+          "type": "R44",
+          "operator": "Unknown",
+          "source": "airplanes.live",
+          "positionAgeSeconds": 5.1,
+          "lat": 51.161633,
+          "lon": 4.789211,
+          "offshoreTypeOrOperatorCandidate": false
+        }
+      ],
+      "supplemental": {
+        "lastUploadAt": 1796198934924,
+        "uploadAgeSeconds": 4.972,
+        "sources": {
+          "adsbhub": {
+            "collectedAt": 1796198934286.5898,
+            "status": "ok",
+            "collectionAgeSeconds": 5.60941015625,
+            "aircraft": 933
+          },
+          "opensky": {
+            "collectedAt": 1796198839000,
+            "status": "ok",
+            "collectionAgeSeconds": 100.896,
+            "aircraft": 919,
+            "remainingCredits": 7428
+          },
+          "adsb.fi": {
+            "collectedAt": 1796198898000,
+            "status": "ok",
+            "collectionAgeSeconds": 41.896,
+            "aircraft": 893
+          }
+        }
+      },
+      "relayOnly": {
+        "withAdsbfi": 19,
+        "withoutAdsbfi": 16,
+        "additional": [
+          {
+            "hex": "478052",
+            "callsign": "HKS251",
+            "registration": "LN-OQH",
+            "type": "S92",
+            "operator": "CHC",
+            "source": "adsb.fi",
+            "positionAgeSeconds": 41.2,
+            "lat": 60.677811,
+            "lon": 3.938977,
+            "offshoreTypeOrOperatorCandidate": true
+          },
+          {
+            "hex": "47C11B",
+            "callsign": "NOR781",
+            "registration": "LN-OIG",
+            "type": "S92",
+            "operator": "Bristow",
+            "source": "adsb.fi",
+            "positionAgeSeconds": 41.5,
+            "lat": 60.515625,
+            "lon": 4.629885,
+            "offshoreTypeOrOperatorCandidate": true
+          },
+          {
+            "hex": "40809A",
+            "callsign": "GPJCN",
+            "registration": "G-PJCN",
+            "type": "A139",
+            "operator": "Unknown",
+            "source": "adsb.fi",
+            "positionAgeSeconds": 41.4,
+            "lat": 52.984634,
+            "lon": 1.306686,
+            "offshoreTypeOrOperatorCandidate": true
+          }
+        ]
+      }
+    }
+  ],
+  "baselineCommit": "05c9bbf22cc0be2628912d87eb574b33eaa5a40e",
+  "comparison": "Each captured set was evaluated independently with and without adsb.fi, including the direct airplanes.live feed. The number of live helicopters and their freshest observation times were unchanged in all three samples.",
+  "requestScope": {
+    "relayRegionGets": 12,
+    "directAirplanesLiveGets": 12,
+    "relayHealthGets": 3,
+    "extraAdsbfiSnapshotGets": 0,
+    "paidCalls": 0,
+    "piLoginUsed": false,
+    "liveServiceChanges": false
+  },
+  "limitations": [
+    "Three early-morning snapshots over approximately 2.5 minutes, not a full-day or statistical coverage study.",
+    "No simultaneous Flightradar24 missing-aircraft example was supplied or verified.",
+    "Offshore type/operator candidates do not establish mission, origin, destination or confirmed offshore flight.",
+    "A new browser session can have different retained identity metadata; this analysis resets identity state independently between scenarios.",
+    "No fresh helicopters appeared in the Norway-central query circle in these samples; this does not establish missing service or reception.",
+    "Source health describes collection and upload age, not an aircraft position freshness guarantee."
+  ],
+  "browserVerification": {
+    "view": "Crew / Flights / Loaded coverage with Glen Lyon reference",
+    "freshReports": 11,
+    "lastSeenReports": 3,
+    "scope": "The browser was showing its currently loaded North Sea area, not the union of the four diagnostic regions. This later UI check is separate from the three paired samples.",
+    "observedExamples": [
+      {
+        "callsign": "ULR94D",
+        "type": "S92",
+        "registration": "G-VINT",
+        "source": "airplanes.live"
+      },
+      {
+        "callsign": "NHZ680",
+        "type": "EC75",
+        "registration": "G-NHVV",
+        "source": "airplanes.live"
+      },
+      {
+        "callsign": "BHL62D",
+        "type": "S92",
+        "registration": "G-CLHW",
+        "source": "airplanes.live"
+      },
+      {
+        "callsign": "HKS251",
+        "type": "S92",
+        "registration": "LN-OQH",
+        "source": "airplanes.live"
+      },
+      {
+        "callsign": "BHL78C",
+        "type": "A189",
+        "registration": "G-OEND",
+        "source": "opensky"
+      }
+    ]
+  },
+  "evidenceHashes": {
+    "2026-12-02-daytime-1.json": "394ae5c20824f042fdfd39ff5ed2d7a7ff1fa9440090e4d35fdab34210b8868c",
+    "2026-12-02-daytime-2.json": "ee2d696e29f7871762ef067c5c7dd1c4d2691593dac45c1f90fe2e4aac33627d",
+    "2026-12-02-daytime-3.json": "35e12570e6bfa939b2f27a6f16f8530d9f5a2c371012bbeb1fa503026f200674"
+  },
+  "relayOnlyScenario": "Offline counterfactual using the same captured data with every airplanes.live feed removed, representing its direct path being unavailable. All direct calls actually succeeded; this was not an observed outage."
+}
