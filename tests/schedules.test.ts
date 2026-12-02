@@ -110,6 +110,19 @@ test('current-day-only sources use the UK date and cannot fetch historical or ot
   await assert.rejects(collectSchedule('Sumburgh Airport', 'EGPB', '2026-12-01', forbidden, airportNow), /Unsupported/);
   await assert.rejects(collectSchedule('NHV', 'EGPB', '2026-12-02', forbidden, airportNow), /Unsupported/);
 });
+
+test('UK date keys are assembled from calendar parts, independent of a runtime locale’s date punctuation', () => {
+  const Original = Intl.DateTimeFormat;
+  // Both representations are valid locale output; only the part types carry the ISO date contract.
+  try {
+    Intl.DateTimeFormat = function (...args: ConstructorParameters<typeof Intl.DateTimeFormat>) {
+      const real = new Original(...args);
+      return { format: () => '12/02/2026', formatToParts: real.formatToParts.bind(real) } as Intl.DateTimeFormat;
+    } as typeof Intl.DateTimeFormat;
+    assert.equal(ukScheduleDate(airportNow), '2026-12-02');
+    assert.equal(supportsScheduleDate('Sumburgh Airport', '2026-12-02', airportNow), true);
+  } finally { Intl.DateTimeFormat = Original; }
+});
 test('NHV keeps its ETD and ETA estimated even when status says Landed, and filters dated rows', () => {
   const raw = { FlightNumber: 'NHZ123', Customer: 'Example', ScheduleDepartureTime: '2026-12-02T08:00:00',
     ScheduleArrivalTime: '2026-12-02T10:00:00', Status: 'Landed', Routing: [{ PlaceName: 'Aberdeen' }, { PlaceName: 'Offshore' }] };
@@ -133,5 +146,9 @@ test('100 airport readers share one source retrieval, with separate movements an
   const results = await Promise.all(Array.from({ length: 100 }, () => pool.fetch(request())));
   for (const response of results) { const board = await response.json(); assert.equal(board.fetchedAt, airportNow); assert.equal(board.flights.length, 2); }
   assert.equal(calls, 1);
-  assert.equal((await pool.fetch(new Request('https://pool/api/schedules?operator=Sumburgh+Airport&base=EGPB&date=2026-12-01'))).status, 400);
+  const rejected = await pool.fetch(new Request('https://pool/api/schedules?operator=Sumburgh+Airport&base=EGPB&date=2026-12-01'));
+  assert.equal(rejected.status, 400);
+  assert.deepEqual(await rejected.json(), { error: 'Unsupported schedule date', currentDay: '2026-12-02' });
+  const health = await (await pool.fetch(new Request('https://pool/health'))).json();
+  assert.deepEqual(health.scheduleCalendar, { day: '2026-12-02', sources: ['Sumburgh Airport', 'Bristow', 'OHS', 'NHV'] });
 });

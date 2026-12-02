@@ -13,7 +13,9 @@ export function supportsSchedule(source: string, base: string) {
   return SCHEDULE_BOARDS.some(board => board.operator === source && (board.bases as readonly string[]).includes(base));
 }
 export function ukScheduleDate(now = Date.now()) {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+  // A locale's formatted string is not an ISO contract across ICU/runtime versions.
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  return ['year', 'month', 'day'].map(type => parts.find(part => part.type === type)!.value).join('-');
 }
 export function supportsScheduleDate(source: string, date: string, now = Date.now()) {
   const board = SCHEDULE_BOARDS.find(board => board.operator === source);
