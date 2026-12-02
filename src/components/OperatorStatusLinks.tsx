@@ -1,5 +1,6 @@
 import React from 'react';
 export const OPERATOR_STATUS_LINKS = [
+  { name: 'Sumburgh Airport', url: 'https://www.hial.co.uk/sumburgh-airport' },
   { name: 'Bristow', url: 'https://www.bristowgroup.com/flight-status' },
   { name: 'CHC', url: 'https://aims-scheduler.chc.ca/FlightDisplay.aspx' },
   { name: 'NHV', url: 'https://flights.nhv.be/' },

@@ -1,6 +1,6 @@
 {
   "title": "ChopperCheck aircraft-data attribution and alteration method",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "source": {
     "name": "adsb.lol",
     "url": "https://www.adsb.lol/",
@@ -101,5 +101,27 @@
     "name": "ADSBDB / PlaneBase",
     "url": "https://www.adsbdb.com/",
     "method": "Bounded, cached aircraft identity/type lookup for helicopter-operator callsigns; the callsign itself does not establish physical type. No route dataset is copied."
+  },
+  "publishedFlightBoards": {
+    "sources": [
+      {
+        "name": "Sumburgh Airport / HIAL",
+        "url": "https://www.hial.co.uk/sumburgh-airport"
+      },
+      {
+        "name": "Bristow",
+        "url": "https://www.bristowgroup.com/flight-status"
+      },
+      {
+        "name": "OHS",
+        "url": "https://ultimate-aviation.net/flight-times/"
+      },
+      {
+        "name": "NHV",
+        "url": "https://flights.nhv.be/"
+      }
+    ],
+    "method": "Separate published airport/operator reports, cached centrally for two minutes. Airport arrivals and departures stay separate. Scheduled, estimated and actual times and source retrieval/update dates are distinct. Current-only boards are not historical schedules. Empty or unavailable boards do not establish absence of flights. No board-to-aircraft matching, measured positions or rig assignment is inferred. CHC remains an official external link.",
+    "licensing": "These independent source reports are outside the adsb.lol-derived database scope above; publisher rights are not relicensed by this notice."
   }
 }

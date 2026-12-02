@@ -1826,6 +1826,8 @@ export default function App() {
                 flights={flights}
                 groundReports={groundReports}
                 activeFacility={activeFacility}
+                shoreBase={shoreBaseFacility}
+                shoreBases={availableShoreBases}
                 selectedFlight={selectedFlight}
                 onSelectFlight={(f) => {
                   handleSelectFlight(f);

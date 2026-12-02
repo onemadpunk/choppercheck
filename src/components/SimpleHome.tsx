@@ -282,7 +282,7 @@ export function SimpleHome({
   if (screen === 'flights') return <div className="min-h-[100dvh] bg-[#0b1220] text-[#e6edf7] pb-24"><div className="max-w-3xl mx-auto">{header}<main className="space-y-5 px-4 pt-3 pb-6">
     <div className="flex items-center justify-between gap-3"><div><p className="text-xs text-slate-400">Your rig</p><h1 className="text-lg font-bold">{rigLabel(facility)}</h1></div><button onClick={() => setScreen('rigs')} className="min-h-11 px-3 text-sm font-semibold text-cyan-300 cursor-pointer">Change</button></div>
     <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1" aria-label="Flight views">
-      {(['positions','schedule'] as const).map(tab => <button key={tab} aria-pressed={flightTab === tab} onClick={() => setFlightTab(tab)} className={`min-h-11 rounded-lg text-sm font-semibold cursor-pointer ${flightTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{tab === 'positions' ? 'Helicopters' : 'Operator board'}</button>)}
+      {(['positions','schedule'] as const).map(tab => <button key={tab} aria-pressed={flightTab === tab} onClick={() => setFlightTab(tab)} className={`min-h-11 rounded-lg text-sm font-semibold cursor-pointer ${flightTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{tab === 'positions' ? 'Helicopters' : 'Flight boards'}</button>)}
     </div>
     {flightTab === 'positions' ? <FlightPositions flights={flights} lastSeenFlights={lastSeenFlights} groundReports={groundReports} facility={facility} feedState={feedState} onSelectFlight={onSelectFlight} /> : <ScheduleBoard base={shoreBase} bases={shoreBases} />}
   </main></div>{nav}</div>;
@@ -442,7 +442,7 @@ export function SimpleHome({
           <button onClick={() => { setFlightTab('schedule'); setScreen('flights'); }} className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5 text-left cursor-pointer hover:border-cyan-700">
             <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Crew change</span>
             <span className="mt-2 block text-xl font-bold">Departures &amp; returns →</span>
-            <span className="mt-2 block text-sm text-slate-400">Operator schedules from {shoreBase.shortName}. Check your flight’s published status.</span>
+            <span className="mt-2 block text-sm text-slate-400">Airport and operator boards for {shoreBase.shortName}. Check your flight’s published status.</span>
           </button>
           <button onClick={onOpenWeather} className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5 text-left cursor-pointer hover:border-cyan-700">
             <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Weather detail</span>

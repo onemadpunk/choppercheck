@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collectSchedule, parseBristowSchedule, parseOhsSchedule, scheduleSupported, validScheduleDate } from '../relay/src/schedules';
+import { collectSchedule, parseBristowSchedule, parseOhsSchedule, parseSumburghSchedule, parseNhvSchedule, scheduleSupported, validScheduleDate } from '../relay/src/schedules';
+import { supportsScheduleDate, ukScheduleDate } from '../src/types/schedules';
 import { FlightPool } from '../relay/src/flightPool';
 import { fetchOperatorSchedule } from '../src/services/scheduleService';
 
@@ -61,4 +62,76 @@ test('the browser reuses schedule data and rejects mismatched or stale responses
   assert.equal(calls, 1); assert.equal(data[0].fetchedAt, start);
   await assert.rejects(fetchOperatorSchedule('Bristow', 'EGPB', '2026-12-01', fetcher, start));
   await assert.rejects(fetchOperatorSchedule('Bristow', 'EGPB', '2026-11-30', fetcher, start + 16 * 60_000));
+});
+
+const movementRow = (flight: string, route: string, status: string, published = '2nd December 08:00') =>
+  `<tr><td>${flight}</td><td>${published}</td><td>${route}</td><td>${status}</td></tr>`;
+const airportBoard = (departures: string, arrivals: string) =>
+  `<div id="departures"><table><thead><tr><th>Flight No.</th><th>Scheduled</th><th>To</th><th>Status</th></tr></thead><tbody>${departures}</tbody></table></div>` +
+  `<div id="arrivals"><table><thead><tr><th>Flight No.</th><th>Scheduled</th><th>From</th><th>Status</th></tr></thead><tbody><tr class="data-table__mobile-heading"><td>Flight No. Information</td></tr>${arrivals}</tbody></table></div>`;
+const airportNow = Date.parse('2026-12-02T12:00:00Z');
+test('airport movements preserve direction and scheduled times; On Time never manufactures actual events', () => {
+  const rows = parseSumburghSchedule(airportBoard(
+    movementRow('BHL60A', 'Glen Lyon', 'On Time') + movementRow('LM071', 'Aberdeen', 'Departed at 08:18'),
+    movementRow('BHL60A', 'Glen Lyon', 'On Time', '2nd December 09:00')), '2026-12-02');
+  assert.equal(rows.length, 2);
+  assert.notEqual(rows[0].id, rows[1].id);
+  assert.equal(rows[0].direction, 'departure'); assert.equal(rows[0].scheduledDeparture, '08:00');
+  assert.equal(rows[0].actualDeparture, null); assert.equal(rows[0].estimatedArrival, null);
+  assert.equal(rows[1].direction, 'arrival'); assert.equal(rows[1].scheduledArrival, '09:00');
+  assert.equal(rows[1].actualArrival, null); assert.equal(rows[1].scheduledDeparture, null);
+  assert.equal(rows[1].route, 'Glen Lyon → Sumburgh'); assert.equal(rows[1].status, 'On Time');
+});
+test('airport actual and estimated events require explicit status text in the appropriate direction', () => {
+  const rows = parseSumburghSchedule(airportBoard(
+    movementRow('ULR81A', 'Ninian &amp; Central', 'Departed at 08:49') + movementRow('ULR82E', '', 'Expected at 08:54'),
+    movementRow('ULR81A', 'Ninian Central', 'Landed at 10:45') + movementRow('HKS38N', 'Offshore', 'Departed at 10:00')), '2026-12-02');
+  assert.equal(rows.find(row => row.direction === 'departure' && row.flightNumber === 'ULR81A')?.actualDeparture, '08:49');
+  assert.equal(rows.find(row => row.direction === 'departure' && row.flightNumber === 'ULR81A')?.route, 'Sumburgh → Ninian & Central');
+  assert.equal(rows.find(row => row.flightNumber === 'ULR82E')?.estimatedDeparture, '08:54');
+  assert.equal(rows.find(row => row.flightNumber === 'ULR82E')?.route, null);
+  assert.equal(rows.find(row => row.direction === 'arrival' && row.flightNumber === 'ULR81A')?.actualArrival, '10:45');
+  assert.equal(rows.find(row => row.flightNumber === 'HKS38N')?.actualArrival, null);
+});
+test('airport schema changes and wrong-day pages fail closed instead of becoming an empty current board', () => {
+  const html = airportBoard(movementRow('BHL60A', 'Glen Lyon', 'On Time'), '');
+  assert.throws(() => parseSumburghSchedule(html, '2026-12-03'));
+  assert.throws(() => parseSumburghSchedule(html.replace('<th>To</th>', '<th>Unknown</th>'), '2026-12-02'));
+  assert.throws(() => parseSumburghSchedule(html.replace('2nd December 08:00', 'date unknown'), '2026-12-02'));
+  assert.throws(() => parseSumburghSchedule('<html>Temporarily unavailable</html>', '2026-12-02'));
+});
+test('current-day-only sources use the UK date and cannot fetch historical or other-base boards', async () => {
+  assert.equal(ukScheduleDate(Date.parse('2026-07-01T23:30:00Z')), '2026-07-02');
+  assert.equal(supportsScheduleDate('Sumburgh Airport', '2026-12-01', airportNow), false);
+  assert.equal(supportsScheduleDate('NHV', '2026-12-02', airportNow), true);
+  assert.equal(scheduleSupported('CHC', 'EGPD'), false);
+  assert.equal(scheduleSupported('Sumburgh Airport', 'EGPD'), false);
+  const forbidden = (async () => { throw new Error('must not request upstream'); }) as typeof fetch;
+  await assert.rejects(collectSchedule('Sumburgh Airport', 'EGPB', '2026-12-01', forbidden, airportNow), /Unsupported/);
+  await assert.rejects(collectSchedule('NHV', 'EGPB', '2026-12-02', forbidden, airportNow), /Unsupported/);
+});
+test('NHV keeps its ETD and ETA estimated even when status says Landed, and filters dated rows', () => {
+  const raw = { FlightNumber: 'NHZ123', Customer: 'Example', ScheduleDepartureTime: '2026-12-02T08:00:00',
+    ScheduleArrivalTime: '2026-12-02T10:00:00', Status: 'Landed', Routing: [{ PlaceName: 'Aberdeen' }, { PlaceName: 'Offshore' }] };
+  const rows = parseNhvSchedule([raw, { ...raw, ScheduleDepartureTime: '2026-12-01T08:00:00' }, { ...raw, Customer: 'NHV' }], '2026-12-02');
+  assert.equal(rows.length, 1); assert.equal(rows[0].estimatedDeparture, '08:00'); assert.equal(rows[0].estimatedArrival, '10:00');
+  assert.equal(rows[0].scheduledDeparture, null); assert.equal(rows[0].actualArrival, null); assert.equal(rows[0].actualDeparture, null);
+  assert.equal(rows[0].status, 'Landed'); assert.equal(rows[0].route, 'Aberdeen / Offshore');
+  assert.deepEqual(parseNhvSchedule([], '2026-12-02'), []);
+  assert.throws(() => parseNhvSchedule([{ ...raw, ScheduleDepartureTime: null }], '2026-12-02'));
+  assert.throws(() => parseNhvSchedule([{ ...raw, Routing: ['Aberdeen'] }], '2026-12-02'));
+  assert.throws(() => parseNhvSchedule({ error: 'offline' }, '2026-12-02'));
+});
+test('100 airport readers share one source retrieval, with separate movements and original retrieval time', async () => {
+  const storage = new Map<string, unknown>(); let calls = 0;
+  const ctx = { storage: { get: async <T>(key: string) => structuredClone(storage.get(key)) as T | undefined,
+    put: async (key: string, value: unknown) => { storage.set(key, structuredClone(value)); } }, blockConcurrencyWhile: <T>(run: () => Promise<T>) => run() };
+  const pool = new FlightPool(ctx, {}, { now: () => airportNow, fetch: (async () => {
+    calls++; return new Response(airportBoard(movementRow('BHL60A', 'Glen Lyon', 'On Time'), movementRow('BHL60A', 'Glen Lyon', 'On Time')));
+  }) as typeof fetch });
+  const request = () => new Request('https://pool/api/schedules?operator=Sumburgh+Airport&base=EGPB&date=2026-12-02');
+  const results = await Promise.all(Array.from({ length: 100 }, () => pool.fetch(request())));
+  for (const response of results) { const board = await response.json(); assert.equal(board.fetchedAt, airportNow); assert.equal(board.flights.length, 2); }
+  assert.equal(calls, 1);
+  assert.equal((await pool.fetch(new Request('https://pool/api/schedules?operator=Sumburgh+Airport&base=EGPB&date=2026-12-01'))).status, 400);
 });
