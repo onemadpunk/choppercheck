@@ -23,6 +23,19 @@ def sbs(stamp, **fields):
 
 
 class NormalisationTests(unittest.TestCase):
+    def test_disabled_opensky_cannot_enter_upload_but_other_sources_remain(self):
+        with tempfile.TemporaryDirectory() as folder:
+            c = collector.Collector(Path(folder), Path(folder))
+            self.assertNotIn('opensky', c.feeds)
+            for source in ('adsbhub', 'adsb.fi', 'opensky'):
+                c.feeds[source] = {'source': source, 'collectedAt': NOW * 1000,
+                                  'aircraft': {'407abc': {'hex': '407abc', 'lat': 60, 'lon': -1,
+                                                         'observedAt': NOW * 1000}}}
+            with patch.object(collector.time, 'time', return_value=NOW):
+                data = c.payload()
+            self.assertEqual([f['source'] for f in data['feeds']], ['adsbhub', 'adsb.fi'])
+            self.assertTrue(all(len(f['ac']) == 1 for f in data['feeds']))
+
     def test_adsbfi_preserves_millisecond_snapshot_and_position_age(self):
         raw = {"hex": "407ABC", "lat": 60, "lon": -1, "seen_pos": 90, "seen": 0,
                "flight": "HKS100 ", "t": "S92", "gs": None, "alt_baro": "ground"}
@@ -84,32 +97,15 @@ class NormalisationTests(unittest.TestCase):
         aircraft = {}
         self.assertFalse(collector.sbs_update(sbs(NOW).replace("407abc", "1"), aircraft, NOW))
         self.assertEqual(aircraft, {})
-        row = ["407abc", "HKS100", "UK", None, NOW, -1, 60, None, False, None, None, None, None, None, None, False, 0, 0]
-        self.assertEqual(collector.opensky_aircraft({"states": [row]}, NOW), {})
 
-    def test_opensky_uses_position_time_and_correct_units_without_filling_nulls(self):
-        row = ["407abc", "HKS100 ", "UK", NOW - 90, NOW, -1, 60, 1000, False, 100, 90, 1, None, None, "7000", False, 0, 8]
-        aircraft = collector.opensky_aircraft({"states": [row]}, NOW)["407abc"]
-        self.assertEqual(aircraft["observedAt"], (NOW - 90) * 1000)
-        self.assertAlmostEqual(aircraft["alt_baro"], 3280.839895)
-        self.assertAlmostEqual(aircraft["gs"], 194.3844492)
-        self.assertNotIn("alt_geom", aircraft)
-        self.assertEqual(aircraft["category"], "A7")
 
-    def test_budget_survives_process_restart(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            collector.write_json(root / "opensky-budget.json", {"nextAt": NOW + 120, "remainingCredits": 3996})
-            c = collector.Collector(root, root)
-            self.assertEqual(c.budget["nextAt"], NOW + 120)
-            self.assertEqual(c.budget["remainingCredits"], 3996)
 
     def test_norwegian_candidate_gets_lookup_type_and_is_not_classified_by_callsign(self):
         from unittest.mock import patch
         for fields in ({"icao_type": "S92", "registration": "G-TEST"}, {}):
             with self.subTest(fields=fields), tempfile.TemporaryDirectory() as folder:
                 c = collector.Collector(Path(folder), Path(folder))
-                c.feeds["opensky"].update(collectedAt=NOW * 1000, aircraft={"407abc": {
+                c.feeds["adsbhub"].update(collectedAt=NOW * 1000, aircraft={"407abc": {
                     "hex": "407abc", "flight": "NOR248", "lat": 60, "lon": 1, "observedAt": NOW * 1000}})
                 answer = {"response": {"aircraft": {"mode_s": "407ABC", **fields}}}
                 with patch.object(collector, "request_json", return_value=(answer, {})), \

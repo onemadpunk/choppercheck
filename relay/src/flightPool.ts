@@ -4,7 +4,7 @@ import {
 } from './relay';
 import { collectSchedule, scheduleSupported, validScheduleDate } from './schedules';
 import { SCHEDULE_BOARDS, supportsScheduleDate, ukScheduleDate, type ScheduleSource } from '../../src/types/schedules';
-import { IngestError, readSupplemental, supplementalHealth, supplementRegion, type SupplementalState } from './supplemental';
+import { activeSupplementalState, IngestError, readSupplemental, supplementalHealth, supplementRegion, type SupplementalState } from './supplemental';
 
 interface PoolContext {
   storage: { get<T>(key: string): Promise<T | undefined>; put<T>(key: string, value: T): Promise<void> };
@@ -44,7 +44,11 @@ export class FlightPool {
     this.sleep = options.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
     this.ready = ctx.blockConcurrencyWhile(async () => {
       const stored = await ctx.storage.get<StoredPool>(STORAGE_KEY);
-      this.supplemental = await ctx.storage.get<SupplementalState>('supplemental-v1');
+      const supplemental = await ctx.storage.get<SupplementalState>('supplemental-v1');
+      this.supplemental = activeSupplementalState(supplemental);
+      if (supplemental?.feeds.some(feed => feed.source === 'opensky')) {
+        await ctx.storage.put('supplemental-v1', this.supplemental);
+      }
       if (stored?.version === 1) {
         this.answers = new Map(stored.answers);
         this.sourceState = restoreFlightSourceState(stored.sources);

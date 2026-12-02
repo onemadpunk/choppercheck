@@ -132,6 +132,14 @@ There are two browser fallback stores: raw responses up to twelve hours old and 
 
 ## Receiver operations
 
+OpenSky API collection/public integration is removed following its later
+licensing reply and the user's free-only requirement. The separate
+`opensky-feeder.service` is only an outward receiver contribution. Do not restore
+API use on the basis of feeder credits or the earlier automatic acknowledgement.
+The relay discards legacy OpenSky batches and reports it in `disabledSources`;
+other sources must remain usable. See the
+[removal report](audits/2026-12-02-opensky-removal.md) for installation/release status.
+
 The supplied Pi transcript reports active clients for adsb.fi, adsb.lol, airplanes.live, TheAirTraffic and FlyItalyADSB on 27 November. It does not verify that a website key has feeder benefits activated. A receiver can contribute to several networks while its local tar1090 view still shows only the aircraft it receives or configured return feeds.
 
 With an authenticated Pi shell, read-only checks can include:

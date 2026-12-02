@@ -12,12 +12,10 @@ import subprocess
 import threading
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
 RETENTION = 600
-OPEN_SKY_INTERVAL = 120  # Four credits/query: <= 2,880/day, leaving standard-tier headroom.
 ADSB_FI_INTERVAL = 30  # One full feeder snapshot; never one request per region/visitor.
 HEX = re.compile(r"^[0-9a-f]{6}$", re.I)
 LOOKUP_CANDIDATE = re.compile(r"^(BHL|HKS|NHZ|OHS|ULR|NOR|BNO|LTR|SRD|SRG|CGI|RESCUE|UKP|HLE|DOC|LIFE)", re.I)
@@ -98,31 +96,6 @@ def sbs_update(line, aircraft, now):
     return True
 
 
-def opensky_aircraft(data, now):
-    result = {}
-    for v in data.get("states") or []:
-        if len(v) < 17 or not isinstance(v[0], str) or not HEX.fullmatch(v[0]):
-            continue
-        lat, lon, stamp = number(v[6]), number(v[5]), number(v[3])
-        if not regional(lat, lon) or stamp is None or stamp > now + 5 or now - stamp > RETENTION:
-            continue
-        a = {"hex": v[0].lower(), "lat": lat, "lon": lon, "observedAt": stamp * 1000}
-        if isinstance(v[1], str) and v[1].strip():
-            a["flight"] = v[1].strip()[:16]
-        # Unit conversions; nulls do not become zero. last_contact never dates a position.
-        for field, index, factor in (("alt_baro", 7, 3.280839895), ("alt_geom", 13, 3.280839895),
-                                     ("gs", 9, 1.943844492), ("track", 10, 1), ("geom_rate", 11, 196.8503937)):
-            value = number(v[index])
-            if value is not None:
-                a[field] = value * factor
-        if v[8] is True:
-            a["alt_baro"] = "ground"
-        if len(v) > 17 and v[17] == 8:
-            a["category"] = "A7"
-        if isinstance(v[14], str) and re.fullmatch(r"[0-7]{4}", v[14]):
-            a["squawk"] = v[14]
-        result[a["hex"]] = a
-    return result
 
 
 def adsbfi_aircraft(data, now):
@@ -176,11 +149,9 @@ class Collector:
         self.config_dir, self.data_dir = config_dir, data_dir
         self.lock = threading.Lock()
         self.stop = threading.Event()
-        self.feeds = {s: {"source": s, "collectedAt": 0, "aircraft": {}} for s in ("adsbhub", "opensky", "adsb.fi")}
+        self.feeds = {s: {"source": s, "collectedAt": 0, "aircraft": {}} for s in ("adsbhub", "adsb.fi")}
         self.metadata = read_json(data_dir / "metadata.json", {})
-        self.budget = read_json(data_dir / "opensky-budget.json", {})
         self.adsbfi_budget = read_json(data_dir / "adsbfi-budget.json", {})
-        self.token, self.token_until = None, 0
         self.last_upload = None
 
     def read_sbs(self):
@@ -210,52 +181,6 @@ class Collector:
                 pass
             self.stop.wait(20)
 
-    def read_opensky(self):
-        while not self.stop.is_set():
-            now = time.time()
-            wait = self.budget.get("nextAt", 0) - now
-            if wait > 0:
-                self.stop.wait(min(wait, 30))
-                continue
-            # Reserve before the request so restarting this process cannot reset the budget.
-            self.budget["nextAt"] = now + OPEN_SKY_INTERVAL
-            write_json(self.data_dir / "opensky-budget.json", self.budget)
-            try:
-                if subprocess.run(["systemctl", "is-active", "--quiet", "opensky-feeder.service"]).returncode:
-                    continue
-                if not self.token or time.time() >= self.token_until:
-                    credential = read_json(self.config_dir / "opensky-credentials.json", {})
-                    body = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": credential["clientId"],
-                                                   "client_secret": credential["clientSecret"]}).encode()
-                    token, _ = request_json("https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token",
-                                            {"Content-Type": "application/x-www-form-urlencoded"}, body)
-                    self.token, self.token_until = token["access_token"], time.time() + token.get("expires_in", 1800) - 60
-                data, headers = request_json("https://opensky-network.org/api/states/all?lamin=49&lomin=-12&lamax=70&lomax=20&extended=1",
-                                             {"Authorization": "Bearer " + self.token})
-                now = time.time()
-                stamp = number(data.get("time"))
-                if stamp is None or abs(now - stamp) > 30:
-                    raise ValueError("Old OpenSky snapshot")
-                ac = opensky_aircraft(data, now)
-                remaining = number(headers.get("X-Rate-Limit-Remaining"))
-                if remaining is not None:
-                    self.budget["remainingCredits"] = remaining
-                    if remaining < 4:
-                        self.budget["nextAt"] = (math.floor(now / 86400) + 1) * 86400 + 60
-                    write_json(self.data_dir / "opensky-budget.json", self.budget)
-                with self.lock:
-                    self.feeds["opensky"] = {"source": "opensky", "collectedAt": stamp * 1000, "aircraft": ac,
-                                             **({"remainingCredits": remaining} if remaining is not None else {})}
-            except urllib.error.HTTPError as e:
-                if e.code == 401:
-                    self.token = None
-                if e.code == 429:
-                    retry = number(e.headers.get("X-Rate-Limit-Retry-After-Seconds"))
-                    tomorrow = (math.floor(time.time() / 86400) + 1) * 86400 + 60
-                    self.budget["nextAt"] = max(self.budget["nextAt"], time.time() + retry if retry is not None else tomorrow)
-                    write_json(self.data_dir / "opensky-budget.json", self.budget)
-            except (OSError, ValueError, KeyError):
-                pass
 
     def poll_adsbfi(self):
         """Reserve durably before any I/O; all failures and restarts retain the limit."""
@@ -321,6 +246,8 @@ class Collector:
         feeds = []
         with self.lock:
             for f in self.feeds.values():
+                if f["source"] not in ("adsbhub", "adsb.fi"):
+                    continue
                 if not f["collectedAt"] or now - f["collectedAt"] / 1000 > RETENTION:
                     continue
                 ac = []
@@ -351,7 +278,7 @@ class Collector:
         self.last_upload = time.time()
 
     def run(self, endpoint):
-        for target in (self.read_sbs, self.read_opensky, self.read_adsbfi, self.enrich):
+        for target in (self.read_sbs, self.read_adsbfi, self.enrich):
             threading.Thread(target=target, daemon=True).start()
         try:
             while not self.stop.wait(10):
@@ -365,7 +292,7 @@ class Collector:
                 data = self.payload()
                 write_json(self.data_dir / "collector-status.json", {"at": time.time(), "upload": status, "lastUploadAt": self.last_upload,
                            "sources": {f["source"]: {"aircraft": len(f["ac"]), "collectedAt": f["collectedAt"]} for f in data["feeds"]},
-                           "openskyBudget": self.budget.copy(), "adsbfiBudget": self.adsbfi_budget.copy()})
+                           "disabledSources": ["opensky"], "adsbfiBudget": self.adsbfi_budget.copy()})
         finally:
             self.stop.set()
 

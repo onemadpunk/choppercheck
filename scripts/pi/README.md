@@ -6,13 +6,14 @@ belong on the receiver, not in this repository.
 
 ## Shared website collector
 
-`collect-supplemental.py` reads ADSBHub's aggregate SBS stream, polls OpenSky every
-120 seconds, fetches adsb.fi's full feeder snapshot at most once per 30 seconds,
+`collect-supplemental.py` reads ADSBHub's aggregate SBS stream,
+fetches adsb.fi's full feeder snapshot at most once per 30 seconds,
 and uploads signed regional snapshots to the relay every ten seconds. One
 collector serves all website visitors. Provider calls do not depend on visitor
-count. The four-credit OpenSky query costs at most 2,880 credits/day; the next
-allowed request and remaining balance persist across restarts. A 429 uses the
-provider's wait time or the next UTC day. No faster feeder entitlement is assumed.
+count. OpenSky API collection is removed: its later licensing reply declined
+free public-website use, and the user requires zero cost. The separate
+`opensky-feeder.service` contribution does not enable API collection or public
+display. Existing private OAuth/budget files are unused by this collector.
 
 adsb.fi uses `https://opendata.adsb.fi/api/v2/snapshot` from the contributing
 receiver's network, with an active `adsbfi-feed.service` required. Its 30-second
@@ -28,8 +29,9 @@ is required; loss of entitlement backs off rather than switching plans.
 
 The Pi requires Python 3 and `python3-cryptography` (already present at setup).
 Its private `~/.config/choppercheck-feeders/` directory contains
-`opensky-credentials.json` and an Ed25519 `ingest-key.pem`, both owner-readable
-only. Only the public SPKI verifier is published in `relay/wrangler.toml`.
+an Ed25519 `ingest-key.pem`, owner-readable only. Any legacy
+`opensky-credentials.json` stays private and unused. Only the public SPKI
+verifier is published in `relay/wrangler.toml`.
 The Worker checks signatures, bounded payloads, signed timestamps and duplicate
 uploads; the endpoint does not confer administrative access. Rotate the signing
 key by replacing the private Pi key and deploying its matching public verifier.
@@ -47,8 +49,9 @@ disable existing providers. Original position times determine live/last-seen
 expiry even through cache reads, restarts or Pi outages. The website receives
 the usual readsb-shaped feeds, separately credited, filtered to existing circles.
 
-SBS identity/velocity messages do not renew position timestamps. OpenSky uses
-`time_position`, not `last_contact`, with metres/second converted to feet/knots.
+SBS identity/velocity messages do not renew position timestamps. The relay
+discards OpenSky from legacy signed uploads and removes stored OpenSky batches
+on startup; other signed sources remain usable. Health reports OpenSky disabled.
 Unknown values stay absent. Known helicopter-operator callsigns select a bounded
 ADSBDB aircraft lookup (at most one per 30 seconds, cached seven days); only the
 returned type or reported rotorcraft category determines classification. Callsign

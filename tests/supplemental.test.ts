@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { FlightPool } from '../relay/src/flightPool';
-import { readSupplemental, supplementRegion } from '../relay/src/supplemental';
+import { readSupplemental, supplementalHealth, supplementRegion, type SupplementalState } from '../relay/src/supplemental';
 
 const NOW = 1_800_000_000_000;
 const keys = generateKeyPairSync('ed25519');
 const publicKey = keys.publicKey.export({ format: 'der', type: 'spki' }).toString('base64');
 const report = (over = {}) => ({ hex: '407abc', lat: 60, lon: -1, observedAt: NOW - 2000, t: 'S92', ...over });
-const envelope = (sentAt = NOW) => ({ version: 1, sentAt, feeds: [{ source: 'opensky', collectedAt: sentAt - 1000,
+const envelope = (sentAt = NOW) => ({ version: 1, sentAt, feeds: [{ source: 'adsbhub', collectedAt: sentAt - 1000,
   remainingCredits: 3996, ac: [report()] }] });
 function upload(value: unknown, tamper = false) {
   const body = JSON.stringify(value);
@@ -69,14 +69,40 @@ test('additional feeds pool alongside current sources and respect configured cir
   assert.equal(body.feeds[1].ac[0].seen_pos, 2);
 });
 
-test('three signed feeds are accepted; duplicate and unrelated sources are rejected', async () => {
+test('legacy signed batches discard OpenSky while retaining both free sources; invalid sources still fail', async () => {
   const body = { version: 1, sentAt: NOW, feeds: ['adsbhub', 'opensky', 'adsb.fi'].map(source => ({
     source, collectedAt: NOW, ac: [report()] })) };
-  assert.equal((await readSupplemental(upload(body), publicKey, NOW)).feeds.length, 3);
+  assert.deepEqual((await readSupplemental(upload(body), publicKey, NOW)).feeds.map(f => f.source), ['adsbhub', 'adsb.fi']);
   body.feeds[2].source = 'opensky';
   await assert.rejects(readSupplemental(upload(body), publicKey, NOW), /Invalid supplemental feed/);
   body.feeds[2].source = 'unapproved';
   await assert.rejects(readSupplemental(upload(body), publicKey, NOW), /Invalid supplemental feed/);
+});
+
+test('OpenSky-only legacy data cannot produce aircraft or healthy provider status', () => {
+  const state: SupplementalState = { sentAt: NOW, receivedAt: NOW, feeds: [{
+    source: 'opensky', collectedAt: NOW, ac: [report()],
+  }] };
+  assert.equal(supplementRegion(null, state, 'north-sea', NOW), null);
+  assert.deepEqual(supplementalHealth(state, NOW).sources, {});
+  assert.deepEqual(supplementalHealth(state, NOW).disabledSources, ['opensky']);
+});
+
+test('a restart purges stored OpenSky and an old collector cannot reintroduce it', async () => {
+  const ctx = context();
+  await ctx.storage.put('supplemental-v1', { sentAt: NOW - 10_000, receivedAt: NOW - 10_000,
+    feeds: ['opensky', 'adsbhub', 'adsb.fi'].map(source => ({ source, collectedAt: NOW - 10_000, ac: [report()] })) });
+  const pool = new FlightPool(ctx, { SUPPLEMENTAL_FEED_PUBLIC_KEY: publicKey }, { now: () => NOW,
+    fetch: (async () => new Response('', { status: 403 })) as typeof fetch });
+  let body: any = await (await pool.fetch(request())).json();
+  assert.deepEqual(body.feeds.map((f: any) => f.source), ['adsbhub', 'adsb.fi']);
+  const stored = await ctx.storage.get<SupplementalState>('supplemental-v1');
+  assert.deepEqual(stored!.feeds.map(f => f.source), ['adsbhub', 'adsb.fi']);
+  assert.equal((await pool.fetch(upload({ version: 1, sentAt: NOW, feeds: [{ source: 'opensky',
+    collectedAt: NOW, ac: [report({ hex: 'abcdef' })] }] }))).status, 200);
+  body = await (await pool.fetch(request())).json();
+  assert.deepEqual(body.feeds.map((f: any) => f.source), ['adsbhub', 'adsb.fi']);
+  assert.ok(body.feeds.every((f: any) => f.ac.every((a: any) => a.hex !== 'abcdef')));
 });
 
 test('adsb.fi cloud and Pi reports merge once by original time and keep other providers', async () => {
