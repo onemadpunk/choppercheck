@@ -29,14 +29,14 @@
       "https://github.com/onemadpunk/choppercheck/blob/main/src/utils/dataQuality.ts"
     ]
   },
-  "status": "The relay pools eligible answers from adsb.fi, airplanes.live, FlyItalyADSB and adsb.lol with signed, shared Pi snapshots from ADSBHub, OpenSky and adsb.fi's feeder endpoint. Each source retains its own attribution and original position time. The browser can also query airplanes.live directly. Refusal, rate limits and missing reception can reduce coverage; no source guarantees complete positions.",
+  "status": "The relay pools eligible answers from adsb.fi, airplanes.live, FlyItalyADSB and adsb.lol with signed, shared Pi snapshots from ADSBHub and adsb.fi's feeder endpoint. Each source retains its own attribution and original position time. The browser can also query airplanes.live directly. OpenSky API collection and public display are disabled because free public-website permission is not established. Refusal, rate limits and missing reception can reduce coverage; no source guarantees complete positions.",
   "activeFeed": {
     "name": "Multiple community networks",
     "url": "https://adsb.fi/",
     "terms": "https://github.com/adsbfi/opendata#terms",
     "coverage": "Four overlapping 250 NM query regions for the UK/Ireland, North Sea and central Norway. Query geometry does not guarantee reception, particularly at low altitude offshore.",
     "processing": "Preserve provider fields and timestamps, filter invalid positions/ground transmitters, and use the same public browser decoding, expiry and prediction methods described below. The ODbL statements below do not apply to adsb.fi data.",
-    "refresh": "The site reads a globally coordinated five-second regional cache. Existing providers retain their source pacing and cooldowns. One Pi collector reads the ADSBHub aggregate continuously, polls OpenSky every 120 seconds within its verified standard allowance, and uploads signed batches every ten seconds, independently of visitor count. Hidden browser pages stop aircraft polls; the Pi collector continues. Restart-safe OpenSky scheduling and provider rate-limit waits apply.",
+    "refresh": "The site reads a globally coordinated five-second regional cache. Existing providers retain their source pacing and cooldowns. One Pi collector reads the ADSBHub aggregate continuously, fetches adsb.fi's feeder snapshot at most once per 30 seconds, and uploads signed batches every ten seconds, independently of visitor count. Hidden browser pages stop aircraft polls; the Pi collector continues. Restart-safe adsb.fi pacing and provider rate-limit waits apply. OpenSky is not collected.",
     "retention": "The global collector stores latest regional answers, source cooldown/reuse state and one latest supplemental batch. Original position times govern the 45-second live limit and ten-minute separate last-seen limit. New envelopes, identity/velocity updates, cache reads, restarts and collector outages do not renew position time. No visitor-location or historical-flight database is maintained.",
     "backup": {
       "name": "adsb.lol",
@@ -92,9 +92,9 @@
       "name": "OpenSky Network",
       "url": "https://opensky-network.org/",
       "terms": "https://opensky-network.org/about/terms-of-use",
-      "permission": "Personal non-commercial public site while actively feeding, as confirmed by OpenSky; no commercial entity, payments, donations or advertising. Subject to API credit limits.",
+      "status": "Disabled on 2 December 2026 following a later licensing reply that declined no-cost public-website use. No paid licence accepted. Listed here for historical attribution only.",
       "citation": "Matthias Schäfer, Martin Strohmeier, Vincent Lenders, Ivan Martinovic, Matthias Wilhelm. Bringing Up OpenSky: A Large-scale ADS-B Sensor Network for Research. IPSN 2014, pp. 83–94.",
-      "method": "OAuth credentials stay on the Pi. Actual time_position dates positions; last_contact does not. Original missing values and converted units are preserved."
+      "method": "The collector no longer calls OpenSky. The relay discards OpenSky entries in older signed uploads and removes persisted OpenSky batches on startup. The separate receiver contribution does not enable website access."
     }
   ],
   "aircraftMetadata": {

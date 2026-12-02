@@ -7,6 +7,13 @@ export interface SupplementalFeed { source: 'adsbhub' | 'opensky' | 'adsb.fi'; c
 export interface SupplementalState { sentAt: number; receivedAt: number; feeds: SupplementalFeed[] }
 export class IngestError extends Error { constructor(message: string, public status: number) { super(message); } }
 
+/** OpenSky's later licence reply does not permit this free public integration.
+ * Accept older signed envelope versions without publishing or retaining that source.
+ */
+export function activeSupplementalState(state: SupplementalState | undefined): SupplementalState | undefined {
+  return state && { ...state, feeds: state.feeds.filter(feed => feed.source !== 'opensky') };
+}
+
 /** Only the Pi has the signing key. The Worker holds a public verifier, never provider credentials. */
 export async function readSupplemental(request: Request, publicKey: string | undefined, now: number): Promise<SupplementalState> {
   if (!publicKey) throw new IngestError('Supplemental collector not configured', 503);
@@ -63,7 +70,7 @@ export async function readSupplemental(request: Request, publicKey: string | und
     return { source: feed.source, collectedAt: feed.collectedAt, ac: [...unique.values()],
       ...(finite(feed.remainingCredits) && feed.remainingCredits >= 0 ? { remainingCredits: Math.floor(feed.remainingCredits) } : {}) };
   });
-  return { sentAt: body.sentAt, receivedAt: now, feeds };
+  return activeSupplementalState({ sentAt: body.sentAt, receivedAt: now, feeds })!;
 }
 
 function distanceNm(lat: number, lon: number, lat2: number, lon2: number) {
@@ -73,7 +80,9 @@ function distanceNm(lat: number, lon: number, lat2: number, lon2: number) {
 }
 
 export function supplementalHealth(state: SupplementalState | undefined, now: number) {
+  state = activeSupplementalState(state);
   return { lastUploadAt: state?.receivedAt ?? null, uploadAgeSeconds: state ? Math.max(0, (now - state.receivedAt) / 1000) : null,
+    disabledSources: ['opensky'],
     sources: Object.fromEntries((state?.feeds ?? []).map(f => [f.source, { collectedAt: f.collectedAt,
       status: now - state!.receivedAt <= 30_000 && now - f.collectedAt <= sourceMaxAge(f.source) ? 'ok' : 'stale',
       collectionAgeSeconds: Math.max(0, (now - f.collectedAt) / 1000), aircraft: f.ac.length,
@@ -84,6 +93,7 @@ const sourceMaxAge = (source: string) => source === 'opensky' ? 180_000 : source
 
 /** Generate a current envelope, but derive every aircraft's age from its original position time. */
 export function supplementRegion(base: any, state: SupplementalState | undefined, regionId: string, now: number) {
+  state = activeSupplementalState(state);
   if (!state || now - state.receivedAt > SUPPLEMENTAL_RETENTION_MS) return base;
   const region = REGIONS[regionId]; if (!region) return base;
   const feeds = [...(base?.feeds ?? [])];

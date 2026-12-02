@@ -59,7 +59,7 @@ Passing software checks does not resolve the factual ledger's remaining operatio
 
 ## Supplemental feeds, 1 December 2026
 
-ADSBHub/OpenSky now enter the same shared buffer through signed Pi uploads. Both were verified in live regional replies; the current browser listed the new providers. Original position dates, separate live/last-seen expiry and existing sources remain in use. This adds working data paths; the [release samples](audits/2026-12-01-supplemental-release.json) did not establish an extra recognised fresh helicopter or FR24 parity.
+ADSBHub and adsb.fi enter the same shared buffer through signed Pi uploads, preserving original position dates and separate live/last-seen expiry. OpenSky was verified in the historical [release samples](audits/2026-12-01-supplemental-release.json), but its later licensing reply declined free public-website use. Its API collection and public input are now disabled in the implementation, including legacy/persisted batches; check the removal release report for deployment status. Neither the earlier integration nor its removal establishes FR24 parity or complete helicopter coverage.
 
 The [adsb.fi feeder snapshot addition](audits/2026-12-01-adsbfi-snapshot.md) is
 released through PR #37, with successful CI, relay and Pages publication. The

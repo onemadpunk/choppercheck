@@ -270,3 +270,48 @@ single 17:32 UTC anonymous AvioADSB 100 NM Shetland query returned zero records,
 so it demonstrated no additional helicopters and says nothing conclusive
 about daytime coverage. No new feeder/account/payment/integration was added,
 and no future monitoring or reminder was scheduled.
+
+The user then requested genuinely additional sources. The
+[additional-source research](audits/2026-12-02-additional-position-sources.md)
+records Bristow's confirmed client satellite tracking (no public/free sharing
+permission established), Airframes datalink positions (not ADS-B; relevant
+helicopter reports and public-buffer rights unverified), and SafeSky's mixed
+network (written agreement and storage/combination restrictions). Avinor's
+official free XML feed returned HKS helicopter movements for Stavanger and
+Bergen, but no coordinates; it is a Norwegian board opportunity, not a track
+fix. Offshore Data Atlas explicitly attributes its positions to adsb.lol and
+is not an independent new network. No new service was integrated or paid for,
+and the recorded missing-position gap remains open.
+
+## OpenSky permission conflict, 2 December 2026
+
+The user supplied a later reply on ticket 838173 which declines no-cost public
+website use and proposes a paid licence. This contradicts the earlier automatic
+acknowledgement granting implicit permission to qualifying non-commercial
+feeders. The user continues to require zero cost. Do not accept a licence,
+follow a payment checkout, or treat this as authorisation to spend money.
+
+[Current published terms](https://opensky-network.org/about/terms-of-use)
+require an agreement for operational REST integration even by non-profit
+entities; that confirms the agreement requirement, not the quoted price or
+the pasted email's authenticity. The pasted text alone lacks full sender
+headers. Free feeder API credits are not proof of public-display permission.
+Reconcile the earlier feeder exception with the specific later response before
+again describing the public integration as confirmed free/authorised.
+
+A read-only production health check at **18:58:18 UTC** still showed OpenSky
+`status: ok`, collection age about 62 seconds, 732 regional aircraft and 6,128
+remaining credits. Those are aggregate aircraft, not helicopter or unique
+coverage counts. OpenSky has **not been paused** by this check; neither the Pi
+nor production code was changed. A proposed restriction should affect OpenSky
+API collection/public display alone, preserving the other pooled sources and
+the separate receiver contribution unless the user directs otherwise. No paid
+plan was accepted and no reply was sent during this review.
+
+The user subsequently rejected paid OpenSky access and authorised its removal.
+The [removal report](audits/2026-12-02-opensky-removal.md) records the new collector,
+legacy upload filtering, stored-batch purging and release status. The Pi's new
+collector was installed and verified uploading only ADSBHub/adsb.fi; the separate
+OpenSky contribution and other feeds remain active. The earlier active-input
+observation is historical. Check the report's release follow-up for public relay
+and notice deployment before declaring the removal complete.
