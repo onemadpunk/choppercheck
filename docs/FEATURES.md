@@ -84,3 +84,13 @@ three helicopter reports, including HKS251 and NOR781 S-92s. These were 34–42
 seconds old. This is a measured conditional fallback benefit; direct browser
 requests actually succeeded, and the full pool gained no extra/fresher
 helicopters in the paired samples.
+
+## Ground helicopter reports, 2 December 2026
+
+The user wants ground positions retained for crew-change progress. The
+[implementation report](audits/2026-12-02-ground-reports.md) describes separate
+ground cards and fixed map markers, explicit provider state, original ages,
+ten-minute retention and latest-state transitions. Ground reports are excluded
+from airborne alerts, prediction, ETAs and turnback updates. TypeScript, lint,
+129 tests and synthetic phone/desktop Crew cases passed; publication/live
+verification is still pending. Visibility depends on an actual provider report.

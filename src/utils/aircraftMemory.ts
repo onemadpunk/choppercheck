@@ -7,17 +7,19 @@ export function rememberAircraftReports(memory: Map<string, AircraftTarget>, rep
   for (const report of reports) {
     if (!Number.isFinite(report.observedAt) || report.observedAt! > now || now - report.observedAt! > LAST_SEEN_LIMIT_MS) continue;
     const prior = memory.get(report.hex);
-    if (!prior || report.observedAt! >= prior.observedAt!) memory.set(report.hex, {
+    if (!prior || report.observedAt! > prior.observedAt! ||
+      (report.observedAt === prior.observedAt && (!prior.onGround || report.onGround))) memory.set(report.hex, {
       ...report, lat: report.reportedLat ?? report.lat, lon: report.reportedLon ?? report.lon, source: 'live_adsb',
     });
   }
   for (const [hex, report] of memory) if (!Number.isFinite(report.observedAt) || now - report.observedAt! > LAST_SEEN_LIMIT_MS) memory.delete(hex);
-  const fresh: AircraftTarget[] = [], lastSeen: AircraftTarget[] = [];
+  const fresh: AircraftTarget[] = [], lastSeen: AircraftTarget[] = [], groundReports: AircraftTarget[] = [];
   for (const report of memory.values()) {
-    if (now - report.observedAt! <= FRESH_POSITION_MS) fresh.push(report);
+    if (report.onGround) { if (isRotaryAircraft(report)) groundReports.push(report); }
+    else if (now - report.observedAt! <= FRESH_POSITION_MS) fresh.push(report);
     else if (isRotaryAircraft(report)) lastSeen.push(report);
   }
-  return { fresh, lastSeen };
+  return { fresh, lastSeen, groundReports };
 }
 export function reportAge(observedAt: number | undefined, now = Date.now()) {
   if (!Number.isFinite(observedAt)) return 'Age unknown';

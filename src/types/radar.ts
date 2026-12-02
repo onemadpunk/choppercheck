@@ -117,6 +117,7 @@ export interface TurnbackInfo {
 }
 
 export interface AircraftTarget {
+  onGround?: boolean; // Explicit provider ground state, never inferred from low speed/altitude or rig proximity.
   observedAt?: number;
   provider?: string;
   reportedLat?: number;

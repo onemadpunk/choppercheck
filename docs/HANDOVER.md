@@ -213,3 +213,17 @@ Choppers App saved page contains ground markers (including ULR91X), and its
 frontend supports flagged estimates up to 11 minutes / position retention up
 to 12 minutes; this does not prove its backend has better fresh coverage.
 The receipt preserves timestamps and limitations. No live service changed.
+
+The user then clarified that ground helicopters are useful crew-change cues,
+including preparing to return home. The [ground report change](audits/2026-12-02-ground-reports.md)
+preserves explicit provider ground status, pools by latest observation, and
+shows separate fixed ground cards/markers in Flights, Pro and the map.
+After 45 seconds the label becomes last reported on ground, current status
+unknown; reports expire after ten minutes. They do not enter airborne alerts,
+ETAs, prediction or turnback updates. A newer departure removes the ground
+report. Software checks are passing; check the release follow-up before
+claiming this feature is published. No missing provider position is invented.
+The user explicitly clarified that ground status is general crew context, not
+rig-specific information without an actual flight-to-rig match. Ground reports
+are therefore excluded from the Today rig summary; no flight assignment or
+readiness is inferred from ground status, location or low speed.

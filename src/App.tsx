@@ -280,6 +280,7 @@ export default function App() {
   // Flights & Selection State
   const [flights, setFlights] = useState<AircraftTarget[]>([]);
   const [lastSeenFlights, setLastSeenFlights] = useState<AircraftTarget[]>([]);
+  const [groundReports, setGroundReports] = useState<AircraftTarget[]>([]);
   const [feedCheckedAt, setFeedCheckedAt] = useState<number | null>(null);
   const liveCount = flights.length;
   const [selectedFlightHex, setSelectedFlightHex] = useState<string | null>(null);
@@ -496,6 +497,7 @@ export default function App() {
       const reports = rememberAircraftReports(recentAircraftMapRef.current, []);
       setFlights(advanceAircraftPositionsSmoothly(reports.fresh, 2, activeFacility));
       setLastSeenFlights(reports.lastSeen);
+      setGroundReports(reports.groundReports);
     }, 2000);
     return () => clearInterval(timer);
   }, [activeFacility]);
@@ -507,6 +509,7 @@ export default function App() {
     firedAlertKeysRef.current.clear();
     setFlights([]);
     setLastSeenFlights([]);
+    setGroundReports([]);
     setFeedCheckedAt(null);
     setFeedState('loading');
   }, [activeFacility]);
@@ -529,7 +532,7 @@ export default function App() {
       );
       if (result.provider) setFeedProvider(result.provider);
       if (result.feedAvailable) setFeedCheckedAt(Date.now());
-      const reports = rememberAircraftReports(recentAircraftMapRef.current, [...result.flights, ...(result.lastSeenFlights ?? [])]);
+      const reports = rememberAircraftReports(recentAircraftMapRef.current, [...result.flights, ...(result.groundFlights ?? []), ...(result.lastSeenFlights ?? [])]);
       const current = advanceAircraftPositionsSmoothly(
         reports.fresh,
         0,
@@ -537,6 +540,7 @@ export default function App() {
       );
       setFlights(current);
       setLastSeenFlights(reports.lastSeen);
+      setGroundReports(reports.groundReports);
       setSelectedFlightHex((prev) => (current.some((f) => f.hex === prev) ? prev : null));
       return result.retryAfterMs;
     });
@@ -980,8 +984,8 @@ export default function App() {
   }, []);
 
   // Filter flights shown on map
-  const visibleFlights = useMemo(() => {
-    return flights.filter((f) => {
+  const { airborne: visibleFlights, ground: visibleGroundReports } = useMemo(() => {
+    const match = (f: AircraftTarget) => {
       if (categoryFilter === 'active_facility') {
         const matches =
           f.destinationCode === activeFacility.code ||
@@ -1008,8 +1012,9 @@ export default function App() {
       }
 
       return true;
-    });
-  }, [flights, categoryFilter, heliOpFilter, selectedFieldOperator, activeFacility]);
+    };
+    return { airborne: flights.filter(match), ground: groundReports.filter(match) };
+  }, [flights, groundReports, categoryFilter, heliOpFilter, selectedFieldOperator, activeFacility]);
 
   const selectedFlight = useMemo(
     () => flights.find((f) => f.hex === selectedFlightHex) || null,
@@ -1254,6 +1259,7 @@ export default function App() {
         flights={flights}
         feedState={feedState}
         lastSeenFlights={lastSeenFlights}
+        groundReports={groundReports}
         feedProvider={feedProvider}
         feedCheckedAt={feedCheckedAt}
         weatherLoading={ensembleLoading}
@@ -1669,7 +1675,7 @@ export default function App() {
                   feedProvider +
                   ' · ' +
                   liveCount +
-                  ' tracked aircraft'}
+                  ' airborne · ' + groundReports.length + ' ground reports'}
             </span>
           </div>
         </div>
@@ -1692,6 +1698,7 @@ export default function App() {
           <RadarMap
             flights={visibleFlights}
             lastSeenFlights={lastSeenFlights}
+            groundReports={visibleGroundReports}
             compactCrewMap={crewMode}
             isVisible={activeTab !== 'weather'}
             installations={visibleInstallations}
@@ -1738,7 +1745,7 @@ export default function App() {
             onLockMapSpot={handleLockMapSpot}
           />
 
-          {crewMode && <div className="absolute bottom-3 left-3 z-[450] max-w-[calc(100%-5rem)] rounded-full border border-slate-700 bg-slate-950/90 px-3 py-2 text-[11px] text-slate-300" role="status">{visibleFlights.length} recent report{visibleFlights.length === 1 ? '' : 's'} · {feedState === 'partial' ? 'partial coverage' : feedState === 'unavailable' ? 'feed unavailable' : feedState === 'loading' ? 'connecting' : 'ADS-B'}</div>}
+          {crewMode && <div className="absolute bottom-3 left-3 z-[450] max-w-[calc(100%-5rem)] rounded-full border border-slate-700 bg-slate-950/90 px-3 py-2 text-[11px] text-slate-300" role="status">{visibleFlights.length} airborne · {visibleGroundReports.length} ground reports · {feedState === 'partial' ? 'partial coverage' : feedState === 'unavailable' ? 'feed unavailable' : feedState === 'loading' ? 'connecting' : 'ADS-B'}</div>}
 
           {/* Floating Selected Aircraft Card on Desktop/Mobile so it never crushes the Weather Dock */}
           {selectedFlight && mobileDetailsOpen && (
@@ -1817,6 +1824,7 @@ export default function App() {
             {dockTab === 'flights' && (
               <CrewAndFlightBoard
                 flights={flights}
+                groundReports={groundReports}
                 activeFacility={activeFacility}
                 selectedFlight={selectedFlight}
                 onSelectFlight={(f) => {

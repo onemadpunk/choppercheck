@@ -72,7 +72,7 @@ export function SimpleHome({
   hasForecast,
   flights,
   feedState,
-  lastSeenFlights, feedProvider, feedCheckedAt, weatherLoading, forecastCheckedAt,
+  lastSeenFlights, groundReports = [], feedProvider, feedCheckedAt, weatherLoading, forecastCheckedAt,
   cachedForecastSavedAt, weatherModelId, airframePresetId, shoreBase, shoreBases,
   onRefreshWeather, onOpenWeather,
   initialScreen = 'home',
@@ -91,6 +91,7 @@ export function SimpleHome({
   flights: AircraftTarget[];
   feedState: 'loading' | 'available' | 'partial' | 'unavailable';
   lastSeenFlights: AircraftTarget[];
+  groundReports?: AircraftTarget[];
   feedProvider: string;
   feedCheckedAt: number | null;
   weatherLoading: boolean;
@@ -283,7 +284,7 @@ export function SimpleHome({
     <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1" aria-label="Flight views">
       {(['positions','schedule'] as const).map(tab => <button key={tab} aria-pressed={flightTab === tab} onClick={() => setFlightTab(tab)} className={`min-h-11 rounded-lg text-sm font-semibold cursor-pointer ${flightTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{tab === 'positions' ? 'Helicopters' : 'Operator board'}</button>)}
     </div>
-    {flightTab === 'positions' ? <FlightPositions flights={flights} lastSeenFlights={lastSeenFlights} facility={facility} feedState={feedState} onSelectFlight={onSelectFlight} /> : <ScheduleBoard base={shoreBase} bases={shoreBases} />}
+    {flightTab === 'positions' ? <FlightPositions flights={flights} lastSeenFlights={lastSeenFlights} groundReports={groundReports} facility={facility} feedState={feedState} onSelectFlight={onSelectFlight} /> : <ScheduleBoard base={shoreBase} bases={shoreBases} />}
   </main></div>{nav}</div>;
 
   return (
@@ -406,11 +407,11 @@ export function SimpleHome({
               <span className="text-[15px] font-semibold">
                 {!flightsKnown
                   ? feedState === 'loading'
-                    ? 'Looking for helicopters…'
+                    ? 'Looking for airborne helicopters…'
                     : 'Live helicopter positions are unavailable just now'
                   : nearby.length === 0
-                  ? 'No fresh helicopter reports within 50 NM'
-                  : `${nearby.length} helicopter${nearby.length > 1 ? 's' : ''} near your rig`}
+                  ? 'No fresh airborne helicopter reports within 50 NM'
+                  : `${nearby.length} airborne helicopter${nearby.length > 1 ? 's' : ''} near your rig`}
               </span>
               <button onClick={() => { setFlightTab('positions'); setScreen('flights'); }} className="min-h-[44px] px-3 text-[14px] text-[#7dd3fc] font-semibold cursor-pointer shrink-0">
                 All reports →
