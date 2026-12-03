@@ -5,6 +5,7 @@ import {
 import { collectSchedule, scheduleSupported, validScheduleDate } from './schedules';
 import { SCHEDULE_BOARDS, supportsScheduleDate, ukScheduleDate, type ScheduleSource } from '../../src/types/schedules';
 import { activeSupplementalState, IngestError, readSupplemental, supplementalHealth, supplementRegion, type SupplementalState } from './supplemental';
+import { addRadixwaveTrial, RadixwaveTrial } from './radixwaveTrial';
 
 interface PoolContext {
   storage: { get<T>(key: string): Promise<T | undefined>; put<T>(key: string, value: T): Promise<void> };
@@ -37,11 +38,13 @@ export class FlightPool {
   private fetcher: typeof fetch;
   private now: () => number;
   private sleep: (ms: number) => Promise<void>;
+  private radixwave: RadixwaveTrial;
 
   constructor(private ctx: PoolContext, private env: Env, options: PoolOptions = {}) {
     this.fetcher = options.fetch ?? ((input, init) => fetch(input, init));
     this.now = options.now ?? Date.now;
     this.sleep = options.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
+    this.radixwave = new RadixwaveTrial(ctx.storage, env, this.fetcher, this.now);
     this.ready = ctx.blockConcurrencyWhile(async () => {
       const stored = await ctx.storage.get<StoredPool>(STORAGE_KEY);
       const supplemental = await ctx.storage.get<SupplementalState>('supplemental-v1');
@@ -83,9 +86,10 @@ export class FlightPool {
     if (start > now) await this.sleep(start - now);
   }
 
-  private response(answer: Answer, region?: string): Response {
+  private async response(answer: Answer, region?: string): Promise<Response> {
     const ttl = Math.max(0, Math.ceil((answer.expires - this.now()) / 1000));
-    const body = region ? supplementRegion(answer.status === 200 ? JSON.parse(answer.body) : null, this.supplemental, region, this.now()) : null;
+    let body = region ? supplementRegion(answer.status === 200 ? JSON.parse(answer.body) : null, this.supplemental, region, this.now()) : null;
+    if (region) body = addRadixwaveTrial(body, await this.radixwave.getSnapshot(region), region, this.now());
     const status = body ? 200 : answer.status;
     return new Response(body ? JSON.stringify(body) : answer.body, { status, headers: {
       ...HEADERS, 'Cache-Control': `public, max-age=${ttl}`, ...(status === 503 ? { 'Retry-After': '10' } : {}),
@@ -119,6 +123,7 @@ export class FlightPool {
     if (url.pathname === '/health') return Response.json({ coordinator: 'global',
       scheduleCalendar: { day: ukScheduleDate(this.now()), sources: SCHEDULE_BOARDS.filter(board => board.bases.length).map(board => board.operator) },
       supplemental: supplementalHealth(this.supplemental, this.now()),
+      radixwaveTrial: await this.radixwave.health(),
       storageAvailable: !this.persistenceFailed,
       lastResult: Object.fromEntries(this.sourceState.outcomes),
       regions: Object.fromEntries([...this.answers].filter(([id]) => Object.hasOwn(REGIONS, id)).map(([id, answer]) => [id, { status: answer.status, expiresAt: answer.expires }])),

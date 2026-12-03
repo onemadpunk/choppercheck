@@ -7,7 +7,9 @@ compatibility_date = "2026-11-01"
 workers_dev = true
 
 [vars]
-# Public Ed25519 verifier only. The signing key and provider credentials remain on the Pi.
+RADIXWAVE_TRIAL_START = "2026-12-03T18:00:00Z"
+RADIXWAVE_TRIAL_UNTIL = "2027-01-01T00:00:00Z"
+# Public supplemental verifier. Signing key and feeder-only credentials stay on the Pi.
 SUPPLEMENTAL_FEED_PUBLIC_KEY = "MCowBQYDK2VwAyEAnLBM+eF9KJVVHNZ5rqMP1cE4sfM7/D9SR8GxMe+0Kk0="
 
 [[durable_objects.bindings]]

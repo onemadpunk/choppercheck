@@ -45,7 +45,10 @@ movements and supported operator boards, with source links, date, search and
 distinct scheduled/estimated/actual fields. See the
 [airport-board release report](docs/audits/2026-12-02-airport-boards.md) for
 verified sources and remaining limits; these boards do not supply aircraft
-positions or automatic flight-to-rig matches.
+positions or confirmed flight-to-rig assignments. The subsequent
+[board-matching change](docs/audits/2026-12-03-offshore-budget-board-matching.md)
+associates exact, current flight identifiers with published routes and keeps
+any short coverage-gap estimate separate from measured traffic.
 
 ## Run locally
 

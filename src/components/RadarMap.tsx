@@ -48,6 +48,7 @@ import {
 import { buildMarineTrafficUrl } from '../services/rigPositionService';
 import { calculateDistanceNm } from '../data/aircraftDecoder';
 import { LAST_SEEN_LIMIT_MS, reportAge } from '../utils/aircraftMemory';
+import type { PublishedRouteGuide } from '../utils/flightBoardMatch';
 import {
   Building2,
   Calendar,
@@ -83,6 +84,8 @@ interface RadarMapProps {
   isVisible?: boolean;
   installations: InstallationOrAirport[];
   selectedFlight: AircraftTarget | null;
+  flightDetailsOpen?: boolean;
+  publishedRoute?: PublishedRouteGuide | null;
   onSelectFlight: (flight: AircraftTarget) => void;
   activeFacility: InstallationOrAirport;
   onSelectFacility: (facility: InstallationOrAirport) => void;
@@ -281,6 +284,8 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   isVisible = true,
   installations,
   selectedFlight,
+  flightDetailsOpen = false,
+  publishedRoute,
   onSelectFlight,
   activeFacility,
   onSelectFacility,
@@ -654,7 +659,12 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     if (!containerRef.current?.clientWidth || !containerRef.current?.clientHeight) return;
     map.invalidateSize();
     if (mapViewTarget.seq <= 1) return;
-    map.flyTo([mapViewTarget.lat, mapViewTarget.lon], mapViewTarget.zoom, {
+    // Keep the selected report above the mobile details sheet instead of behind it.
+    const focus = selectedFlight && flightDetailsOpen && map.getSize().x < 1024
+      ? map.unproject(map.project([mapViewTarget.lat, mapViewTarget.lon], mapViewTarget.zoom)
+        .add([0, map.getSize().y * 0.34]), mapViewTarget.zoom)
+      : L.latLng(mapViewTarget.lat, mapViewTarget.lon);
+    map.flyTo(focus, mapViewTarget.zoom, {
       duration: 0.7,
     });
   }, [mapViewTarget.seq, isVisible]);
@@ -748,7 +758,22 @@ export const RadarMap: React.FC<RadarMapProps> = ({
         opacity: 0.95,
       }).addTo(group);
     }
-  }, [selectedFlight]);
+    if (publishedRoute) {
+      if (publishedRoute.reportAgeSeconds > 45) L.circleMarker([publishedRoute.from.lat, publishedRoute.from.lon], {
+        radius: 5, color: '#a8b0bf', fillOpacity: 0.25,
+      }).bindTooltip(`Last real report · ${Math.floor(publishedRoute.reportAgeSeconds)}s ago`, { className: 'radar-hover-tooltip' }).addTo(group);
+      L.polyline([[publishedRoute.from.lat, publishedRoute.from.lon], [publishedRoute.destination.lat, publishedRoute.destination.lon]], {
+        color: '#fbbf24', weight: 2, dashArray: '7 8', opacity: 0.6,
+      }).bindTooltip('Published route guide; not an observed flight path', { className: 'radar-hover-tooltip' }).addTo(group);
+      if (publishedRoute.estimated) {
+        L.circleMarker([publishedRoute.estimated.lat, publishedRoute.estimated.lon], {
+          radius: 9, color: '#fbbf24', dashArray: '3 3', fillOpacity: 0.08, weight: 2,
+        }).bindTooltip(`ESTIMATE · last real report ${Math.floor(publishedRoute.reportAgeSeconds)}s ago${mapRef.current && mapRef.current.getSize().x >= 600 ? ' · ' + escapeHtml(publishedRoute.basis) : ''}`, {
+          permanent: true, direction: 'top', offset: [0,-8], className: 'radar-hover-tooltip',
+        }).addTo(group);
+      }
+    }
+  }, [selectedFlight, publishedRoute]);
 
   // Render Live Helicopters and Aircraft.
   // Markers are kept and updated in place (keyed by hex) rather than cleared and rebuilt on every

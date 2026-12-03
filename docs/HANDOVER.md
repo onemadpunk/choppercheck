@@ -1,5 +1,12 @@
 # Project handover
 
+Current work: [offshore budget and flight-board route context](audits/2026-12-03-offshore-budget-board-matching.md), superseding the original 24-hour trial proposal.
+PR #42 on `codex/radixwave-coverage-trial` adds current-board matching, separately labelled route-gap estimates and a monthly offshore-focused query budget. Local checks pass; release/CI status is recorded in that report. Radixwave remains disabled without its private key. No key has been uploaded to GitHub or Cloudflare.
+
+Automatic approval review rejected the key upload because GitHub Actions was not explicitly authorised as a credential destination. Obtain explicit approval covering private GitHub Actions secrets for `onemadpunk/choppercheck` and the private secret on the existing Cloudflare `choppercheck-relay` Worker before retrying that operation. Do not bypass the rejection. Provider provenance/public-buffer clarification is still pending; the user's trial request does not establish a provider grant.
+
+The proposed source now covers two offshore-focused rectangles including adjacent shore bases. All visitors and both areas share a minimum 75-second cadence from 05:00–19:00 UTC and ten minutes otherwise, slowing if needed to preserve the month's balance. The durable cap is 24,000 attempted data requests with 1,000 provider units reserved; the current explicit window ends 1 January 2027. Existing feeds retain their normal refresh. Estimates never replace measured reports or confirm a destination, dispatch or rig assignment.
+
 Latest API result: [3 December successful free Radixwave test](audits/2026-12-03-radixwave-free-api-test.md).
 The user created/confirmed the Free account and authorised one private test
 key. Two targeted API lookups returned fresh changing HKS38N / G-EMEH

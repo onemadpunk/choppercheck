@@ -29,7 +29,7 @@ simultaneous misses and persists completed answers, cooldowns and source reuse s
 uses five-second memory/edge caches, preserving the coordinator's remaining TTL. It does not fall back to
 uncoordinated collection if the object is unavailable. See the [repair report](../docs/audits/2026-11-30-pooling-fix.md)
 for local validation, deployment requirements and Cloudflare free-plan limits.
-Public Bristow/OHS boards are globally cached for 120 seconds by operator/base/date; failures back off for 30 seconds. CHC/NHV are links only.
+Public Bristow/OHS boards are globally cached for 120 seconds by operator/base/date; failures back off for 30 seconds. NHV Aberdeen is imported when its public board is available; CHC remains an official link.
 Current weather/METAR is cached for 5 minutes; Open-Meteo forecast/marine/elevation pass-through for 10 minutes.
 Rig AIS is cached for 30 minutes, buoys for 15 minutes and nearby vessels for 5 minutes.
 
@@ -71,3 +71,55 @@ Keys stay in Cloudflare and are never sent to the browser or stored in this repo
 ## Signed supplemental snapshots
 
 The existing shared FlightPool also accepts bounded signed batches from the home Pi at `POST /api/ingest/supplemental`. The Worker publishes only an Ed25519 public verifier; signing keys stay on the Pi. ADSBHub and adsb.fi remain separate feeds with original position times and source credits. The Pi uploads every ten seconds. OpenSky API collection/public display is disabled following its later licensing reply and the user's free-only requirement: legacy signed OpenSky entries are discarded without rejecting the other sources, and persisted OpenSky batches are purged on startup. `/health` → `flightPool.supplemental` reports upload/collection ages and `disabledSources`. The separate OpenSky receiver contribution is independent. See the [receiver guide](../scripts/pi/README.md#shared-website-collector) and historical [integration report](../docs/audits/2026-12-01-supplemental-buffer.md).
+
+## Optional Radixwave offshore comparison
+
+`RADIXWAVE_API_KEY` is an optional private Worker secret. The existing deployment
+workflow can provision it from the same repository Actions secret, but no key
+has been uploaded. Explicit credential-destination approval is still required;
+see the [current implementation report](../docs/audits/2026-12-03-offshore-budget-board-matching.md).
+No key, invalid dates, a future start or expiry disables collection. The explicit
+UTC window currently ends at `2027-01-01T00:00:00Z` and cannot exceed 32 days.
+
+Only `north-sea` and `norway-central` demand can spend this source's budget:
+
+- North Sea / West of Shetland: south 56.8, north 62.5, west -5.5, east 6.5.
+- Norwegian offshore waters: south 62, north 69, west 0.5, east 13.5.
+
+Rectangles deliberately include nearby shore bases and coastal fringes; this is
+not a precise sea mask. UK/Ireland and South UK views do not trigger Radixwave.
+Requests include all aircraft within the selected rectangle, capped at 250.
+Filtering helicopters after receiving a response does not reduce the unit cost.
+A truncated response does not establish complete regional coverage.
+
+One global Durable Object collection is shared by all visitors and both areas:
+at least 75 seconds between requests from 05:00–19:00 UTC and ten minutes
+otherwise. This is a cost-priority window, not a calculation of daylight or
+flight permissions. When both areas are active, the oldest cached area is
+queried first; each area's refresh can therefore be slower than the shared
+cadence. No relevant visitors means no queries. Existing sources keep their
+normal pooling and refresh.
+
+A durable reservation precedes each data request. The UTC-month ceiling is
+24,000 attempts including failed requests, leaving at least 1,000 reported units
+unallocated. Remaining weighted time in the calendar month can slow the cadence
+further. A full 31-day baseline requires at most 22,692 attempted requests; tests
+also cover 28- and 29-day months and a reduced allowance. Budgets survive restarts.
+`/v1/usage` must verify Free, no billed overage and adequate limits initially
+and every fifteen minutes. Usage and aircraft requests share at least 1.1 seconds
+of spacing to respect the Free plan request-rate limit. Exhaustion, missing/invalid Free confirmation and
+storage failure stop this optional collection. No billing/upgrade API is called.
+
+Original observation ages are preserved. Reports over 45 seconds old can be
+re-enveloped with correctly increased `seen_pos` for the separate ten-minute
+last-seen/ground context; their observed time is not renewed. `/health` exposes
+`flightPool.radixwaveTrial` dates, areas, cadence, next request, counter and
+snapshot metadata without credentials. `freshAdditionalHelicoptersInRelay`
+compares current relay inputs only, includes fresh ground reports, and omits
+browser-direct Airplanes.live. It is not a whole-site missing-helicopter count.
+
+To stop, remove the Worker secret or shorten the end date and deploy. Removing
+only the GitHub secret does not revoke an already provisioned Worker secret.
+Edge answers may persist for five seconds; browser reports retain ordinary ages.
+Do not extend into standing use without resolving own-network/partner provenance
+and public-buffer terms.

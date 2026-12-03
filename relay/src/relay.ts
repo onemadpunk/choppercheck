@@ -18,6 +18,9 @@ export interface Env {
   SUPPLEMENTAL_FEED_PUBLIC_KEY?: string;
   FLYITALY_API_KEY?: string;
   ADSB_LOL_API_KEY?: string;
+  RADIXWAVE_API_KEY?: string;
+  RADIXWAVE_TRIAL_START?: string;
+  RADIXWAVE_TRIAL_UNTIL?: string;
   BARENTSWATCH_CLIENT_ID?: string;
   BARENTSWATCH_CLIENT_SECRET?: string;
   AISSTREAM_API_KEY?: string;
@@ -132,7 +135,7 @@ const sourceMinGap = (source: string, env: Env, state: FlightSourceState) => {
   }
   return 0;
 };
-export type Snapshot = { ac: any[]; now: number; total: number; source: string; attribution: string };
+export type Snapshot = { ac: any[]; now: number; total: number; source: string; attribution: string; collectedAt?: number };
 type SourceOutcome = { result: string; at: string; quota?: Record<string, string> };
 export interface FlightSourceState {
   cooldowns: Map<string, number>;

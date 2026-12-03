@@ -2,6 +2,7 @@
 export interface FeedCredit { name: string; url: string; licence?: { name: string; url: string }; citation?: { name: string; url: string } }
 
 const CREDITS: Record<string, FeedCredit> = {
+  radixwave: { name: 'Radixwave / adsb.win (trial)', url: 'https://radixwave.com/' },
   adsbhub: { name: 'ADSBHub contributors', url: 'https://www.adsbhub.org/' },
   opensky: { name: 'OpenSky Network', url: 'https://opensky-network.org/',
     citation: { name: 'Schäfer et al., IPSN 2014', url: 'https://opensky-network.org/data/aircraft' } },
