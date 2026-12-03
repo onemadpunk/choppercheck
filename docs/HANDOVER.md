@@ -1,7 +1,7 @@
 # Project handover
 
 Current work: [offshore budget and flight-board route context](audits/2026-12-03-offshore-budget-board-matching.md), superseding the original 24-hour trial proposal.
-PR #42 on `codex/radixwave-coverage-trial` adds current-board matching, separately labelled route-gap estimates and a monthly offshore-only query budget. Local checks pass; release/CI status is recorded in that report. Radixwave remains disabled without its private key. No key has been uploaded to GitHub or Cloudflare.
+PR #42 on `codex/radixwave-coverage-trial` adds current-board matching, separately labelled route-gap estimates and a monthly offshore-focused query budget. Local checks pass; release/CI status is recorded in that report. Radixwave remains disabled without its private key. No key has been uploaded to GitHub or Cloudflare.
 
 Automatic approval review rejected the key upload because GitHub Actions was not explicitly authorised as a credential destination. Obtain explicit approval covering private GitHub Actions secrets for `onemadpunk/choppercheck` and the private secret on the existing Cloudflare `choppercheck-relay` Worker before retrying that operation. Do not bypass the rejection. Provider provenance/public-buffer clarification is still pending; the user's trial request does not establish a provider grant.
 

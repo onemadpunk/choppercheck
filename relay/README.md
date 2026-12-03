@@ -106,7 +106,8 @@ unallocated. Remaining weighted time in the calendar month can slow the cadence
 further. A full 31-day baseline requires at most 22,692 attempted requests; tests
 also cover 28- and 29-day months and a reduced allowance. Budgets survive restarts.
 `/v1/usage` must verify Free, no billed overage and adequate limits initially
-and every fifteen minutes. Exhaustion, missing/invalid Free confirmation and
+and every fifteen minutes. Usage and aircraft requests share at least 1.1 seconds
+of spacing to respect the Free plan request-rate limit. Exhaustion, missing/invalid Free confirmation and
 storage failure stop this optional collection. No billing/upgrade API is called.
 
 Original observation ages are preserved. Reports over 45 seconds old can be

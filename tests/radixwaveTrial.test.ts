@@ -50,6 +50,19 @@ test('100 concurrent visitors and multiple regions share one trial collection; o
   assert.equal((await restarted.health()).reservedUnits, 2);
 });
 
+test('usage checks and aircraft calls share the Free plan per-second request limit', async () => {
+  let now = START;
+  const times: number[] = [], upstream = provider(() => now);
+  const fetcher = (async (...args: Parameters<typeof fetch>) => { times.push(now); return upstream.fetcher(...args); }) as typeof fetch;
+  const trial = new RadixwaveTrial(storage(), ENV, fetcher, () => now, async milliseconds => { now += milliseconds; });
+  await trial.getSnapshot('north-sea');
+  assert.equal(times.length, 2);
+  assert.ok(times[1] - times[0] >= 1100);
+  now = (await trial.health()).nextRequestAt + 1;
+  await trial.getSnapshot('north-sea');
+  assert.ok(times[2] - times[1] >= 1100);
+});
+
 test('durable unit ceiling survives restart and fails closed when allowance is nearly exhausted', async () => {
   let now = START;
   const store = storage(), upstream = provider(() => now, { used: 23998 });

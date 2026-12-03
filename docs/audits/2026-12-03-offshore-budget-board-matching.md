@@ -70,9 +70,10 @@ arrival, landing clearance or confirmed flight-to-rig assignment is inferred.
 
 ## Validation and bounded live evidence
 
-- TypeScript, hook-order lint, all **154** normal tests and the frontend build
+- TypeScript, hook-order lint, all **155** normal tests and the frontend build
   pass. New tests cover monthly budgets, exact board identifiers, ambiguity,
-  inactive rows, projection boundaries and cached observation ages.
+  inactive rows, projection boundaries, cached observation ages and shared
+  per-second spacing for usage checks plus aircraft requests.
 - Worker bundle dry-run passes without deploying or provisioning a credential.
 - Synthetic Crew smoke checks pass on phone and desktop, fifteen checks each.
   They include matched round trips, explicit known-destination selection, the
@@ -90,7 +91,8 @@ arrival, landing clearance or confirmed flight-to-rig assignment is inferred.
 - The scoped Gmail search found no reply to the already-sent Radixwave enquiry.
   No duplicate message was sent.
 
-Release CI and deployment status must be recorded after completion. Software
+General phone/desktop rig, weather and crash smoke checks also pass. Release CI
+and deployment status must be recorded after completion. Software
 checks do not establish schedule correctness, route certainty or flight safety.
 
 ## Activation remains outstanding

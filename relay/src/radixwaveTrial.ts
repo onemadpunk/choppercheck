@@ -43,7 +43,9 @@ export class RadixwaveTrial {
   private pending?: Promise<void>;
   private demand = new Map<OffshoreArea, number>();
   private storageAvailable = true;
-  constructor(private store: Store, private env: Env, private fetcher: typeof fetch, private now: () => number) {
+  private lastRequestAt = -Infinity;
+  constructor(private store: Store, private env: Env, private fetcher: typeof fetch, private now: () => number,
+    private pause: (milliseconds: number) => Promise<void> = ms => new Promise(resolve => setTimeout(resolve, ms))) {
     this.state = empty(now());
     this.ready = (async () => {
       const stored = await store.get<State>(STATE_KEY);
@@ -96,6 +98,11 @@ export class RadixwaveTrial {
   }
 
   private async request(path: string) {
+    // Usage checks also count against Free's one-request-per-second rate limit.
+    const wait = 1100 - (this.now() - this.lastRequestAt);
+    if (wait > 0) await this.pause(wait);
+    if (this.configuration(this.now()) !== 'active') throw new Error('Inactive collection window');
+    this.lastRequestAt = this.now();
     return this.fetcher('https://api.radixwave.com' + path, { headers: {
       Accept: 'application/json', Authorization: 'Bearer ' + this.env.RADIXWAVE_API_KEY,
     }, signal: AbortSignal.timeout(8_000) });
