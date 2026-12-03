@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-03",
+  "baselineCommit": "a96a84b",
+  "scope": "Bounded paired public-UI comparison and existing-feed probes; no ingestion from comparison maps, account, outreach, feeder or production change.",
+  "target": {
+    "callsign": "HKS38N",
+    "registration": "G-EMEH",
+    "hex": "407f56",
+    "type": "EC75"
+  },
+  "result": {
+    "additionalPublicMapPositionObserved": true,
+    "apiCoverageVerified": false,
+    "observationNetworkProvenanceVerified": false,
+    "publicBufferPermissionConfirmed": false,
+    "choppercheckGapFixed": false
+  },
+  "probes": [
+    {
+      "name": "2026-12-03-hks38n-1144",
+      "sha256": "161b1d4f4e18269b9cacfbe0308e3cac81cedc49162422b30eda0e9729e10b34",
+      "queries": {
+        "airplanes.live": {
+          "url": "https://api.airplanes.live/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:44:09Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.fi": {
+          "url": "https://opendata.adsb.fi/api/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:44:09Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.lol": {
+          "url": "https://api.adsb.lol/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:44:09Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "relay": {
+          "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+          "checkedAtUtc": "2026-12-03T11:44:21Z",
+          "httpStatus": 200,
+          "matches": []
+        }
+      },
+      "relaySnapshots": [
+        {
+          "source": "flyitalyadsb",
+          "aircraftCount": 80
+        },
+        {
+          "source": "adsbhub",
+          "aircraftCount": 93
+        },
+        {
+          "source": "adsb.fi",
+          "aircraftCount": 88
+        }
+      ]
+    },
+    {
+      "name": "2026-12-03-hks38n-1152",
+      "sha256": "057e1b026c69e1643aa4b74c40ffeaf22c7a4b621e14768221b53bdaeed25170",
+      "queries": {
+        "airplanes.live": {
+          "url": "https://api.airplanes.live/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:52:05Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.fi": {
+          "url": "https://opendata.adsb.fi/api/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:52:06Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.lol": {
+          "url": "https://api.adsb.lol/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:52:06Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "relay": {
+          "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+          "checkedAtUtc": "2026-12-03T11:52:15Z",
+          "httpStatus": 200,
+          "matches": []
+        }
+      },
+      "relaySnapshots": [
+        {
+          "source": "flyitalyadsb",
+          "aircraftCount": 80
+        },
+        {
+          "source": "adsbhub",
+          "aircraftCount": 93
+        },
+        {
+          "source": "adsb.fi",
+          "aircraftCount": 84
+        }
+      ]
+    }
+  ],
+  "publicUiObservations": [
+    {
+      "source": "FR24",
+      "clockUtc": "11:43",
+      "lat": 60.02916,
+      "lon": 0.08269,
+      "barometricAltitudeFt": 3675,
+      "groundSpeedKt": 136,
+      "sourceLabel": "Terrestrial ADS-B"
+    },
+    {
+      "source": "adsb.win map",
+      "approximateUtc": "11:51",
+      "registration": "G-EMEH",
+      "callsign": "HKS38N",
+      "altitudeFt": 3500,
+      "groundSpeedKtRange": [
+        133,
+        134
+      ],
+      "trackDegrees": 202,
+      "recentTrackPlotted": true
+    },
+    {
+      "source": "FR24",
+      "clockUtc": "11:51",
+      "lat": 59.76209,
+      "lon": -0.13733,
+      "barometricAltitudeFt": 3500,
+      "groundSpeedKt": 134
+    },
+    {
+      "source": "adsb.win aircraft page",
+      "approximateUtc": "11:53",
+      "status": "LIVE FLIGHT IN PROGRESS",
+      "displayedUpdateAgeSeconds": 29,
+      "altitudeFt": 3500,
+      "groundSpeedKt": 132,
+      "liveMapLinkLat": 59.731037,
+      "liveMapLinkLon": -0.162617
+    },
+    {
+      "source": "FR24",
+      "clockUtc": "11:53",
+      "lat": 59.6971,
+      "lon": -0.19025,
+      "barometricAltitudeFt": 3500,
+      "groundSpeedKt": 134
+    },
+    {
+      "source": "adsb.win aircraft page",
+      "approximateUtcRange": [
+        "11:53",
+        "11:54"
+      ],
+      "displayedUpdateAgeSeconds": 16,
+      "altitudeFt": 3500,
+      "groundSpeedKt": 133,
+      "liveMapLinkLat": 59.698242,
+      "liveMapLinkLon": -0.189331
+    }
+  ],
+  "urls": {
+    "fr24": "https://www.flightradar24.com/HKS38N/42d4540d",
+    "adsbwinMap": "https://map.adsb.win/",
+    "adsbwinAircraft": "https://adsb.win/aircraft/407f56",
+    "adsbwinLicence": "https://adsb.win/privacy-license",
+    "radixPricing": "https://radixwave.com/pricing/",
+    "radixTerms": "https://radixwave.com/terms/",
+    "radixDocs": "https://radixwave.com/docs/"
+  },
+  "publishedFreePlans": {
+    "freeMonthlyUnits": 25000,
+    "feederMonthlyUnits": 100000,
+    "aircraftPerUnit": 250,
+    "freeAndFeederStopAtAllowance": true,
+    "freeNeedsCard": false,
+    "feederStreamCount": 1,
+    "feederStreamAircraftCap": 500,
+    "entitlementActivated": false
+  },
+  "limitations": [
+    "One flight segment; not a fleet/route coverage census.",
+    "Public UI observations are not synchronised messages.",
+    "adsb.win observation provenance was not exposed. Its mixed API does not confer rights to restricted partner data.",
+    "FR24 exact receiver and last receiver timestamp were not verified.",
+    "North Sea relay only; not an all-region census.",
+    "SDRmap loaded aircraft rows but no conclusive target/freshness check was established."
+  ],
+  "nextEvidenceNeeded": [
+    "Own-network or display-only-partner provenance for these HKS38N observations.",
+    "Same missing positions available through a licensable documented API/stream.",
+    "No-cost permission for private collection, short shared cache and public browser JSON/display."
+  ]
+}

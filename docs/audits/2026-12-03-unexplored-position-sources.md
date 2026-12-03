@@ -1,5 +1,10 @@
 # Wider position-source search, 3 December 2026
 
+Later evidence: the [11:51–11:54 adsb.win follow-up](2026-12-03-adsbwin-coverage-followup.md)
+found a current HKS38N position absent from the checked existing inputs.
+That positive map observation updates this earlier search's coverage result.
+API access to the same observation and free public-buffer rights remain unverified.
+
 Baseline: `e3c9710`. The user asked to search unexplored ways of obtaining the
 offshore helicopter positions missing from ChopperCheck. Zero cost remains a
 requirement. This review covers additional receiver networks, feeder exchanges,

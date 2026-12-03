@@ -1,5 +1,15 @@
 # Project handover
 
+Latest positive coverage lead: [3 December adsb.win follow-up](audits/2026-12-03-adsbwin-coverage-followup.md).
+At approximately 11:51–11:54 UTC adsb.win displayed a fresh moving HKS38N /
+G-EMEH position while the existing public feeds and North Sea relay had no
+matching record at 11:52. This updates the earlier negative search result;
+it does not fix the live site. Own-network versus display-only partner
+provenance, availability of those positions through the API, and no-cost
+permission for ChopperCheck's shared buffer remain unresolved. Radixwave has
+published free plans, but no account, key, feeder, outreach or integration
+was created. Investigate this demonstrated lead before installing more feeds.
+
 Latest wider source search: [3 December additional network inventory](audits/2026-12-03-unexplored-position-sources.md).
 The user requires demonstrated additional helicopter coverage before another
 feeder/account is worthwhile. 1090MHz UK and ADSBItalia have published access
