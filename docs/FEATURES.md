@@ -1,5 +1,11 @@
 # Feature status
 
+Prepared on 3 December: [temporary Radixwave pooled comparison](audits/2026-12-03-radixwave-trial-preparation.md).
+This is branch implementation, not a live coverage improvement. It preserves
+existing sources/ages and adds a bounded, shared free-plan trial only when
+the private key and valid trial dates are configured. Credential destination
+approval and release checks remain necessary before activation.
+
 As of 30 November 2026, main `e79221d`. **Implemented** means a code path exists. **Verified live** means the dated audit observed it, within the stated limits. It does not certify completeness, forecast accuracy or operational suitability.
 
 | Feature | Implementation / verification | Limits or next verification |

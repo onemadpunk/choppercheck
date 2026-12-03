@@ -18,6 +18,9 @@ export interface Env {
   SUPPLEMENTAL_FEED_PUBLIC_KEY?: string;
   FLYITALY_API_KEY?: string;
   ADSB_LOL_API_KEY?: string;
+  RADIXWAVE_API_KEY?: string;
+  RADIXWAVE_TRIAL_START?: string;
+  RADIXWAVE_TRIAL_UNTIL?: string;
   BARENTSWATCH_CLIENT_ID?: string;
   BARENTSWATCH_CLIENT_SECRET?: string;
   AISSTREAM_API_KEY?: string;

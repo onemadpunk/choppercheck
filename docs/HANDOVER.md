@@ -1,5 +1,17 @@
 # Project handover
 
+Current work: [requested pooled Radixwave trial](audits/2026-12-03-radixwave-trial-preparation.md).
+The user wants a live comparison while awaiting the provider's reply. A
+switchable 24-hour, 30-second shared source with a durable 3,000-unit ceiling
+is prepared on `codex/radixwave-coverage-trial`; it is not active on the site.
+Automatic approval review blocked uploading the private key to GitHub Actions
+because that credential destination was not explicitly approved. Finish branch
+checks and obtain approval for GitHub Actions plus the private Cloudflare
+Worker secret before retrying provisioning or activating the trial. Do not
+bypass the rejected destination through another route. No key was uploaded.
+Provider provenance/reuse clarification is still pending; the user's trial
+request does not establish a provider grant. See the report for dates/limits.
+
 Latest API result: [3 December successful free Radixwave test](audits/2026-12-03-radixwave-free-api-test.md).
 The user created/confirmed the Free account and authorised one private test
 key. Two targeted API lookups returned fresh changing HKS38N / G-EMEH

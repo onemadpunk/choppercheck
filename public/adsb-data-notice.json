@@ -1,6 +1,6 @@
 {
   "title": "ChopperCheck aircraft-data attribution and alteration method",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "source": {
     "name": "adsb.lol",
     "url": "https://www.adsb.lol/",
@@ -93,7 +93,7 @@
       "url": "https://opensky-network.org/",
       "terms": "https://opensky-network.org/about/terms-of-use",
       "status": "Disabled on 2 December 2026 following a later licensing reply that declined no-cost public-website use. No paid licence accepted. Listed here for historical attribution only.",
-      "citation": "Matthias Schäfer, Martin Strohmeier, Vincent Lenders, Ivan Martinovic, Matthias Wilhelm. Bringing Up OpenSky: A Large-scale ADS-B Sensor Network for Research. IPSN 2014, pp. 83–94.",
+      "citation": "Matthias Sch\u00c3\u00a4fer, Martin Strohmeier, Vincent Lenders, Ivan Martinovic, Matthias Wilhelm. Bringing Up OpenSky: A Large-scale ADS-B Sensor Network for Research. IPSN 2014, pp. 83\u00e2\u20ac\u201c94.",
       "method": "The collector no longer calls OpenSky. The relay discards OpenSky entries in older signed uploads and removes persisted OpenSky batches on startup. The separate receiver contribution does not enable website access."
     }
   ],
@@ -123,5 +123,14 @@
     ],
     "method": "Separate published airport/operator reports, cached centrally for two minutes. Airport arrivals and departures stay separate. Scheduled, estimated and actual times and source retrieval/update dates are distinct. Current-only boards are not historical schedules. Empty or unavailable boards do not establish absence of flights. No board-to-aircraft matching, measured positions or rig assignment is inferred. CHC remains an official external link.",
     "licensing": "These independent source reports are outside the adsb.lol-derived database scope above; publisher rights are not relicensed by this notice."
+  },
+  "coverageTrial": {
+    "name": "Aircraft data: Radixwave / adsb.win",
+    "url": "https://radixwave.com/",
+    "terms": "https://adsb.win/privacy-license",
+    "startsAt": "2026-12-03T18:00:00Z",
+    "endsAt": "2026-12-04T18:00:00Z",
+    "method": "Temporary user-requested pooled comparison. One global on-demand collection every 30 seconds at most, bounding box south=57 north=62 west=-5 east=8, up to 250 aircraft, shared across visitors and intersecting regional circles. Original position ages are preserved. Existing sources remain pooled. Collection requires a verified Free plan and stops at expiry or a durable ceiling of 3,000 attempted data requests.",
+    "reuse": "Independent provider data are not relicensed under the adsb.lol ODbL notice. Own-network versus display-only partner provenance is not identified by the tested API response; clarification has been requested. No general redistribution permission is asserted by this notice."
   }
 }

@@ -60,6 +60,21 @@ jobs:
             echo "ADSB_LOL_API_KEY not set; adsb.lol is used without a key."
           fi
 
+      # Optional, time-limited free Radixwave comparison. No key means no trial requests.
+      - name: Set optional Radixwave trial key if present
+        if: steps.ready.outputs.go == 'true'
+        working-directory: relay
+        env:
+          RADIXWAVE_API_KEY: ${{ secrets.RADIXWAVE_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$RADIXWAVE_API_KEY" ]; then
+            printf '%s' "$RADIXWAVE_API_KEY" | npx --yes wrangler@4.169.1 secret put RADIXWAVE_API_KEY
+          else
+            echo "Radixwave trial key not set; trial stays disabled."
+          fi
+
       # Optional: free mobile rig (MODU) live AIS position feeds (BarentsWatch Satellite+Coastal AIS & AISStream.io).
       - name: Set optional AIS rig-tracking secrets if present
         if: steps.ready.outputs.go == 'true'

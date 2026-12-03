@@ -47,12 +47,12 @@ need verification. See the [budget calculation](../docs/OPERATIONS.md#aircraft-b
 
 1. Sign up free at <https://dash.cloudflare.com/sign-up>. Open **Workers & Pages** once and pick your
    `workers.dev` subdomain.
-2. **My Profile → API Tokens → Create Token →** use the **Edit Cloudflare Workers** template.
-3. In GitHub: **choppercheck → Settings → Secrets and variables → Actions → New repository secret**, add:
+2. **My Profile â†’ API Tokens â†’ Create Token â†’** use the **Edit Cloudflare Workers** template.
+3. In GitHub: **choppercheck â†’ Settings â†’ Secrets and variables â†’ Actions â†’ New repository secret**, add:
    - `CLOUDFLARE_API_TOKEN`: the token from step 2
    - `CLOUDFLARE_ACCOUNT_ID`: from the right-hand side of the Cloudflare Workers page
    - `FLYITALY_API_KEY`: your FlyItalyADSB key
-   - `ADSB_LOL_API_KEY` (optional): an adsb.lol feeder key from <https://www.adsb.lol/mmb> → "receiver",
+   - `ADSB_LOL_API_KEY` (optional): an adsb.lol feeder key from <https://www.adsb.lol/mmb> â†’ "receiver",
      opened from the network your feeder is on. Without it adsb.lol allows only 500 requests/day per IP,
      shared with everything else on Cloudflare, so it usually answers 429.
    - `BARENTSWATCH_CLIENT_ID` and `BARENTSWATCH_CLIENT_SECRET` (optional, free): register a free API client at
@@ -60,9 +60,9 @@ need verification. See the [budget calculation](../docs/OPERATIONS.md#aircraft-b
      mobile drilling rig (MODU) map pins from satellite + coastal AIS every 30 minutes.
    - `AISSTREAM_API_KEY` (optional, free): a free key from <https://aisstream.io/> used as a fallback for
      coastal/Southern North Sea mobile rigs not covered by BarentsWatch.
-4. **Actions → Deploy flight relay to Cloudflare Workers → Run workflow.** The relay appears at
+4. **Actions â†’ Deploy flight relay to Cloudflare Workers â†’ Run workflow.** The relay appears at
    `https://choppercheck-relay.<your-subdomain>.workers.dev`. Open `/health` there to check it.
-5. To override the frontend's relay: **Settings → Secrets and variables → Actions → Variables → New repository
+5. To override the frontend's relay: **Settings â†’ Secrets and variables â†’ Actions â†’ Variables â†’ New repository
    variable** `FLIGHT_API_ORIGIN` = that URL, then re-run the Pages deploy. If unset, the app uses the checked-in
    production default in `src/services/apiOrigin.ts`. The Vite development proxy has a separate target.
 
@@ -70,4 +70,42 @@ Keys stay in Cloudflare and are never sent to the browser or stored in this repo
 
 ## Signed supplemental snapshots
 
-The existing shared FlightPool also accepts bounded signed batches from the home Pi at `POST /api/ingest/supplemental`. The Worker publishes only an Ed25519 public verifier; signing keys stay on the Pi. ADSBHub and adsb.fi remain separate feeds with original position times and source credits. The Pi uploads every ten seconds. OpenSky API collection/public display is disabled following its later licensing reply and the user's free-only requirement: legacy signed OpenSky entries are discarded without rejecting the other sources, and persisted OpenSky batches are purged on startup. `/health` → `flightPool.supplemental` reports upload/collection ages and `disabledSources`. The separate OpenSky receiver contribution is independent. See the [receiver guide](../scripts/pi/README.md#shared-website-collector) and historical [integration report](../docs/audits/2026-12-01-supplemental-buffer.md).
+The existing shared FlightPool also accepts bounded signed batches from the home Pi at `POST /api/ingest/supplemental`. The Worker publishes only an Ed25519 public verifier; signing keys stay on the Pi. ADSBHub and adsb.fi remain separate feeds with original position times and source credits. The Pi uploads every ten seconds. OpenSky API collection/public display is disabled following its later licensing reply and the user's free-only requirement: legacy signed OpenSky entries are discarded without rejecting the other sources, and persisted OpenSky batches are purged on startup. `/health` â†’ `flightPool.supplemental` reports upload/collection ages and `disabledSources`. The separate OpenSky receiver contribution is independent. See the [receiver guide](../scripts/pi/README.md#shared-website-collector) and historical [integration report](../docs/audits/2026-12-01-supplemental-buffer.md).
+# Temporary Radixwave coverage comparison
+
+The user requested a live pooled-feed trial while the source-provenance enquiry
+is pending. `RADIXWAVE_API_KEY` is a server-side secret; the deployment workflow
+copies the optional GitHub Actions secret to the Worker without printing it.
+The two explicit UTC dates in `wrangler.toml` bound the trial to at most 24 hours.
+Missing key, invalid dates, a future start or expiry prevent collection.
+
+One shared request, at most every 30 seconds, covers `57,62,-5,8` with
+`limit=250`. It is reused across all intersecting regional circles and visitors;
+this is the tested North Sea/Shetland/southern Norwegian area, not a new
+whole-UK or whole-Norway coverage guarantee. Original timestamps/ages remain
+intact, so the existing 45-second live limit and ten-minute last-seen display
+continue to apply. Existing sources remain pooled.
+
+The global Durable Object reserves a unit durably before each data request.
+A UTC-month counter stops after at most 3,000 attempts (including failures),
+survives restarts, and leaves 100 units of the reported allowance unused.
+`/v1/usage` must confirm the Free plan, no overage billing and the required
+limits, initially and every 15 minutes. No upgrade or payment API is called.
+Free quota exhaustion, provider failures and storage errors fail closed for
+this optional source. At 250 aircraft per response each successful nonempty
+data request costs at most one published unit. A fully active 24 hours at
+30-second spacing is at most 2,880 requests, shared by all visitors.
+
+`/health` exposes `flightPool.radixwaveTrial` configuration, reserved-unit
+ceiling, result and snapshot time without credentials. Regional answers expose
+`coverageTrial.freshAdditionalHelicoptersInRelay`; this compares current relay
+inputs only. Browser-direct Airplanes.live can contain some of those same
+aircraft, and the count includes fresh ground context. It is not a confirmed
+rig inbound count or a whole-site missing-aircraft census.
+
+To stop, remove the Worker secret or shorten the end date and deploy. Removing
+only the GitHub secret does not revoke an already provisioned Worker secret. Edge
+answers can persist for the normal five-second cache; browser-retained reports
+age out under the normal rules. Expired trials do not publish the saved trial
+snapshot on new coordinator responses. Do not extend this into standing use
+without resolving own-network/partner provenance and the public-buffer terms.
