@@ -1,5 +1,13 @@
 # Project handover
 
+Latest coverage evidence: [3 December daytime comparison](audits/2026-12-03-daytime-coverage.md).
+HKS430 was fresh in the actual site through airplanes.live, while HKS16A /
+G-EMEK remained absent from the checked sources during a changing terrestrial
+ADS-B segment displayed by FR24. Individual Airframes archive searches did
+not return messages for G-EMEK or G-MCSN. Contributor history is accessible,
+but CSV exports stalled; no FR24 data was ingested. No new free source or
+coverage fix was established, and no production code or paid service changed.
+
 Baseline: main `e79221d`, audited 30 November 2026. Read the [audit](audits/2026-11-30.md) for evidence and limitations.
 
 ## Intent and current priorities

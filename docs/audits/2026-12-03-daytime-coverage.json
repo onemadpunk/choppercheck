@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-03",
+  "baselineCommit": "ac0fcb3",
+  "scope": "Selected paired daytime public UI and free-feed checks, not a census. FR24 last receiver timestamp not verified. No FR24 data ingested into the app.",
+  "probes": [
+    {
+      "name": "hks430-1",
+      "target": "478610",
+      "sha256": "5279074a6ce6a214c21d5910ed9438d712e6199570eb4033c4b08a38c7f359c9",
+      "queries": {
+        "airplanes.live": {
+          "url": "https://api.airplanes.live/v2/hex/478610",
+          "checkedAtUtc": "2026-12-03T08:07:02Z",
+          "httpStatus": 200,
+          "matches": [
+            {
+              "source": "airplanes.live",
+              "hex": "478610",
+              "flight": "HKS430  ",
+              "r": "LN-OQG",
+              "t": "S92",
+              "lat": 59.530563,
+              "lon": 4.042603,
+              "alt_baro": 1475,
+              "gs": 122,
+              "seen_pos": 4.532,
+              "positionAgeSeconds": 4.3
+            }
+          ]
+        },
+        "adsb.fi": {
+          "url": "https://opendata.adsb.fi/api/v2/hex/478610",
+          "checkedAtUtc": "2026-12-03T08:07:02Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.lol": {
+          "url": "https://api.adsb.lol/v2/hex/478610",
+          "checkedAtUtc": "2026-12-03T08:07:02Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "relay": {
+          "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+          "checkedAtUtc": "2026-12-03T08:07:03Z",
+          "httpStatus": 200,
+          "matches": [],
+          "unavailableSources": [
+            "airplanes.live",
+            "adsb.lol"
+          ],
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "now": 1796285222501,
+              "count": 62
+            },
+            {
+              "source": "adsbhub",
+              "now": 1796285224086,
+              "count": 72
+            },
+            {
+              "source": "adsb.fi",
+              "now": 1796285224086,
+              "count": 59
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "hks16a-1",
+      "target": "4071d0",
+      "sha256": "a19391501d5ad5f69f10cb6ae87913b7d78a152c49da12a6654e737aa4906e7a",
+      "queries": {
+        "airplanes.live": {
+          "url": "https://api.airplanes.live/v2/hex/4071d0",
+          "checkedAtUtc": "2026-12-03T08:07:43Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.fi": {
+          "url": "https://opendata.adsb.fi/api/v2/hex/4071d0",
+          "checkedAtUtc": "2026-12-03T08:07:43Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.lol": {
+          "url": "https://api.adsb.lol/v2/hex/4071d0",
+          "checkedAtUtc": "2026-12-03T08:07:43Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "relay": {
+          "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+          "checkedAtUtc": "2026-12-03T08:07:44Z",
+          "httpStatus": 200,
+          "matches": [],
+          "unavailableSources": [
+            "airplanes.live",
+            "adsb.lol"
+          ],
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "now": 1796285264501,
+              "count": 62
+            },
+            {
+              "source": "adsbhub",
+              "now": 1796285265264,
+              "count": 73
+            },
+            {
+              "source": "adsb.fi",
+              "now": 1796285265264,
+              "count": 59
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "hks16a-2",
+      "target": "4071d0",
+      "sha256": "0656d04137fa1eea325761d78ce64f0f66e6a8113e40ed6e213f00e233b64c7e",
+      "queries": {
+        "airplanes.live": {
+          "url": "https://api.airplanes.live/v2/hex/4071d0",
+          "checkedAtUtc": "2026-12-03T08:09:48Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.fi": {
+          "url": "https://opendata.adsb.fi/api/v2/hex/4071d0",
+          "checkedAtUtc": "2026-12-03T08:09:48Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.lol": {
+          "url": "https://api.adsb.lol/v2/hex/4071d0",
+          "checkedAtUtc": "2026-12-03T08:09:48Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "relay": {
+          "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+          "checkedAtUtc": "2026-12-03T08:09:48Z",
+          "httpStatus": 200,
+          "matches": [],
+          "unavailableSources": [
+            "airplanes.live",
+            "adsb.lol"
+          ],
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "now": 1796285384001,
+              "count": 60
+            },
+            {
+              "source": "adsbhub",
+              "now": 1796285384885,
+              "count": 72
+            },
+            {
+              "source": "adsb.fi",
+              "now": 1796285384885,
+              "count": 59
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "offlineFilterCheck": {
+    "injected": false,
+    "hypotheticalReportAccepted": true,
+    "isRotary": true,
+    "distanceFromNorthSeaCentreNm": 64.7
+  },
+  "fr24": {
+    "lastReceiverTimestampVerified": false,
+    "aircraft": [
+      {
+        "callsign": "HKS430",
+        "registration": "LN-OQG",
+        "hex": "478610",
+        "url": "https://www.flightradar24.com/HKS430/42d3e922",
+        "sourceLabel": "Terrestrial ADS-B",
+        "observations": [
+          {
+            "clockUtc": "08:06",
+            "barometricAltitudeFt": 1450,
+            "speedKt": 120,
+            "lat": 59.51967,
+            "lon": 4.06906
+          }
+        ]
+      },
+      {
+        "callsign": "HKS16A",
+        "registration": "G-EMEK",
+        "hex": "4071d0",
+        "url": "https://www.flightradar24.com/HKS16A/42d3ce67",
+        "sourceLabel": "Terrestrial ADS-B",
+        "observations": [
+          {
+            "clockUtc": "08:07",
+            "barometricAltitudeFt": 450,
+            "gpsAltitudeFt": 1100,
+            "speedKt": 156,
+            "lat": 59.4917,
+            "lon": 0.9245
+          },
+          {
+            "clockUtc": "08:08 approximately",
+            "barometricAltitudeFt": 375,
+            "gpsAltitudeFt": 1025,
+            "speedKt": 157,
+            "lat": 59.50259,
+            "lon": 0.94821
+          },
+          {
+            "clockUtc": "08:09",
+            "barometricAltitudeFt": 75,
+            "gpsAltitudeFt": 725,
+            "speedKt": 158,
+            "lat": 59.53235,
+            "lon": 1.0187
+          },
+          {
+            "clockUtc": "08:09",
+            "barometricAltitudeFt": 0,
+            "gpsAltitudeFt": 625,
+            "speedKt": 157,
+            "lat": 59.54356,
+            "lon": 1.05148
+          }
+        ]
+      }
+    ]
+  },
+  "siteUi": {
+    "coverageSelection": "Loaded coverage",
+    "hks430": "One airborne report, LN-OQG/S92, airplanes.live, displayed age 10 seconds",
+    "hks16a": "No fresh airborne, ground or last-seen match in this view",
+    "warning": "Some aircraft sources are unavailable. Coverage is incomplete."
+  },
+  "airframes": {
+    "accountUsed": false,
+    "searches": [
+      {
+        "url": "https://app.airframes.io/messages?mode=archive&q=tail:G-EMEK",
+        "window": "last 24 hours",
+        "result": "0 messages matched"
+      },
+      {
+        "url": "https://app.airframes.io/messages?mode=archive&q=hex:4071d0&timeframe=last-week",
+        "window": "last 7 days",
+        "result": "0 messages matched"
+      },
+      {
+        "url": "https://app.airframes.io/messages?mode=archive&q=tail:G-MCSN&timeframe=last-week",
+        "window": "last 7 days",
+        "result": "0 messages matched"
+      }
+    ],
+    "excludedSearch": "Combined OR query showed unrelated airline messages despite target badges; excluded as unreliable."
+  },
+  "history": {
+    "fr24PlaybackUrl": "https://www.flightradar24.com/data/playback/42d006b1",
+    "fr24DisplayedDate": "2026-12-02",
+    "fr24DisplayedDepartureUtc": "07:02",
+    "fr24DisplayedArrivalUtc": "10:21",
+    "fr24DisplayedRoute": "ABZ to ABZ; does not exclude intermediate offshore stops",
+    "csvExport": "Both documented browser download methods stalled; no CSV obtained or used",
+    "adsblolTrace": {
+      "url": "https://adsb.lol/globe_history/2026/12/02/traces/56/trace_full_407356.json",
+      "httpStatus": 403,
+      "interpretation": "Unavailable to this request; not evidence of absent historical observations"
+    }
+  }
+}
