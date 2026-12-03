@@ -9,7 +9,14 @@ The console confirmed Free, 3 of 25,000 units and nothing billed. Credentials
 are encrypted locally and excluded from Git. No Pi feeder or production
 integration changed. The target's `type: other` does not identify licensing
 provenance: same-observation reuse rights and public-buffer permission still
-need clarification. No provider enquiry has been sent for this source.
+need clarification. At the user's explicit request, an enquiry was sent from
+their Gmail to `hello@radixwave.com` at 12:41 UTC on 3 December. Subject:
+`ChopperCheck: identifying reusable positions in the free API`. It asks for a
+provenance label/filter or own-network-only endpoint, whether the observed
+HKS38N positions are reusable, and whether a private regional collector with
+up-to-ten-minute caching and public map JSON is allowed on Free/free Feeder.
+Gmail's sent confirmation and SENT-labelled message were verified. No reply
+was checked or permission inferred. Do not send a duplicate enquiry.
 
 Latest positive coverage lead: [3 December adsb.win follow-up](audits/2026-12-03-adsbwin-coverage-followup.md).
 At approximately 11:51–11:54 UTC adsb.win displayed a fresh moving HKS38N /

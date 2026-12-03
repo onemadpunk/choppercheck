@@ -1,5 +1,13 @@
 # Successful free Radixwave API test, 3 December 2026
 
+Subsequent authorised outreach: at 12:41 UTC on 3 December, at the user's
+request, an enquiry was sent using Gmail to `hello@radixwave.com`, subject
+`ChopperCheck: identifying reusable positions in the free API`. It asks how to
+identify licensable observations and whether the free terms cover our regional
+collector, short shared cache and public map JSON. Gmail confirmed sending and
+the SENT-labelled message was verified. No reply or grant was established.
+The test-time account and access observations below remain unchanged.
+
 Baseline: `445a39f`. The user requested setting up and testing the free API and explicitly approved creating a private test key. The user completed account/password creation, accepted the terms and confirmed the email. One key named `ChopperCheck coverage test` was created on **Free**. No paid plan, trial, payment method, Pi feeder or public integration was configured.
 
 **The API test succeeded:** HKS38N / G-EMEH / 407f56 was returned with a recent position in both targeted lookups, while the checked existing public feeds and North Sea relay returned no matching aircraft shortly after the first lookup. This advances the [earlier public-map lead](2026-12-03-adsbwin-coverage-followup.md) to demonstrated API coverage. It does not close the live ChopperCheck gap or establish permission to redistribute that observation.
