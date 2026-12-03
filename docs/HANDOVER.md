@@ -1,7 +1,9 @@
 # Project handover
 
-Current work: [offshore budget and flight-board route context](audits/2026-12-03-offshore-budget-board-matching.md), superseding the original 24-hour trial proposal.
-PR #42 on `codex/radixwave-coverage-trial` adds current-board matching, separately labelled route-gap estimates and a monthly offshore-focused query budget. Local checks pass; release/CI status is recorded in that report. Radixwave remains disabled without its private key. No key has been uploaded to GitHub or Cloudflare.
+Latest release: [offshore budget and flight-board route context](audits/2026-12-03-offshore-budget-board-matching.md), superseding the original 24-hour trial proposal.
+PR #42 merged as `eff5462`. PR CI, the relay deployment and the Pages deployment succeeded, including all 155 tests and phone/desktop checks. At 21:07 UTC the live site's JavaScript and public notice contained the new matching and estimate UI. Current-board matching is released; a nighttime board sample did not establish a live match or additional aircraft coverage. The [release receipt](audits/2026-12-03-board-budget-release.json) records the evidence.
+
+Radixwave remains disabled: live health showed `disabled`, zero reserved units and no snapshot. No key has been uploaded to GitHub or Cloudflare. At 21:06 UTC the provider usage endpoint confirmed Free, 5 of 25,000 units and no billed overage. The explicit credential-destination question is pending; do not treat elapsed time as approval.
 
 Automatic approval review rejected the key upload because GitHub Actions was not explicitly authorised as a credential destination. Obtain explicit approval covering private GitHub Actions secrets for `onemadpunk/choppercheck` and the private secret on the existing Cloudflare `choppercheck-relay` Worker before retrying that operation. Do not bypass the rejection. Provider provenance/public-buffer clarification is still pending; the user's trial request does not establish a provider grant.
 

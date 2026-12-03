@@ -1,0 +1,33 @@
+{
+  "checkedAtUtc": "2026-12-03T21:07:29.770779+00:00",
+  "release": "eff54625cc2342e62868e2629779ce5b57c816f8",
+  "pullRequest": 42,
+  "javascript": "./assets/index-CXiFQUFE.js",
+  "javascriptSha256": "e7942178faa98f938d13265671c8924a3b1ae65963db610f904e91c7522c25d9",
+  "checks": {
+    "publishedBoardUI": true,
+    "knownDestination": true,
+    "coverageGapWarning": true,
+    "boundedEstimate": true,
+    "monthlyNotice": true
+  },
+  "prChecksRun": 47202035614,
+  "relayDeploymentRun": 47202604522,
+  "pagesDeploymentRun": 47202604609,
+  "radixwaveActive": false,
+  "radixwaveHealth": {
+    "status": "disabled",
+    "lastResult": "not collected",
+    "endsAt": "2027-01-01T00:00:00Z",
+    "reservedUnits": 0,
+    "unitCeiling": 24000
+  },
+  "providerUsage": {
+    "checkedAtUtc": "2026-12-03T21:06:34.7538613Z",
+    "plan": "free",
+    "units": 5,
+    "unit_quota": 25000,
+    "overage_billed": false
+  },
+  "validation": "155 tests; TypeScript; hook-order lint; build; Worker dry-run; phone/desktop Crew and general smoke checks passed in PR CI and deployment."
+}

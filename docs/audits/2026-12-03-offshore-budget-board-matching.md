@@ -91,8 +91,7 @@ arrival, landing clearance or confirmed flight-to-rig assignment is inferred.
 - The scoped Gmail search found no reply to the already-sent Radixwave enquiry.
   No duplicate message was sent.
 
-General phone/desktop rig, weather and crash smoke checks also pass. Release CI
-and deployment status must be recorded after completion. Software
+General phone/desktop rig, weather and crash smoke checks also pass. Software
 checks do not establish schedule correctness, route certainty or flight safety.
 
 ## Activation remains outstanding
@@ -109,3 +108,24 @@ The provider's own-network/partner provenance and permission for the public
 buffer are still awaiting clarification. The user's request to trial the feed
 does not resolve that distinction. Do not claim that this code has closed the
 missing-helicopter gap or that all API positions carry redistribution rights.
+
+
+## Release verification, 21:07 UTC
+
+[PR #42](https://github.com/onemadpunk/choppercheck/pull/42) merged as
+`eff54625cc2342e62868e2629779ce5b57c816f8`.
+[PR checks](https://github.com/onemadpunk/choppercheck/actions/runs/47202035614),
+[relay deployment](https://github.com/onemadpunk/choppercheck/actions/runs/47202604522)
+and [Pages deployment](https://github.com/onemadpunk/choppercheck/actions/runs/47202604609)
+all succeeded, including the new mobile visibility assertion. At 21:07 UTC the
+live HTML served `./assets/index-CXiFQUFE.js`; that bundle contains the board
+match, known-destination control, coverage-gap warning and two-minute estimate
+text. The public data notice has the monthly end date. This verifies the released
+code, not an actual current board match or a newly received helicopter.
+
+Live relay health confirms Radixwave `disabled`, `not collected`, zero reserved
+units and no snapshots. The source was not activated and no credential was
+provisioned. At 21:06 UTC the zero-unit provider usage endpoint confirmed Free,
+5 of 25,000 units used, and `overage_billed: false`; this includes the earlier
+private tests. The credential-destination approval question is still pending.
+See the [machine-readable release receipt](2026-12-03-board-budget-release.json).
