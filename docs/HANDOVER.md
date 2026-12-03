@@ -1,5 +1,15 @@
 # Project handover
 
+Latest wider source search: [3 December additional network inventory](audits/2026-12-03-unexplored-position-sources.md).
+The user requires demonstrated additional helicopter coverage before another
+feeder/account is worthwhile. 1090MHz UK and ADSBItalia have published access
+offers, but both remain coverage-unproven and need public-buffer permission;
+they are recorded, not recommended installations. A current HKS38N /
+G-EMEH segment was absent from the checked existing feeds and AvioADSB; map
+checks of additional networks did not supply a verified current fix. Wingbits,
+PlaneTrack, OGN and other smaller sources have separate documented conditions.
+No provider was contacted and no account, feeder, paid plan or integration changed.
+
 Latest coverage evidence: [3 December daytime comparison](audits/2026-12-03-daytime-coverage.md).
 HKS430 was fresh in the actual site through airplanes.live, while HKS16A /
 G-EMEK remained absent from the checked sources during a changing terrestrial

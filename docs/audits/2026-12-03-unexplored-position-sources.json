@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-03",
+  "baselineCommit": "e3c9710534217c079cfb720c3e92ab3bf4a8ee16",
+  "scope": "Broad additional-source search and selected live comparisons; not an exhaustive list or coverage census. No production, account, feeder, licence or spending changes.",
+  "target": {
+    "callsign": "HKS38N",
+    "registration": "G-EMEH",
+    "hex": "407f56",
+    "type": "EC75"
+  },
+  "fr24": {
+    "url": "https://www.flightradar24.com/HKS38N/42d4540d",
+    "sourceLabel": "Terrestrial ADS-B",
+    "lastReceiverTimestampVerified": false,
+    "exactReceiverIdentified": false,
+    "observations": [
+      {
+        "clockUtc": "11:17",
+        "lat": 60.91388,
+        "lon": 0.84017,
+        "barometricAltitudeFt": 3675,
+        "speedKt": 133
+      },
+      {
+        "clockUtc": "11:19",
+        "lat": 60.84284,
+        "lon": 0.77777,
+        "barometricAltitudeFt": 3675,
+        "speedKt": 134
+      },
+      {
+        "clockUtc": "11:20",
+        "lat": 60.80809,
+        "lon": 0.74726,
+        "barometricAltitudeFt": 3675,
+        "speedKt": 136
+      },
+      {
+        "clockUtc": "11:24",
+        "lat": 60.68211,
+        "lon": 0.6373,
+        "barometricAltitudeFt": 3675,
+        "speedKt": 131
+      }
+    ]
+  },
+  "probes": [
+    {
+      "name": "hks38n-1118",
+      "sha256": "081f19f9d553db8b886affaffbb5ea0f4cee24e7f36d61a63d74c89b830be418",
+      "queries": {
+        "airplanes.live": {
+          "url": "https://api.airplanes.live/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:18:15Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.fi": {
+          "url": "https://opendata.adsb.fi/api/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:18:16Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.lol": {
+          "url": "https://api.adsb.lol/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:18:16Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "relay": {
+          "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+          "checkedAtUtc": "2026-12-03T11:18:16Z",
+          "httpStatus": 200,
+          "matches": [],
+          "partial": true,
+          "unavailableSources": [
+            "airplanes.live",
+            "adsb.lol"
+          ],
+          "feedCounts": [
+            {
+              "source": "flyitalyadsb",
+              "now": 1796296696001,
+              "rows": 74
+            },
+            {
+              "source": "adsbhub",
+              "now": 1796296697637,
+              "rows": 88
+            },
+            {
+              "source": "adsb.fi",
+              "now": 1796296697637,
+              "rows": 77
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "hks38n-1125",
+      "sha256": "f5347aecc96499436ada80490fc68bb83ecdcc4035e421b0c33df93242487a39",
+      "queries": {
+        "airplanes.live": {
+          "url": "https://api.airplanes.live/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:24:59Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.fi": {
+          "url": "https://opendata.adsb.fi/api/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:24:59Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "adsb.lol": {
+          "url": "https://api.adsb.lol/v2/hex/407f56",
+          "checkedAtUtc": "2026-12-03T11:24:59Z",
+          "httpStatus": 200,
+          "matches": []
+        },
+        "relay": {
+          "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+          "checkedAtUtc": "2026-12-03T11:24:59Z",
+          "httpStatus": 200,
+          "matches": [],
+          "partial": true,
+          "unavailableSources": [
+            "airplanes.live",
+            "adsb.lol"
+          ],
+          "feedCounts": [
+            {
+              "source": "flyitalyadsb",
+              "now": 1796297100501,
+              "rows": 83
+            },
+            {
+              "source": "adsbhub",
+              "now": 1796297101197,
+              "rows": 92
+            },
+            {
+              "source": "adsb.fi",
+              "now": 1796297101197,
+              "rows": 83
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "publicUiChecks": [
+    {
+      "provider": "ADSBItalia",
+      "url": "https://map.adsbitalia.it/",
+      "windowUtc": "approximately 11:18-11:19",
+      "method": "All-aircraft list, viewport-only unchecked; hex 407F56 then registration G-EMEH",
+      "result": "No aircraft found matching selected filters",
+      "apiTested": false
+    },
+    {
+      "provider": "Wingbits",
+      "url": "https://wingbits.com/map",
+      "windowUtc": "approximately 11:19",
+      "method": "Registration search G-EMEH",
+      "result": "407F56 Track ended 2h ago",
+      "currentPositionVerified": false
+    },
+    {
+      "provider": "PlaneTrack",
+      "url": "https://planetrack.ai/",
+      "windowUtc": "approximately 11:24",
+      "method": "Registration search G-EMEH",
+      "result": "G-EMEH Airbus Helicopters H175 profile under AIRCRAFT (NOT AIRBORNE)",
+      "currentPositionVerified": false
+    },
+    {
+      "provider": "1090MHz UK",
+      "url": "https://map.1090mhz.uk/tar1090/?icao=407f56",
+      "windowUtc": "approximately 11:23",
+      "method": "Public tar1090 hex search",
+      "result": "Empty selected target; no callsign, position, altitude, last position or last seen; not a received observation",
+      "currentPositionVerified": false
+    },
+    {
+      "provider": "Freedar UK",
+      "url": "https://radar.freedar.uk/nexus_v3.html",
+      "windowUtc": "approximately 11:24",
+      "method": "Loaded-aircraft list filtered by G-EMEH then HKS38N",
+      "result": "AIRCRAFT (0) for both; visible Data: 1090MHz UK attribution",
+      "currentPositionVerified": false,
+      "attributionProvesExclusiveSource": false
+    },
+    {
+      "provider": "RadarVirtuel",
+      "url": "https://radarvirtuel.com/",
+      "windowUtc": "approximately 11:20",
+      "method": "Public search 407F56 and Enter",
+      "result": "No conclusive result exposed by UI; not counted as absent",
+      "currentPositionVerified": false
+    },
+    {
+      "provider": "adsb.aero",
+      "url": "https://adsb.aero/api/docs",
+      "method": "Read public API documentation",
+      "result": "Historical flight trajectory API; no authentication; no live endpoint established",
+      "coverageTested": false
+    }
+  ],
+  "additionalAccessLeads": [
+    {
+      "provider": "1090MHz UK",
+      "offerUrl": "https://1090mhz.uk/sharing.php",
+      "offer": "Aggregate feed in exchange for local contribution",
+      "permissionUrl": "https://1090mhz.uk/legal.php",
+      "publicBufferPermission": "Not established; written permission required"
+    },
+    {
+      "provider": "ADSBItalia",
+      "offerUrl": "https://www.adsbitalia.it/data-access/",
+      "offer": "Free non-commercial REST API for feeders, developers and universities",
+      "publicBufferPermission": "Not established; request form prohibits unauthorised redistribution"
+    },
+    {
+      "provider": "PlaneTrack",
+      "offerUrl": "https://planetrack.ai/docs.html",
+      "offer": "2000 free credits/month, no card; compatible aircraft queries one credit",
+      "permissionUrl": "https://planetrack.ai/api-terms.html",
+      "publicBufferPermission": "Free non-commercial keep/build rights published; bulk/raw feed redistribution excluded; shared JSON buffer unresolved"
+    },
+    {
+      "provider": "Wingbits",
+      "offerUrl": "https://feedback.wingbits.com/changelog/updates-for-october-23rd-greater-november-13th-2026",
+      "offer": "Eligible station owner participant plan 30000 requests/month, no card",
+      "existingPiEligibility": "Not established; current hardware guide lists specialised purchased receivers",
+      "publicBufferPermission": "Not established"
+    },
+    {
+      "provider": "Open Glider Network",
+      "offerUrl": "https://wiki.glidernet.org/",
+      "permissionUrl": "https://www.glidernet.org/ogn-data-usage/",
+      "offer": "ODbL with DDB privacy choices and no redistribution older than 24 hours",
+      "targetPresence": "Not established"
+    }
+  ],
+  "result": "No newly reviewed source supplied a verified current target position with established free public-buffer permission.",
+  "providerOutreachSent": false,
+  "paidPlanOrTrialActivated": false,
+  "piChanged": false,
+  "productionChanged": false,
+  "avioProbe": {
+    "sha256": "5bc0212dc6bcbc464c39673a6d091e52b5f183cb5bfb93811fac1b3f67f44a99",
+    "url": "https://avioadsb.org/v1/hex/407f56,4071d0,407356",
+    "checkedAtUtc": "2026-12-03T11:18:20Z",
+    "httpStatus": 200,
+    "response": {
+      "ac": [],
+      "msg": "No error",
+      "now": 1796296702245,
+      "total": 0,
+      "ctime": 1796296701887,
+      "ptime": 28
+    },
+    "otherTargetsConcurrentlyVerifiedFlying": false
+  },
+  "decision": "Do not recommend another feeder or account based on access offers alone. First demonstrate positions missing from ChopperCheck, then establish suitable no-cost public-display rights."
+}
