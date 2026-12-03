@@ -3,9 +3,10 @@ import type { AircraftTarget, InstallationOrAirport } from '../types/radar';
 import { calculateDistanceNm } from '../data/aircraftDecoder';
 import { FRESH_POSITION_MS, LAST_SEEN_LIMIT_MS, reportAge } from '../utils/aircraftMemory';
 import { isRotaryAircraft } from '../utils/dataQuality';
+import { PublishedFlightRoute } from './PublishedFlightRoute';
 
 /** Fixed, explicitly reported ground observations. A nearby position is not a confirmed deck landing. */
-export function GroundReports({ reports, facility }: { reports: AircraftTarget[]; facility: InstallationOrAirport }) {
+export function GroundReports({ reports, facility, facilities }: { reports: AircraftTarget[]; facility: InstallationOrAirport; facilities?: InstallationOrAirport[] }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const now = Date.now();
   const distance = (flight: AircraftTarget) => calculateDistanceNm(facility.lat, facility.lon,
@@ -25,7 +26,7 @@ export function GroundReports({ reports, facility }: { reports: AircraftTarget[]
           <p className="mt-1 text-sm text-slate-300">{flight.typeCode} · {flight.registration}</p>
           <p className="mt-2 text-xs text-slate-400">Report {reportAge(flight.observedAt, now)} · {flight.provider ?? 'ADS-B'}{fresh ? '' : ' · Current status unknown'}</p>
         </button>
-        {expanded === flight.hex && <p className="mt-3 text-xs leading-relaxed text-slate-400">Recorded {new Date(flight.observedAt!).toLocaleTimeString('en-GB', { timeZone: 'UTC' })} UTC · {(flight.reportedLat ?? flight.lat).toFixed(4)}, {(flight.reportedLon ?? flight.lon).toFixed(4)}. {fresh ? 'The source reported ground status at this position.' : 'This is the last ground observation, not a current position.'}</p>}
+        {expanded === flight.hex && <div className="mt-3 space-y-3"><p className="text-xs leading-relaxed text-slate-400">Recorded {new Date(flight.observedAt!).toLocaleTimeString('en-GB', { timeZone: 'UTC' })} UTC · {(flight.reportedLat ?? flight.lat).toFixed(4)}, {(flight.reportedLon ?? flight.lon).toFixed(4)}. {fresh ? 'The source reported ground status at this position.' : 'This is the last ground observation, not a current position.'}</p><PublishedFlightRoute flight={flight} facility={facility} facilities={facilities} /></div>}
       </div>;
     })}
   </section>;

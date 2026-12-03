@@ -4,9 +4,12 @@ import { calculateDistanceNm } from '../data/aircraftDecoder';
 import { isRotaryAircraft } from '../utils/dataQuality';
 import { LAST_SEEN_LIMIT_MS, reportAge } from '../utils/aircraftMemory';
 import { GroundReports } from './GroundReports';
+import { PublishedFlightRoute } from './PublishedFlightRoute';
+import { INSTALLATIONS_AND_AIRPORTS } from '../data/installationsAndAirports';
 
-export function FlightPositions({ flights, lastSeenFlights, groundReports = [], facility, feedState, onSelectFlight }: {
+export function FlightPositions({ flights, lastSeenFlights, groundReports = [], facility, facilities = INSTALLATIONS_AND_AIRPORTS, feedState, onSelectFlight }: {
   flights: AircraftTarget[]; lastSeenFlights: AircraftTarget[]; groundReports?: AircraftTarget[]; facility: InstallationOrAirport;
+  facilities?: InstallationOrAirport[];
   feedState: 'loading' | 'available' | 'partial' | 'unavailable'; onSelectFlight: (flight: AircraftTarget) => void;
 }) {
   const [search, setSearch] = useState('');
@@ -34,11 +37,14 @@ export function FlightPositions({ flights, lastSeenFlights, groundReports = [], 
         <p className="mt-2 text-xs text-slate-400">Report {reportAge(flight.observedAt)} · {flight.provider ?? 'ADS-B'}</p>
       </button>)}
     </div>
-    <GroundReports reports={filtered.ground} facility={facility} />
+    <GroundReports reports={filtered.ground} facility={facility} facilities={facilities} />
     <div className="space-y-2"><h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Last seen · {filtered.retained.length}</h3><p className="text-xs text-slate-500">Fixed reports from the last 10 minutes. Current location and flight status are unknown.</p>
       {filtered.retained.map(flight => <div key={flight.hex} className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-4 text-slate-400">
         <button aria-expanded={expanded === flight.hex} onClick={() => setExpanded(expanded === flight.hex ? null : flight.hex)} className="flex min-h-10 w-full items-center justify-between gap-3 text-left cursor-pointer"><span><strong className="font-mono">{flight.callsign}</strong><span className="mt-1 block text-xs">{flight.registration} · last report {reportAge(flight.observedAt)}</span></span><span className="text-xs">{expanded === flight.hex ? 'Hide' : 'Report'}</span></button>
-        {expanded === flight.hex && <p className="mt-3 text-xs leading-relaxed">Recorded at {new Date(flight.observedAt!).toLocaleTimeString('en-GB', { timeZone: 'UTC' })} UTC · {(flight.reportedLat ?? flight.lat).toFixed(4)}, {(flight.reportedLon ?? flight.lon).toFixed(4)} · {Math.round(distance(flight))} NM from {facility.code}. Source: {flight.provider ?? 'ADS-B'}. This report is not a live position.</p>}
+        {expanded === flight.hex && <div className="mt-3 space-y-3"><p className="text-xs leading-relaxed">Recorded at {new Date(flight.observedAt!).toLocaleTimeString('en-GB', { timeZone: 'UTC' })} UTC · {(flight.reportedLat ?? flight.lat).toFixed(4)}, {(flight.reportedLon ?? flight.lon).toFixed(4)} · {Math.round(distance(flight))} NM from {facility.code}. Source: {flight.provider ?? 'ADS-B'}. This report is not a live position.</p>
+          <PublishedFlightRoute flight={flight} facility={facility} facilities={facilities} />
+          <button onClick={() => onSelectFlight(flight)} className="min-h-11 rounded-lg border border-slate-600 px-3 text-sm text-cyan-300">View report and route context on map</button>
+        </div>}
       </div>)}
     </div>
   </section>;

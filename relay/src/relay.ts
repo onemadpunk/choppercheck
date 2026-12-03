@@ -135,7 +135,7 @@ const sourceMinGap = (source: string, env: Env, state: FlightSourceState) => {
   }
   return 0;
 };
-export type Snapshot = { ac: any[]; now: number; total: number; source: string; attribution: string };
+export type Snapshot = { ac: any[]; now: number; total: number; source: string; attribution: string; collectedAt?: number };
 type SourceOutcome = { result: string; at: string; quota?: Record<string, string> };
 export interface FlightSourceState {
   cooldowns: Map<string, number>;

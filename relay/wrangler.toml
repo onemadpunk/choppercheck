@@ -8,7 +8,7 @@ workers_dev = true
 
 [vars]
 RADIXWAVE_TRIAL_START = "2026-12-03T18:00:00Z"
-RADIXWAVE_TRIAL_UNTIL = "2026-12-04T18:00:00Z"
+RADIXWAVE_TRIAL_UNTIL = "2027-01-01T00:00:00Z"
 # Public supplemental verifier. Signing key and feeder-only credentials stay on the Pi.
 SUPPLEMENTAL_FEED_PUBLIC_KEY = "MCowBQYDK2VwAyEAnLBM+eF9KJVVHNZ5rqMP1cE4sfM7/D9SR8GxMe+0Kk0="
 

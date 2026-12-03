@@ -49,6 +49,7 @@ try {
         {hex:'A00202',flight:'TEST202',r:'TEST-OLD',t:'S92',lat:60.38,lon:-4.06,seen_pos:90,alt_baro:2000,gs:120,track:90},
         {hex:'A00303',flight:'TEST303',r:'TEST-GROUND',t:'S92',lat:60.365,lon:-4.065,seen_pos:1,alt_baro:'ground',gs:0,track:0},
         {hex:'A00404',flight:'TEST404',r:'TEST-OLD-GROUND',t:'EC75',lat:60.39,lon:-4.07,seen_pos:90,alt_baro:'ground',gs:0,track:0},
+        {hex:'A00505',flight:'BHL64B',r:'TEST-BOARD-MATCH',t:'S92',lat:60.65,lon:-3.5,seen_pos:90,alt_baro:2000,gs:130,track:225},
       ] });
       if (url.pathname === '/api/schedules') {
         const operator = url.searchParams.get('operator');
@@ -60,7 +61,10 @@ try {
         ];
         return json({ operator, base:url.searchParams.get('base'), date:url.searchParams.get('date'), fetchedAt:Date.now(), sourceUpdatedLabel:null,
           sourceUrl:sourceUrls[operator],
-          flights:operator === 'Sumburgh Airport' ? airportFlights : operator === 'NHV' ? [] : [{id:'synthetic-1',flightNumber:'TEST64B',route:'Sumburgh / Glen Lyon / Sumburgh',scheduledDeparture:'10:00',actualDeparture:null,estimatedArrival:'12:00',actualArrival:null,status:'Delayed',notes:null}] });
+          flights:operator === 'Sumburgh Airport' ? airportFlights : operator === 'NHV' ? [] : [
+            {id:'synthetic-1',flightNumber:'TEST64B',route:'Sumburgh / Glen Lyon / Sumburgh',scheduledDeparture:'10:00',actualDeparture:null,estimatedArrival:'12:00',actualArrival:null,status:'Delayed',notes:null},
+            ...(operator === 'Bristow' ? [{id:'synthetic-board-match',flightNumber:'64B',route:'EGPB / GL / EGPB',scheduledDeparture:'10:00',actualDeparture:null,estimatedArrival:'12:00',actualArrival:null,status:'Delayed',notes:null}] : []),
+          ] });
       }
       if (url.pathname === '/api/weather') return json({});
       if (url.pathname.startsWith('/api/om/') || /open-meteo\.com$/.test(url.hostname)) {
@@ -111,6 +115,15 @@ try {
     await page.getByRole('searchbox',{name:'Find a helicopter'}).fill('TEST-OLD');
     assert.equal(await page.getByRole('button',{name:/TEST101.*Details/}).count(),0);
     entry.checks.push('Search by registration works; a 90-second report is separate from fresh traffic and opens only historical report details.');
+    await page.getByRole('searchbox',{name:'Find a helicopter'}).fill('TEST-BOARD-MATCH');
+    await page.getByRole('button',{name:/BHL64B.*Report/}).click();
+    const matchCard = page.getByRole('region',{name:'Published flight-board match'});
+    await matchCard.waitFor();
+    assert.match(await matchCard.innerText(),/current leg is not established/i);
+    await page.getByLabel('Known destination for BHL64B',{exact:true}).selectOption('wos-glen-lyon-fpso');
+    await matchCard.getByText(/Estimated position during coverage gap/).waitFor();
+    await page.screenshot({path:`${output}/${name}-board-match-gap.png`,fullPage:true});
+    entry.checks.push('A current operator-scoped board match preserves a multi-stop route and only projects a user-known destination, separately from live aircraft.');
     await page.getByRole('button',{name:'Flight boards',exact:true}).click();
     await page.getByText('TEST64B',{exact:true}).first().waitFor();
     assert.match(await page.getByRole('region',{name:'Operator departures'}).innerText(),/Delayed/);
@@ -155,6 +168,23 @@ try {
     onCrewLanding = false;
     await page.getByRole('button',{name:'Map',exact:true}).click();
     await page.getByLabel('Show last seen helicopter reports').waitFor();
+    // Select the retained matched report through Flights, then verify its gap model on the map.
+    await page.getByRole('button',{name:'Flights',exact:true}).click();
+    await page.getByRole('button',{name:'Helicopters',exact:true}).click();
+    await page.getByRole('searchbox',{name:'Find a helicopter'}).fill('TEST-BOARD-MATCH');
+    await page.getByRole('button',{name:/BHL64B.*Report/}).click();
+    await page.getByRole('button',{name:'View report and route context on map',exact:true}).click();
+    await page.getByText(/Coverage gap · current position unknown/).waitFor();
+    await page.locator('.leaflet-tooltip').filter({hasText:/ESTIMATE.*last real report/}).waitFor();
+    assert.equal(await page.locator('.leaflet-tooltip').filter({hasText:/BHL64B/}).filter({hasNotText:/ESTIMATE/}).count(),0);
+    if (name === 'phone') await page.waitForFunction(() => {
+      const estimate = [...document.querySelectorAll('.leaflet-tooltip')].find(el => el.textContent.includes('ESTIMATE'));
+      const panel = document.querySelector('section[aria-label="Published flight-board match"]')?.closest('.fixed');
+      return estimate && panel && estimate.getBoundingClientRect().bottom < panel.getBoundingClientRect().top;
+    });
+    await page.screenshot({path:`${output}/${name}-board-estimate-map.png`,fullPage:true});
+    await page.getByRole('button',{name:'Close flight details',exact:true}).click();
+    entry.checks.push('A retained report opens an explicitly labelled map estimate without becoming a live aircraft marker.');
     await page.locator('.leaflet-tooltip').filter({hasText:/TEST303.*reported on ground/}).waitFor();
     await page.locator('.leaflet-tooltip').filter({hasText:/TEST404.*last reported on ground/}).waitFor();
     entry.checks.push('Fixed fresh and retained ground markers are visible on the map without enabling the airborne last-seen layer.');

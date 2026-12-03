@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RadixwaveTrial, addRadixwaveTrial } from '../relay/src/radixwaveTrial';
 import { FlightPool } from '../relay/src/flightPool';
-import { normalizeTraffic } from '../src/services/radarService';
+import { normalizeTraffic, classifyLiveAircraft } from '../src/services/radarService';
 import type { Env } from '../relay/src/relay';
 
 const START = Date.parse('2026-12-03T18:00:00Z');
+const END = Date.parse('2027-01-01T00:00:00Z');
 const ENV: Env = { RADIXWAVE_API_KEY: 'private-test-key', RADIXWAVE_TRIAL_START: new Date(START).toISOString(),
-  RADIXWAVE_TRIAL_UNTIL: new Date(START + 24 * 3600_000).toISOString() };
+  RADIXWAVE_TRIAL_UNTIL: new Date(END).toISOString() };
 const report = (extra = {}) => ({ hex: '407f56', flight: 'TEST38N', r: 'TEST-ONLY', t: 'EC75',
   lat: 59.1, lon: -0.65, alt_baro: 3500, gs: 130, track: 202, seen_pos: 4, type: 'other', ...extra });
 function storage() {
@@ -23,8 +24,8 @@ function provider(now: () => number, opts: { used?: number; plan?: string; statu
     if (url.endsWith('/usage')) return Response.json({ usage: { plan: opts.plan ?? 'free', overage_billed: false,
       units: opts.used ?? 0, unit_quota: 25000 }, limits: { maximum_rest_aircraft: 250 } });
     if (opts.status) return new Response('', { status: opts.status, headers: { 'Retry-After': '60' } });
-    assert.match(url, /bbox=57,62,-5,8&limit=250$/);
-    return Response.json(opts.data ?? { now: now() / 1000, aircraft: [report()] });
+    assert.match(url, /bbox=(56\.8,62\.5,-5\.5,6\.5|62,69,0\.5,13\.5)&limit=250$/);
+    return Response.json(opts.data ?? { now: now() / 1000, aircraft: [url.includes('bbox=62,') ? report({ hex: '478610', lat: 65, lon: 7 }) : report()] });
   }) as typeof fetch;
   return { calls, fetcher, dataCalls: () => calls.filter(url => url.includes('/aircraft?')).length };
 }
@@ -33,7 +34,7 @@ test('100 concurrent visitors and multiple regions share one trial collection; o
   let now = START;
   const store = storage(), upstream = provider(() => now);
   const trial = new RadixwaveTrial(store, ENV, upstream.fetcher, () => now);
-  const snapshots = await Promise.all(Array.from({ length: 100 }, (_, i) => trial.getSnapshot(i % 2 ? 'north-sea' : 'uk-ireland')));
+  const snapshots = await Promise.all(Array.from({ length: 100 }, () => trial.getSnapshot('north-sea')));
   assert.equal(upstream.dataCalls(), 1);
   assert.equal(upstream.calls.length, 2); // One free-plan check, one data request.
   assert.ok(snapshots.every(s => s?.now === START && s.ac[0].seen_pos === 4));
@@ -43,35 +44,35 @@ test('100 concurrent visitors and multiple regions share one trial collection; o
   assert.equal(snapshot?.now, START);
   assert.equal(snapshot?.ac[0].seen_pos, 4);
   assert.equal(upstream.dataCalls(), 1);
-  now += 10_001;
-  await restarted.getSnapshot('north-sea');
+  now = (await restarted.health()).nextRequestAt + 1;
+  await restarted.getSnapshot('norway-central');
   assert.equal(upstream.dataCalls(), 2);
   assert.equal((await restarted.health()).reservedUnits, 2);
 });
 
 test('durable unit ceiling survives restart and fails closed when allowance is nearly exhausted', async () => {
   let now = START;
-  const store = storage(), upstream = provider(() => now, { used: 24898 });
+  const store = storage(), upstream = provider(() => now, { used: 23998 });
   let trial = new RadixwaveTrial(store, ENV, upstream.fetcher, () => now);
   await trial.getSnapshot('north-sea');
-  now += 30_001;
+  now = (await trial.health()).nextRequestAt + 1;
   trial = new RadixwaveTrial(store, ENV, upstream.fetcher, () => now);
   await trial.getSnapshot('north-sea');
-  now += 30_001;
+  now += 1;
   trial = new RadixwaveTrial(store, ENV, upstream.fetcher, () => now);
-  assert.equal(await trial.getSnapshot('north-sea'), null);
+  await trial.getSnapshot('north-sea');
   assert.equal(upstream.dataCalls(), 2);
   const health = await trial.health();
   assert.equal(health.unitCeiling, 2);
-  assert.equal(health.lastResult, 'trial budget exhausted');
+  assert.equal(health.reservedUnits, 2);
 });
 
 test('no key, scheduled/expired/overlong windows, and an outside region never call the trial API', async () => {
   for (const [env, now, region] of [
     [{ ...ENV, RADIXWAVE_API_KEY: undefined }, START, 'north-sea'],
     [ENV, START - 1, 'north-sea'],
-    [ENV, START + 24 * 3600_000, 'north-sea'],
-    [{ ...ENV, RADIXWAVE_TRIAL_UNTIL: new Date(START + 25 * 3600_000).toISOString() }, START, 'north-sea'],
+    [ENV, END, 'north-sea'],
+    [{ ...ENV, RADIXWAVE_TRIAL_UNTIL: new Date(START + 40 * 86400_000).toISOString() }, START, 'north-sea'],
     [ENV, START, 'south-uk'],
   ] as [Env, number, string][]) {
     const upstream = provider(() => now);
@@ -99,7 +100,7 @@ test('rate limits preserve original snapshot age, back off, and count even faile
   assert.equal(await trial.getSnapshot('north-sea'), null);
   assert.equal(upstream.dataCalls(), 1);
   assert.equal((await trial.health()).reservedUnits, 1);
-  now += 30_001;
+  now = (await trial.health()).nextRequestAt + 1;
   await trial.getSnapshot('north-sea');
   assert.equal(upstream.dataCalls(), 2);
 });
@@ -147,9 +148,25 @@ test('malformed rows cannot break the existing pool, duplicates do not inflate g
   assert.equal(snap?.ac.length, 1);
   assert.equal(snap?.ac[0].seen_pos, 2);
   assert.equal(addRadixwaveTrial(null, snap, 'north-sea', now).coverageTrial.freshAdditionalHelicoptersInRelay, 1);
-  now = START + 24 * 3600_000;
+  now = END;
   assert.equal(await trial.getSnapshot('north-sea'), null);
   assert.equal(upstream.dataCalls(), 1);
   const disabled = new RadixwaveTrial(store, { ...ENV, RADIXWAVE_API_KEY: undefined }, upstream.fetcher, () => START + 1000);
   assert.equal(await disabled.getSnapshot('north-sea'), null);
+});
+
+test('rationed cached reports keep their original position time and become last-seen rather than live', async () => {
+  let now = START;
+  const upstream = provider(() => now, { used: 23998 });
+  const trial = new RadixwaveTrial(storage(), ENV, upstream.fetcher, () => now);
+  await trial.getSnapshot('north-sea');
+  now += 90_000;
+  const cached = await trial.getSnapshot('north-sea');
+  assert.equal(upstream.dataCalls(),1);
+  assert.equal(cached?.collectedAt,START);
+  assert.equal(cached?.ac[0].seen_pos,94);
+  const facility = {lat:60,lon:-1,code:'TEST'} as any;
+  assert.equal(normalizeTraffic(cached,facility,now).length,0);
+  const retained = classifyLiveAircraft(cached!.ac[0],facility,cached!.now,'radixwave',now,{retainOlderReport:true});
+  assert.equal(retained?.observedAt,START-4000);
 });

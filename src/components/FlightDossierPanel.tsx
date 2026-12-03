@@ -7,9 +7,12 @@ import { describeTurnback } from '../utils/turnbackDetection';
 import { INSTALLATIONS_AND_AIRPORTS } from '../data/installationsAndAirports';
 import { calculateBearingDeg, calculateDistanceNm } from '../data/aircraftDecoder';
 import { Bell, Camera, Compass, Copy, ExternalLink, Navigation, Pin, PlaneTakeoff, PlaneLanding, Share2, Volume2, Wind, X } from 'lucide-react';
+import type { FlightBoardRouteState } from '../hooks/useFlightBoardRoute';
+import { PublishedFlightRouteCard } from './PublishedFlightRoute';
 
 interface Props {
   flight: AircraftTarget;
+  boardRoute?: FlightBoardRouteState;
   activeFacility: InstallationOrAirport;
   isPinned: boolean;
   onTogglePin: (hex: string) => void;
@@ -188,6 +191,7 @@ async function fetchAircraftDossier(
 
 export const FlightDossierPanel: React.FC<Props> = ({
   flight,
+  boardRoute,
   activeFacility,
   isPinned,
   onTogglePin,
@@ -199,6 +203,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
   const [copied, setCopied] = useState(false);
   const [dossier, setDossier] = useState<EnrichedAircraftDossier | null>(null);
   const [loadingDossier, setLoadingDossier] = useState(false);
+  const stalePosition = flight.observedAt === undefined || Date.now() - flight.observedAt > 45_000;
 
   // Look up by the aircraft, not by every small change in what the feeds report: the panel re-renders every
   // couple of seconds, and restarting on a flickering callsign or registration cancelled the photo lookup each
@@ -234,6 +239,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
 
   // Geometric offshore session origin & heading-aligned facility for helicopters / flights without an airline route
   const geometricTrackContext = useMemo(() => {
+    if (stalePosition) return { observedStartFacility: null, alignedAheadFacility: null };
     let observedStartFacility: { facility: InstallationOrAirport; distNm: number } | null = null;
     if (flight.trail && flight.trail.length > 0) {
       const firstPt = flight.trail[0];
@@ -280,17 +286,17 @@ export const FlightDossierPanel: React.FC<Props> = ({
     }
 
     return { observedStartFacility, alignedAheadFacility };
-  }, [flight.lat, flight.lon, flight.trackDeg, flight.trackReported, flight.speedReported, flight.groundSpeedKts, flight.isRotary, flight.trail]);
+  }, [stalePosition, flight.lat, flight.lon, flight.trackDeg, flight.trackReported, flight.speedReported, flight.groundSpeedKts, flight.isRotary, flight.trail]);
 
   const destDistanceAndEta = useMemo(() => {
-    if (!dossier?.destination?.lat || !dossier?.destination?.lon) return null;
+    if (stalePosition || !dossier?.destination?.lat || !dossier?.destination?.lon) return null;
     const distNm = calculateDistanceNm(flight.lat, flight.lon, dossier.destination.lat, dossier.destination.lon);
     const etaMin =
       flight.speedReported && flight.groundSpeedKts >= 40
         ? Math.max(1, Math.round((distNm / flight.groundSpeedKts) * 60))
         : null;
     return { distNm: Math.round(distNm), etaMin };
-  }, [dossier?.destination, flight.lat, flight.lon, flight.speedReported, flight.groundSpeedKts]);
+  }, [stalePosition, dossier?.destination, flight.lat, flight.lon, flight.speedReported, flight.groundSpeedKts]);
 
   const trail = flight.trail;
   const maxAlt = Math.max(4000, ...trail.map((t) => t.altFt));
@@ -417,7 +423,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
       )}
 
       {/* Turnback / RTB Alert Banner */}
-      {flight.turnback && (
+      {!stalePosition && flight.turnback && (
         <div className="p-2.5 rounded border border-red-700 bg-red-950/40">
           <p className="font-bold text-red-200">
             <span className="mr-1.5 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] tracking-wide">
@@ -438,7 +444,9 @@ export const FlightDossierPanel: React.FC<Props> = ({
       )}
 
       {/* From -> To Route Card (Published Callsign Route OR Observed Offshore Session Track) */}
-      <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2">
+      {boardRoute && <PublishedFlightRouteCard flight={flight} state={boardRoute} />}
+      {stalePosition && <p role="status" className="rounded-lg border border-amber-800 bg-amber-950/20 p-2 text-sm text-amber-200">Coverage gap · current position unknown. Telemetry below belongs to the last real report.</p>}
+      {!boardRoute?.match && <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2">
         {dossier?.origin || dossier?.destination ? (
           <>
             <div className="flex items-center justify-between text-[10px] font-mono text-cyan-400">
@@ -556,7 +564,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
             )}
           </div>
         )}
-      </div>
+      </div>}
 
       {/* Primary Flight Telemetry Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-2 border-t border-slate-800 pt-3">

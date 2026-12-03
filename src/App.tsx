@@ -46,6 +46,7 @@ import { regionsForView, ViewBounds } from './utils/trackingRegions';
 import { startVisiblePolling } from './utils/visiblePolling';
 import { rememberAircraftReports } from './utils/aircraftMemory';
 import { useOnlineStatus } from './hooks/usePWAInstall';
+import { useFlightBoardRoute } from './hooks/useFlightBoardRoute';
 import {
   getWhatsAppShareUrl,
   playCockpitAlertChime,
@@ -541,7 +542,7 @@ export default function App() {
       setFlights(current);
       setLastSeenFlights(reports.lastSeen);
       setGroundReports(reports.groundReports);
-      setSelectedFlightHex((prev) => (current.some((f) => f.hex === prev) ? prev : null));
+      setSelectedFlightHex((prev) => ([...current, ...reports.lastSeen].some((f) => f.hex === prev) ? prev : null));
       return result.retryAfterMs;
     });
     return stop;
@@ -1017,9 +1018,10 @@ export default function App() {
   }, [flights, groundReports, categoryFilter, heliOpFilter, selectedFieldOperator, activeFacility]);
 
   const selectedFlight = useMemo(
-    () => flights.find((f) => f.hex === selectedFlightHex) || null,
-    [flights, selectedFlightHex]
+    () => [...flights, ...lastSeenFlights].find((f) => f.hex === selectedFlightHex) || null,
+    [flights, lastSeenFlights, selectedFlightHex]
   );
+  const boardRoute = useFlightBoardRoute(mobileDetailsOpen ? selectedFlight : null, activeFacility, facilities);
 
   const pinnedFlight = useMemo(
     () => flights.find((f) => f.hex === pinnedFlightHex) || null,
@@ -1703,6 +1705,8 @@ export default function App() {
             isVisible={activeTab !== 'weather'}
             installations={visibleInstallations}
             selectedFlight={selectedFlight}
+            flightDetailsOpen={mobileDetailsOpen}
+            publishedRoute={boardRoute.guide}
             onSelectFlight={handleSelectFlight}
             activeFacility={activeFacility}
             onSelectFacility={handleRigMapSelection}
@@ -1752,6 +1756,7 @@ export default function App() {
             <div className="fixed lg:absolute bottom-[calc(3.75rem+env(safe-area-inset-bottom))] lg:bottom-4 left-2 right-2 lg:left-3 lg:right-auto lg:w-[390px] z-[500] max-h-[58vh] lg:max-h-[65vh] overflow-y-auto shadow-2xl rounded-xl">
               <FlightDossierPanel
                 flight={selectedFlight}
+                boardRoute={boardRoute}
                 activeFacility={activeFacility}
                 isPinned={pinnedFlightHex === selectedFlight.hex}
                 onTogglePin={handleTogglePin}

@@ -1,5 +1,8 @@
 # Requested pooled Radixwave trial, 3 December 2026
 
+Historical preparation record. The original 24-hour/3,000-unit proposal below
+was superseded by the user-requested [monthly offshore budget and board matching](2026-12-03-offshore-budget-board-matching.md). Neither proposal activated the source or uploaded its key.
+
 Baseline: `5118945`. After the successful private API comparison and source
 enquiry, the user explicitly requested adding the feed to ChopperCheck while
 awaiting a reply, to measure its effect in the existing site. The user clarified

@@ -1,10 +1,8 @@
 # Feature status
 
-Prepared on 3 December: [temporary Radixwave pooled comparison](audits/2026-12-03-radixwave-trial-preparation.md).
-This is branch implementation, not a live coverage improvement. It preserves
-existing sources/ages and adds a bounded, shared free-plan trial only when
-the private key and valid trial dates are configured. Credential destination
-approval and release checks remain necessary before activation.
+Prepared on 3 December: [offshore monthly budget and current-board matching](audits/2026-12-03-offshore-budget-board-matching.md), PR #42. Current flight-board matches can supply published route context on live, last-seen and ground report details. Multi-stop or conflicting routes do not select a leg. A user-known published destination can enable a separate, explicitly estimated gap marker for reports 45–120 seconds old; it does not change live counts, measured trails or alerts. No match is fabricated.
+
+The optional Radixwave source remains inactive without its private key. It targets two offshore rectangles, shares one monthly budget across visitors/areas, and stops at the configured expiry. Credential destination approval remains outstanding; source licensing/provenance clarification is also pending. This branch is not evidence that production coverage has improved.
 
 As of 30 November 2026, main `e79221d`. **Implemented** means a code path exists. **Verified live** means the dated audit observed it, within the stated limits. It does not certify completeness, forecast accuracy or operational suitability.
 
