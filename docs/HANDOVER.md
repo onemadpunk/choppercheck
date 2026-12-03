@@ -1,5 +1,16 @@
 # Project handover
 
+Latest API result: [3 December successful free Radixwave test](audits/2026-12-03-radixwave-free-api-test.md).
+The user created/confirmed the Free account and authorised one private test
+key. Two targeted API lookups returned fresh changing HKS38N / G-EMEH
+positions, while the checked existing feeds/relay lacked it. The regional
+API query also returned helicopters; it is not a count of newly covered gaps.
+The console confirmed Free, 3 of 25,000 units and nothing billed. Credentials
+are encrypted locally and excluded from Git. No Pi feeder or production
+integration changed. The target's `type: other` does not identify licensing
+provenance: same-observation reuse rights and public-buffer permission still
+need clarification. No provider enquiry has been sent for this source.
+
 Latest positive coverage lead: [3 December adsb.win follow-up](audits/2026-12-03-adsbwin-coverage-followup.md).
 At approximately 11:51–11:54 UTC adsb.win displayed a fresh moving HKS38N /
 G-EMEH position while the existing public feeds and North Sea relay had no

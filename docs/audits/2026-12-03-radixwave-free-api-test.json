@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-03",
+  "baselineCommit": "445a39f",
+  "scope": "User-authorised private key creation and bounded free API test; selected diagnostic facts only, no redistribution of raw position dataset.",
+  "authorization": {
+    "userCompletedAccountAndTerms": true,
+    "privateTestKeyExplicitlyApproved": true,
+    "plan": "Free"
+  },
+  "outcome": {
+    "missingTargetReturnedByApi": true,
+    "repeatTargetPositionChanged": true,
+    "publicBufferPermissionConfirmed": false,
+    "observationNetworkOwnerIdentified": false,
+    "productionIntegrationChanged": false,
+    "piChanged": false,
+    "providerContacted": false
+  },
+  "privateInputHashes": {
+    "initial": "21bceaff2c8d656f1ee08998c88542273ff1a070602830ea4a3031a512fabfa3",
+    "followup": "f862a583119bd18db627b7fb49ace523201384af8ff745e032f5cd421d49bb71"
+  },
+  "apiRequests": [
+    {
+      "url": "https://api.radixwave.com/v1/usage",
+      "checkedAtUtc": "2026-12-03T12:09:13.5950298Z",
+      "httpStatus": 200,
+      "rateLimit": {
+        "X-RateLimit-Limit": "5",
+        "X-RateLimit-Remaining": "4",
+        "X-RateLimit-Rate": "1"
+      },
+      "round": "initial",
+      "purpose": "usageBefore",
+      "usage": {
+        "as_of": "2026-12-03T12:09:01Z",
+        "plan": "free",
+        "unit_quota": 25000,
+        "units": 0,
+        "requests": 0,
+        "overage_billed": false,
+        "rate_limited": 0,
+        "errors": 0
+      },
+      "limits": {
+        "burst": 5.0,
+        "maximum_bbox_area": 900.0,
+        "maximum_rest_aircraft": 250,
+        "maximum_stream_aircraft": 500,
+        "maximum_streams": 0,
+        "requests_per_second": 1.0
+      }
+    },
+    {
+      "url": "https://api.radixwave.com/v1/aircraft/407f56",
+      "checkedAtUtc": "2026-12-03T12:09:14.4629017Z",
+      "httpStatus": 200,
+      "rateLimit": {
+        "X-RateLimit-Limit": "5",
+        "X-RateLimit-Remaining": "3",
+        "X-RateLimit-Rate": "1"
+      },
+      "round": "initial",
+      "purpose": "target",
+      "aircraftCount": 1,
+      "target": {
+        "hex": "407f56",
+        "callsign": "HKS38N",
+        "registration": "G-EMEH",
+        "aircraftType": "EC75",
+        "sourceType": "other",
+        "providerReportedPositionAgeSeconds": 4.001,
+        "hasPosition": true
+      }
+    },
+    {
+      "url": "https://api.radixwave.com/v1/aircraft?bbox=57,62,-5,8&limit=250",
+      "checkedAtUtc": "2026-12-03T12:09:14.6103853Z",
+      "httpStatus": 200,
+      "rateLimit": {
+        "X-RateLimit-Limit": "5",
+        "X-RateLimit-Remaining": "2",
+        "X-RateLimit-Rate": "1"
+      },
+      "round": "initial",
+      "purpose": "northSea",
+      "aircraftCount": 60
+    },
+    {
+      "url": "https://api.radixwave.com/v1/usage",
+      "checkedAtUtc": "2026-12-03T12:09:14.8093968Z",
+      "httpStatus": 200,
+      "rateLimit": {
+        "X-RateLimit-Limit": "5",
+        "X-RateLimit-Remaining": "1",
+        "X-RateLimit-Rate": "1"
+      },
+      "round": "initial",
+      "purpose": "usageAfter",
+      "usage": {
+        "as_of": "2026-12-03T12:09:01Z",
+        "plan": "free",
+        "unit_quota": 25000,
+        "units": 0,
+        "requests": 0,
+        "overage_billed": false,
+        "rate_limited": 0,
+        "errors": 0
+      },
+      "limits": {
+        "burst": 5.0,
+        "maximum_bbox_area": 900.0,
+        "maximum_rest_aircraft": 250,
+        "maximum_stream_aircraft": 500,
+        "maximum_streams": 0,
+        "requests_per_second": 1.0
+      }
+    },
+    {
+      "url": "https://api.radixwave.com/v1/aircraft/407f56",
+      "checkedAtUtc": "2026-12-03T12:10:36.1507907Z",
+      "httpStatus": 200,
+      "rateLimit": {
+        "X-RateLimit-Limit": "5",
+        "X-RateLimit-Remaining": "4",
+        "X-RateLimit-Rate": "1"
+      },
+      "round": "followup",
+      "purpose": "target",
+      "aircraftCount": 1,
+      "target": {
+        "hex": "407f56",
+        "callsign": "HKS38N",
+        "registration": "G-EMEH",
+        "aircraftType": "EC75",
+        "sourceType": "other",
+        "providerReportedPositionAgeSeconds": 5.0,
+        "hasPosition": true
+      }
+    },
+    {
+      "url": "https://api.radixwave.com/v1/usage",
+      "checkedAtUtc": "2026-12-03T12:10:36.6824827Z",
+      "httpStatus": 200,
+      "rateLimit": {
+        "X-RateLimit-Limit": "5",
+        "X-RateLimit-Remaining": "3",
+        "X-RateLimit-Rate": "1"
+      },
+      "round": "followup",
+      "purpose": "usageAfter",
+      "usage": {
+        "as_of": "2026-12-03T12:10:05Z",
+        "plan": "free",
+        "unit_quota": 25000,
+        "units": 2,
+        "requests": 2,
+        "overage_billed": false,
+        "rate_limited": 0,
+        "errors": 0
+      },
+      "limits": {
+        "burst": 5.0,
+        "maximum_bbox_area": 900.0,
+        "maximum_rest_aircraft": 250,
+        "maximum_stream_aircraft": 500,
+        "maximum_streams": 0,
+        "requests_per_second": 1.0
+      }
+    }
+  ],
+  "regionalSelection": {
+    "bbox": [
+      57,
+      62,
+      -5,
+      8
+    ],
+    "limit": 250,
+    "totalAircraft": 60,
+    "selectedHelicopterRecords": 24,
+    "selectedHelicoptersProviderReportedAgeAtMost45Seconds": 23,
+    "notACompleteClassifier": true,
+    "notANewMissingAircraftCount": true
+  },
+  "existingFeedComparison": {
+    "sha256": "7187ec34f8273684b017c7a80977d9931562558fb77cab90cca9eceac044710e",
+    "queries": {
+      "airplanes.live": {
+        "url": "https://api.airplanes.live/v2/hex/407f56",
+        "checkedAtUtc": "2026-12-03T12:09:32Z",
+        "httpStatus": 200,
+        "matches": []
+      },
+      "adsb.fi": {
+        "url": "https://opendata.adsb.fi/api/v2/hex/407f56",
+        "checkedAtUtc": "2026-12-03T12:09:33Z",
+        "httpStatus": 200,
+        "matches": []
+      },
+      "adsb.lol": {
+        "url": "https://api.adsb.lol/v2/hex/407f56",
+        "checkedAtUtc": "2026-12-03T12:09:33Z",
+        "httpStatus": 200,
+        "matches": []
+      },
+      "relay": {
+        "url": "https://choppercheck-relay.one-mad-punk.workers.dev/api/flights?regions=north-sea",
+        "checkedAtUtc": "2026-12-03T12:09:42Z",
+        "httpStatus": 200,
+        "matches": []
+      }
+    }
+  },
+  "consoleFinalObservation": {
+    "approximateUtc": "12:11-12:12",
+    "plan": "Free",
+    "unitsUsed": 3,
+    "unitQuota": 25000,
+    "countedRequests": 3,
+    "rejected": 0,
+    "billed": false,
+    "activeTestKeys": 1
+  },
+  "credentialHandling": {
+    "printed": false,
+    "committed": false,
+    "storedWindowsUserDpapiEncrypted": true,
+    "localStorageGitIgnored": true,
+    "temporaryPlaintextRemoved": true
+  },
+  "limitations": [
+    "Source type other does not identify ownership or licensing provenance.",
+    "Partner display-only restrictions remain unresolved despite technical API delivery.",
+    "Asynchronous usage snapshots lag requests; final count verified in console.",
+    "Provider position age reported as seen_pos; snapshot clock slightly ahead of local request clock.",
+    "One target and one regional snapshot, not complete fleet/route validation.",
+    "North Sea comparison only, not an all-region census."
+  ]
+}

@@ -1,5 +1,10 @@
 # Additional helicopter position found on adsb.win, 3 December 2026
 
+Later evidence: the [12:09–12:10 free API test](2026-12-03-radixwave-free-api-test.md)
+successfully returned current HKS38N positions. The earlier API-availability
+uncertainty below is therefore resolved for this segment; provenance and
+public-buffer permission remain unresolved. No production integration changed.
+
 Baseline: `a96a84b`. This follows the [wider source search](2026-12-03-unexplored-position-sources.md). The user requested further checks, with demonstrated missing-aircraft coverage required before another account or feeder is worthwhile.
 
 **Positive coverage lead:** adsb.win displayed a current HKS38N / G-EMEH / 407f56 / EC75 offshore position while the checked ChopperCheck inputs returned no matching aircraft. This establishes a useful additional public-map observation, not permission or proven API availability for integration. The missing-helicopter gap is not fixed on ChopperCheck.
