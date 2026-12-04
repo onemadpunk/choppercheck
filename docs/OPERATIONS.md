@@ -191,6 +191,15 @@ The [30 November crew-release receipt](audits/2026-11-30-crew-release.json) conf
 
 ## Radixwave Pi transport and deployment adoption
 
+`RADIXWAVE_UNUSED_QUOTA_BURST=true` allows ten-second global daytime leases
+only while unused allocation released by elapsed month time is available.
+Inspect `radixwaveTrial.unusedQuotaBurst`, `reservedUnits`, `unitCeiling`,
+`nextRequestAt`, active areas and original snapshot times. Low surplus returns
+to the normal quota-aware 75-second minimum; night remains 600 seconds.
+The independent hard cap, provider Free check, reserve and trial expiry still
+apply. Disable the flag to restore normal pacing. Existing Pi code needs no
+update. See the [refresh-gap diagnosis](audits/2026-12-04-refresh-gaps.md).
+
 See the [4 December rollout](audits/2026-12-04-radixwave-pi-transport.md).
 The source is enabled through one-time jobs in the existing signed Pi upload;
 the Worker still owns the global quota and cache. Inspect `radixwaveTrial`
