@@ -1,5 +1,13 @@
 # Feature status
 
+Night coverage scout implementation: [4 December report](audits/2026-12-04-night-coverage-scout.md).
+One globally shared night scout per minute is a surplus-funded target, roughly
+two minutes per area when both are active. Browser comparisons include direct
+Airplanes.live; validated extra airborne Radixwave reports enable faster
+follow-up. Incomplete inputs cannot establish universal absence. This does
+not create receiver coverage, automate FR24 or keep old positions live.
+201 local tests pass; release evidence is recorded separately in the report.
+
 Aircraft identity/photo improvement live in PR #51, `e11350e`:
 [shared reference snapshot and lookup repair](audits/2026-12-04-aircraft-directory.md).
 Checked G-XSAS registration/model/operator fill missing identity; dated

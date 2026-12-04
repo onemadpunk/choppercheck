@@ -1,5 +1,13 @@
 # Project handover
 
+Night coverage scout prepared: [policy and checks](audits/2026-12-04-night-coverage-scout.md).
+The user requested a one-minute shared comparison scan, clarified as roughly
+two minutes per area with both offshore rectangles active. Night scouts use
+released surplus; fresh airborne helicopters absent from loaded browser feeds
+can enable ten-second global follow-up. Day priority/bursts remain unchanged.
+Hard cap, reserve, Free verification, idle expiry, backoff and 1 January expiry
+remain. Tests pass locally; deployment verification is recorded in the report.
+
 Aircraft identity/photo improvement live in PR #51, merge `e11350e`:
 [implementation and release state](audits/2026-12-04-aircraft-directory.md).
 A free shared Mictronics snapshot, checked G-XSAS correction, missing-field
@@ -14,7 +22,8 @@ The user separately reported missing G-XSAS positions; community feeds lacked
 it in the checked sample and night Radixwave snapshots had aged out. A proposed
 ten-second surplus-funded night mode was explained (about 10/20 seconds per
 one/two active areas, plus latency; less backlog for later day bursts). Their
-allocation preference is pending. No night policy or Worker change was made.
+allocation preference was pending at that point. The subsequent one-minute
+scout request is implemented separately above.
 
 Previous read-only investigation: [G-XSAS identity/photo gaps](audits/2026-12-04-aircraft-identity-gaps.md).
 The live feed lacks identity fields; ADSBDB and the checked community exports

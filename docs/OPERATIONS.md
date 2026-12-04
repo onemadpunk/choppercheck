@@ -222,10 +222,25 @@ The [30 November crew-release receipt](audits/2026-11-30-crew-release.json) conf
 only while unused allocation released by elapsed month time is available.
 Inspect `radixwaveTrial.unusedQuotaBurst`, `reservedUnits`, `unitCeiling`,
 `nextRequestAt`, active areas and original snapshot times. Low surplus returns
-to the normal quota-aware 75-second minimum; night remains 600 seconds.
+to the normal quota-aware 75-second daytime minimum. With
+`RADIXWAVE_NIGHT_SCOUT=true`, unused released allocation also funds a
+60-second global night scout and validated additional-helicopter comparisons
+can enable ten-second global follow-up. Low surplus restores the weighted
+600-second-or-longer night cadence. See `radixwaveTrial.nightScout` for the
+current target/mode and validated additional-report count. The target is not
+a freshness guarantee: divide service across active areas and allow Pi/provider
+latency. With two areas, normal scouting is about two minutes per area.
 The independent hard cap, provider Free check, reserve and trial expiry still
 apply. Disable the flag to restore normal pacing. Existing Pi code needs no
 update. See the [refresh-gap diagnosis](audits/2026-12-04-refresh-gaps.md).
+
+Disable `RADIXWAVE_NIGHT_SCOUT` to restore the previous night policy; the day
+burst flag is independent. `/api/coverage-hint` is a bounded, uncached browser
+control request containing region and Radixwave hexes only. It receives no
+raw direct-provider feed. Hints expire after 45 seconds, cannot create demand,
+must match current airborne Radixwave records and cannot shorten error/lease
+cooldowns. Every provider job still reserves one shared durable unit first.
+Do not repeatedly probe production to simulate viewers; use mocked tests.
 
 See the [4 December rollout](audits/2026-12-04-radixwave-pi-transport.md).
 The source is enabled through one-time jobs in the existing signed Pi upload;

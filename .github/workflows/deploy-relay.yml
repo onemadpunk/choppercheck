@@ -3,7 +3,7 @@ name: Deploy flight relay to Cloudflare Workers
 on:
   push:
     branches: ['main']
-    paths: ['relay/**', '.github/workflows/deploy-relay.yml']
+    paths: ['relay/**', 'src/services/coverageScout.ts', '.github/workflows/deploy-relay.yml']
   workflow_dispatch:
 
 permissions:

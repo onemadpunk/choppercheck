@@ -127,6 +127,31 @@ The model route check samples the selected model along the direct track and 18 N
 
 The configured wind/sea/cloud thresholds and HCA categories are code assumptions with cited comments and tests. This audit checks software behaviour, not operator-specific approval or a full independent validation of the underlying standards. The released SAR reference panel now supplies distances and estimated transit information without choosing a winch or landing transfer. It does not determine a routine crew-change method.
 
+## Night coverage scout
+
+The night coverage scout uses `src/services/coverageScout.ts` to compare raw
+fresh observations across the browser's loaded inputs, including direct
+Airplanes.live. The browser sends only region and extra Radixwave identifiers
+to the uncached `/api/coverage-hint` control route, at most every 20 seconds
+per active region. No direct provider positions are uploaded. The named
+Durable Object checks each nomination against its own fresh airborne
+helicopter records and fresh core-feed duplicates, coalesces hint writes,
+and persists a 45-second hint. Hints cannot create area demand or positions.
+Other viewers' positive comparisons expire naturally; one empty comparison
+does not veto them. Unavailable/incomplete feeds cannot establish universal
+absence. No FR24 polling is involved.
+
+`RADIXWAVE_NIGHT_SCOUT=true` enables a 60-second global surplus-funded scout
+outside the existing 05:00–19:00 UTC priority window. Validated additional
+reports can use the existing ten-second global burst while surplus remains.
+Both areas share each slot, selected by oldest snapshot; two active areas
+therefore normally get approximately 120-second scouts or 20-second burst
+reservations, plus transport latency. The governor falls back to weighted
+pacing when released surplus is low. Future allocation, monthly cap/reserve,
+Free-plan verification and trial expiry remain independent guards. Normal
+cadence can be reconsidered from its last reservation, while provider/lease
+backoff deadlines cannot be shortened. Existing Pi software needs no update.
+
 ## AIS and buoys
 
 `/api/rigs` obtains BarentsWatch positions for registry MMSIs and briefly listens to AISStream for missing rigs. Fresh timestamps are displayed, but no maximum age is enforced for returned rig fixes, and missing timestamps can be replaced by request time. The frontend applies returned coordinates in memory. It does not persist those live AIS fixes for offline reload.
