@@ -3,8 +3,8 @@ import { REGIONS } from './relay';
 export const SUPPLEMENTAL_MAX_BYTES = 750_000;
 export const SUPPLEMENTAL_RETENTION_MS = 600_000;
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
-export interface SupplementalFeed { source: 'adsbhub' | 'opensky' | 'adsb.fi'; collectedAt: number; ac: any[]; remainingCredits?: number }
-export interface SupplementalState { sentAt: number; receivedAt: number; feeds: SupplementalFeed[]; radixwaveResult?: unknown }
+export interface SupplementalFeed { source: 'adsbhub' | 'opensky' | 'adsb.fi' | 'airplanes.live'; collectedAt: number; ac: any[]; remainingCredits?: number }
+export interface SupplementalState { sentAt: number; receivedAt: number; feeds: SupplementalFeed[]; radixwaveResult?: unknown; airplanesResult?: unknown }
 export class IngestError extends Error { constructor(message: string, public status: number) { super(message); } }
 
 /** OpenSky's later licence reply does not permit this free public integration.
@@ -71,7 +71,8 @@ export async function readSupplemental(request: Request, publicKey: string | und
       ...(finite(feed.remainingCredits) && feed.remainingCredits >= 0 ? { remainingCredits: Math.floor(feed.remainingCredits) } : {}) };
   });
   return activeSupplementalState({ sentAt: body.sentAt, receivedAt: now, feeds,
-    ...(body.radixwaveResult && typeof body.radixwaveResult === 'object' ? { radixwaveResult: body.radixwaveResult } : {}) })!;
+    ...(body.radixwaveResult && typeof body.radixwaveResult === 'object' ? { radixwaveResult: body.radixwaveResult } : {}),
+    ...(body.airplanesResult && typeof body.airplanesResult === 'object' ? { airplanesResult: body.airplanesResult } : {}) })!;
 }
 
 function distanceNm(lat: number, lon: number, lat2: number, lon2: number) {
@@ -134,6 +135,7 @@ export function supplementRegion(base: any, state: SupplementalState | undefined
     }
     feeds.push({ source: f.source, now, ac, total: ac.length, collectedAt: f.collectedAt,
       attribution: f.source === 'adsbhub' ? 'ADSBHub contributors (adsbhub.org); aircraft metadata: adsbdb / PlaneBase' :
+        f.source === 'airplanes.live' ? 'Airplanes.live contributors (https://airplanes.live/)' :
         f.source === 'adsb.fi' ? 'adsb.fi contributors (https://adsb.fi/)' :
         'OpenSky Network (opensky-network.org), Schäfer et al., IPSN 2014; aircraft metadata: adsbdb / PlaneBase' });
   }

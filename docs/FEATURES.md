@@ -1,5 +1,12 @@
 # Feature status
 
+Prepared, not live: [Airplanes.live shared-buffer mode](audits/2026-12-04-airplanes-shared-buffer.md).
+The Pi feeder/API works. The optional single-budget collector and relay-only
+browser path pass mocked concurrency and phone/desktop tests. Public-cache
+permission and the current free allowance remain unconfirmed; the approved
+enquiry has been sent. Configuration is disabled, the live Pi script is
+unchanged, and existing visitors still use the direct Airplanes browser path.
+
 Released on 3 December: [offshore monthly budget and current-board matching](audits/2026-12-03-offshore-budget-board-matching.md), PR #42, merge `eff5462`; deployments and live bundle verified at 21:07 UTC. Current flight-board matches can supply published route context on live, last-seen and ground report details. Multi-stop or conflicting routes do not select a leg. A user-known published destination can enable a separate, explicitly estimated gap marker for reports 45–120 seconds old; it does not change live counts, measured trails or alerts. No match is fabricated.
 
 Radixwave is live through the signed Pi collector as of 4 December, with the same global offshore budget and expiry. A 10:25:56 UTC production comparison found seven fresh helicopters absent from the checked existing pool: two airborne and five on the ground. Direct Airplanes.live was included and valid. Fresh Radixwave reports also appeared in the actual Crew flight list. See the [release receipt](audits/2026-12-04-radixwave-pi-release.json) and [transport report](audits/2026-12-04-radixwave-pi-transport.md). This is bounded additional coverage, not FR24 parity. The account remains Free with no billed overage; provider provenance/public-buffer clarification is still pending.

@@ -35,6 +35,13 @@ jobs:
         run: |
           npm run smoke:crew
           npm run smoke
+      - name: Check optional shared Airplanes mode using synthetic fixtures
+        env:
+          VITE_AIRPLANES_TRANSPORT: pi
+          EXPECT_SHARED_AIRPLANES: '1'
+        run: |
+          npm run build
+          npm run smoke:crew
   relay:
     runs-on: ubuntu-latest
     steps:

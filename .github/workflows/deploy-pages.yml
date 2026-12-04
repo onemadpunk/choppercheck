@@ -42,6 +42,8 @@ jobs:
         env:
           # Optional: point the site at the relay/ Worker by setting this repository variable.
           VITE_FLIGHT_API_ORIGIN: ${{ vars.FLIGHT_API_ORIGIN }}
+          # Enable only after the Pi shared feed, permission and free quota have been verified.
+          VITE_AIRPLANES_TRANSPORT: ${{ vars.AIRPLANES_TRANSPORT }}
         run: |
           npm run build
           echo "choppercheck.com" > dist/CNAME

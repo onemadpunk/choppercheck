@@ -191,6 +191,16 @@ The [30 November crew-release receipt](audits/2026-11-30-crew-release.json) conf
 
 ## Radixwave Pi transport and deployment adoption
 
+Airplanes.live's separate shared transport is prepared but disabled; see the
+[4 December preparation and activation sequence](audits/2026-12-04-airplanes-shared-buffer.md).
+Do not enable the Worker permission/allowance settings or GitHub
+`AIRPLANES_TRANSPORT=pi` until its free quota and public-cache permission have
+been confirmed. No numeric entitlement was established by the HTTP 200 checks.
+The Pi's updated script currently exists only in an isolated test directory.
+After activation, inspect `airplanesShared` in global pool health, signed-job
+results and original report times, then verify zero direct browser calls.
+Its daily counter is independent of Radixwave's monthly allowance.
+
 See the [4 December rollout](audits/2026-12-04-radixwave-pi-transport.md).
 The source is enabled through one-time jobs in the existing signed Pi upload;
 the Worker still owns the global quota and cache. Inspect `radixwaveTrial`

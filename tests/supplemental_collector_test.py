@@ -233,5 +233,74 @@ class RadixwaveBridgeTests(unittest.TestCase):
             self.assertEqual(encoded["radixwaveResult"], {"jobId": self.job()["id"], "status": 503, "body": None})
 
 
+class AirplanesBridgeTests(unittest.TestCase):
+    def job(self, **more):
+        return {"id": "00000000-0000-0000-0000-000000000002", "path": "/v2/point/58.7/-0.5/250",
+                "expiresAt": (NOW + 45) * 1000, **more}
+
+    def test_feeder_only_no_credentials_and_job_replay_survives_restart(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            response = MagicMock()
+            response.status = 200
+            response.read.return_value = json.dumps({"now": (NOW - 5) * 1000, "ac": [{
+                "hex": "407abc", "lat": 60, "lon": -1, "seen_pos": 4, "alt_baro": "ground", "t": "S92"}]}).encode()
+            response.__enter__.return_value = response
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.subprocess, "run", return_value=Mock(returncode=0)), \
+                 patch.object(collector.urllib.request, "urlopen", return_value=response) as fetch:
+                bridge = collector.AirplanesBridge(root, root)
+                bridge.run_job(self.job())
+                self.assertEqual(fetch.call_count, 1)
+                self.assertIsNone(fetch.call_args.args[0].get_header("Authorization"))
+                body = bridge.pending_result()["body"]
+                self.assertEqual(body["ac"][0]["observedAt"], (NOW - 9) * 1000)
+                self.assertEqual(body["ac"][0]["alt_baro"], "ground")
+                restarted = collector.AirplanesBridge(root, root)
+                restarted.handle_reply({"airplanesAcknowledgedJobId": self.job()["id"]})
+                restarted.run_job(self.job())
+                self.assertEqual(fetch.call_count, 1)
+                self.assertIsNone(restarted.pending_result())
+
+    def test_no_feeder_no_lease_or_unbounded_query_means_no_request(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bridge = collector.AirplanesBridge(Path(folder), Path(folder))
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.subprocess, "run", return_value=Mock(returncode=1)), \
+                 patch.object(collector.urllib.request, "urlopen") as fetch:
+                bridge.run_job(self.job())
+                fetch.assert_not_called()
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.subprocess, "run", return_value=Mock(returncode=0)), \
+                 patch.object(collector.urllib.request, "urlopen") as fetch:
+                bridge.run_job(self.job(path="/v2/all"))
+                bridge.run_job(self.job(path="https://example.com/"))
+                bridge.run_job(self.job(expiresAt=(NOW - 1) * 1000))
+                bridge.handle_reply({})
+                fetch.assert_not_called()
+
+    def test_airplanes_result_size_cannot_block_radixwave_or_existing_feeds(self):
+        with tempfile.TemporaryDirectory() as folder:
+            c = collector.Collector(Path(folder), Path(folder))
+            radix = {"jobId": "00000000-0000-0000-0000-000000000001", "status": 200, "body": {"aircraft": []}}
+            payload = {"version": 1, "sentAt": NOW * 1000, "feeds": [], "radixwaveResult": radix,
+                       "airplanesResult": {"jobId": self.job()["id"], "status": 200, "body": {"large": "x" * 750000}}}
+            with patch.object(c, "payload", return_value=payload):
+                body = json.loads(c.encoded_payload())
+            self.assertEqual(body["radixwaveResult"], radix)
+            self.assertEqual(body["airplanesResult"]["status"], 503)
+            self.assertEqual(body["feeds"], [])
+
+    def test_airplanes_retry_after_is_not_shortened_at_midnight(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bridge = collector.AirplanesBridge(Path(folder), Path(folder))
+            error = urllib.error.HTTPError("https://api.airplanes.live", 429, "limited", {"Retry-After": "100000"}, None)
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.subprocess, "run", return_value=Mock(returncode=0)), \
+                 patch.object(collector.urllib.request, "urlopen", side_effect=error):
+                bridge.run_job(self.job())
+            self.assertEqual(bridge.pending_result()["retryAfter"], 100000)
+
+
 if __name__ == "__main__":
     unittest.main()

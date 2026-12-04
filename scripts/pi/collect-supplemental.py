@@ -147,6 +147,10 @@ def retry_after_seconds(value, now):
 
 class RadixwaveBridge:
     """Execute only centrally leased jobs; the Worker owns the single durable budget."""
+    PROVIDER = "radixwave"
+    ORIGIN = "https://api.radixwave.com"
+    MAX_BYTES = 350000
+    MAX_RETRY_AFTER = 3600
     PATHS = {
         "/v1/usage",
         "/v1/aircraft?bbox=56.8,62.5,-5.5,6.5&limit=250",
@@ -156,12 +160,23 @@ class RadixwaveBridge:
 
     def __init__(self, config_dir, data_dir):
         self.key_path = config_dir / "radixwave-api-key"
-        self.path = data_dir / "radixwave-bridge.json"
+        self.path = data_dir / (self.PROVIDER + "-bridge.json")
         self.state = read_json(self.path, {})
         if not isinstance(self.state, dict):
             self.state = {}
         self.lock = threading.Lock()
         self.running = False
+
+    def configured(self):
+        return self.key_path.is_file()
+
+    def request_headers(self):
+        if self.key_path.stat().st_mode & 0o077:
+            raise ValueError("Private key permissions required")
+        key = self.key_path.read_text(encoding="utf-8").strip()
+        if not key.startswith("aw_live_") or len(key) > 300:
+            raise ValueError("Invalid API key")
+        return {"Authorization": "Bearer " + key}
 
     def pending_result(self):
         with self.lock:
@@ -169,17 +184,17 @@ class RadixwaveBridge:
 
     def health(self):
         with self.lock:
-            return {"status": self.state.get("status", "waiting for job" if self.key_path.is_file() else "not configured"), "running": self.running,
+            return {"status": self.state.get("status", "waiting for job" if self.configured() else "not configured"), "running": self.running,
                     "lastRequestAt": self.state.get("lastRequestAt"), "pendingResult": bool(self.state.get("result"))}
 
     def handle_reply(self, reply):
         with self.lock:
             pending = self.state.get("result")
-            if pending and reply.get("radixwaveAcknowledgedJobId") == pending.get("jobId"):
+            if pending and reply.get(self.PROVIDER + "AcknowledgedJobId") == pending.get("jobId"):
                 self.state.pop("result", None)
                 write_json(self.path, self.state)
-            job = reply.get("radixwaveJob")
-            if not isinstance(job, dict) or self.running or self.state.get("result") or not self.key_path.is_file():
+            job = reply.get(self.PROVIDER + "Job")
+            if not isinstance(job, dict) or self.running or self.state.get("result") or not self.configured():
                 return
             if not self.valid_job(job):
                 return
@@ -212,7 +227,7 @@ class RadixwaveBridge:
     def run_job(self, job):
         try:
             with self.lock:
-                if not self.valid_job(job) or self.key_path.stat().st_mode & 0o077:
+                if not self.valid_job(job) or not self.configured():
                     return
                 last = number(self.state.get("lastRequestAt")) or 0
             if last > time.time() + 60:
@@ -220,9 +235,7 @@ class RadixwaveBridge:
             delay = last + 1.1 - time.time()
             if delay > 0:
                 time.sleep(delay)
-            key = self.key_path.read_text(encoding="utf-8").strip()
-            if not key.startswith("aw_live_") or len(key) > 300:
-                return
+            headers = self.request_headers()
             with self.lock:
                 if not self.valid_job(job):
                     return
@@ -230,18 +243,18 @@ class RadixwaveBridge:
                 self.state["lastRequestAt"] = time.time()
                 write_json(self.path, self.state)  # Persist before the upstream request; never replay a lease.
             status, body, retry = 503, None, 60
-            request = urllib.request.Request("https://api.radixwave.com" + job["path"], headers={
-                "Authorization": "Bearer " + key, "Accept": "application/json", "User-Agent": USER_AGENT})
+            request = urllib.request.Request(self.ORIGIN + job["path"], headers={
+                **headers, "Accept": "application/json", "User-Agent": USER_AGENT})
             try:
                 with urllib.request.urlopen(request, timeout=8) as response:
-                    raw = response.read(350001)
-                    if len(raw) > 350000:
+                    raw = response.read(self.MAX_BYTES + 1)
+                    if len(raw) > self.MAX_BYTES:
                         raise ValueError("Oversized API response")
                     data = json.loads(raw, parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
                     body, status = self.safe_body(data, job["path"]), response.status
             except urllib.error.HTTPError as error:
                 status = error.code
-                retry = min(3600, retry_after_seconds(error.headers.get("Retry-After"), time.time()))
+                retry = min(self.MAX_RETRY_AFTER, retry_after_seconds(error.headers.get("Retry-After"), time.time()))
                 error.close()
             except (OSError, ValueError, TypeError, AttributeError):
                 pass
@@ -257,6 +270,28 @@ class RadixwaveBridge:
                 self.running = False
 
 
+class AirplanesBridge(RadixwaveBridge):
+    """No API key. Only an authenticated central lease may query the existing feeder IP."""
+    PROVIDER = "airplanes"
+    ORIGIN = "https://api.airplanes.live"
+    MAX_BYTES = 1500000
+    MAX_RETRY_AFTER = float("inf")  # Preserve provider cooldowns even when they cross a UTC day.
+    PATHS = {"/v2/point/58.7/-0.5/250", "/v2/point/54.2/-5.8/250",
+             "/v2/point/51.2/-1.5/250", "/v2/point/65.4/7.5/250"}
+
+    def configured(self):
+        return subprocess.run(["systemctl", "is-active", "--quiet", "airplanes-feed.service"]).returncode == 0
+
+    def request_headers(self):
+        return {}
+
+    def safe_body(self, data, path):
+        if not isinstance(data, dict):
+            raise ValueError("Invalid aircraft response")
+        stamp, ac = adsbfi_aircraft(data, time.time())  # Same millisecond v2 schema; original position times.
+        return {"collectedAt": stamp, "ac": list(ac.values())[:2000]}
+
+
 class Collector:
     def __init__(self, config_dir, data_dir):
         self.config_dir, self.data_dir = config_dir, data_dir
@@ -267,6 +302,7 @@ class Collector:
         self.adsbfi_budget = read_json(data_dir / "adsbfi-budget.json", {})
         self.last_upload = None
         self.radixwave = RadixwaveBridge(config_dir, data_dir)
+        self.airplanes = AirplanesBridge(config_dir, data_dir)
 
     def read_sbs(self):
         while not self.stop.is_set():
@@ -380,16 +416,19 @@ class Collector:
                 feeds.append({"source": f["source"], "collectedAt": f["collectedAt"], "ac": ac[:2000],
                               **({"remainingCredits": f["remainingCredits"]} if "remainingCredits" in f else {})})
         result = self.radixwave.pending_result()
+        airplanes_result = self.airplanes.pending_result()
         return {"version": 1, "sentAt": int(now * 1000), "feeds": feeds,
-                **({"radixwaveResult": result} if result else {})}
+                **({"radixwaveResult": result} if result else {}),
+                **({"airplanesResult": airplanes_result} if airplanes_result else {})}
 
     def encoded_payload(self):
         payload = self.payload()
         body = json.dumps(payload, separators=(",", ":"), allow_nan=False).encode()
-        if len(body) > 750000 and payload.get("radixwaveResult"):
-            # An optional provider result must never prevent the existing feeds from uploading.
-            payload["radixwaveResult"] = {"jobId": payload["radixwaveResult"]["jobId"], "status": 503, "body": None}
-            body = json.dumps(payload, separators=(",", ":"), allow_nan=False).encode()
+        for key in ("airplanesResult", "radixwaveResult"):
+            if len(body) > 750000 and payload.get(key):
+                # Optional provider results must never prevent existing feeds from uploading.
+                payload[key] = {"jobId": payload[key]["jobId"], "status": 503, "body": None}
+                body = json.dumps(payload, separators=(",", ":"), allow_nan=False).encode()
         if len(body) > 750000:
             raise ValueError("Payload too large")
         return body
@@ -401,6 +440,7 @@ class Collector:
         signature = base64.b64encode(key.sign(body)).decode()
         reply, _ = request_json(endpoint, {"Content-Type": "application/json", "X-ChopperCheck-Signature": signature}, body)
         self.radixwave.handle_reply(reply)
+        self.airplanes.handle_reply(reply)
         self.last_upload = time.time()
 
     def run(self, endpoint):
@@ -419,7 +459,7 @@ class Collector:
                 write_json(self.data_dir / "collector-status.json", {"at": time.time(), "upload": status, "lastUploadAt": self.last_upload,
                            "sources": {f["source"]: {"aircraft": len(f["ac"]), "collectedAt": f["collectedAt"]} for f in data["feeds"]},
                            "disabledSources": ["opensky"], "adsbfiBudget": self.adsbfi_budget.copy(),
-                           "radixwaveBridge": self.radixwave.health()})
+                           "radixwaveBridge": self.radixwave.health(), "airplanesBridge": self.airplanes.health()})
         finally:
             self.stop.set()
 
