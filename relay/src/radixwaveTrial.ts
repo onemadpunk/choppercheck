@@ -110,8 +110,11 @@ export class RadixwaveTrial {
   }
 
   private queryPlan() {
-    return radixwaveQueryPlan(this.now(), this.state.limit - this.state.attempts, this.state.limit, this.state.burst,
+    const plan = radixwaveQueryPlan(this.now(), this.state.limit - this.state.attempts, this.state.limit, this.state.burst,
       { nightScout: this.env.RADIXWAVE_NIGHT_SCOUT === 'true', additionalHelicopter: this.gapCount(this.now()) > 0 });
+    return plan.burst && this.env.RADIXWAVE_UNUSED_QUOTA_BURST !== 'true'
+      ? { ...plan, burst: false, delayMs: plan.scout ? 60_000 : monthlyQueryDelay(this.now(), this.state.limit - this.state.attempts) }
+      : plan;
   }
 
   /** Receives only identifiers already supplied by our own Radixwave snapshot, not another provider's data. */

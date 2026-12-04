@@ -121,6 +121,16 @@ test('browser control bypasses the edge flight cache and reaches the same durabl
   assert.equal(health.radixwaveTrial.nightScout.additionalReports, 1);
 });
 
+test('disabling bursts keeps the minute scout even when a valid additional helicopter is nominated', async () => {
+  const x = await nightScout();
+  const trial = new RadixwaveTrial(x.store, { ...x.env, RADIXWAVE_UNUSED_QUOTA_BURST: undefined }, noCloud, x.now);
+  assert.equal(await trial.reportCoverage('north-sea', ['407abc']), 1);
+  const health = await trial.health();
+  assert.equal(health.nightScout.mode, 'scout'); assert.equal(health.nightScout.targetGlobalIntervalSeconds, 60);
+  assert.equal(health.nextRequestAt, x.now() + 50_000);
+  assert.equal((await trial.exchangePi(undefined)).job, null);
+});
+
 test('unused-quota burst keeps fresh regional reports while 100 viewers still share one persisted lease', async () => {
   let now = START; const store = storage(), env: Env = { ...ENV, RADIXWAVE_UNUSED_QUOTA_BURST: 'true' };
   let trial = new RadixwaveTrial(store, env, noCloud, () => now);

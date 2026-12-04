@@ -57,7 +57,7 @@ preferences are unchanged; no shared browser was used.
 
 ## Verification
 
-Typecheck, hook-order lint and all **201 tests** passed. Ten new tests cover
+Typecheck, hook-order lint and all **202 tests** passed. Eleven new tests cover
 all-input comparison, control validation and browser nomination, global area
 rotation, restart/concurrent-reader leasing, invalid/stale/ground candidates,
 provider backoff/idle demand, and quota simulation across 28/29/31-day months
