@@ -84,6 +84,26 @@ test('both offshore areas share the cadence while keeping their own original sna
   assert.equal((await trial.health()).reservedUnits, 2);
 });
 
+test('recent offshore demand survives object eviction until its short idle expiry', async () => {
+  let now = START; const store = storage(); let trial = new RadixwaveTrial(store, ENV, noCloud, () => now);
+  await trial.getSnapshot('north-sea');
+  const check = (await trial.exchangePi(undefined)).job!;
+  now += 10_000; await trial.exchangePi({jobId: check.id, status: 200, body: usage()});
+  now += 10_000; const first = (await trial.exchangePi(undefined)).job!;
+  now += 10_000; await trial.exchangePi({jobId: first.id, status: 200, body: data(now)});
+  now = (await trial.health()).nextRequestAt + 1;
+  trial = new RadixwaveTrial(store, ENV, noCloud, () => now);
+  assert.deepEqual((await trial.health()).activeAreas, ['north-sea']);
+  const next = (await trial.exchangePi(undefined)).job!;
+  assert.equal(next.area, 'north-sea');
+  assert.equal((await trial.health()).reservedUnits, 2);
+  now += 10_000; await trial.exchangePi({jobId: next.id, status: 200, body: data(now)});
+  now = START + 180_000;
+  trial = new RadixwaveTrial(store, ENV, noCloud, () => now);
+  assert.deepEqual((await trial.health()).activeAreas, []);
+  assert.equal((await trial.exchangePi(undefined)).job, null);
+});
+
 test('late, unknown and repeated results cannot create or renew observations, and failed leases remain charged', async () => {
   let now = START; const trial = new RadixwaveTrial(storage(), ENV, noCloud, () => now);
   await trial.getSnapshot('north-sea');

@@ -77,3 +77,22 @@ the backed-up service update, deployment and a fresh production comparison must
 be completed and recorded before claiming a live coverage improvement. Provider
 provenance/public-buffer clarification remains pending; this transport change
 does not establish a new licensing grant.
+
+## Restart-resilient demand follow-up
+
+PR #44 passed CI and deployed after the privately authorised Pi key was installed
+with mode 0600. The collector update has a preserved backup; its user service
+and existing uploads stayed healthy and the receiver PID was unchanged. A live
+North Sea Radixwave snapshot reached the relay, with Free verification and
+central reservations working. A subsequent comparison caught that snapshot
+after its 45-second live window, so it was correctly retained rather than
+counted as fresh additional coverage.
+
+Recent offshore demand was still held only in object memory. Persist it with
+the same state as quotas and leases, at most once per area per thirty seconds,
+and expire it after two minutes without demand. Demand updates share the same
+serial queue as job/result state, preventing stale writes from overwriting a
+reservation. Health lists active areas without identifying visitors. A new test
+restarts the object, supplies only a Pi poll, checks the next budgeted job is
+issued, then verifies collection stops after idle expiry. This protects the
+asynchronous collector against object eviction without adding standing queries.

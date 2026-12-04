@@ -16,6 +16,7 @@ interface State {
   month: string; attempts: number; limit: number; nextAt: number; policyCheckedAt: number;
   policyOk: boolean; result: string; snapshots: Partial<Record<OffshoreArea, Snapshot>>; truncated?: boolean;
   piJob?: RadixwavePiJob;
+  demand?: Partial<Record<OffshoreArea, number>>;
 }
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
 const monthOf = (now: number) => new Date(now).toISOString().slice(0, 7);
@@ -73,6 +74,7 @@ export class RadixwaveTrial {
     return { status: this.configuration(this.now()), lastResult: this.state.result,
       transport: this.env.RADIXWAVE_TRANSPORT === 'pi' ? 'pi' : 'cloud',
       collectorJob: this.state.piJob ? { kind: this.state.piJob.area ? 'aircraft' : 'usage', expiresAt: this.state.piJob.expiresAt } : null,
+      activeAreas: this.activeDemands(this.now()).map(([area]) => area),
       startsAt: this.env.RADIXWAVE_TRIAL_START ?? null, endsAt: this.env.RADIXWAVE_TRIAL_UNTIL ?? null,
       areas: OFFSHORE_AREAS, minimumDayIntervalSeconds: 75, minimumNightIntervalSeconds: 600,
       priorityHoursUtc: '05:00–19:00', nextRequestAt: this.state.nextAt,
@@ -88,7 +90,21 @@ export class RadixwaveTrial {
     const area = areaForRegion(regionId);
     if (this.configuration(now) !== 'active' || !area || !this.storageAvailable) return null;
     this.demand.set(area, now);
-    if (this.env.RADIXWAVE_TRANSPORT === 'pi') return this.currentSnapshot(area);
+    if (this.env.RADIXWAVE_TRANSPORT === 'pi') {
+      try {
+        await this.queuePi(async () => {
+          if (this.state.month !== monthOf(now)) this.state = empty(now);
+          if (now - (this.state.demand?.[area] ?? 0) >= 30_000) {
+            this.state.demand = { ...this.state.demand, [area]: now };
+            await this.store.put(STATE_KEY, this.state);
+          }
+        });
+      } catch {
+        this.storageAvailable = false; this.state.result = 'Pi demand storage unavailable';
+        return null;
+      }
+      return this.currentSnapshot(area);
+    }
     if (this.pending) { await this.pending; return this.currentSnapshot(area); }
     if (now < this.state.nextAt) return this.currentSnapshot(area);
     const pending = this.collect();
@@ -166,8 +182,14 @@ export class RadixwaveTrial {
     this.state.result = 'ok, ' + ac.length + ' aircraft';
   }
 
+  private activeDemands(now: number): Array<[OffshoreArea, number]> {
+    const demand = this.env.RADIXWAVE_TRANSPORT === 'pi'
+      ? Object.entries(this.state.demand ?? {}) as Array<[OffshoreArea, number]> : [...this.demand];
+    return demand.filter(([, at]) => finite(at) && at <= now && now - at <= 120_000);
+  }
+
   private activeArea(now: number) {
-    return [...this.demand].filter(([, at]) => now - at <= 120_000)
+    return this.activeDemands(now)
       .sort(([a], [b]) => (this.state.snapshots[a]?.now ?? 0) - (this.state.snapshots[b]?.now ?? 0))[0]?.[0];
   }
 
@@ -188,7 +210,11 @@ export class RadixwaveTrial {
 
   /** Called only after authenticating the existing signed Pi upload. A job is delivered once. */
   exchangePi(result: unknown): Promise<{ job: RadixwavePiJob | null; acknowledgedJobId: string | null }> {
-    const operation = this.piQueue.then(() => this.exchangePiOnce(result));
+    return this.queuePi(() => this.exchangePiOnce(result));
+  }
+
+  private queuePi<T>(task: () => Promise<T>): Promise<T> {
+    const operation = this.piQueue.then(task);
     this.piQueue = operation.then(() => {}, () => {});
     return operation;
   }
