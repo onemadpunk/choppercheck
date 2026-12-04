@@ -1,11 +1,13 @@
 # Feature status
 
-Prepared refresh fix: [4 December missing-flight diagnosis](audits/2026-12-04-refresh-gaps.md).
-HKS18F reaches Radixwave but ages out between slow shared queries. Optional
-ten-second daytime reservations can use accumulated unused monthly quota,
-with the same hard cap and 45-second live cutoff. This is distinct from
-the NHZ631 sample, which FR24 explicitly sourced via satellite and was absent
-from the checked feeds. Activation/live verification is recorded separately.
+Live refresh fix: [4 December missing-flight diagnosis](audits/2026-12-04-refresh-gaps.md),
+PR #47, `5b4073a`; both deployments succeeded. Ten-second daytime reservations
+can use accumulated unused monthly quota, with the same hard cap and
+45-second live cutoff. Timed checks found fresh HKS18F, NHZ631 and multiple
+Norwegian helicopters. The actual later browser list showed fresh NHZ631,
+NOR782, NOR594 and HKS434. The earlier satellite-only inference for NHZ631
+was too strong; Radixwave later supplied it. Coverage can still vary and
+normal pacing resumes when accumulated surplus runs low.
 
 Released on 3 December: [offshore monthly budget and current-board matching](audits/2026-12-03-offshore-budget-board-matching.md), PR #42, merge `eff5462`; deployments and live bundle verified at 21:07 UTC. Current flight-board matches can supply published route context on live, last-seen and ground report details. Multi-stop or conflicting routes do not select a leg. A user-known published destination can enable a separate, explicitly estimated gap marker for reports 45–120 seconds old; it does not change live counts, measured trails or alerts. No match is fabricated.
 

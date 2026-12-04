@@ -1,0 +1,500 @@
+{
+  "date": "2026-12-04",
+  "releaseCommit": "5b4073af5794eb6b9a09228fc0057d29145e11ff",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/47",
+  "ci": {
+    "checksRun": 47342371583,
+    "relayDeployRun": 47342968676,
+    "pagesDeployRun": 47342968606,
+    "conclusion": "success"
+  },
+  "adopted": true,
+  "budgetAtAdoption": {
+    "minimumDayIntervalSeconds": 10,
+    "minimumNightIntervalSeconds": 600,
+    "unusedQuotaBurst": {
+      "enabled": true,
+      "active": true,
+      "unusedReleasedUnits": 2742,
+      "normalDayIntervalSeconds": 75,
+      "burstIntervalSeconds": 10
+    },
+    "reservedUnits": 39,
+    "unitCeiling": 23994,
+    "freePlanVerifiedAt": 1796389913107,
+    "endsAt": "2027-01-01T00:00:00Z"
+  },
+  "samples": [
+    {
+      "at": "2026-12-04T13:25:19.421Z",
+      "region": "north-sea",
+      "status": 200,
+      "freshHelicopters": 8,
+      "freshRadixHelicopters": 0,
+      "selectedReports": []
+    },
+    {
+      "at": "2026-12-04T13:25:19.679Z",
+      "region": "norway-central",
+      "status": 200,
+      "freshHelicopters": 1,
+      "freshRadixHelicopters": 0,
+      "selectedReports": []
+    },
+    {
+      "at": "2026-12-04T13:25:30.113Z",
+      "region": "north-sea",
+      "status": 200,
+      "freshHelicopters": 18,
+      "freshRadixHelicopters": 16,
+      "selectedReports": [
+        {
+          "hex": "4071A2",
+          "callsign": "HKS18F",
+          "registration": "G-WNSV",
+          "ageSeconds": 15,
+          "onGround": false
+        },
+        {
+          "hex": "407B4D",
+          "callsign": "NHZ631",
+          "registration": "G-NHVJ",
+          "ageSeconds": 16,
+          "onGround": false
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR655",
+          "registration": "LN-OIG",
+          "ageSeconds": 14,
+          "onGround": false
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR594",
+          "registration": "LN-OII",
+          "ageSeconds": 15,
+          "onGround": false
+        },
+        {
+          "hex": "47C108",
+          "callsign": "NOR210",
+          "registration": "LN-OIH",
+          "ageSeconds": 15,
+          "onGround": false
+        },
+        {
+          "hex": "479FA6",
+          "callsign": "HKS160",
+          "registration": "LN-OQP",
+          "ageSeconds": 14,
+          "onGround": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:25:30.342Z",
+      "region": "norway-central",
+      "status": 200,
+      "freshHelicopters": 1,
+      "freshRadixHelicopters": 0,
+      "selectedReports": []
+    },
+    {
+      "at": "2026-12-04T13:25:40.688Z",
+      "region": "north-sea",
+      "status": 200,
+      "freshHelicopters": 17,
+      "freshRadixHelicopters": 15,
+      "selectedReports": [
+        {
+          "hex": "4071A2",
+          "callsign": "HKS18F",
+          "registration": "G-WNSV",
+          "ageSeconds": 26,
+          "onGround": false
+        },
+        {
+          "hex": "407B4D",
+          "callsign": "NHZ631",
+          "registration": "G-NHVJ",
+          "ageSeconds": 27,
+          "onGround": false
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR655",
+          "registration": "LN-OIG",
+          "ageSeconds": 25,
+          "onGround": false
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR594",
+          "registration": "LN-OII",
+          "ageSeconds": 26,
+          "onGround": false
+        },
+        {
+          "hex": "47C108",
+          "callsign": "NOR210",
+          "registration": "LN-OIH",
+          "ageSeconds": 26,
+          "onGround": false
+        },
+        {
+          "hex": "479FA6",
+          "callsign": "HKS160",
+          "registration": "LN-OQP",
+          "ageSeconds": 25,
+          "onGround": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:25:40.889Z",
+      "region": "norway-central",
+      "status": 200,
+      "freshHelicopters": 2,
+      "freshRadixHelicopters": 0,
+      "selectedReports": []
+    },
+    {
+      "at": "2026-12-04T13:25:51.234Z",
+      "region": "north-sea",
+      "status": 200,
+      "freshHelicopters": 17,
+      "freshRadixHelicopters": 14,
+      "selectedReports": [
+        {
+          "hex": "4071A2",
+          "callsign": "HKS18F",
+          "registration": "G-WNSV",
+          "ageSeconds": 36,
+          "onGround": false
+        },
+        {
+          "hex": "407B4D",
+          "callsign": "NHZ631",
+          "registration": "G-NHVJ",
+          "ageSeconds": 37,
+          "onGround": false
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR655",
+          "registration": "LN-OIG",
+          "ageSeconds": 35,
+          "onGround": false
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR594",
+          "registration": "LN-OII",
+          "ageSeconds": 36,
+          "onGround": false
+        },
+        {
+          "hex": "47C108",
+          "callsign": "NOR210",
+          "registration": "LN-OIH",
+          "ageSeconds": 36,
+          "onGround": false
+        },
+        {
+          "hex": "479FA6",
+          "callsign": "HKS160",
+          "registration": "LN-OQP",
+          "ageSeconds": 35,
+          "onGround": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:25:51.491Z",
+      "region": "norway-central",
+      "status": 200,
+      "freshHelicopters": 2,
+      "freshRadixHelicopters": 0,
+      "selectedReports": []
+    },
+    {
+      "at": "2026-12-04T13:26:01.866Z",
+      "region": "north-sea",
+      "status": 200,
+      "freshHelicopters": 18,
+      "freshRadixHelicopters": 16,
+      "selectedReports": [
+        {
+          "hex": "4071A2",
+          "callsign": "HKS18F",
+          "registration": "G-WNSV",
+          "ageSeconds": 26,
+          "onGround": false
+        },
+        {
+          "hex": "407B4D",
+          "callsign": "NHZ631",
+          "registration": "G-NHVJ",
+          "ageSeconds": 45,
+          "onGround": false
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR655",
+          "registration": "LN-OIG",
+          "ageSeconds": 26,
+          "onGround": false
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR594",
+          "registration": "LN-OII",
+          "ageSeconds": 25,
+          "onGround": false
+        },
+        {
+          "hex": "47C108",
+          "callsign": "NOR210",
+          "registration": "LN-OIH",
+          "ageSeconds": 25,
+          "onGround": false
+        },
+        {
+          "hex": "479FA6",
+          "callsign": "HKS160",
+          "registration": "LN-OQP",
+          "ageSeconds": 26,
+          "onGround": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:26:02.112Z",
+      "region": "norway-central",
+      "status": 200,
+      "freshHelicopters": 2,
+      "freshRadixHelicopters": 1,
+      "selectedReports": [
+        {
+          "hex": "478054",
+          "callsign": "HKS478",
+          "registration": "LN-OQM",
+          "ageSeconds": 16,
+          "onGround": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:26:12.518Z",
+      "region": "north-sea",
+      "status": 200,
+      "freshHelicopters": 17,
+      "freshRadixHelicopters": 14,
+      "selectedReports": [
+        {
+          "hex": "4071A2",
+          "callsign": "HKS18F",
+          "registration": "G-WNSV",
+          "ageSeconds": 37,
+          "onGround": false
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR655",
+          "registration": "LN-OIG",
+          "ageSeconds": 37,
+          "onGround": false
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR594",
+          "registration": "LN-OII",
+          "ageSeconds": 36,
+          "onGround": false
+        },
+        {
+          "hex": "47C108",
+          "callsign": "NOR210",
+          "registration": "LN-OIH",
+          "ageSeconds": 36,
+          "onGround": false
+        },
+        {
+          "hex": "479FA6",
+          "callsign": "HKS160",
+          "registration": "LN-OQP",
+          "ageSeconds": 37,
+          "onGround": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:26:12.802Z",
+      "region": "norway-central",
+      "status": 200,
+      "freshHelicopters": 2,
+      "freshRadixHelicopters": 1,
+      "selectedReports": [
+        {
+          "hex": "478054",
+          "callsign": "HKS478",
+          "registration": "LN-OQM",
+          "ageSeconds": 27,
+          "onGround": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:26:23.233Z",
+      "region": "north-sea",
+      "status": 200,
+      "freshHelicopters": 17,
+      "freshRadixHelicopters": 15,
+      "selectedReports": [
+        {
+          "hex": "4071A2",
+          "callsign": "HKS18F",
+          "registration": "G-WNSV",
+          "ageSeconds": 26,
+          "onGround": false
+        },
+        {
+          "hex": "407B4D",
+          "callsign": "NHZ631",
+          "registration": "G-NHVJ",
+          "ageSeconds": 26,
+          "onGround": false
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR655",
+          "registration": "LN-OIG",
+          "ageSeconds": 26,
+          "onGround": false
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR594",
+          "registration": "LN-OII",
+          "ageSeconds": 31,
+          "onGround": false
+        },
+        {
+          "hex": "47C108",
+          "callsign": "NOR210",
+          "registration": "LN-OIH",
+          "ageSeconds": 28,
+          "onGround": false
+        },
+        {
+          "hex": "479FA6",
+          "callsign": "HKS160",
+          "registration": "LN-OQP",
+          "ageSeconds": 27,
+          "onGround": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:26:23.441Z",
+      "region": "norway-central",
+      "status": 200,
+      "freshHelicopters": 2,
+      "freshRadixHelicopters": 1,
+      "selectedReports": [
+        {
+          "hex": "478054",
+          "callsign": "HKS478",
+          "registration": "LN-OQM",
+          "ageSeconds": 14,
+          "onGround": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:26:33.815Z",
+      "region": "north-sea",
+      "status": 200,
+      "freshHelicopters": 17,
+      "freshRadixHelicopters": 15,
+      "selectedReports": [
+        {
+          "hex": "4071A2",
+          "callsign": "HKS18F",
+          "registration": "G-WNSV",
+          "ageSeconds": 15,
+          "onGround": false
+        },
+        {
+          "hex": "407B4D",
+          "callsign": "NHZ631",
+          "registration": "G-NHVJ",
+          "ageSeconds": 15,
+          "onGround": false
+        },
+        {
+          "hex": "47C11B",
+          "callsign": "NOR655",
+          "registration": "LN-OIG",
+          "ageSeconds": 15,
+          "onGround": false
+        },
+        {
+          "hex": "47C039",
+          "callsign": "NOR594",
+          "registration": "LN-OII",
+          "ageSeconds": 16,
+          "onGround": false
+        },
+        {
+          "hex": "47C108",
+          "callsign": "NOR210",
+          "registration": "LN-OIH",
+          "ageSeconds": 14,
+          "onGround": false
+        },
+        {
+          "hex": "479FA6",
+          "callsign": "HKS160",
+          "registration": "LN-OQP",
+          "ageSeconds": 14,
+          "onGround": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T13:26:34.014Z",
+      "region": "norway-central",
+      "status": 200,
+      "freshHelicopters": 2,
+      "freshRadixHelicopters": 1,
+      "selectedReports": [
+        {
+          "hex": "478054",
+          "callsign": "HKS478",
+          "registration": "LN-OQM",
+          "ageSeconds": 25,
+          "onGround": true
+        }
+      ]
+    }
+  ],
+  "browserVerification": {
+    "view": "Crew / Flights / Loaded coverage",
+    "freshRowsObserved": [
+      "NHZ631 / G-NHVJ (2 seconds)",
+      "NOR782 / LN-OID (2 seconds)",
+      "NOR594 / LN-OII (6 seconds)",
+      "HKS434 / LN-OQN (2 seconds)"
+    ],
+    "limits": "Later browser observations are a separate changing sample; HKS18F was verified in the earlier timed API samples, not that later browser list."
+  },
+  "limits": [
+    "Fresh Radixwave totals are not counts of newly covered helicopters. Direct browser sources can overlap.",
+    "The 45-second live cutoff remains; NHZ631 still fell outside it in one sampled response.",
+    "Faster collection requires accumulated unused elapsed-month allocation and active daytime demand; normal pacing resumes when it is low.",
+    "The earlier FR24 satellite label did not prove permanent absence from Radixwave; NHZ631 later reached the free feed.",
+    "Provider provenance/public-cache clarification remains pending. No paid plan or trial extension was enabled."
+  ]
+}

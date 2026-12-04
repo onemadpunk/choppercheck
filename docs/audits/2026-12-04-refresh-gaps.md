@@ -29,7 +29,10 @@ FR24's visible 13:14 UTC panel identified G-NHVJ, hex `407b4d`, and explicitly
 labelled its source **Space based ADS-B**, tracked via **Aireon**. Neither
 callsign alias, registration nor hex was in the checked North Sea pool or
 valid direct Airplanes response. This sample is a different missing-source
-case; faster polling does not establish access to its satellite report.
+case at that time; faster polling does not establish access to the same
+satellite report. **Later evidence changed the flight-level conclusion:**
+after deployment, Radixwave supplied fresh NHZ631 / G-NHVJ reports too. The
+earlier FR24 source label did not prove permanent absence from free sources.
 No FR24 data was ingested or copied into the public map. The
 [flight page](https://www.flightradar24.com/NHZ631) is a changing live source.
 
@@ -76,4 +79,33 @@ retains requests. A two-area Pi exchange test covers fresh report ages,
 durable surplus mode, three reservations and no duplicated leases for 100
 simulated viewers across restart. Raw diagnostic responses stay ignored.
 
-Release and fresh post-deployment comparison are pending at preparation time.
+## Completed release
+
+[PR #47](https://github.com/onemadpunk/choppercheck/pull/47) merged as
+`5b4073a`. CI, local phone/desktop checks and both deployments succeeded.
+Cloudflare adopted the new object code after its normal delayed-update window.
+The [sanitised release receipt](2026-12-04-refresh-release.json) records the
+budget and sixteen regional samples from 13:25:19–13:26:34 UTC.
+
+At 13:25:30 the North Sea response contained 16 fresh Radixwave helicopters,
+including HKS18F (15 seconds), NHZ631 (16 seconds), NOR655, NOR594, NOR210 and
+HKS160. These are fresh source reports, not 16 newly covered aircraft.
+Both named targets received updated reports in later samples. Norway Central
+subsequently supplied fresh explicit ground reports for HKS478 / LN-OQM.
+One NHZ631 sample still fell beyond 45 seconds, so this is improved freshness
+rather than uninterrupted coverage.
+
+At code adoption the coordinator retained its existing 23,994-attempt ceiling
+and 39 reservations, with 2,742 unused released units eligible for faster
+queries. Free verification and the 1 January expiry remained present. No
+provider allowance was increased, paid plan enabled or Pi service replaced.
+
+A later actual browser check at about 14:43 UTC showed fresh NHZ631, NOR782,
+NOR594 and HKS434 rows in Crew / Flights / Loaded coverage, aged 2–6 seconds.
+HKS18F was absent from that later changing list; its successful freshness
+check is the earlier timed API evidence, not a claim that it was still
+airborne at 14:43. Other feeds also picked up some aircraft as they moved.
+
+The user was told explicitly that the earlier NHZ631 satellite-only inference
+was too definite. Provider provenance/public-buffer clarification still
+remains pending; new observations do not establish that licensing answer.

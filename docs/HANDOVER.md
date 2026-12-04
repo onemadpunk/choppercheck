@@ -1,18 +1,21 @@
 # Project handover
 
-In preparation: [HKS18F and Norwegian refresh-gap repair](audits/2026-12-04-refresh-gaps.md).
-HKS18F reaches the pool through Radixwave, but the shared 75-second cadence
-can age it out of the 45-second live window. The optional faster daytime
-cadence spends only accumulated unused elapsed-month allocation, preserving
-the existing monthly cap, Free checks, expiry and original report times.
-The NHZ631 / G-NHVJ comparison is different: FR24 explicitly showed Aireon
-space-based ADS-B and no checked source contained it. A Norwegian sample
-contained fresh HKS380 through FlyItaly/Airplanes with a stale Radixwave copy.
+Latest release: [HKS18F and Norwegian refresh-gap repair](audits/2026-12-04-refresh-gaps.md),
+PR #47, merge `5b4073a`. All 166 tests, phone/desktop checks and both deployments
+passed. Faster daytime collection uses accumulated unused elapsed-month
+allocation, preserving the existing monthly cap, Free checks, expiry and
+original report times. The [release receipt](audits/2026-12-04-refresh-release.json)
+records fresh HKS18F, NHZ631 and multiple Norwegian reports at 13:25–13:26 UTC.
+A later browser check displayed fresh NHZ631, NOR782, NOR594 and HKS434.
+The earlier NHZ631 satellite-only inference was too definite: FR24 labelled
+an earlier segment as satellite, but Radixwave later carried fresh reports
+for the same aircraft. Surplus exhaustion, occasional stale reports and
+missing upstream coverage still prevent any FR24-parity claim.
 The independent [Airplanes shared-buffer PR #46](https://github.com/onemadpunk/choppercheck/pull/46)
 is tested and remains draft pending the approved provider enquiry's reply;
 it is not the fix for satellite-only reports.
 
-Latest release: [Radixwave through the Pi with a shared offshore budget](audits/2026-12-04-radixwave-pi-transport.md), completed 4 December. PR #43 diagnosed the Cloudflare HTTP 403; PR #44 moved only provider requests onto the existing signed home collector; PR #45 made recent area demand survive object restarts. Final code release is `312efd8`. All 163 tests, 14 Python collector tests, phone/desktop checks, Worker validation and both deployments passed. The [release receipt](audits/2026-12-04-radixwave-pi-release.json) records the bounded live evidence.
+Previous release: [Radixwave through the Pi with a shared offshore budget](audits/2026-12-04-radixwave-pi-transport.md), completed 4 December. PR #43 diagnosed the Cloudflare HTTP 403; PR #44 moved only provider requests onto the existing signed home collector; PR #45 made recent area demand survive object restarts. Final code release is `312efd8`. All 163 tests, 14 Python collector tests, phone/desktop checks, Worker validation and both deployments passed. The [release receipt](audits/2026-12-04-radixwave-pi-release.json) records the bounded live evidence.
 
 **Verified production improvement:** at 10:25:56 UTC the North Sea response contained seven fresh helicopters absent from the checked full existing pool: two airborne (ULR92G / G-VINT and HKS167 / LN-OQP) and five explicitly on the ground. Airplanes.live direct, FlyItaly, ADSBHub and adsb.fi were included, with valid HTTP 200 replies. The actual Crew / Flights / Loaded coverage view also displayed fresh Radixwave reports. This establishes additional coverage in that sample, not all-FR24 parity or continuing coverage of every aircraft. Ground context still does not confirm passenger collection or a rig assignment.
 
