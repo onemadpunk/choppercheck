@@ -1,6 +1,6 @@
 import { calculateDistanceNm, decodeAircraftType } from '../../src/data/aircraftDecoder';
 import { REGIONS, type Env, type Snapshot } from './relay';
-import { OFFSHORE_AREAS, areaForRegion, monthlyQueryDelay, monthEnd, RADIXWAVE_MONTHLY_CEILING, RADIXWAVE_RESERVE, type OffshoreArea } from './offshoreBudget';
+import { OFFSHORE_AREAS, areaForRegion, monthlyQueryDelay, radixwaveQueryPlan, monthEnd, RADIXWAVE_MONTHLY_CEILING, RADIXWAVE_RESERVE, type OffshoreArea } from './offshoreBudget';
 
 const MAX_TRIAL_MS = 32 * 86400_000;
 const MAX_ATTEMPTS = RADIXWAVE_MONTHLY_CEILING;
@@ -16,6 +16,7 @@ interface State {
   month: string; attempts: number; limit: number; nextAt: number; policyCheckedAt: number;
   policyOk: boolean; result: string; snapshots: Partial<Record<OffshoreArea, Snapshot>>; truncated?: boolean;
   piJob?: RadixwavePiJob;
+  burst?: boolean;
   demand?: Partial<Record<OffshoreArea, number>>;
 }
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
@@ -71,12 +72,16 @@ export class RadixwaveTrial {
 
   async health() {
     await this.ready;
+    const burst = this.env.RADIXWAVE_UNUSED_QUOTA_BURST === 'true';
+    const plan = radixwaveQueryPlan(this.now(), this.state.limit - this.state.attempts, this.state.limit, this.state.burst);
     return { status: this.configuration(this.now()), lastResult: this.state.result,
       transport: this.env.RADIXWAVE_TRANSPORT === 'pi' ? 'pi' : 'cloud',
       collectorJob: this.state.piJob ? { kind: this.state.piJob.area ? 'aircraft' : 'usage', expiresAt: this.state.piJob.expiresAt } : null,
       activeAreas: this.activeDemands(this.now()).map(([area]) => area),
       startsAt: this.env.RADIXWAVE_TRIAL_START ?? null, endsAt: this.env.RADIXWAVE_TRIAL_UNTIL ?? null,
-      areas: OFFSHORE_AREAS, minimumDayIntervalSeconds: 75, minimumNightIntervalSeconds: 600,
+      areas: OFFSHORE_AREAS, minimumDayIntervalSeconds: burst ? 10 : 75, minimumNightIntervalSeconds: 600,
+      unusedQuotaBurst: { enabled: burst, active: burst && plan.burst, unusedReleasedUnits: plan.unusedReleasedUnits,
+        normalDayIntervalSeconds: 75, burstIntervalSeconds: 10 },
       priorityHoursUtc: '05:00–19:00', nextRequestAt: this.state.nextAt,
       month: this.state.month, reservedUnits: this.state.attempts, unitCeiling: this.state.limit,
       freePlanVerifiedAt: this.state.policyOk ? this.state.policyCheckedAt : null,
@@ -203,7 +208,9 @@ export class RadixwaveTrial {
   private reserve(area: OffshoreArea) {
     const box = OFFSHORE_AREAS[area];
     this.state.attempts++;
-    this.state.nextAt = this.now() + monthlyQueryDelay(this.now(), this.state.limit - this.state.attempts);
+    const plan = radixwaveQueryPlan(this.now(), this.state.limit - this.state.attempts, this.state.limit, this.state.burst);
+    this.state.burst = this.env.RADIXWAVE_UNUSED_QUOTA_BURST === 'true' && plan.burst;
+    this.state.nextAt = this.now() + (this.state.burst ? plan.delayMs : monthlyQueryDelay(this.now(), this.state.limit - this.state.attempts));
     this.state.result = 'collection reserved';
     return `/v1/aircraft?bbox=${box.south},${box.north},${box.west},${box.east}&limit=250`;
   }

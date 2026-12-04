@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { monthlyQueryDelay, monthEnd, areaForRegion, OFFSHORE_AREAS } from '../relay/src/offshoreBudget';
+import { monthlyQueryDelay, radixwaveQueryPlan, monthEnd, areaForRegion, OFFSHORE_AREAS } from '../relay/src/offshoreBudget';
 
 test('daytime priority stays within a free monthly allowance in 28, 29 and 31-day months', () => {
   for (const date of ['2026-12-01','2027-02-01','2028-02-01']) {
@@ -17,6 +17,37 @@ test('daytime priority stays within a free monthly allowance in 28, 29 and 31-da
   const night = monthlyQueryDelay(Date.parse('2026-12-04T22:00:00Z'), 23000);
   assert.ok(day >= 75000 && night >= 600000);
   assert.ok(monthlyQueryDelay(Date.parse('2026-12-04T12:00:00Z'), 5000) > day);
+});
+
+test('unused elapsed-month allocation funds faster daytime queries without spending future allocation', () => {
+  const now = Date.parse('2026-12-04T13:00:00Z');
+  const idle = radixwaveQueryPlan(now, 23994 - 28, 23994);
+  assert.equal(idle.burst, true);
+  assert.equal(idle.delayMs, 10000);
+  assert.ok(idle.unusedReleasedUnits > 2500);
+  const depleted = radixwaveQueryPlan(now, 23994 - 3000, 23994, true);
+  assert.equal(depleted.burst, false);
+  assert.ok(depleted.delayMs >= 75000);
+  assert.equal(radixwaveQueryPlan(Date.parse('2026-12-04T22:00:00Z'), 23000, 24000, true).burst, false);
+  assert.equal(radixwaveQueryPlan(now, 0, 23994, true).burst, false);
+});
+
+test('continuous demand and idle-then-burst demand preserve late-month quota in 28, 29 and 31-day months', () => {
+  for (const date of ['2026-12-01', '2027-02-01', '2028-02-01']) {
+    const start = Date.parse(date + 'T00:00:00Z'), end = monthEnd(start);
+    for (const idleDays of [0, 3, 10]) {
+      let now = start + idleDays * 86400_000, used = 0, burst = false, last = now, fast = 0;
+      while (now < end && used < 24000) {
+        last = now; used++;
+        const plan = radixwaveQueryPlan(now, 24000 - used, 24000, burst);
+        burst = plan.burst; if (burst) fast++;
+        now += plan.delayMs;
+      }
+      assert.ok(used <= 24000);
+      assert.ok(last > end - 86400_000, 'the last day retains requests');
+      if (idleDays > 0) assert.ok(fast > 0);
+    }
+  }
 });
 
 test('quota-consuming queries are scoped to offshore views; adjacent shore bases and Norwegian offshore rigs remain inside the rectangles', () => {

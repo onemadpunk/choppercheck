@@ -18,6 +18,35 @@ function storage() {
 }
 const noCloud = (async () => { throw new Error('Pi transport must not query the provider from Cloudflare'); }) as typeof fetch;
 
+test('unused-quota burst keeps fresh regional reports while 100 viewers still share one persisted lease', async () => {
+  let now = START; const store = storage(), env: Env = { ...ENV, RADIXWAVE_UNUSED_QUOTA_BURST: 'true' };
+  let trial = new RadixwaveTrial(store, env, noCloud, () => now);
+  await trial.getSnapshot('north-sea');
+  const check = (await trial.exchangePi(undefined)).job!;
+  now += 10_000; await trial.exchangePi({ jobId: check.id, status: 200, body: usage() });
+  now += 10_000; const first = (await trial.exchangePi(undefined)).job!;
+  assert.equal((await trial.health()).nextRequestAt, now + 10_000);
+  await Promise.all(Array.from({ length: 100 }, () => trial.getSnapshot('norway-central')));
+  now += 10_000;
+  const second = (await trial.exchangePi({ jobId: first.id, status: 200, body: data(now - 5000) })).job!;
+  assert.equal(second.area, 'norwegian-sea');
+  assert.equal((await trial.getSnapshot('north-sea'))?.ac[0].seen_pos, 4);
+  assert.equal((await trial.health()).reservedUnits, 2);
+  trial = new RadixwaveTrial(store, env, noCloud, () => now);
+  assert.equal((await trial.health()).unusedQuotaBurst.active, true);
+  const replies = await Promise.all(Array.from({ length: 100 }, () => trial.exchangePi(undefined)));
+  assert.ok(replies.every(reply => !reply.job));
+  now += 10_000;
+  const third = (await trial.exchangePi({ jobId: second.id, status: 200,
+    body: data(now - 5000, { lat: 65, lon: 7 }) })).job!;
+  assert.equal(third.area, 'north-sea');
+  const north = (await trial.getSnapshot('north-sea'))!;
+  assert.equal(now - north.now + north.ac[0].seen_pos * 1000, 19_000);
+  assert.ok((await trial.getSnapshot('norway-central'))?.ac.length);
+  assert.equal((await trial.health()).unitCeiling, 23994);
+  assert.equal((await trial.health()).reservedUnits, 3);
+});
+
 test('Pi jobs require offshore demand and verified Free allowance; each lease is delivered once globally', async () => {
   let now = START; const store = storage(), trial = new RadixwaveTrial(store, ENV, noCloud, () => now);
   assert.equal((await trial.exchangePi(undefined)).job, null);
