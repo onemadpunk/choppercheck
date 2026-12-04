@@ -1,5 +1,19 @@
 # Project handover
 
+Prepared on 4 December: [Airplanes.live shared buffer](audits/2026-12-04-airplanes-shared-buffer.md).
+Its Pi feeder/API access works, and the optional central job path, daily pacing
+and browser-only-relay mode are tested. This is **not activated**: current
+official docs provide no numeric allowance and public-cache permission needs
+clarification. The user approved the specific enquiry; it was sent to
+`contact@airplanes.live` from their Gmail, with SENT confirmation. Do not send
+it again. Worker limits and the browser cutover flag remain unset. The Pi
+update exists only in a separate test staging directory; the working live
+collector remains unchanged. All 170 tests and 18 Python tests pass; shared
+mode phone/desktop fixtures show zero direct Airplanes browser requests.
+Resume from the provider's answer and the report's activation sequence.
+Temporary Pi setup access was removed after staging tests; key-only login
+denial and healthy unchanged live services were verified.
+
 Latest release: [Radixwave through the Pi with a shared offshore budget](audits/2026-12-04-radixwave-pi-transport.md), completed 4 December. PR #43 diagnosed the Cloudflare HTTP 403; PR #44 moved only provider requests onto the existing signed home collector; PR #45 made recent area demand survive object restarts. Final code release is `312efd8`. All 163 tests, 14 Python collector tests, phone/desktop checks, Worker validation and both deployments passed. The [release receipt](audits/2026-12-04-radixwave-pi-release.json) records the bounded live evidence.
 
 **Verified production improvement:** at 10:25:56 UTC the North Sea response contained seven fresh helicopters absent from the checked full existing pool: two airborne (ULR92G / G-VINT and HKS167 / LN-OQP) and five explicitly on the ground. Airplanes.live direct, FlyItaly, ADSBHub and adsb.fi were included, with valid HTTP 200 replies. The actual Crew / Flights / Loaded coverage view also displayed fresh Radixwave reports. This establishes additional coverage in that sample, not all-FR24 parity or continuing coverage of every aircraft. Ground context still does not confirm passenger collection or a rig assignment.

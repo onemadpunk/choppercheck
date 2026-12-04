@@ -6,6 +6,7 @@ import { collectSchedule, scheduleSupported, validScheduleDate } from './schedul
 import { SCHEDULE_BOARDS, supportsScheduleDate, ukScheduleDate, type ScheduleSource } from '../../src/types/schedules';
 import { activeSupplementalState, IngestError, readSupplemental, supplementalHealth, supplementRegion, type SupplementalState } from './supplemental';
 import { addRadixwaveTrial, RadixwaveTrial } from './radixwaveTrial';
+import { AirplanesShared } from './airplanesShared';
 
 interface PoolContext {
   storage: { get<T>(key: string): Promise<T | undefined>; put<T>(key: string, value: T): Promise<void> };
@@ -39,12 +40,14 @@ export class FlightPool {
   private now: () => number;
   private sleep: (ms: number) => Promise<void>;
   private radixwave: RadixwaveTrial;
+  private airplanes: AirplanesShared;
 
   constructor(private ctx: PoolContext, private env: Env, options: PoolOptions = {}) {
     this.fetcher = options.fetch ?? ((input, init) => fetch(input, init));
     this.now = options.now ?? Date.now;
     this.sleep = options.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
     this.radixwave = new RadixwaveTrial(ctx.storage, env, this.fetcher, this.now);
+    this.airplanes = new AirplanesShared(ctx.storage, env, this.now);
     this.ready = ctx.blockConcurrencyWhile(async () => {
       const stored = await ctx.storage.get<StoredPool>(STORAGE_KEY);
       const supplemental = await ctx.storage.get<SupplementalState>('supplemental-v1');
@@ -89,6 +92,7 @@ export class FlightPool {
   private async response(answer: Answer, region?: string): Promise<Response> {
     const ttl = Math.max(0, Math.ceil((answer.expires - this.now()) / 1000));
     let body = region ? supplementRegion(answer.status === 200 ? JSON.parse(answer.body) : null, this.supplemental, region, this.now()) : null;
+    if (region) body = await this.airplanes.supplement(body, region);
     if (region) body = addRadixwaveTrial(body, await this.radixwave.getSnapshot(region), region, this.now());
     const status = body ? 200 : answer.status;
     return new Response(body ? JSON.stringify(body) : answer.body, { status, headers: {
@@ -102,8 +106,9 @@ export class FlightPool {
     if (url.pathname === '/api/ingest/supplemental') {
       if (request.method !== 'POST') return new Response('POST only', { status: 405 });
       try {
-        const { radixwaveResult, ...next } = await readSupplemental(request, this.env.SUPPLEMENTAL_FEED_PUBLIC_KEY, this.now());
+        const { radixwaveResult, airplanesResult, ...next } = await readSupplemental(request, this.env.SUPPLEMENTAL_FEED_PUBLIC_KEY, this.now());
         let radixwaveExchange: Awaited<ReturnType<RadixwaveTrial['exchangePi']>> | undefined;
+        let airplanesExchange: Awaited<ReturnType<AirplanesShared['exchangePi']>> | undefined;
         const write = this.ingestQueue.then(async () => {
           if (this.supplemental && next.sentAt <= this.supplemental.sentAt) throw new IngestError('Upload already processed', 409);
           if (this.supplemental && this.now() - this.supplemental.receivedAt < 8_000) throw new IngestError('Upload too soon', 429);
@@ -113,10 +118,13 @@ export class FlightPool {
           await this.ctx.storage.put('supplemental-v1', next);
           this.supplemental = next;
           radixwaveExchange = await this.radixwave.exchangePi(radixwaveResult);
+          airplanesExchange = await this.airplanes.exchangePi(airplanesResult);
         });
         this.ingestQueue = write.catch(() => {}); await write;
         return Response.json({ ok: true, radixwaveJob: radixwaveExchange?.job ?? null,
-          radixwaveAcknowledgedJobId: radixwaveExchange?.acknowledgedJobId ?? null }, { headers: { 'Cache-Control': 'no-store' } });
+          radixwaveAcknowledgedJobId: radixwaveExchange?.acknowledgedJobId ?? null,
+          airplanesJob: airplanesExchange?.job ?? null,
+          airplanesAcknowledgedJobId: airplanesExchange?.acknowledgedJobId ?? null }, { headers: { 'Cache-Control': 'no-store' } });
       } catch (e) {
         return Response.json({ error: e instanceof IngestError ? e.message : 'Supplemental storage unavailable' },
           { status: e instanceof IngestError ? e.status : 503, headers: { 'Cache-Control': 'no-store' } });
@@ -127,6 +135,7 @@ export class FlightPool {
       scheduleCalendar: { day: ukScheduleDate(this.now()), sources: SCHEDULE_BOARDS.filter(board => board.bases.length).map(board => board.operator) },
       supplemental: supplementalHealth(this.supplemental, this.now()),
       radixwaveTrial: await this.radixwave.health(),
+      airplanesShared: await this.airplanes.health(),
       storageAvailable: !this.persistenceFailed,
       lastResult: Object.fromEntries(this.sourceState.outcomes),
       regions: Object.fromEntries([...this.answers].filter(([id]) => Object.hasOwn(REGIONS, id)).map(([id, answer]) => [id, { status: answer.status, expiresAt: answer.expires }])),

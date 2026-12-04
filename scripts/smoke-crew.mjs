@@ -38,11 +38,12 @@ try {
     const context = await browser.newContext({ viewport, isMobile: name === 'phone', hasTouch: name === 'phone', serviceWorkers: 'block' });
     await context.addInitScript(() => localStorage.setItem('choppercheck_wx_view_mode', 'detailed'));
     const page = await context.newPage();
-    const entry = { name, errors: [], checks: [], gridRequestsBeforeMap: 0 };
+    const entry = { name, errors: [], checks: [], gridRequestsBeforeMap: 0, directAircraftRequests: 0 };
     page.on('pageerror', error => entry.errors.push(error.message));
     let onCrewLanding = true;
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
+      if (url.hostname === 'api.airplanes.live') entry.directAircraftRequests++;
       const json = body => route.fulfill({ status:200, contentType:'application/json', headers:{ 'Access-Control-Allow-Origin':'*' }, body:JSON.stringify(body) });
       if (url.pathname === '/api/flights' || url.hostname === 'api.airplanes.live') return json({ source:'airplanes.live', now: Date.now(), ac:[
         {hex:'A00101',flight:'TEST101',r:'TEST-FRESH',t:'S92',lat:60.37,lon:-4.06,seen_pos:1,alt_baro:2000,gs:120,track:90},
@@ -217,6 +218,10 @@ try {
     await page.screenshot({path:`${output}/${name}-pro-boards.png`,fullPage:true});
     entry.checks.push('The same published boards are reachable from the existing Pro flight panel on phone and desktop.');
     assert.deepEqual(entry.errors,[]);
+    if (process.env.EXPECT_SHARED_AIRPLANES === '1') {
+      assert.equal(entry.directAircraftRequests, 0);
+      entry.checks.push('Shared mode displays relay traffic without any direct Airplanes.live browser request.');
+    }
     report.cases.push(entry);
     console.log(JSON.stringify({name,passed:true,checks:entry.checks.length}));
     await context.close();

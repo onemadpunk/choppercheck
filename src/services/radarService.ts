@@ -191,9 +191,8 @@ export function normalizeTraffic(data: any, facility: InstallationOrAirport, now
   return [...unique.values()];
 }
 
-// airplanes.live answers browsers directly (CORS allowed, 1 request/second per visitor's own connection), but
-// blocks requests from the Cloudflare relay. So each visitor asks it directly first and uses the relay only if
-// that fails. Its terms: non-commercial use, credit airplanes.live.
+// Legacy browser path until contributor permission/quota and shared Pi collection are verified.
+// Local spacing is not a claim about the provider's current allowance.
 const DIRECT_URL = (lat: number, lon: number, nm: number) => `https://api.airplanes.live/v2/point/${lat}/${lon}/${nm}`;
 let directCooldownUntil = 0, lastDirectAt = 0;
 export const resetDirectCooldown = () => { directCooldownUntil = 0; lastDirectAt = 0; };
@@ -235,7 +234,10 @@ async function fetchRelay(regionId: string, signal: AbortSignal, fetcher: typeof
  * Pools airplanes.live (asked directly by this browser) with whatever the relay pooled (FlyItalyADSB, adsb.lol, ...).
  * Each source stays a separate feed with its own timestamp; the map keeps the freshest position per aircraft.
  */
-export async function fetchRegionSnapshot(regionId: string, signal: AbortSignal, fetcher: typeof fetch = fetch, now = Date.now()): Promise<any> {
+export async function fetchRegionSnapshot(regionId: string, signal: AbortSignal, fetcher: typeof fetch = fetch, now = Date.now(),
+  transport: 'direct' | 'shared' = (import.meta as any).env?.VITE_AIRPLANES_TRANSPORT === 'pi' ? 'shared' : 'direct'): Promise<any> {
+  // Deliberately no browser fallback in shared mode: failures must not multiply upstream calls.
+  if (transport === 'shared') return fetchRelay(regionId, signal, fetcher);
   const [direct, relay] = await Promise.allSettled([fetchDirect(regionId, signal, fetcher, now), fetchRelay(regionId, signal, fetcher)]);
   const directData = direct.status === 'fulfilled' ? direct.value : null;
   const relayData = relay.status === 'fulfilled' ? relay.value : null;

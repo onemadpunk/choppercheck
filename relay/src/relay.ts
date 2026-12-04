@@ -12,9 +12,13 @@
  */
 
 import { scheduleSupported, validScheduleDate } from './schedules';
+import { airplanesSharedEnabled } from './airplanesShared';
 import { supportsScheduleDate, type ScheduleSource } from '../../src/types/schedules';
 
 export interface Env {
+  AIRPLANES_SHARED_PERMISSION?: 'confirmed';
+  AIRPLANES_DAILY_REQUEST_LIMIT?: string;
+  AIRPLANES_MIN_INTERVAL_SECONDS?: string;
   SUPPLEMENTAL_FEED_PUBLIC_KEY?: string;
   FLYITALY_API_KEY?: string;
   ADSB_LOL_API_KEY?: string;
@@ -154,6 +158,7 @@ export function restoreFlightSourceState(data: ReturnType<typeof serializeFlight
 }
 
 async function trySource(source: Source, regionId: string, env: Env, deps: Deps, now: number): Promise<Snapshot | null> {
+  if (source.id === 'airplanes.live' && airplanesSharedEnabled(env)) return null;
   const region = REGIONS[regionId];
   const state = deps.flightState ?? defaultFlightState;
   let quota: Record<string, string> | undefined = state.outcomes.get(source.id)?.quota;

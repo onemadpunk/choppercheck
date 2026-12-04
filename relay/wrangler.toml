@@ -7,6 +7,11 @@ compatibility_date = "2026-11-01"
 workers_dev = true
 
 [vars]
+# Airplanes shared collection is intentionally OFF until its free contributor
+# allowance and public-cache permission are confirmed. Activation requires all:
+# AIRPLANES_SHARED_PERMISSION = "confirmed"
+# AIRPLANES_DAILY_REQUEST_LIMIT = <provider-confirmed number as a string>
+# AIRPLANES_MIN_INTERVAL_SECONDS = <provider-confirmed interval as a string>
 RADIXWAVE_TRANSPORT = "pi"
 RADIXWAVE_TRIAL_START = "2026-12-03T18:00:00Z"
 RADIXWAVE_TRIAL_UNTIL = "2027-01-01T00:00:00Z"
