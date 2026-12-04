@@ -1,0 +1,76 @@
+{
+  "recordedAt": "2026-12-04T21:07:17Z",
+  "repository": "onemadpunk/choppercheck",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/50",
+  "branchCommit": "24a074a9ac8edff5fd5f26503413604787290d87",
+  "releaseCommit": "ba36c6b7b406121762e852336cb3706a9156f025",
+  "ci": {
+    "url": "https://github.com/onemadpunk/choppercheck/actions/runs/47424192262",
+    "conclusion": "success"
+  },
+  "pages": {
+    "url": "https://github.com/onemadpunk/choppercheck/actions/runs/47424777421",
+    "conclusion": "success",
+    "completedBy": "2026-12-04T21:06:42Z"
+  },
+  "localValidation": {
+    "typeCheck": "passed",
+    "hookOrderLint": "passed",
+    "tests": 180,
+    "build": "passed",
+    "crewChecks": {
+      "phone": 18,
+      "desktop": 18
+    },
+    "normalSmoke": {
+      "phone": "passed",
+      "desktop": "passed"
+    },
+    "weatherSmoke": {
+      "phone": "passed",
+      "desktop": "passed",
+      "narrowPhoneWidth": 320,
+      "irelandCoastalPixels": [
+        {
+          "lat": 51.4,
+          "lon": -10.7,
+          "alpha": 142
+        },
+        {
+          "lat": 53.5,
+          "lon": -10.2,
+          "alpha": 142
+        },
+        {
+          "lat": 55.4,
+          "lon": -8.3,
+          "alpha": 142
+        }
+      ]
+    },
+    "fixtureNote": "Synthetic weather; no operational or regulatory validation."
+  },
+  "publicHttp": {
+    "url": "https://choppercheck.com/",
+    "javascript": "/assets/index-BcQMsxzi.js",
+    "stylesheet": "/assets/index-BRej0_d2.css",
+    "localAssetNameMatches": true,
+    "verifiedBundleStrings": [
+      "grid_ireland_v2_",
+      "Weather event colours"
+    ]
+  },
+  "limits": {
+    "backgroundLocations": 48,
+    "northernRowsUnchanged": 5,
+    "southernRowsRedistributed": 3,
+    "perRefreshCostInputs": "Location count, fields, models and duration unchanged.",
+    "southernSpacing": "Wider east-west spacing; broad pattern only.",
+    "globalWeatherBudget": "Not implemented; existing caches and direct fallback retained."
+  },
+  "limitations": [
+    "No shared user browser interaction; public verification used HTTP assets, local rendering used isolated fixtures.",
+    "A model/source may still return missing values, which remain labelled missing.",
+    "No paid plan, extra grid request, credential change, Worker deployment or Pi change."
+  ]
+}

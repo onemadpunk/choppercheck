@@ -1,10 +1,12 @@
 # Project handover
 
-Ireland weather extension prepared:
+Ireland weather extension live in PR #50, merge `ba36c6b`:
 [48-point coverage and verification](audits/2026-12-04-ireland-weather.md).
 The southern rows now include western Ireland with the same 48-location
 request shape; northern offshore rows retain their original points. Southern
-spacing is wider. Check the linked report for release status and quota limits.
+spacing is wider. All 180 tests, phone/desktop checks, CI and Pages passed;
+public HTTP assets and Ireland-grid code matched at 21:07 UTC. See the linked
+report and release receipt for quota limitations and verification scope.
 
 Weather-event colour correction live in PR #49, merge `aea90ff`:
 [4 December findings and implementation](audits/2026-12-04-weather-events.md).

@@ -1,9 +1,11 @@
 # Feature status
 
-Ireland weather extension prepared:
+Ireland weather extension live in PR #50, `ba36c6b`:
 [48-point background grid](audits/2026-12-04-ireland-weather.md).
 Southern rows include Ireland's Atlantic coast without increasing the point
-count; the report records the spacing tradeoff, checks and release state.
+count; all 180 tests, phone/desktop checks, CI and Pages passed. Public assets
+and the new grid were verified by HTTP. The report records the spacing
+tradeoff and existing quota limitations.
 
 Weather-event separation live in PR #49, `aea90ff`:
 [4 December colour correction](audits/2026-12-04-weather-events.md).

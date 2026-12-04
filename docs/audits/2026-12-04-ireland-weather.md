@@ -47,4 +47,12 @@ TypeScript, hook-order lint, all **180 tests** and the production build passed.
 Weather pixel/legend smoke passed on phone and desktop with the Irish coastal
 checks and 320px overflow check. Crew smoke passed 18 checks on each viewport;
 the normal phone/desktop site and weather smoke passed. Existing Vite warnings
-remain. Release checks are in progress on `codex/ireland-weather-coverage`.
+remain.
+
+Released in [PR #50](https://github.com/onemadpunk/choppercheck/pull/50),
+merge `ba36c6b`. [CI](https://github.com/onemadpunk/choppercheck/actions/runs/47424192262)
+and [Pages](https://github.com/onemadpunk/choppercheck/actions/runs/47424777421)
+passed. At 21:07 UTC public HTTP verification matched the expected local
+JS/CSS filenames and confirmed the versioned Ireland grid and event key in
+the served bundle. The user's shared browser was not used. See the
+[release receipt](2026-12-04-ireland-weather-release.json).
