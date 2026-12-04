@@ -92,7 +92,14 @@ Local TypeScript, hook-order lint, all **191 tests**, production build and
 the new aircraft smoke passed. Existing Crew smoke (18 checks per viewport),
 weather pixel smoke and normal phone/desktop site/weather smoke also passed.
 Existing Vite configuration and bundle-size warnings remain. Release checks
-are in progress on `codex/aircraft-identity-directory`.
+passed. Released in [PR #51](https://github.com/onemadpunk/choppercheck/pull/51),
+merge `e11350e`. Final [CI](https://github.com/onemadpunk/choppercheck/actions/runs/47435441908)
+and [Pages](https://github.com/onemadpunk/choppercheck/actions/runs/47435945422)
+both succeeded. At 22:16 UTC public HTTP verification found the new app's
+G-XSAS record/availability labels, the 457,338-record manifest, a correct real
+G-SASC shard entry, the licence and directory exclusion from PWA precache.
+The [release receipt](2026-12-04-aircraft-directory-release.json) records the
+assets, source revision and bounded check scope. The user's browser was not used.
 
 ## Separate live G-XSAS visibility check
 
@@ -121,3 +128,9 @@ plus transport/provider latency. It would reduce the accumulated surplus
 available for later daytime bursts, retain the hard cap/reserve and fall back
 to normal pacing once surplus runs low. This is a proposal, not a claim that
 Radixwave supplies G-XSAS or a released night-policy change.
+
+A further 22:04 UTC health check confirmed fresh Pi uploads and a successful
+new North Sea snapshot dated 22:00:58 UTC (nine aircraft, 405 reservations).
+This followed normal demand/lease handling after the old timer; no quota policy
+was bypassed. The snapshot had already aged out of the live window before the
+later check, so this did not establish whether G-XSAS was among its aircraft.

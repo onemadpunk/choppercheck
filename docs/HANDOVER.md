@@ -1,12 +1,20 @@
 # Project handover
 
-Aircraft identity/photo improvement prepared:
+Aircraft identity/photo improvement live in PR #51, merge `e11350e`:
 [implementation and release state](audits/2026-12-04-aircraft-directory.md).
 A free shared Mictronics snapshot, checked G-XSAS correction, missing-field
 enrichment and repaired registration-photo fallback are implemented. The
 specific G-XSAS photo is still unavailable from the checked photo APIs;
 no photographer image was copied or permission email sent. Keep reference
 identity separate from live position time and owner separate from operator.
+All 191 tests, phone/desktop checks, CI and Pages passed. Public app, manifest,
+real shard data and licence were verified at 22:16 UTC without using the user's
+browser. The report/receipt record the exact source snapshot and weekly schedule.
+The user separately reported missing G-XSAS positions; community feeds lacked
+it in the checked sample and night Radixwave snapshots had aged out. A proposed
+ten-second surplus-funded night mode was explained (about 10/20 seconds per
+one/two active areas, plus latency; less backlog for later day bursts). Their
+allocation preference is pending. No night policy or Worker change was made.
 
 Previous read-only investigation: [G-XSAS identity/photo gaps](audits/2026-12-04-aircraft-identity-gaps.md).
 The live feed lacks identity fields; ADSBDB and the checked community exports

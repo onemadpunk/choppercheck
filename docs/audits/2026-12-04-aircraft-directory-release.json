@@ -1,0 +1,77 @@
+{
+  "recordedAt": "2026-12-04T22:16:33.4554719Z",
+  "repository": "onemadpunk/choppercheck",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/51",
+  "branchCommit": "08747cb66a94a268e5eeb9984950bfe305dc604c",
+  "releaseCommit": "e11350e85093c2c253748657ff1b29e47aff7bca",
+  "ci": {
+    "url": "https://github.com/onemadpunk/choppercheck/actions/runs/47435441908",
+    "conclusion": "success"
+  },
+  "pages": {
+    "url": "https://github.com/onemadpunk/choppercheck/actions/runs/47435945422",
+    "conclusion": "success",
+    "completedBy": "2026-12-04T22:15:07Z"
+  },
+  "validation": {
+    "typeCheck": "passed",
+    "hookOrderLint": "passed",
+    "tests": 191,
+    "build": "passed",
+    "crewSmokeChecks": {
+      "phone": 18,
+      "desktop": 18
+    },
+    "aircraftSmokeChecks": {
+      "phone": 8,
+      "desktop": 8
+    },
+    "weatherSmoke": {
+      "phone": "passed",
+      "desktop": "passed"
+    },
+    "normalSmoke": {
+      "phone": "passed",
+      "desktop": "passed"
+    },
+    "narrowPhoneWidth": 320,
+    "fixtureNote": "Browser screenshots/checks use synthetic data and images, not operational evidence or photo permissions."
+  },
+  "publicHttp": {
+    "checkedAt": "2026-12-04T22:16:33.4554719Z",
+    "assets": [
+      "/assets/index-KVdsQFVB.js",
+      "/assets/index-BRej0_d2.css"
+    ],
+    "gxsasRecord": true,
+    "photoAvailability": true,
+    "helicopterFallback": true,
+    "directory": {
+      "recordCount": 457338,
+      "shards": 977,
+      "source": {
+        "label": "Mictronics aircraft database",
+        "url": "https://github.com/Mictronics/aircraft-database",
+        "revision": "7c36a184453d0d51757eba311dd49f8ce17bf358",
+        "updatedAt": "2026-11-29T09:18:13Z",
+        "license": "ODC-By 1.0"
+      },
+      "archiveSha256": "b12de011c5b6d50745d0cb029a23c12019b884ee7cb7587c8d0eacab38110f54"
+    },
+    "sample400DC2": [
+      "G-SASC",
+      "BE20",
+      "Beech King Air 200"
+    ],
+    "licenceAvailable": true,
+    "directoryExcludedFromPrecache": true
+  },
+  "limitations": [
+    "No shared user browser interaction; live verification checked public assets and data rather than private browser preferences.",
+    "The checked free photo APIs have not supplied a G-XSAS image; no JetPhotos image was copied and no permission email was sent.",
+    "Identity enrichment does not create positions, renew observation times or establish a route/mission.",
+    "Photo and residual ADSBDB requests remain per-selected-aircraft browser requests with result/error caching.",
+    "Night-refresh budget policy is unchanged; the user's allocation preference is pending after an explanation of the adaptive proposal.",
+    "No paid provider, credential, Pi configuration or Worker deployment change."
+  ]
+}

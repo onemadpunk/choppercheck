@@ -1,11 +1,13 @@
 # Feature status
 
-Aircraft identity/photo improvement prepared:
+Aircraft identity/photo improvement live in PR #51, `e11350e`:
 [shared reference snapshot and lookup repair](audits/2026-12-04-aircraft-directory.md).
 Checked G-XSAS registration/model/operator fill missing identity; dated
 Mictronics references cover other known aircraft. Registration-photo fallback
 uses resolved metadata and missing/broken photos have explicit labels. This
-does not add flight positions or a confirmed G-XSAS photograph.
+does not add flight positions or a confirmed G-XSAS photograph. All 191 tests,
+phone/desktop checks, CI and Pages passed. The public app, generated directory
+and attribution files were verified by HTTP.
 
 Ireland weather extension live in PR #50, `ba36c6b`:
 [48-point background grid](audits/2026-12-04-ireland-weather.md).
