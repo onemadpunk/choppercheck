@@ -1,5 +1,11 @@
 # Feature status
 
+Weather-event separation prepared:
+[4 December colour correction](audits/2026-12-04-weather-events.md).
+Forecast event types have separate colours/labels and reported lightning
+remains a separate layer. The linked report records release status, the
+fixed background-grid coverage and the budget work needed before expansion.
+
 Interface tidy-up live: [4 December map filters](audits/2026-12-04-map-filters-and-polish.md),
 PR #48, `52896ce`; CI and Pages publication passed.
 The first slice adds remembered Favourites / All / multiple Companies for

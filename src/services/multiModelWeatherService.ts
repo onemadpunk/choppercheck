@@ -382,9 +382,7 @@ export function interpolateSpotWeatherAtLatLon(
       ? 'NONE'
       : nearestPt.lightningType && nearestPt.lightningType !== 'NONE'
       ? nearestPt.lightningType
-      : finalFreeze <= 3500
-      ? 'TRIGGERED_WINTER'
-      : 'CONVECTIVE_SHOWER';
+      : 'NONE'; // Missing classification is not evidence of triggered lightning or showers.
 
   const ev = evaluateAirframeLimits(
     finalWs10,

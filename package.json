@@ -9,6 +9,7 @@
     "lint": "oxlint -c .oxlintrc.json --deny-warnings src",
     "smoke": "node scripts/smoke.mjs",
     "smoke:crew": "node scripts/smoke-crew.mjs",
+    "smoke:weather": "node scripts/smoke-weather-signals.mjs",
     "dev": "vite --port 3000 --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
