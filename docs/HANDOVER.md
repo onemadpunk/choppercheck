@@ -1,5 +1,13 @@
 # Project handover
 
+Weather-event colour correction in progress:
+[4 December findings and implementation](audits/2026-12-04-weather-events.md).
+Keep triggered conditions, natural thunderstorm signals, generic showers
+and reported strikes visibly distinct. The user also asked about expanding
+weather coverage while remaining free: the existing sparse fixed grid and
+absence of a global weather budget are documented in that report. This
+colour change does not expand the area or increase provider requests.
+
 Latest interface release: [map filters and shared navigation](audits/2026-12-04-map-filters-and-polish.md),
 [PR #48](https://github.com/onemadpunk/choppercheck/pull/48), merge `52896ce`.
 CI and Pages deployment succeeded. The public browser verified multi-company

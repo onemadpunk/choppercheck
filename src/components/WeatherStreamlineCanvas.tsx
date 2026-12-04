@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
+import { sampleWeatherSignal, weatherSignalPresentation, type WeatherSignalSample } from '../utils/weatherSignals';
 import {
   SpatialWeatherGridPoint,
   WeatherOverlayMode,
@@ -47,6 +48,7 @@ interface GridSample {
 
 interface PreparedGrid {
   samples: GridSample[];
+  signals: WeatherSignalSample[];
   maxDistSq: number;
   eps: number;
   cubic: boolean;
@@ -76,6 +78,7 @@ function prepareGrid(
   preset: AirframeLimitPreset
 ): PreparedGrid {
   const samples: GridSample[] = [];
+  const signals: WeatherSignalSample[] = [];
   for (let i = 0; i < gridPoints.length; i++) {
     const pt = gridPoints[i];
     // Skip points missing this layer's own inputs (never blend in placeholder values), and land
@@ -129,26 +132,11 @@ function prepareGrid(
         scalar = 18;
       }
     } else if (overlayMode === 'triggered_lightning') {
-      const ltRisk = pt.lightningRisk || 'LOW';
-      if (ltRisk === 'HIGH') {
-        r = 244;
-        g = 63;
-        b = 94; // High Triggered-Lightning / Squall Cell (Rose/Magenta)
-        ptAlpha = 0.44;
-        scalar = 52;
-      } else if (ltRisk === 'MODERATE') {
-        r = 245;
-        g = 158;
-        b = 11; // Moderate Triggered-Lightning Shower Band (Amber)
-        ptAlpha = 0.34;
-        scalar = 36;
-      } else {
-        r = 16;
-        g = 185;
-        b = 129; // No shower/lightning signal (Emerald)
-        ptAlpha = 0.13;
-        scalar = 16;
-      }
+      const signal = weatherSignalPresentation(pt);
+      [r, g, b] = signal.rgb;
+      ptAlpha = signal.opacity;
+      signals.push({ lat: pt.lat, lon: pt.lon, kind: signal.kind, opacity: signal.opacity });
+      scalar = signal.risk === 'HIGH' ? 52 : signal.risk === 'MODERATE' ? 36 : 16;
     } else if (
       overlayMode === 'wind_surface' ||
       overlayMode === 'wind_950hpa' ||
@@ -213,6 +201,7 @@ function prepareGrid(
   }
   return {
     samples,
+    signals,
     maxDistSq: overlayMode === 'triggered_lightning' ? 2.8 : 16,
     eps: overlayMode === 'triggered_lightning' ? 0.008 : 0.04,
     cubic: overlayMode === 'triggered_lightning',
@@ -255,15 +244,17 @@ function interpolateGrid(lat: number, lon: number, grid: PreparedGrid): GridInte
   }
 
   if (weightSum === 0) return EMPTY_INTERPOLATION;
+  const signal = cubic ? sampleWeatherSignal(lat, lon, grid.signals) : null;
 
   return {
     u: uSum / weightSum,
     v: vSum / weightSum,
     scalar: scalarSum / weightSum,
-    r: Math.round(rSum / weightSum),
-    g: Math.round(gSum / weightSum),
-    b: Math.round(bSum / weightSum),
-    a: aSum / weightSum,
+    // Event colours stay categorical; competing types fade through transparency.
+    r: signal ? signal.r : Math.round(rSum / weightSum),
+    g: signal ? signal.g : Math.round(gSum / weightSum),
+    b: signal ? signal.b : Math.round(bSum / weightSum),
+    a: signal ? signal.a : aSum / weightSum,
   };
 }
 
@@ -335,8 +326,9 @@ export const WeatherStreamlineCanvas: React.FC<WeatherStreamlineCanvasProps> = (
     const drawTriggeredLightningAnnotations = () => {
       if (overlayMode !== 'triggered_lightning') return;
       const suppressCanvasTextLabels = Boolean(cleanMapMode) || heatCanvas.width < 640;
+      const nodeLabelBounds: Array<{left:number;right:number;top:number;bottom:number}> = [];
 
-      // 1. Draw Convective / Triggered-Lightning Cell Badges at active grid nodes
+      // 1. Label each forecast category explicitly; generic showers are not triggered lightning.
       for (const pt of gridPoints) {
         const risk = pt.lightningRisk || 'LOW';
         if (risk === 'LOW') continue;
@@ -353,18 +345,17 @@ export const WeatherStreamlineCanvas: React.FC<WeatherStreamlineCanvasProps> = (
         }
 
         const isHigh = risk === 'HIGH';
+        const signal = weatherSignalPresentation(pt);
         const radius = isHigh ? 34 : 26;
 
         heatCtx.save();
         heatCtx.beginPath();
         heatCtx.arc(screenPt.x, screenPt.y, radius, 0, Math.PI * 2);
-        heatCtx.fillStyle = isHigh
-          ? 'rgba(244, 63, 94, 0.24)'
-          : 'rgba(245, 158, 11, 0.20)';
+        heatCtx.fillStyle = `rgba(${signal.rgb.join(',')},${isHigh ? 0.24 : 0.16})`;
         heatCtx.fill();
-        heatCtx.setLineDash([4, 3]);
+        heatCtx.setLineDash([...signal.dash]);
         heatCtx.lineWidth = isHigh ? 1.8 : 1.4;
-        heatCtx.strokeStyle = isHigh ? '#fb7185' : '#fbbf24';
+        heatCtx.strokeStyle = signal.colour;
         heatCtx.stroke();
         heatCtx.restore();
 
@@ -373,18 +364,22 @@ export const WeatherStreamlineCanvas: React.FC<WeatherStreamlineCanvasProps> = (
             typeof pt.precipMmHr === 'number' && pt.precipMmHr > 0
               ? ` · ${pt.precipMmHr}mm/h`
               : '';
-          const label = isHigh
-            ? `⚡ HIGH CELL · 0°C ${pt.freezingLevelFt}ft${precipTag}`
-            : `⚡ SHOWER CELL · 0°C ${pt.freezingLevelFt}ft${precipTag}`;
+          const label = `${signal.shortLabel} · ${signal.severity} (est.)${signal.kind === 'triggered' ? ` · 0°C ${pt.freezingLevelFt}ft` : ''}${precipTag}`;
+          heatCtx.font = 'bold 10px "JetBrains Mono", monospace';
+          const halfWidth = (heatCtx.measureText(label).width + 18) / 2;
+          const box = { left:screenPt.x-halfWidth, right:screenPt.x+halfWidth, top:screenPt.y-12, bottom:screenPt.y+12 };
+          if (box.left < 0 || box.right > heatCanvas.width || box.top < 0 || box.bottom > heatCanvas.height ||
+            nodeLabelBounds.some(other => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)) continue;
+          nodeLabelBounds.push(box);
 
           drawPillLabel(
             heatCtx,
             screenPt.x,
             screenPt.y,
             label,
-            isHigh ? 'rgba(136, 19, 55, 0.92)' : 'rgba(120, 53, 15, 0.92)',
-            isHigh ? '#fb7185' : '#fbbf24',
-            isHigh ? '#ffe4e6' : '#fef3c7'
+            'rgba(15, 23, 42, 0.94)',
+            signal.colour,
+            '#f1f5f9'
           );
         }
       }
@@ -502,8 +497,8 @@ export const WeatherStreamlineCanvas: React.FC<WeatherStreamlineCanvasProps> = (
       partCanvas.width = size.x;
       partCanvas.height = size.y;
 
-      // Render coarse low-res heatmap onto offscreen canvas and scale up smoothly
-      const scale = 14;
+      // Smaller display pixels soften the categorical mask; the forecast grid is unchanged.
+      const scale = overlayMode === 'triggered_lightning' ? 6 : 14;
       const w = Math.max(1, Math.ceil(size.x / scale));
       const h = Math.max(1, Math.ceil(size.y / scale));
       const offscreen = document.createElement('canvas');
@@ -659,7 +654,7 @@ export const WeatherStreamlineCanvas: React.FC<WeatherStreamlineCanvasProps> = (
         partCtx.beginPath();
         partCtx.moveTo(prevPt.x, prevPt.y);
         partCtx.lineTo(nextPt.x, nextPt.y);
-        partCtx.strokeStyle = `rgba(${Math.min(255, interp.r + 70)}, ${Math.min(
+        partCtx.strokeStyle = overlayMode === 'triggered_lightning' ? `rgba(${interp.r},${interp.g},${interp.b},0.92)` : `rgba(${Math.min(255, interp.r + 70)}, ${Math.min(
           255,
           interp.g + 70
         )}, ${Math.min(255, interp.b + 70)}, 0.92)`;
@@ -688,10 +683,14 @@ export const WeatherStreamlineCanvas: React.FC<WeatherStreamlineCanvasProps> = (
     <div ref={layerRef} className="pointer-events-none absolute inset-0 z-[350] overflow-hidden">
       <canvas
         ref={heatmapCanvasRef}
+        data-weather-canvas="heatmap"
+        aria-label="Estimated weather shading; see the weather event key for types"
         className="absolute inset-0 w-full h-full mix-blend-screen"
       />
       <canvas
         ref={particleCanvasRef}
+        data-weather-canvas="flow"
+        aria-hidden="true"
         className="absolute inset-0 w-full h-full"
       />
     </div>

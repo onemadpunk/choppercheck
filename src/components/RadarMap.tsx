@@ -50,6 +50,8 @@ import { calculateDistanceNm } from '../data/aircraftDecoder';
 import { LAST_SEEN_LIMIT_MS, reportAge } from '../utils/aircraftMemory';
 import type { PublishedRouteGuide } from '../utils/flightBoardMatch';
 import { nonOverlappingFacilityLabels } from '../utils/installationFilter';
+import { weatherSignalPresentation, observedLightningPresentation, WEATHER_SIGNAL_STYLES } from '../utils/weatherSignals';
+import { WeatherSignalLegend } from './WeatherSignalLegend';
 import {
   Building2,
   Calendar,
@@ -927,9 +929,9 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     const now = Date.now();
     liveStrikes.forEach((strike) => {
       const ageMin = Math.max(0, Math.round((now - strike.timeMs) / 60_000));
-      const color = ageMin < 5 ? '#fef08a' : ageMin < 15 ? '#f59e0b' : '#ea580c';
-      const glow = ageMin < 5 ? 'rgba(254,240,138,0.85)' : 'rgba(245,158,11,0.55)';
-      const html = `<div style="transform:translate(-50%,-50%);filter:drop-shadow(0 0 5px ${glow});color:${color};font-size:15px;line-height:1;font-weight:900;pointer-events:auto;">⚡</div>`;
+      const observed = observedLightningPresentation(ageMin);
+      const color = observed.colour;
+      const html = `<div style="transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px #fde04780);opacity:${observed.opacity};color:${color};font-size:21px;line-height:1;font-weight:900;pointer-events:auto;">ϟ</div>`;
       const marker = L.marker([strike.lat, strike.lon], {
         icon: L.divIcon({ className: '', html, iconSize: [0, 0] }),
         zIndexOffset: 760,
@@ -939,9 +941,10 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       const lonTxt = `${Math.abs(strike.lon).toFixed(2)}°${strike.lon >= 0 ? 'E' : 'W'}`;
       marker.bindTooltip(
         `<div style="font-family:ui-monospace,monospace;font-size:11px;line-height:1.35;">
-          <div style="color:${color};font-weight:700;">⚡ Live Lightning Strike</div>
+          <div style="color:${color};font-weight:700;">ϟ Reported Lightning Strike</div>
           <div style="color:#e2e8f0;">${escapeHtml(ageTxt)} · ${escapeHtml(latTxt)}, ${escapeHtml(lonTxt)}</div>
           <div style="color:#94a3b8;font-size:10px;">Source: Blitzortung live network</div>
+          <div style="color:#cbd5e1;font-size:10px;">Detection does not identify the triggering cause.</div>
         </div>`,
         { direction: 'top', offset: [0, -8], className: 'radar-hover-tooltip' }
       );
@@ -1130,6 +1133,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     : weather?.windGustKts ?? null;
   const hudWave: number | null = activeHour ? activeHour.waveHeightM : weather?.significantWaveHeightM ?? null;
   const hudIsShore = SHORE_ASSET_TYPES.has(activeFacility.assetType);
+  const spotSignal = weatherSignalPresentation(spotWeather ?? {});
 
   return (
     <div
@@ -1323,27 +1327,19 @@ export const RadarMap: React.FC<RadarMapProps> = ({
             <button
               onClick={() => setLightningKeyCollapsed(false)}
               aria-expanded={false}
-              title="Show lightning map key"
+              title="Show weather event colours"
               className="pointer-events-auto min-h-[36px] max-w-full px-2.5 py-1.5 rounded-full bg-slate-950/92 backdrop-blur-md border border-amber-500/50 shadow-xl flex items-center gap-1.5 text-[11px] font-mono cursor-pointer hover:border-amber-400"
             >
               <Zap className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-              <span className="font-semibold text-amber-300 whitespace-nowrap">Lightning est. key</span>
-              <span
-                className={`w-2 h-2 rounded-full shrink-0 ${
-                  corridorBypass.directRisk === 'LOW'
-                    ? 'bg-emerald-400'
-                    : corridorBypass.directRisk === 'HIGH'
-                    ? 'bg-rose-500'
-                    : 'bg-amber-400'
-                }`}
-              />
+              <span className="font-semibold text-slate-200">Weather event key</span>
+              {(['triggered','thunderstorm','showers'] as const).map(kind => <span key={kind} aria-hidden="true" className="hidden h-2 w-2 shrink-0 rounded-full sm:inline-block" style={{backgroundColor:WEATHER_SIGNAL_STYLES[kind].colour}} />)}
               <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             </button>
           ) : (
-            <div className="pointer-events-auto w-full sm:w-80 max-w-full bg-slate-950/94 backdrop-blur-md border border-amber-500/50 rounded-xl px-2.5 py-2 shadow-xl text-[10px] font-mono space-y-1">
+            <div role="region" aria-label="Lightning and shower map key" className="pointer-events-auto w-full sm:w-80 max-w-full bg-slate-950/94 backdrop-blur-md border border-slate-600 rounded-xl px-2.5 py-2 shadow-xl text-[10px] font-mono space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-amber-300 flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5" /> LIGHTNING RISK (ESTIMATE)
+                  <Zap className="w-3.5 h-3.5" /> LIGHTNING &amp; SHOWERS
                 </span>
                 <button
                   onClick={() => setLightningKeyCollapsed(true)}
@@ -1354,18 +1350,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shrink-0" />
-                <span className="text-emerald-300">No shower/lightning signal</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shrink-0" />
-                <span className="text-amber-300">Caution: Met Office “Low” level</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block shrink-0" />
-                <span className="text-rose-300">High: Met Office “Medium” or “High” level</span>
-              </div>
+              <WeatherSignalLegend hasUnclassified={spatialGrid.some(point => weatherSignalPresentation(point).kind === 'unclassified')} />
               <div
                 className={`pt-1 border-t border-slate-800 font-semibold ${
                   corridorBypass.directRisk === 'LOW'
@@ -1378,10 +1363,10 @@ export const RadarMap: React.FC<RadarMapProps> = ({
                 {corridorBypass.summaryText}
               </div>
               <div className="text-slate-400 font-sans leading-snug">
-                ChopperCheck&apos;s own estimate: the published Met Office triggered-lightning criteria (temperature
-                at 2–3,000 ft, freezing level and rain rate) applied to the forecast model for the hour shown. Not
-                the official forecast or live lightning data. Check the live rain radar and
-                the operator&apos;s own briefing.
+                Forecast shading is ChopperCheck&apos;s estimate, not detected strikes or the official triggered-lightning forecast.
+                Showers alone do not establish triggered lightning. Blank areas can mean no model signal or missing data.
+                The widely spaced forecast samples show broad patterns, not individual shower cells.
+                Route line colours show combined severity, not weather type.
               </div>
             </div>
           ))}
@@ -1525,6 +1510,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
           </button>
 
           <button
+            aria-label="Toggle lightning and shower estimates"
             onClick={() =>
               onChangeWeatherOverlayMode(
                 weatherOverlayMode === 'triggered_lightning' ? 'go_nogo_matrix' : 'triggered_lightning'
@@ -1536,7 +1522,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
                 : 'bg-slate-900 text-amber-300 border-amber-500/40'
             }`}
           >
-            {weatherOverlayMode === 'triggered_lightning' ? '⚡ LTNG ON' : '⚡ Ltng'}
+            {weatherOverlayMode === 'triggered_lightning' ? '⚡ Forecast ON' : '⚡ Forecast'}
           </button>
 
           <button
@@ -1639,14 +1625,14 @@ export const RadarMap: React.FC<RadarMapProps> = ({
                 ? ([
                     { id: 'off', label: 'Off' },
                     { id: 'go_nogo_matrix', label: 'Flight Status Map' },
-                    { id: 'triggered_lightning', label: '⚡ Lightning' },
+                    { id: 'triggered_lightning', label: '⚡ Lightning / showers (est.)' },
                     { id: 'wind_surface', label: 'Wind' },
                     { id: 'wave_swell', label: 'Waves' },
                   ] as Array<{ id: WeatherOverlayMode; label: string }>)
                 : ([
                     { id: 'off', label: 'Off' },
                     { id: 'go_nogo_matrix', label: 'Go/No-Go Matrix' },
-                    { id: 'triggered_lightning', label: '⚡ Lightning (est.)' },
+                    { id: 'triggered_lightning', label: '⚡ Lightning / showers (est.)' },
                     { id: 'wind_surface', label: '10m Wind' },
                     { id: 'wind_950hpa', label: '950hPa (1,800ft)' },
                     { id: 'wind_850hpa', label: '850hPa (5,000ft)' },
@@ -1700,14 +1686,14 @@ export const RadarMap: React.FC<RadarMapProps> = ({
               )}
               <button
                 onClick={() => setShowLiveLightning((prev) => !prev)}
-                title="Stream live Blitzortung lightning strikes across UK & North Sea (last 30 min)"
+                title="Reported Blitzortung lightning strikes (last 30 min); triggering cause is not identified"
                 className={`px-2 py-1.5 sm:py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition-colors cursor-pointer ${
                   showLiveLightning
                     ? 'bg-yellow-300 text-slate-950 font-bold'
                     : 'bg-slate-900 hover:bg-slate-800 text-yellow-300 border border-yellow-500/40'
                 }`}
               >
-                {showLiveLightning ? `⚡ Strikes (${liveStrikes.length})` : '⚡ Strikes'}
+                {showLiveLightning ? `ϟ Observed strikes (${liveStrikes.length})` : 'ϟ Observed strikes'}
               </button>
               <button
                 onClick={() => setShowBuoys((prev) => !prev)}
@@ -1746,7 +1732,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono text-slate-300 pb-1 border-b border-slate-800/80">
               {showLiveLightning && (
                 <span className="text-yellow-300">
-                  ⚡ Strikes (30m): {liveStrikes.length} in UK/NS{' '}
+                  ϟ Reported strikes (30m): {liveStrikes.length} in UK/NS{' '}
                   <span className="text-slate-400">
                     ({lightningStatus === 'live' ? 'live' : lightningStatus === 'connecting' ? 'connecting…' : 'reconnecting…'})
                   </span>
@@ -1869,15 +1855,10 @@ export const RadarMap: React.FC<RadarMapProps> = ({
               0°C {spotWeather.freezingLevelFt.toLocaleString()}ft
             </span>
             <span
-              className={`tabular-nums font-semibold ${
-                spotWeather.lightningRisk === 'HIGH'
-                  ? 'text-rose-400'
-                  : spotWeather.lightningRisk === 'MODERATE'
-                  ? 'text-amber-300'
-                  : 'text-emerald-400'
-              }`}
+              className="tabular-nums font-semibold"
+              style={{color:spotSignal.colour}}
             >
-              ⚡ {spotWeather.lightningRisk}
+              {spotSignal.shortLabel}{spotSignal.kind === 'none' ? '' : ` · ${spotSignal.severity} (est.)`}
             </span>
           </>
         ) : (

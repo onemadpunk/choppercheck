@@ -932,7 +932,7 @@ export default function App() {
     };
   }, [weatherOverlayMode, shoreBaseFacility, activeFacility, weatherModelId, selectedHourIso]);
 
-  // Update 25-point UK & North Sea Spatial Weather Grid for the selected model & forecast hour
+  // Update the fixed 48-point UK/North Sea background grid for this model/hour.
   useEffect(() => {
     if ((crewMode && homeTab !== 'map') || weatherOverlayMode === 'off') return;
     let cancelled = false;

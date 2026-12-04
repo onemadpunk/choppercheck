@@ -1,4 +1,5 @@
 import { WeatherStaleNote } from './WeatherStaleNote';
+import { weatherSignalPresentation } from '../utils/weatherSignals';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ukLocalTime, windWords, seaWords, cloudWords } from '../utils/plainWords';
 import {
@@ -539,14 +540,8 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
 
   const lightningRisk = activeModelSnapshot?.lightningRisk ?? 'LOW';
   const lightningType = activeModelSnapshot?.lightningType ?? 'NONE';
-  const lightningTypeLabel =
-    lightningType === 'NATURAL_TS'
-      ? 'Natural TS'
-      : lightningType === 'TRIGGERED_WINTER'
-      ? 'Winter Triggered'
-      : lightningType === 'CONVECTIVE_SHOWER'
-      ? 'Squall/Showers'
-      : 'None';
+  const weatherSignal = weatherSignalPresentation({lightningType,lightningRisk});
+  const lightningTypeLabel = weatherSignal.label;
   const lightningStatus =
     lightningRisk === 'HIGH' ? 'HOLD' : lightningRisk === 'MODERATE' ? 'CAUTION' : 'GO';
 
@@ -1432,7 +1427,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
               {isSimple ? (
                 <div className="text-sm font-bold text-white">
                   {lightningStatus !== 'GO'
-                    ? 'Heavy showers, lightning risk'
+                    ? weatherSignal.label
                     : iceStatus === 'NODATA'
                     ? 'Not known'
                     : iceStatus !== 'GO'
@@ -1443,7 +1438,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                 <>
                   <div className="text-sm font-bold text-white font-mono truncate">
                     {lightningStatus !== 'GO'
-                      ? 'Winter Showers'
+                      ? weatherSignal.shortLabel
                       : iceStatus === 'NODATA'
                       ? 'No data'
                       : iceStatus !== 'GO'
@@ -1514,7 +1509,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
               }}
               className="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-mono font-bold text-[11px] flex items-center gap-1 cursor-pointer shadow-sm"
             >
-              <span>⚡ Open Lightning Map →</span>
+              <span>⚡ Lightning / showers map →</span>
             </button>
           </div>
           )}
@@ -2400,11 +2395,14 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                 st: iceStatus,
               },
               {
-                label: '6. Triggered & Natural Lightning',
+                label: '6. Lightning & convective showers',
                 actual: `${lightningRisk}${
                   lightningType !== 'NONE' ? ` · ${lightningTypeLabel}` : ''
                 } (estimate)`,
-                limit: 'Met Office triggered-lightning criteria',
+                limit: lightningType === 'TRIGGERED_WINTER' ? 'Triggered conditions: published criteria, model estimate'
+                  : lightningType === 'NATURAL_TS' ? 'Thunderstorm signal from model weather code / instability'
+                  : lightningType === 'CONVECTIVE_SHOWER' ? 'Shower signal; does not establish triggered lightning'
+                  : lightningRisk === 'LOW' ? 'No classified signal in this model' : 'Weather type unavailable',
                 st: lightningStatus,
               },
               {
@@ -2527,7 +2525,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             {(
               [
                 { id: 'go_nogo_matrix', label: 'Go/No-Go Matrix' },
-                { id: 'triggered_lightning', label: '⚡ Lightning (est.)' },
+                { id: 'triggered_lightning', label: '⚡ Lightning / showers (est.)' },
                 { id: 'wind_950hpa', label: '950hPa (1,800ft) Wind' },
                 { id: 'wave_swell', label: 'Waves (Hs)' },
                 { id: 'freezing_icing', label: '0°C Icing' },

@@ -555,7 +555,10 @@ export function evaluateHourWithLimits(
     const ltLabel =
       snap.lightningType === 'NATURAL_TS'
         ? 'Natural Thunderstorm (TS)'
-        : 'Triggered-Lightning Conditions (Met Office criteria: −6 to −1°C at 2–3,000 ft, freezing level 1–4,500 ft, heavy showers)';
+        : snap.lightningType === 'TRIGGERED_WINTER'
+        ? 'Triggered-Lightning Conditions (Met Office criteria: −6 to −1°C at 2–3,000 ft, freezing level 1–4,500 ft, heavy showers)'
+        : snap.lightningType === 'CONVECTIVE_SHOWER' ? 'Convective shower signal (estimate)'
+        : 'Unclassified weather signal (estimate)';
     return {
       status: 'HOLD',
       reason: `NO-GO (${phaseLabel} ${ltLabel})`,
@@ -609,7 +612,9 @@ export function evaluateHourWithLimits(
       const ltLabel =
         snap.lightningType === 'TRIGGERED_WINTER'
           ? 'TRIGGERED-LIGHTNING CAUTION: flight-level temperature (−6 to 0°C at 2–3,000 ft) and freezing level in the risk band, with showers at the “Low” level'
-          : 'CONVECTIVE SQUALL CAUTION: Heavy showers / instability forecast';
+          : snap.lightningType === 'NATURAL_TS' ? 'NATURAL THUNDERSTORM CAUTION (estimate)'
+          : snap.lightningType === 'CONVECTIVE_SHOWER' ? 'CONVECTIVE SQUALL CAUTION: Heavy showers / instability forecast'
+          : 'WEATHER SIGNAL CAUTION: classification unavailable (estimate)';
       return {
         status: 'CAUTION',
         reason: ltLabel,

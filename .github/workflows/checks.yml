@@ -34,6 +34,7 @@ jobs:
       - name: Smoke check (load site, open a rig and its weather)
         run: |
           npm run smoke:crew
+          npm run smoke:weather
           npm run smoke
   relay:
     runs-on: ubuntu-latest

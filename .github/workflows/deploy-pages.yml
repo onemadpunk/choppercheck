@@ -51,6 +51,7 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm run smoke:crew
+          npm run smoke:weather
           npm run smoke
 
       - name: Configure GitHub Pages
