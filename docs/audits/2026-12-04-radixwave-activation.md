@@ -1,5 +1,7 @@
 # Radixwave activation, 4 December 2026
 
+Historical first activation and diagnostic record. The subsequent [Pi transport](2026-12-04-radixwave-pi-transport.md) and [release receipt](2026-12-04-radixwave-pi-release.json) record the completed live integration and additional helicopter coverage.
+
 Baseline: `e5e399e`, with the tested PR #42 implementation already deployed.
 After the explicit question naming private GitHub Actions secrets in
 `onemadpunk/choppercheck` and the existing Cloudflare relay Worker, the user

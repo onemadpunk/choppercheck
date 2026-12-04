@@ -72,9 +72,8 @@ restart behaviour, signed authentication, inactive demand, paid/low allowance,
 storage failure, late results, regional separation, original observation ages,
 private key permissions, payload isolation and bounded paths.
 
-The staged script is not yet the running service. CI, private Pi configuration,
-the backed-up service update, deployment and a fresh production comparison must
-be completed and recorded before claiming a live coverage improvement. Provider
+At preparation time the staged script was not yet running. The completed
+rollout and fresh production comparison are recorded below. Provider
 provenance/public-buffer clarification remains pending; this transport change
 does not establish a new licensing grant.
 
@@ -96,3 +95,51 @@ reservation. Health lists active areas without identifying visitors. A new test
 restarts the object, supplies only a Pi poll, checks the next budgeted job is
 issued, then verifies collection stops after idle expiry. This protects the
 asynchronous collector against object eviction without adding standing queries.
+
+
+## Completed rollout and production evidence
+
+The user explicitly approved storing the Radixwave key privately on the Pi.
+The initial automatic approval rejection of that new destination was resolved;
+the installer wrote mode 0600 over encrypted SSH without printing the key. The
+existing script was backed up, the tested update installed atomically and only
+the user collector service restarted. Its active/enabled state, linger, normal
+ADSBHub/adsb.fi uploads and unchanged receiver PID were verified. Temporary SSH
+setup access was removed at completion; key-only authentication was then denied.
+
+PR #44 merged as `38db84d`; PR #45 merged as `312efd8`. Final
+[CI](https://github.com/onemadpunk/choppercheck/actions/runs/47314878003),
+[relay deployment](https://github.com/onemadpunk/choppercheck/actions/runs/47315359238)
+and [Pages deployment](https://github.com/onemadpunk/choppercheck/actions/runs/47315359278)
+passed, including all 163 normal tests and the phone/desktop checks. All 14
+Python collector tests also passed on the actual Pi. Live health ultimately
+confirmed Pi transport, both active areas, Free verification and the new durable
+scheduling code. Cloudflare can defer adoption of updated object code for five
+minutes even after a deployment succeeds; this explained the temporary absence
+of the new health field. See its [official code-update guidance](https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/).
+
+At **10:25:56 UTC**, the live North Sea response and contemporaneous direct
+Airplanes.live reply both returned HTTP 200 with valid current snapshots. The
+existing full pool had nine unique fresh helicopters. Radixwave supplied sixteen
+fresh helicopters inside the same regional circle; **seven** were absent from
+the checked baseline: **two airborne and five on the ground**. The airborne
+additions were ULR92G / G-VINT and HKS167 / LN-OQP. The ground additions were
+HKS36K / G-EMEK, HKS16A / G-EMEH, HKS18F / G-WNSV, BHL60B / G-IACD and
+LTR86S / LN-OEC. All seven reports were 17–23 seconds old. The relay-only
+addition metric was eleven; including browser-direct Airplanes.live reduced
+the verified full-pool additions to seven, so eleven is not the result.
+
+The actual Crew / Flights / Loaded coverage screen also displayed fresh airborne
+ULR92G and HKS167 with Radixwave attribution and separate dated ground reports.
+These were real service reports, not smoke fixtures or projected positions.
+At 10:29 UTC the account still reported Free, 15 of 25,000 units, no billed
+overage (meter as of 10:29:02). The central counter showed nine reservations
+and a 23,994 ceiling, accounting for the six private-test units and preserving
+the 1,000-unit reserve. No paid service or billing option was activated.
+
+This is a demonstrated production coverage improvement in a bounded sample.
+It does not establish all-FR24 parity, uninterrupted offshore coverage, a known
+flight leg or operator readiness. Original ages and live/retained separation
+remain in force. The provider provenance/reuse enquiry is still pending. The
+[machine-readable receipt](2026-12-04-radixwave-pi-release.json) contains selected
+diagnostic facts; raw position responses and credentials remain excluded.

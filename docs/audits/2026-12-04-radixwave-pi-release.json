@@ -1,0 +1,160 @@
+{
+  "recordedAtUtc": "2026-12-04T10:33:01.062954+00:00",
+  "releaseCommit": "312efd899bd8daf60f43138728bd9031f429fc7d",
+  "pullRequests": [
+    43,
+    44,
+    45
+  ],
+  "validation": {
+    "tests": 163,
+    "pythonCollectorTests": 14,
+    "typeCheck": true,
+    "lint": true,
+    "build": true,
+    "workerDryRun": true,
+    "phoneDesktopSmokes": true,
+    "ciRun": 47314878003,
+    "relayDeploymentRun": 47315359238,
+    "pagesDeploymentRun": 47315359278
+  },
+  "productionSourceActive": true,
+  "transport": "pi",
+  "freshComparison": {
+    "checkedAtUtc": "2026-12-04T10:25:56.832Z",
+    "region": "north-sea",
+    "positionAgeLimitSeconds": 45,
+    "directStatus": 200,
+    "directSnapshotValid": true,
+    "relayStatus": 200,
+    "existingSources": [
+      "airplanes.live browser-direct",
+      "flyitalyadsb",
+      "adsbhub",
+      "adsb.fi"
+    ],
+    "existingFreshUniqueHelicopters": 9,
+    "radixwaveFreshHelicopters": 16,
+    "additionalFreshHelicopters": 7,
+    "additionalAirborne": 2,
+    "additionalGround": 5,
+    "examples": [
+      {
+        "hex": "4071D0",
+        "callsign": "HKS36K",
+        "registration": "G-EMEK",
+        "type": "EC75",
+        "ageSeconds": 23,
+        "onGround": true
+      },
+      {
+        "hex": "407F56",
+        "callsign": "HKS16A",
+        "registration": "G-EMEH",
+        "type": "EC75",
+        "ageSeconds": 17,
+        "onGround": true
+      },
+      {
+        "hex": "4071A2",
+        "callsign": "HKS18F",
+        "registration": "G-WNSV",
+        "type": "S92",
+        "ageSeconds": 18,
+        "onGround": true
+      },
+      {
+        "hex": "40113C",
+        "callsign": "BHL60B",
+        "registration": "G-IACD",
+        "type": "S92",
+        "ageSeconds": 18,
+        "onGround": true
+      },
+      {
+        "hex": "4070FF",
+        "callsign": "ULR92G",
+        "registration": "G-VINT",
+        "type": "S92",
+        "ageSeconds": 18,
+        "onGround": false
+      },
+      {
+        "hex": "479FA6",
+        "callsign": "HKS167",
+        "registration": "LN-OQP",
+        "type": "S92",
+        "ageSeconds": 18,
+        "onGround": false
+      },
+      {
+        "hex": "47C272",
+        "callsign": "LTR86S",
+        "registration": "LN-OEC",
+        "type": "S92",
+        "ageSeconds": 17,
+        "onGround": true
+      }
+    ],
+    "limitations": "One bounded North Sea snapshot against the checked inputs, not ongoing completeness or FR24 parity. No raw position dataset or private credentials are published."
+  },
+  "liveHealth": {
+    "status": "active",
+    "transport": "pi",
+    "lastResult": "ok, 39 aircraft",
+    "activeAreas": [
+      "north-sea",
+      "norwegian-sea"
+    ],
+    "reservedUnits": 9,
+    "unitCeiling": 23994,
+    "freePlanVerifiedAt": 1796380114707,
+    "endsAt": "2027-01-01T00:00:00Z",
+    "snapshots": {
+      "north-sea": {
+        "collectedAt": 1796380125002,
+        "aircraft": 39
+      },
+      "norwegian-sea": {
+        "collectedAt": 1796380029001,
+        "aircraft": 18
+      }
+    }
+  },
+  "providerUsage": {
+    "checkedAtUtc": "2026-12-04T10:29:18.8255783Z",
+    "plan": "free",
+    "as_of": "2026-12-04T10:29:02Z",
+    "units": 15,
+    "unit_quota": 25000,
+    "overage_billed": false
+  },
+  "pi": {
+    "collectorEnabled": true,
+    "linger": true,
+    "uploads": "ok",
+    "otherSources": [
+      "adsbhub",
+      "adsb.fi"
+    ],
+    "receiverProcessUnchanged": true,
+    "privateKeyMode": "0600",
+    "backupPreserved": true,
+    "temporarySetupKeyRemoved": true,
+    "keyOnlyLoginDeniedAfterRemoval": true
+  },
+  "uiObserved": {
+    "timeWindowUtc": "2026-12-04 10:20–10:21 UTC",
+    "view": "Crew / Flights / Loaded coverage",
+    "freshRadixwaveAirborne": [
+      "ULR92G",
+      "HKS167"
+    ],
+    "freshGroundContext": [
+      "HKS18F",
+      "BHL60B",
+      "HKS36K"
+    ]
+  },
+  "providerReuseClarificationPending": true
+}

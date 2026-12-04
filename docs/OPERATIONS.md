@@ -187,3 +187,20 @@ See [Pi operations](../scripts/pi/README.md) and the
 [integration report](audits/2026-12-01-adsbfi-snapshot.md) for release status.
 
 The [30 November crew-release receipt](audits/2026-11-30-crew-release.json) confirms the deployed key returned FlyItaly plan `feeder`, minute limit `300` and monthly quota `10000000`. These are actual response headers, not an inference from Pi feeder status. They establish the recorded allowance; usage and future provider changes still need monitoring. The same receipt records a healthy global collector and successful schedule/region canaries. Pages' first artifact-metadata lookup failed immediately after upload; rerunning the failed job succeeded without code changes.
+
+
+## Radixwave Pi transport and deployment adoption
+
+See the [4 December rollout](audits/2026-12-04-radixwave-pi-transport.md).
+The source is enabled through one-time jobs in the existing signed Pi upload;
+the Worker still owns the global quota and cache. Inspect `radixwaveTrial`
+transport, Free verification time, reservations, active areas and original
+snapshot times. The Pi bridge state/status files contain no provider key;
+its separately authorised configuration key must remain mode 0600.
+
+Cloudflare's default object code-update strategy can leave an active object
+running its previous version for up to five minutes after deployment succeeds.
+Verify a feature-specific health field after that window before treating the
+new object code as active. This is separate from the normal five-second edge
+cache and provider snapshot age. See [Cloudflare's code-update documentation](https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/).
+Do not force an immediate reset merely to shorten routine verification.
