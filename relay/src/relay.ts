@@ -19,6 +19,7 @@ export interface Env {
   FLYITALY_API_KEY?: string;
   ADSB_LOL_API_KEY?: string;
   RADIXWAVE_API_KEY?: string;
+  RADIXWAVE_TRANSPORT?: 'cloud' | 'pi';
   RADIXWAVE_TRIAL_START?: string;
   RADIXWAVE_TRIAL_UNTIL?: string;
   BARENTSWATCH_CLIENT_ID?: string;

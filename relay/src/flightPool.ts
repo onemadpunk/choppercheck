@@ -102,7 +102,8 @@ export class FlightPool {
     if (url.pathname === '/api/ingest/supplemental') {
       if (request.method !== 'POST') return new Response('POST only', { status: 405 });
       try {
-        const next = await readSupplemental(request, this.env.SUPPLEMENTAL_FEED_PUBLIC_KEY, this.now());
+        const { radixwaveResult, ...next } = await readSupplemental(request, this.env.SUPPLEMENTAL_FEED_PUBLIC_KEY, this.now());
+        let radixwaveExchange: Awaited<ReturnType<RadixwaveTrial['exchangePi']>> | undefined;
         const write = this.ingestQueue.then(async () => {
           if (this.supplemental && next.sentAt <= this.supplemental.sentAt) throw new IngestError('Upload already processed', 409);
           if (this.supplemental && this.now() - this.supplemental.receivedAt < 8_000) throw new IngestError('Upload too soon', 429);
@@ -111,9 +112,11 @@ export class FlightPool {
           }
           await this.ctx.storage.put('supplemental-v1', next);
           this.supplemental = next;
+          radixwaveExchange = await this.radixwave.exchangePi(radixwaveResult);
         });
         this.ingestQueue = write.catch(() => {}); await write;
-        return Response.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
+        return Response.json({ ok: true, radixwaveJob: radixwaveExchange?.job ?? null,
+          radixwaveAcknowledgedJobId: radixwaveExchange?.acknowledgedJobId ?? null }, { headers: { 'Cache-Control': 'no-store' } });
       } catch (e) {
         return Response.json({ error: e instanceof IngestError ? e.message : 'Supplemental storage unavailable' },
           { status: e instanceof IngestError ? e.status : 503, headers: { 'Cache-Control': 'no-store' } });

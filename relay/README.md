@@ -123,3 +123,35 @@ only the GitHub secret does not revoke an already provisioned Worker secret.
 Edge answers may persist for five seconds; browser reports retain ordinary ages.
 Do not extend into standing use without resolving own-network/partner provenance
 and public-buffer terms.
+
+
+### Pi transport
+
+The provider's allowance endpoint returned HTTP 403 to the Worker but HTTP 200
+from the home network. `RADIXWAVE_TRANSPORT=pi` delegates only the network
+requests through the existing signed collector. The same global Durable Object
+still verifies Free/no overage and reserves the single monthly budget. Public
+flight reads return immediately with cached data and register relevant demand.
+
+An authenticated supplemental upload can receive `radixwaveJob` and return
+`radixwaveResult` in its next signed envelope. The object persists the lease and
+any data-unit reservation before delivery, never redelivers a lease, validates
+its ID/expiry, and acknowledges results separately from normal supplemental
+feeds. The lease expires after 45 seconds; failed/lost attempts remain charged
+conservatively. Raw result envelopes are not retained as supplemental data.
+
+The Pi reads the key from `~/.config/choppercheck-feeders/radixwave-api-key`
+with mode 0600. Its local `radixwave-bridge.json` tracks executed lease IDs,
+last request time and the pending result; it contains no key. Only the usage
+endpoint and the two exact capped rectangles can be requested. All API calls
+are spaced by at least 1.1 seconds. The bridge thread does not block other feed
+collection or uploads. API fetch/publication has the additional ten-second
+upload scheduling latency; the central 75/600-second cadence governs job
+reservations. Health identifies `transport: pi` and pending job kind/expiry.
+
+Stage and run the collector tests first, preserve the installed script as a
+backup, install the key privately, then restart only the existing user collector
+service. Keep receiver/MLAT services untouched. Verify signed uploads, Free
+confirmation, actual original position ages and a full-pool comparison after
+deployment. Removing the Worker key, expiring the window or removing the Pi's
+key stops this optional input; do not stop the whole collector to disable it.
