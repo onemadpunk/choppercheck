@@ -40,6 +40,9 @@ import { HelideckWeatherPanel } from './components/HelideckWeatherPanel';
 import { InstallAndGitHubModal } from './components/InstallAndGitHubModal';
 import { OverheadSkyCompassModal } from './components/OverheadSkyCompassModal';
 import { SimpleHome } from './components/SimpleHome';
+import { CrewNavigation } from './components/CrewNavigation';
+import { MapInstallationFilter } from './components/MapInstallationFilter';
+import { filterMapInstallations, installationCompanies, INSTALLATION_FILTER_KEY, parseInstallationFilter, type InstallationFilter } from './utils/installationFilter';
 import { buildContextAwareSevenDaySummaries } from './utils/solarAndMetUtils';
 import { isRotaryAircraft, matchesAircraftCategory } from './utils/dataQuality';
 import { regionsForView, ViewBounds } from './utils/trackingRegions';
@@ -70,6 +73,7 @@ import {
 } from 'lucide-react';
 
 type ActiveTab = 'radar' | 'flights' | 'directory' | 'weather';
+const MAP_COMPANIES = installationCompanies(INSTALLATIONS_AND_AIRPORTS);
 
 const SECTOR_PRESETS: Array<{
   id: SectorId;
@@ -220,7 +224,7 @@ export default function App() {
       const raw = localStorage.getItem('choppercheck_favorite_rigs');
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
+        if (Array.isArray(parsed)) {
           return parsed.filter((id): id is string => typeof id === 'string');
         }
       }
@@ -238,6 +242,21 @@ export default function App() {
       return false;
     }
   });
+
+  const [installationFilter, setInstallationFilter] = useState<InstallationFilter>(() => {
+    try { return parseInstallationFilter(localStorage.getItem(INSTALLATION_FILTER_KEY), MAP_COMPANIES); }
+    catch { return { mode: 'all', companies: [] }; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem(INSTALLATION_FILTER_KEY, JSON.stringify(installationFilter)); }
+    catch { /* Keep the filter usable when browser storage is unavailable. */ }
+  }, [installationFilter]);
+  const handleInstallationFilterChange = useCallback((next: InstallationFilter) => {
+    setInstallationFilter(next);
+    setSingleRigFocus(false);
+    try { localStorage.setItem('choppercheck_single_rig_focus', 'false'); }
+    catch { /* The current in-memory selection still applies. */ }
+  }, []);
 
   // Active navigation tab (used on mobile and right dock on desktop)
   const [activeTab, setActiveTab] = useState<ActiveTab>('radar');
@@ -929,26 +948,10 @@ export default function App() {
     };
   }, [weatherModelId, selectedHourIso, newLook, viewMode, homeTab, weatherOverlayMode]);
 
-  // Filter installations shown on map by Single-Rig Focus or selectedFieldOperator
-  const visibleInstallations = useMemo(() => {
-    if (singleRigFocus) {
-      return facilities.filter(
-        (f) =>
-          f.id === activeFacility.id ||
-          f.code.toUpperCase() === activeFacility.primaryShoreBase.toUpperCase()
-      );
-    }
-    if (selectedFieldOperator === 'all') return facilities;
-    return facilities.filter(
-      (f) => f.fieldOperator === selectedFieldOperator || f.id === activeFacility.id
-    );
-  }, [
-    facilities,
-    singleRigFocus,
-    selectedFieldOperator,
-    activeFacility.id,
-    activeFacility.primaryShoreBase,
-  ]);
+  // Installation display preferences are independent of aircraft and weather filters.
+  const visibleInstallations = useMemo(() => filterMapInstallations(
+    facilities, installationFilter, favoriteFacilityIds, activeFacility, singleRigFocus,
+  ), [facilities, installationFilter, favoriteFacilityIds, activeFacility, singleRigFocus]);
 
   const favoriteFacilities = useMemo(
     () =>
@@ -1332,14 +1335,14 @@ export default function App() {
       {/* =====================================================================
           TOP COMMAND BAR (Compact, Mobile-Safe, Zero Clutter)
          ===================================================================== */}
-      {crewMode && <header className="z-30 flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-slate-950 px-4 py-3">
+      {crewMode && <header className="cc-app-header z-30 flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-slate-950 px-4 py-3">
         <button onClick={() => setHomeTab('today')} className="min-w-0 text-left cursor-pointer"><span className="block text-sm font-bold text-white">ChopperCheck</span><span className="block truncate text-xs text-slate-400">{activeFacility.shortName}</span></button>
         <div className="flex items-center gap-2">
           {activeTab === 'radar' && <select aria-label="Map aircraft filter" value={categoryFilter} onChange={event => setCategoryFilter(event.target.value as typeof categoryFilter)} className="min-h-10 max-w-36 rounded-lg border border-slate-700 bg-slate-900 px-2 text-xs text-white"><option value="offshore_heli">Helicopters</option><option value="all">All aircraft</option><option value="coastguard_sar">Coastguard</option></select>}
           <button onClick={activeTab === 'weather' ? () => setActiveTab('radar') : openRigDetails} className="min-h-10 px-2 text-xs text-cyan-300 cursor-pointer">{activeTab === 'weather' ? 'Back to map' : 'Full rig details'}</button>
         </div>
       </header>}
-      <header className={crewMode ? 'hidden' : 'min-h-13 px-2.5 sm:px-3 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] bg-slate-950/95 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-30'}>
+      <header className={crewMode ? 'hidden' : 'cc-app-header min-h-13 px-2.5 sm:px-3 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] bg-slate-950/95 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-30'}>
         {/* Left: Brand Identity & Active Locked Rig/Airport */}
         <div className="flex items-center gap-2 min-w-0">
           <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shrink-0">
@@ -1704,6 +1707,16 @@ export default function App() {
             compactCrewMap={crewMode}
             isVisible={activeTab !== 'weather'}
             installations={visibleInstallations}
+            favoriteFacilityIds={favoriteFacilityIds}
+            installationFilterControl={<MapInstallationFilter
+              value={installationFilter}
+              companies={MAP_COMPANIES}
+              favouriteIds={favoriteFacilityIds}
+              installations={facilities}
+              activeFacility={activeFacility}
+              singleRigFocus={singleRigFocus}
+              onChange={handleInstallationFilterChange}
+            />}
             selectedFlight={selectedFlight}
             flightDetailsOpen={mobileDetailsOpen}
             publishedRoute={boardRoute.guide}
@@ -1749,7 +1762,7 @@ export default function App() {
             onLockMapSpot={handleLockMapSpot}
           />
 
-          {crewMode && <div className="absolute bottom-3 left-3 z-[450] max-w-[calc(100%-5rem)] rounded-full border border-slate-700 bg-slate-950/90 px-3 py-2 text-[11px] text-slate-300" role="status">{visibleFlights.length} airborne · {visibleGroundReports.length} ground reports · {feedState === 'partial' ? 'partial coverage' : feedState === 'unavailable' ? 'feed unavailable' : feedState === 'loading' ? 'connecting' : 'ADS-B'}</div>}
+          {crewMode && <div className="absolute bottom-3 left-3 z-[450] max-w-[calc(100%-5rem)] rounded-full border border-slate-700 bg-slate-950/90 px-3 py-2 text-[11px] text-slate-300" role="status" aria-label="Aircraft feed summary">{visibleFlights.length} airborne · {visibleGroundReports.length} ground reports · {feedState === 'partial' ? 'partial coverage' : feedState === 'unavailable' ? 'feed unavailable' : feedState === 'loading' ? 'connecting' : 'ADS-B'}</div>}
 
           {/* Floating Selected Aircraft Card on Desktop/Mobile so it never crushes the Weather Dock */}
           {selectedFlight && mobileDetailsOpen && (
@@ -1855,7 +1868,13 @@ export default function App() {
                   setActiveTab('radar');
                 }}
                 selectedFieldOperator={selectedFieldOperator}
-                onSelectFieldOperator={setSelectedFieldOperator}
+                onSelectFieldOperator={operator => {
+                  setSelectedFieldOperator(operator);
+                  handleInstallationFilterChange({
+                    mode: operator !== 'all' && MAP_COMPANIES.includes(operator) ? 'companies' : 'all',
+                    companies: operator !== 'all' && MAP_COMPANIES.includes(operator) ? [operator] : installationFilter.companies,
+                  });
+                }}
                 onAddCustomCoordinate={handleAddCustomCoordinate}
                 favoriteFacilityIds={favoriteFacilityIds}
                 onToggleFavoriteFacility={handleToggleFavoriteFacility}
@@ -1930,12 +1949,10 @@ export default function App() {
       {/* =====================================================================
           MOBILE FIXED BOTTOM TAB BAR (44x44px Thumb Targets, <= 15% Sticky Cap)
          ===================================================================== */}
-      {crewMode && <nav aria-label="Main" className="fixed bottom-0 inset-x-0 z-[700] border-t border-slate-800 bg-slate-950 pb-[env(safe-area-inset-bottom)]"><div className="mx-auto grid h-16 max-w-3xl grid-cols-4">
-        {(['Today','Flights','Map','Rigs'] as const).map(label => <button key={label} aria-current={label === 'Map' && activeTab === 'radar' ? 'page' : undefined} onClick={() => {
-          if (label === 'Map') setActiveTab('radar');
-          else setHomeTab(label === 'Today' ? 'today' : label === 'Flights' ? 'flights' : 'rigs');
-        }} className={`min-h-12 text-sm font-semibold cursor-pointer ${label === 'Map' && activeTab === 'radar' ? 'text-cyan-300' : 'text-slate-400'}`}>{label}</button>)}
-      </div></nav>}
+      {crewMode && <CrewNavigation active={activeTab === 'radar' ? 'map' : null} onNavigate={tab => {
+        if (tab === 'map') setActiveTab('radar');
+        else setHomeTab(tab);
+      }} />}
       <nav className={`${crewMode ? 'hidden' : 'lg:hidden'} fixed bottom-0 left-0 right-0 z-[600] h-14 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 grid ${viewMode === 'simple' && !newLook ? 'grid-cols-4' : 'grid-cols-5'} items-center`}>
         {newLook && viewMode === 'simple' && (
           <button

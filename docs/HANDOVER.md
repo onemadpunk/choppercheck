@@ -1,5 +1,13 @@
 # Project handover
 
+Interface tidy-up in progress: [map filters and shared navigation](audits/2026-12-04-map-filters-and-polish.md).
+The user authorised a gradual polish that preserves features, the current
+identity and the weather workflow. Favourites / All / multi-company map
+controls, remembered browser choices, label collision avoidance and consistent
+Crew navigation are the first slice. Do not replace this with a wholesale
+redesign, mandatory role selection or an FR24 copy. Publication is recorded
+in the linked report when verified.
+
 Latest release: [HKS18F and Norwegian refresh-gap repair](audits/2026-12-04-refresh-gaps.md),
 PR #47, merge `5b4073a`. All 166 tests, phone/desktop checks and both deployments
 passed. Faster daytime collection uses accumulated unused elapsed-month

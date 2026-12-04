@@ -5,6 +5,11 @@
     --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --cc-surface: #0e1929;
+    --cc-surface-raised: #142236;
+    --cc-border: #2a3b50;
+    --cc-text-secondary: #a9bbd0;
+    --cc-accent: #7dd3fc;
   }
 
   body {
@@ -25,6 +30,91 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Shared chrome keeps the existing dark/cyan identity across Crew and map views.
+   Weather controls and assessment colours deliberately keep their existing styling. */
+.cc-app-header {
+  gap: 12px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: 12px;
+  background: #0b1422;
+  border-bottom: 1px solid #233348;
+}
+.cc-app-header button { border-radius: 9px; }
+.cc-app-header button:focus-visible,
+.cc-main-nav button:focus-visible,
+.map-installation-filter :is(button, summary, input):focus-visible {
+  outline: 2px solid var(--cc-accent);
+  outline-offset: 3px;
+}
+.cc-main-nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 700;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid #29394e;
+  background: #0b1422;
+}
+.cc-main-nav-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 768px; margin: auto; height: 64px; }
+.cc-main-nav button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 5px 6px;
+  border-radius: 9px;
+  color: var(--cc-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cc-main-nav button:hover { background: #142236; color: #e6edf7; }
+.cc-main-nav button[aria-current='page'] { color: #9cdefb; background: #173044; }
+.cc-panel { border: 1px solid var(--cc-border); border-radius: 12px; background: var(--cc-surface); box-shadow: 0 5px 18px #0003; }
+.map-installation-filter { width: 100%; max-width: 320px; padding: 10px; pointer-events: auto; color: #e6edf7; }
+.cc-filter-heading { margin-bottom: 7px; font-size: 12px; font-weight: 600; color: #c7d7e8; }
+.cc-installation-choices { display: grid; grid-template-columns: 1fr auto 1.35fr; gap: 4px; }
+.cc-filter-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 6px 5px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b4c6da;
+  background: #18283c;
+  white-space: nowrap;
+  min-width: 0;
+  cursor: pointer;
+}
+.cc-filter-choice:hover { background: #22384d; color: #fff; }
+.cc-filter-choice[aria-pressed='true'], .cc-filter-choice[data-active='true'] { background: #20485a; color: #bcecff; border-color: #3b7186; }
+.cc-filter-choice[aria-expanded='true'] svg { transform: rotate(180deg); }
+.cc-company-options { margin-top: 8px; padding: 6px; border: 1px solid var(--cc-border); border-radius: 8px; background: #101e30; }
+.cc-company-options { max-height: min(38dvh, 300px); overflow-y: auto; }
+.cc-company-options[hidden] { display: none; }
+.cc-company-help { padding: 5px 6px 8px; color: var(--cc-text-secondary); font-size: 12px; }
+.cc-company-option { display: flex; align-items: center; gap: 10px; padding: 9px 6px; min-height: 44px; border-radius: 5px; font-size: 13px; cursor: pointer; }
+.cc-company-option:hover { background: #20364d; }
+.cc-company-option input { width: 17px; height: 17px; accent-color: #7dd3fc; flex-shrink: 0; }
+.cc-company-option span { flex: 1; }
+.cc-company-option svg { color: var(--cc-accent); }
+.cc-company-done { width: 100%; min-height: 44px; margin-top: 6px; border-radius: 6px; background: #20485a; color: #bcecff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.cc-filter-context { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; color: #c7d7e8; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.cc-filter-context button { color: var(--cc-accent); text-decoration: underline; min-height: 44px; cursor: pointer; }
+.cc-selection-note { flex-basis: 100%; color: #b0c0d1; }
+.cc-filter-footnote { margin-top: 3px; color: #9aafc5; font-size: 11px; }
+.map-controls > button { box-shadow: 0 3px 12px #0003; border-color: #304158; }
+@media (max-width: 380px) {
+  .map-installation-filter { padding: 8px; }
+  .cc-filter-choice { font-size: 11px; gap: 2px; }
 }
 
 /* Custom Leaflet Dark Radar Overrides */
@@ -135,13 +225,16 @@ a {
   }
 }
 @supports (padding: env(safe-area-inset-bottom)) {
-  .app-shell > nav:last-of-type {
+  .app-shell > nav:last-of-type:not(.cc-main-nav) {
     padding-bottom: env(safe-area-inset-bottom);
     height: calc(56px + env(safe-area-inset-bottom));
   }
   @media (max-width: 1023px) {
     .app-shell main {
       padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    }
+    .app-shell:has(> .cc-main-nav) main {
+      padding-bottom: calc(64px + env(safe-area-inset-bottom));
     }
   }
 }

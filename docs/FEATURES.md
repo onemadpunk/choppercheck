@@ -1,5 +1,11 @@
 # Feature status
 
+Interface tidy-up prepared: [4 December map filters](audits/2026-12-04-map-filters-and-polish.md).
+The first slice adds remembered Favourites / All / multiple Companies for
+map installations, spaced location labels and shared Crew navigation.
+Existing weather, aircraft and detailed features remain available. Publication
+status and release evidence are kept in the linked report.
+
 Live refresh fix: [4 December missing-flight diagnosis](audits/2026-12-04-refresh-gaps.md),
 PR #47, `5b4073a`; both deployments succeeded. Ten-second daytime reservations
 can use accumulated unused monthly quota, with the same hard cap and

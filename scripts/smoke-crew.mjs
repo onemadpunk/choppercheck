@@ -168,11 +168,65 @@ try {
     onCrewLanding = false;
     await page.getByRole('button',{name:'Map',exact:true}).click();
     await page.getByLabel('Show last seen helicopter reports').waitFor();
+    const installationControls = page.getByRole('region',{name:'Map installations',exact:true});
+    await installationControls.getByRole('button',{name:'All',exact:true}).waitFor();
+    const marker = id => page.locator(`[data-facility-id="${id}"]`);
+    await marker('apache-forties-charlie').waitFor({state:'attached'});
+    const companyButton = installationControls.getByRole('button',{name:/^Companies/});
+    await companyButton.click();
+    await installationControls.getByRole('checkbox',{name:'BP',exact:true}).check();
+    await installationControls.getByRole('checkbox',{name:'EnQuest',exact:true}).check();
+    await installationControls.getByRole('checkbox',{name:'BP',exact:true}).uncheck();
+    assert.match(await installationControls.innerText(),/Selected location also shown: Glen Lyon/);
+    assert.equal(await marker('wos-glen-lyon-fpso').count(),1);
+    await installationControls.getByRole('checkbox',{name:'BP',exact:true}).check();
+    if (name === 'phone') {
+      await page.setViewportSize({width:320,height:760});
+      await page.screenshot({path:`${output}/${name}-companies-320.png`,fullPage:true});
+      const bounds = await installationControls.boundingBox();
+      assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= 320);
+      for (const button of await installationControls.locator('.cc-installation-choices > button').all()) {
+        const rect = await button.boundingBox();
+        assert.ok(rect.x >= bounds.x && rect.x + rect.width <= bounds.x + bounds.width);
+        assert.equal(await button.evaluate(element => element.scrollWidth <= element.clientWidth),true);
+      }
+      const options = await installationControls.getByRole('group',{name:'Installation companies'}).boundingBox();
+      assert.ok(options.width > bounds.width - 30);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+      await page.setViewportSize(viewport);
+    }
+    await installationControls.getByRole('button',{name:'Done',exact:true}).click();
+    await marker('apache-forties-charlie').waitFor({state:'detached'});
+    assert.equal(await marker('uk-kraken-fpso').count(),1);
+    assert.equal(await marker('wos-glen-lyon-fpso').count(),1);
+    assert.equal(await marker('apt-egpd').count(),1);
+    // Installation choices do not filter out the synthetic helicopters.
+    assert.equal(await page.locator('.leaflet-tooltip').filter({hasText:/TEST303.*reported on ground/}).count(),1);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+    await page.screenshot({path:`${output}/${name}-map-companies.png`,fullPage:true});
+    await page.reload();
+    await page.getByRole('button',{name:'Map',exact:true}).click();
+    await companyButton.click();
+    assert.equal(await installationControls.getByRole('checkbox',{name:'BP',exact:true}).isChecked(),true);
+    assert.equal(await installationControls.getByRole('checkbox',{name:'EnQuest',exact:true}).isChecked(),true);
+    await page.keyboard.press('Escape');
+    assert.equal(await companyButton.getAttribute('aria-expanded'),'false');
+    await installationControls.getByRole('button',{name:'Favourites',exact:true}).click();
+    await marker('apache-forties-charlie').waitFor({state:'attached'});
+    assert.equal(await marker('uk-kraken-fpso').count(),0);
+    await installationControls.getByRole('button',{name:'All',exact:true}).click();
+    await marker('uk-kraken-fpso').waitFor({state:'attached'});
+    await companyButton.click();
+    assert.equal(await installationControls.getByRole('checkbox',{name:'BP',exact:true}).isChecked(),true);
+    await installationControls.getByRole('button',{name:'Done',exact:true}).click();
+    entry.checks.push('Map favourites, all and multiple companies work on phone/desktop; companies persist across reload, bases stay visible and aircraft reports are unaffected.');
     // Select the retained matched report through Flights, then verify its gap model on the map.
     await page.getByRole('button',{name:'Flights',exact:true}).click();
     await page.getByRole('button',{name:'Helicopters',exact:true}).click();
     await page.getByRole('searchbox',{name:'Find a helicopter'}).fill('TEST-BOARD-MATCH');
     await page.getByRole('button',{name:/BHL64B.*Report/}).click();
+    // Reload above correctly resets this page-local, user-known destination.
+    await page.getByLabel('Known destination for BHL64B',{exact:true}).selectOption('wos-glen-lyon-fpso');
     await page.getByRole('button',{name:'View report and route context on map',exact:true}).click();
     await page.getByText(/Coverage gap · current position unknown/).waitFor();
     await page.locator('.leaflet-tooltip').filter({hasText:/ESTIMATE.*last real report/}).waitFor();
@@ -216,6 +270,46 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
     await page.screenshot({path:`${output}/${name}-pro-boards.png`,fullPage:true});
     entry.checks.push('The same published boards are reachable from the existing Pro flight panel on phone and desktop.');
+    if (name === 'phone') await page.getByRole('button',{name:'Radar',exact:true}).click();
+    await page.getByRole('button',{name:'Focus Only GL',exact:true}).click();
+    assert.match(await installationControls.innerText(),/Single-rig focus is on/);
+    assert.equal(await page.locator('[data-facility-id]').count(),2);
+    await installationControls.getByRole('button',{name:'All',exact:true}).click();
+    await marker('uk-kraken-fpso').waitFor({state:'attached'});
+    assert.equal(await page.evaluate(() => localStorage.getItem('choppercheck_single_rig_focus')),'false');
+    await installationControls.getByRole('button',{name:'Favourites',exact:true}).click();
+    await page.evaluate(() => localStorage.setItem('choppercheck_favorite_rigs','[]'));
+    // A shared ?rig link intentionally saves that rig; ordinary reopening must preserve an empty list.
+    await page.goto(base+'/?new=1');
+    await page.getByRole('button',{name:'Map',exact:true}).click();
+    assert.match(await installationControls.innerText(),/No favourite installations saved yet/);
+    assert.equal(await marker('apache-forties-charlie').count(),0);
+    assert.equal(await marker('wos-glen-lyon-fpso').count(),1);
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('choppercheck_favorite_rigs'))),[]);
+    entry.checks.push('The existing focus-only feature remains available; selecting a map mode exits focus explicitly, and an empty favourites list survives a reload.');
+    await page.goto(base+'/?new=1&rig=apache-forties-charlie');
+    await page.getByRole('button',{name:'Map',exact:true}).click();
+    await installationControls.getByRole('button',{name:'All',exact:true}).click();
+    await page.getByRole('button',{name:'Center on Active Rig or Airport',exact:true}).click();
+    await page.waitForTimeout(1000); // The existing map camera transition lasts 700ms.
+    const labelLayout = await page.locator('.cc-facility-label').evaluateAll(elements => {
+      const labels = elements.map(element => ({text:element.textContent.trim(),rect:element.getBoundingClientRect()}));
+      const overlaps = [];
+      for (let i=0;i<labels.length;i++) for (let j=i+1;j<labels.length;j++) {
+        const a=labels[i].rect,b=labels[j].rect;
+        if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) overlaps.push([labels[i].text,labels[j].text]);
+      }
+      return {count:labels.length,overlaps};
+    });
+    assert.ok(labelLayout.count > 1);
+    assert.deepEqual(labelLayout.overlaps,[]);
+    if (name === 'desktop') {
+      const spot = await page.getByRole('group',{name:'Map coordinates and spot weather'}).boundingBox();
+      const feed = await page.getByRole('status',{name:'Aircraft feed summary'}).boundingBox();
+      assert.ok(spot.y + spot.height <= feed.y);
+    }
+    await page.screenshot({path:`${output}/${name}-map-dense-labels.png`,fullPage:true});
+    entry.checks.push('Dense Forties-area installation labels do not overlap; the selected location stays labelled and other symbols remain selectable.');
     assert.deepEqual(entry.errors,[]);
     report.cases.push(entry);
     console.log(JSON.stringify({name,passed:true,checks:entry.checks.length}));
