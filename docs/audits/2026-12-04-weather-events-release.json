@@ -1,0 +1,50 @@
+{
+  "recordedAt": "2026-12-04 20:57:27 UTC",
+  "repository": "onemadpunk/choppercheck",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/49",
+  "branchCommit": "c95f155d6a4d19eae692f135e3dc0b9666f80247",
+  "releaseCommit": "aea90ff1f9be8d9e0991b397e8f14593c045c520",
+  "ci": {
+    "url": "https://github.com/onemadpunk/choppercheck/actions/runs/47422546369",
+    "conclusion": "success"
+  },
+  "pages": {
+    "url": "https://github.com/onemadpunk/choppercheck/actions/runs/47423058871",
+    "conclusion": "success"
+  },
+  "localValidation": {
+    "typeCheck": "passed",
+    "hookOrderLint": "passed",
+    "tests": 178,
+    "build": "passed",
+    "crewFixtureChecks": {
+      "phone": 18,
+      "desktop": 18
+    },
+    "weatherPixelSmoke": {
+      "phone": "passed",
+      "desktop": "passed",
+      "narrowWidth": 320
+    },
+    "normalSmoke": {
+      "phone": "passed",
+      "desktop": "passed"
+    }
+  },
+  "publicHttp": {
+    "url": "https://choppercheck.com/",
+    "javascript": "/assets/index-DdrOPXzG.js",
+    "stylesheet": "/assets/index-BRej0_d2.css",
+    "verifiedStrings": [
+      "Weather event colours",
+      "Triggered-lightning conditions",
+      "Lightning / showers (est.)"
+    ]
+  },
+  "limitations": [
+    "Rendering screenshots use synthetic weather, not operational evidence.",
+    "No shared user browser interaction; live rendering was not checked in the user's profile.",
+    "No extra forecast points, paid services, Worker deployment or Pi changes.",
+    "Ireland coverage extension is a separate subsequent change."
+  ]
+}

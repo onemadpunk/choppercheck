@@ -124,6 +124,12 @@ Forecast/marine/elevation pass-through requests are cached for ten minutes, keye
 
 Open-Meteo can charge weighted usage for many models, locations and variables. A ten-minute TTL does not mean one cheap request covers every rig and map. The repair combines same-instance concurrent cache misses, but weather still has no global usage budget or persistent last-good relay forecast.
 
+The [Ireland background extension](audits/2026-12-04-ireland-weather.md)
+keeps the fixed request at 48 locations with unchanged fields, models and
+seven-day duration, redistributing its southern rows westwards. It does not
+increase those per-refresh weighted-cost inputs. Do not treat this as a new
+global quota guarantee, or add denser/regional grids without a shared budget.
+
 When the forecast host reports 429, the relay records a local cooldown and returns 503. The browser tries the direct API; its own 429 triggers a one-minute direct cooldown. A whole rig can share an internet address, so independent direct fallbacks may share upstream rate limits. If no saved forecast exists, the app correctly reports that it has no estimate.
 
 The baseline had a reproduced cache-order bug: provider cooldown was checked before the cache, hiding another query's valid cached forecast. The repair checks cache first. `scripts/audit-cache.ts` now demonstrates the cached forecast returning 200 during cooldown with the same two mocked upstream calls; the pre-fix evidence is preserved in the baseline audit.

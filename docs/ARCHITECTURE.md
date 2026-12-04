@@ -91,6 +91,14 @@ See the [repair report](audits/2026-11-30-pooling-fix.md) for normal/restart acc
 
 The baseline Open-Meteo pass-through checked host cooldown before cache lookup. The repair serves valid cached forecasts first and combines concurrent same-instance cache misses. Crew Today/Flights/Rigs screens skip map-grid and flight-corridor forecasts; the compact crew map also skips the grid while its weather overlay is off.
 
+`data/weatherGrid.ts` defines 48 fixed background locations. Three southern
+rows span Ireland and Britain; five northern rows retain the original
+offshore spacing. The Ireland extension redistributes points rather than
+adding requests or increasing the location count. This is coarse pattern
+shading; rig and corridor forecasts query separate locations. See the
+[Ireland coverage report](audits/2026-12-04-ireland-weather.md) for release
+state, wider southern spacing and the unchanged weather-budget limitations.
+
 `App.tsx` separately stores processed per-rig forecasts in localStorage for up to 48 hours and discards elapsed forecast hours on restore. This is different from the raw-response cache. Weather refresh currently runs on a ten-minute timer; do not assume every background task uses visibility-aware aircraft polling.
 
 The model IDs are `ukmo_seamless`, `icon_seamless`, `ecmwf_ifs025`, `gfs_seamless` and `gem_seamless`. Marine fields are separate. Missing model fields can be filled from another real model with source/missing-data annotations. Consensus excludes models with required gaps. A seven-day request does not guarantee every field from every model has 168 values.

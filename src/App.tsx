@@ -932,7 +932,7 @@ export default function App() {
     };
   }, [weatherOverlayMode, shoreBaseFacility, activeFacility, weatherModelId, selectedHourIso]);
 
-  // Update the fixed 48-point UK/North Sea background grid for this model/hour.
+  // Update the fixed 48-point UK/Ireland/North Sea background grid for this model/hour.
   useEffect(() => {
     if ((crewMode && homeTab !== 'map') || weatherOverlayMode === 'off') return;
     let cancelled = false;
