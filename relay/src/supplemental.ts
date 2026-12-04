@@ -4,7 +4,7 @@ export const SUPPLEMENTAL_MAX_BYTES = 750_000;
 export const SUPPLEMENTAL_RETENTION_MS = 600_000;
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 export interface SupplementalFeed { source: 'adsbhub' | 'opensky' | 'adsb.fi'; collectedAt: number; ac: any[]; remainingCredits?: number }
-export interface SupplementalState { sentAt: number; receivedAt: number; feeds: SupplementalFeed[] }
+export interface SupplementalState { sentAt: number; receivedAt: number; feeds: SupplementalFeed[]; radixwaveResult?: unknown }
 export class IngestError extends Error { constructor(message: string, public status: number) { super(message); } }
 
 /** OpenSky's later licence reply does not permit this free public integration.
@@ -70,7 +70,8 @@ export async function readSupplemental(request: Request, publicKey: string | und
     return { source: feed.source, collectedAt: feed.collectedAt, ac: [...unique.values()],
       ...(finite(feed.remainingCredits) && feed.remainingCredits >= 0 ? { remainingCredits: Math.floor(feed.remainingCredits) } : {}) };
   });
-  return activeSupplementalState({ sentAt: body.sentAt, receivedAt: now, feeds })!;
+  return activeSupplementalState({ sentAt: body.sentAt, receivedAt: now, feeds,
+    ...(body.radixwaveResult && typeof body.radixwaveResult === 'object' ? { radixwaveResult: body.radixwaveResult } : {}) })!;
 }
 
 function distanceNm(lat: number, lon: number, lat2: number, lon2: number) {

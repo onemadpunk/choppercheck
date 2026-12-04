@@ -7,6 +7,7 @@ compatibility_date = "2026-11-01"
 workers_dev = true
 
 [vars]
+RADIXWAVE_TRANSPORT = "pi"
 RADIXWAVE_TRIAL_START = "2026-12-03T18:00:00Z"
 RADIXWAVE_TRIAL_UNTIL = "2027-01-01T00:00:00Z"
 # Public supplemental verifier. Signing key and feeder-only credentials stay on the Pi.

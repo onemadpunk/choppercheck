@@ -1,9 +1,10 @@
+import json
 import datetime as dt
 import importlib.util
 import tempfile
 import unittest
 import urllib.error
-from unittest.mock import patch, Mock
+from unittest.mock import patch, Mock, MagicMock
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("collector", Path(__file__).parents[1] / "scripts/pi/collect-supplemental.py")
@@ -115,6 +116,121 @@ class NormalisationTests(unittest.TestCase):
                     position = c.payload()["feeds"][0]["ac"][0]
                 self.assertEqual(position.get("t"), fields.get("icao_type"))
                 self.assertNotIn("category", position)
+
+
+class RadixwaveBridgeTests(unittest.TestCase):
+    def bridge(self, root):
+        key = root / "radixwave-api-key"
+        key.write_text("aw_live_test_key", encoding="utf-8")
+        key.chmod(0o600)
+        bridge = collector.RadixwaveBridge(root, root)
+        # Model POSIX permissions on Windows too; the installed Pi is checked separately.
+        bridge.key_path = Mock(wraps=key)
+        bridge.key_path.stat.return_value = Mock(st_mode=0o100600)
+        return bridge
+
+    def job(self, path="/v1/usage", **more):
+        return {"id": "00000000-0000-0000-0000-000000000001", "path": path,
+                "expiresAt": (NOW + 45) * 1000, **more}
+
+    def response(self, data):
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = json.dumps(data).encode()
+        response.__enter__.return_value = response
+        return response
+
+    def test_executes_lease_once_survives_restart_and_never_serializes_credential(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            bridge = self.bridge(root)
+            usage = {"usage": {"plan": "free", "units": 6, "unit_quota": 25000, "overage_billed": False},
+                     "limits": {"maximum_rest_aircraft": 250}, "unrelated": "aw_live_test_key"}
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.urllib.request, "urlopen", return_value=self.response(usage)) as fetch:
+                bridge.run_job(self.job())
+                self.assertEqual(fetch.call_count, 1)
+                self.assertEqual(fetch.call_args.args[0].get_header("Authorization"), "Bearer aw_live_test_key")
+                restarted = self.bridge(root)
+                restarted.run_job(self.job())
+                self.assertEqual(fetch.call_count, 1)
+                self.assertEqual(restarted.pending_result()["body"]["usage"]["plan"], "free")
+                restarted.handle_reply({"radixwaveAcknowledgedJobId": self.job()["id"]})
+                restarted.run_job(self.job())
+                self.assertEqual(fetch.call_count, 1)
+            self.assertNotIn("aw_live_test_key", (root / "radixwave-bridge.json").read_text())
+
+    def test_only_fixed_paths_and_recent_jobs_can_spend(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bridge = self.bridge(Path(folder))
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.urllib.request, "urlopen") as fetch:
+                for job in [self.job("https://evil.example/"), self.job("/v1/aircraft?limit=10000"),
+                            self.job(expiresAt=(NOW - 1) * 1000), self.job(expiresAt=(NOW + 500) * 1000)]:
+                    bridge.run_job(job)
+                fetch.assert_not_called()
+
+    def test_private_key_permissions_and_failed_durable_write_block_requests(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bridge = self.bridge(Path(folder))
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.urllib.request, "urlopen") as fetch:
+                bridge.key_path.stat.return_value.st_mode = 0o100644
+                bridge.run_job(self.job())
+                fetch.assert_not_called()
+                bridge.key_path.stat.return_value.st_mode = 0o100600
+                with patch.object(collector, "write_json", side_effect=OSError("disk full")):
+                    bridge.run_job(self.job())
+                fetch.assert_not_called()
+
+    def test_request_spacing_survives_restart_and_refusals_do_not_copy_provider_body(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bridge = self.bridge(Path(folder))
+            bridge.state["lastRequestAt"] = NOW - 0.2
+            error = urllib.error.HTTPError("https://api.radixwave.com", 429, "private token", {"Retry-After": "120"}, None)
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.time, "sleep") as sleep, \
+                 patch.object(collector.urllib.request, "urlopen", side_effect=error):
+                bridge.run_job(self.job())
+            self.assertGreater(sleep.call_args.args[0], 0.8)
+            result = bridge.pending_result()
+            self.assertEqual(result["status"], 429)
+            self.assertEqual(result["retryAfter"], 120)
+            self.assertIsNone(result["body"])
+            self.assertNotIn("private token", json.dumps(bridge.state))
+
+    def test_aircraft_timestamp_and_ground_label_are_preserved_and_extra_fields_are_dropped(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bridge = self.bridge(Path(folder))
+            response = {"now": NOW * 1000 - 5000, "aircraft": [{"hex": "407abc", "lat": 60, "lon": -1,
+                        "seen_pos": 4, "alt_baro": "ground", "t": "S92", "unrelated": "private"}]}
+            with patch.object(collector.time, "time", return_value=NOW), \
+                 patch.object(collector.urllib.request, "urlopen", return_value=self.response(response)):
+                bridge.run_job(self.job("/v1/aircraft?bbox=56.8,62.5,-5.5,6.5&limit=250"))
+            body = bridge.pending_result()["body"]
+            self.assertEqual(body["now"], NOW * 1000 - 5000)
+            self.assertEqual(body["aircraft"][0]["seen_pos"], 4)
+            self.assertEqual(body["aircraft"][0]["alt_baro"], "ground")
+            self.assertNotIn("unrelated", body["aircraft"][0])
+
+    def test_result_joins_existing_signed_envelope_without_becoming_a_supplemental_source(self):
+        with tempfile.TemporaryDirectory() as folder:
+            c = collector.Collector(Path(folder), Path(folder))
+            c.radixwave.state["result"] = {"jobId": self.job()["id"], "status": 200, "body": {"now": NOW, "aircraft": []}}
+            payload = c.payload()
+            self.assertEqual(payload["radixwaveResult"]["jobId"], self.job()["id"])
+            self.assertEqual(payload["feeds"], [])
+
+    def test_oversized_optional_result_cannot_block_existing_feed_uploads(self):
+        with tempfile.TemporaryDirectory() as folder:
+            c = collector.Collector(Path(folder), Path(folder))
+            feeds = [{"source": "adsbhub", "collectedAt": NOW * 1000, "ac": []}]
+            payload = {"version": 1, "sentAt": NOW * 1000, "feeds": feeds,
+                       "radixwaveResult": {"jobId": self.job()["id"], "status": 200, "body": {"large": "x" * 750000}}}
+            with patch.object(c, "payload", return_value=payload):
+                encoded = json.loads(c.encoded_payload())
+            self.assertEqual(encoded["feeds"], feeds)
+            self.assertEqual(encoded["radixwaveResult"], {"jobId": self.job()["id"], "status": 503, "body": None})
 
 
 if __name__ == "__main__":
