@@ -132,6 +132,9 @@ from the home network. `RADIXWAVE_TRANSPORT=pi` delegates only the network
 requests through the existing signed collector. The same global Durable Object
 still verifies Free/no overage and reserves the single monthly budget. Public
 flight reads return immediately with cached data and register relevant demand.
+Demand is stored at most every thirty seconds per area, alongside the quota and
+leases, and expires after two minutes. An object restart therefore cannot lose
+the next job while its demand is still recent. Health lists active areas.
 
 An authenticated supplemental upload can receive `radixwaveJob` and return
 `radixwaveResult` in its next signed envelope. The object persists the lease and
