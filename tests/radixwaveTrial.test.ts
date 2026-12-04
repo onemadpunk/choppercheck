@@ -21,6 +21,7 @@ function provider(now: () => number, opts: { used?: number; plan?: string; statu
   const fetcher = (async (input: any, init?: RequestInit) => {
     const url = String(input); calls.push(url);
     assert.equal((init?.headers as any).Authorization, 'Bearer private-test-key');
+    assert.equal((init?.headers as any)['User-Agent'], 'ChopperCheck/1.0 (+https://choppercheck.com)');
     if (url.endsWith('/usage')) return Response.json({ usage: { plan: opts.plan ?? 'free', overage_billed: false,
       units: opts.used ?? 0, unit_quota: 25000 }, limits: { maximum_rest_aircraft: 250 } });
     if (opts.status) return new Response('', { status: opts.status, headers: { 'Retry-After': '60' } });
@@ -102,6 +103,25 @@ test('paid plans and storage failure cannot trigger a billable aircraft request'
   store.put = async () => { throw new Error('disk full'); };
   assert.equal(await new RadixwaveTrial(store, ENV, upstream.fetcher, () => START).getSnapshot('north-sea'), null);
   assert.equal(upstream.dataCalls(), 0);
+});
+
+test('a refused allowance check exposes only HTTP status and fixed check names without collecting aircraft', async () => {
+  for (const body of ['private-test-key provider error body', JSON.stringify({error:'api_key_required',detail:'private-test-key'})]) {
+  const calls: string[] = [];
+  const fetcher = (async (input: any) => {
+    calls.push(String(input));
+    return new Response(body, { status: 403 });
+  }) as typeof fetch;
+  const trial = new RadixwaveTrial(storage(), ENV, fetcher, () => START);
+  assert.equal(await trial.getSnapshot('north-sea'), null);
+  assert.equal(calls.length, 1);
+  assert.ok(calls[0].endsWith('/usage'));
+  const health = await trial.health();
+  assert.match(health.lastResult, /HTTP 403(?: api_key_required)?; responseOk/);
+  if (body.startsWith('{')) assert.match(health.lastResult, /api_key_required/);
+  assert.ok(!JSON.stringify(health).includes('private-test-key'));
+  assert.equal(health.reservedUnits, 0);
+  }
 });
 
 test('rate limits preserve original snapshot age, back off, and count even failed attempts conservatively', async () => {
