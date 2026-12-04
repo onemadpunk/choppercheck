@@ -1,5 +1,12 @@
 # Project handover
 
+Latest read-only investigation: [G-XSAS identity/photo gaps](audits/2026-12-04-aircraft-identity-gaps.md).
+The live feed lacks identity fields; ADSBDB and the checked community exports
+also miss this aircraft. The report records a free-directory/correction plan,
+unused ADSBDB registration/type fields in the current dossier, the photo
+fallback ordering issue and photo permission limits. No implementation is
+included, and HexDB's paid public-site access was ruled out.
+
 Ireland weather extension live in PR #50, merge `ba36c6b`:
 [48-point coverage and verification](audits/2026-12-04-ireland-weather.md).
 The southern rows now include western Ireland with the same 48-location
