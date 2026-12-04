@@ -52,6 +52,10 @@ any short coverage-gap estimate separate from measured traffic.
 
 ## Run locally
 
+Requires Node.js and Python 3. The production build generates the shared,
+attributed aircraft directory; see the [operations guide](docs/OPERATIONS.md#aircraft-identity-directory)
+for its weekly refresh and checked correction records.
+
 ```sh
 npm install
 npm run dev

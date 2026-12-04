@@ -4,6 +4,8 @@ on:
   push:
     branches: ['main', 'master']
   workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1' # Weekly refresh of the public aircraft identity snapshot.
 
 permissions:
   contents: read
@@ -32,6 +34,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Set up aircraft directory builder
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Check aircraft and weather data handling
         run: |
           npm run check
@@ -52,6 +59,7 @@ jobs:
           npx playwright install --with-deps chromium
           npm run smoke:crew
           npm run smoke:weather
+          npm run smoke:aircraft
           npm run smoke
 
       - name: Configure GitHub Pages

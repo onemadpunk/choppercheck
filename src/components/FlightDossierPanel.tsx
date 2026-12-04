@@ -1,3 +1,5 @@
+import { fetchAircraftDossier, type EnrichedAircraftDossier } from '../services/aircraftDossier';
+import { applyAircraftReference } from '../services/aircraftDirectory';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AircraftTarget, InstallationOrAirport } from '../types/radar';
 import { buildFlightShareText, getWhatsAppShareUrl, playCockpitAlertChime } from '../utils/alertsAndShare';
@@ -22,173 +24,6 @@ interface Props {
   onCenterOnFlight: (flight: AircraftTarget) => void;
 }
 
-interface EnrichedAircraftDossier {
-  photoUrl?: string;
-  photoLink?: string;
-  photographer?: string;
-  manufacturer?: string;
-  fullTypeModel?: string;
-  registeredOwner?: string;
-  ownerCountry?: string;
-  airlineName?: string;
-  origin?: {
-    icao: string;
-    iata?: string;
-    name: string;
-    city?: string;
-    country?: string;
-    lat?: number;
-    lon?: number;
-  };
-  destination?: {
-    icao: string;
-    iata?: string;
-    name: string;
-    city?: string;
-    country?: string;
-    lat?: number;
-    lon?: number;
-  };
-}
-
-const dossierCache = new Map<string, EnrichedAircraftDossier>();
-
-async function fetchAircraftDossier(
-  hex: string,
-  callsign: string,
-  registration: string,
-  signal: AbortSignal,
-  onProgress?: (partial: EnrichedAircraftDossier) => void
-): Promise<EnrichedAircraftDossier> {
-  const cacheKey = `${hex}:${callsign}:${registration}`;
-  const cached = dossierCache.get(cacheKey);
-  if (cached) return cached;
-
-  const result: EnrichedAircraftDossier = {};
-  // Only remember the answer if every lookup actually completed. A lookup cut short (card closed,
-  // aircraft changed, phone signal dropped) used to be cached as "no photo, no route" for the rest
-  // of the visit, so that aircraft never showed its details again.
-  let incomplete = false;
-  const report = () => {
-    if (!signal.aborted) onProgress?.({ ...result });
-  };
-  const cleanHex = hex.trim().toLowerCase();
-  const cleanCallsign = callsign.trim().toUpperCase();
-  const cleanReg = registration && registration !== 'Unknown' ? registration.trim().toUpperCase() : '';
-
-  const tasks: Promise<void>[] = [];
-
-  // 1. Live aircraft photo from Planespotters.net public API (CORS-enabled, no key required)
-  tasks.push(
-    (async () => {
-      try {
-        const res = await fetch(`https://api.planespotters.net/pub/photos/hex/${encodeURIComponent(cleanHex)}`, {
-          signal,
-        });
-        if (!res.ok && res.status !== 404) incomplete = true;
-        let data = res.ok ? await res.json() : null;
-        if ((!data?.photos || data.photos.length === 0) && cleanReg) {
-          const regRes = await fetch(
-            `https://api.planespotters.net/pub/photos/reg/${encodeURIComponent(cleanReg)}`,
-            { signal }
-          );
-          if (regRes.ok) data = await regRes.json();
-        }
-        const photo = data?.photos?.[0];
-        if (photo) {
-          result.photoUrl = photo.thumbnail_large?.src || photo.thumbnail?.src;
-          result.photoLink = photo.link;
-          result.photographer = photo.photographer;
-          report();
-        }
-      } catch {
-        incomplete = true;
-      }
-    })()
-  );
-
-  // 2. Registered airframe metadata & backup photo from ADSBDB
-  tasks.push(
-    (async () => {
-      try {
-        const res = await fetch(`https://api.adsbdb.com/v0/aircraft/${encodeURIComponent(cleanHex)}`, {
-          signal,
-        });
-        if (!res.ok) {
-          if (res.status !== 404) incomplete = true;
-          return;
-        }
-        const data = await res.json();
-        const ac = data?.response?.aircraft;
-        if (ac && typeof ac === 'object') {
-          if (ac.manufacturer) result.manufacturer = String(ac.manufacturer);
-          if (ac.type) result.fullTypeModel = String(ac.type);
-          if (ac.registered_owner) result.registeredOwner = String(ac.registered_owner);
-          if (ac.registered_owner_country_name) result.ownerCountry = String(ac.registered_owner_country_name);
-          if (!result.photoUrl && (ac.url_photo || ac.url_photo_thumbnail)) {
-            result.photoUrl = String(ac.url_photo || ac.url_photo_thumbnail);
-          }
-          report();
-        }
-      } catch {
-        incomplete = true;
-      }
-    })()
-  );
-
-  // 3. Published Origin -> Destination route from ADSBDB callsign endpoint
-  if (cleanCallsign && cleanCallsign !== hex.toUpperCase()) {
-    tasks.push(
-      (async () => {
-        try {
-          const res = await fetch(
-            `https://api.adsbdb.com/v0/callsign/${encodeURIComponent(cleanCallsign)}`,
-            { signal }
-          );
-          if (!res.ok) {
-            if (res.status !== 404) incomplete = true;
-            return;
-          }
-          const data = await res.json();
-          const route = data?.response?.flightroute;
-          if (route && typeof route === 'object') {
-            if (route.airline?.name) result.airlineName = String(route.airline.name);
-            if (route.origin?.icao_code) {
-              result.origin = {
-                icao: String(route.origin.icao_code),
-                iata: route.origin.iata_code ? String(route.origin.iata_code) : undefined,
-                name: String(route.origin.name || route.origin.icao_code),
-                city: route.origin.municipality ? String(route.origin.municipality) : undefined,
-                country: route.origin.country_name ? String(route.origin.country_name) : undefined,
-                lat: typeof route.origin.latitude === 'number' ? route.origin.latitude : undefined,
-                lon: typeof route.origin.longitude === 'number' ? route.origin.longitude : undefined,
-              };
-            }
-            if (route.destination?.icao_code) {
-              result.destination = {
-                icao: String(route.destination.icao_code),
-                iata: route.destination.iata_code ? String(route.destination.iata_code) : undefined,
-                name: String(route.destination.name || route.destination.icao_code),
-                city: route.destination.municipality ? String(route.destination.municipality) : undefined,
-                country: route.destination.country_name ? String(route.destination.country_name) : undefined,
-                lat: typeof route.destination.latitude === 'number' ? route.destination.latitude : undefined,
-                lon: typeof route.destination.longitude === 'number' ? route.destination.longitude : undefined,
-              };
-            }
-            report();
-          }
-        } catch {
-          incomplete = true;
-        }
-      })()
-    );
-  }
-
-  await Promise.allSettled(tasks);
-  if (!incomplete && !signal.aborted) dossierCache.set(cacheKey, result);
-  return result;
-}
-
 export const FlightDossierPanel: React.FC<Props> = ({
   flight,
   boardRoute,
@@ -201,15 +36,23 @@ export const FlightDossierPanel: React.FC<Props> = ({
   onCenterOnFlight,
 }) => {
   const [copied, setCopied] = useState(false);
-  const [dossier, setDossier] = useState<EnrichedAircraftDossier | null>(null);
+  const [loadedDossier, setLoadedDossier] = useState<{hex:string;data:EnrichedAircraftDossier} | null>(null);
+  const dossier = loadedDossier?.hex === flight.hex ? loadedDossier.data : null;
   const [loadingDossier, setLoadingDossier] = useState(false);
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const directoryFlight = applyAircraftReference(flight, dossier?.reference);
+  const displayFlight = applyAircraftReference(directoryFlight, dossier?.metadataReference);
+  const identityReferences = [directoryFlight.identityReference, displayFlight.identityReference]
+    .filter((ref,index,all) => ref && all.findIndex(other=>other?.sourceName === ref.sourceName) === index);
+  useEffect(() => setPhotoFailed(false), [flight.hex, dossier?.photoUrl]);
   const stalePosition = flight.observedAt === undefined || Date.now() - flight.observedAt > 45_000;
 
   // Look up by the aircraft, not by every small change in what the feeds report: the panel re-renders every
   // couple of seconds, and restarting on a flickering callsign or registration cancelled the photo lookup each
   // time, so on a slow phone connection it never finished. A registration or callsign that turns up later
   // (it was missing before) starts one more lookup.
-  const lookupReg = flight.registration && flight.registration !== 'Unknown' ? flight.registration : '';
+  const lookupReg = flight.registration && flight.registration !== 'Unknown' && !flight.identityReference?.fields.includes('registration') ? flight.registration : '';
+  const lookupType = flight.typeCode !== 'ACFT' && !flight.identityReference?.fields.includes('type') ? flight.typeCode : '';
   const lookupCallsign = flight.callsign !== flight.hex ? flight.callsign : '';
   const stickyRef = useRef<{ hex: string; reg: string; callsign: string }>({ hex: '', reg: '', callsign: '' });
   if (stickyRef.current.hex !== flight.hex) stickyRef.current = { hex: flight.hex, reg: lookupReg, callsign: lookupCallsign };
@@ -220,14 +63,14 @@ export const FlightDossierPanel: React.FC<Props> = ({
   useEffect(() => {
     const controller = new AbortController();
     // Clear the previous aircraft's photo/route straight away, then show each piece as it arrives
-    setDossier(null);
+    setLoadedDossier(null);
     setLoadingDossier(true);
     fetchAircraftDossier(flight.hex, stickyCallsign || flight.hex, stickyReg || 'Unknown', controller.signal, (partial) =>
-      setDossier(partial)
+      setLoadedDossier({hex:flight.hex,data:partial}), lookupType
     )
       .then((res) => {
         if (!controller.signal.aborted) {
-          setDossier(res);
+          setLoadedDossier({hex:flight.hex,data:res});
           setLoadingDossier(false);
         }
       })
@@ -235,7 +78,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
         if (!controller.signal.aborted) setLoadingDossier(false);
       });
     return () => controller.abort();
-  }, [flight.hex, stickyCallsign, stickyReg]);
+  }, [flight.hex, stickyCallsign, stickyReg, lookupType]);
 
   // Geometric offshore session origin & heading-aligned facility for helicopters / flights without an airline route
   const geometricTrackContext = useMemo(() => {
@@ -334,7 +177,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
     (flight.navModes && flight.navModes.length > 0);
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-lg p-3.5 space-y-3 text-slate-200 text-xs">
+    <div role="region" aria-label={`Aircraft details for ${flight.callsign}`} className="bg-slate-900 border border-slate-800 rounded-lg p-3.5 space-y-3 text-slate-200 text-xs">
       {/* Header Row */}
       <div className="flex justify-between items-start gap-2">
         <div className="min-w-0">
@@ -353,20 +196,24 @@ export const FlightDossierPanel: React.FC<Props> = ({
           </div>
           <h3 className="text-base font-bold text-white truncate mt-0.5">
             {flight.callsign} ·{' '}
-            {dossier?.manufacturer && dossier?.fullTypeModel
-              ? `${dossier.manufacturer} ${dossier.fullTypeModel}`
-              : dossier?.fullTypeModel || flight.typeFullName}
+            {displayFlight.typeFullName}
           </h3>
           <p className="text-slate-400 mt-0.5">
-            Reg <strong className="text-slate-200">{flight.registration}</strong> · Type{' '}
-            <strong className="text-slate-200">{flight.typeCode}</strong> · Hex{' '}
+            Reg <strong className="text-slate-200">{displayFlight.registration}</strong> · Type{' '}
+            <strong className="text-slate-200">{displayFlight.typeCode}</strong> · Hex{' '}
             <span className="font-mono">{flight.hex}</span>
           </p>
           <p className="text-slate-300">
-            {dossier?.registeredOwner
-              ? `${dossier.registeredOwner}${dossier.ownerCountry ? ` (${dossier.ownerCountry})` : ''}`
-              : dossier?.airlineName || flight.operator}
+            {displayFlight.operator}
           </p>
+          {dossier?.fullTypeModel && dossier.typeCode === displayFlight.typeCode && <p className="text-[11px] text-slate-400">Airframe model: {dossier.manufacturer && !dossier.fullTypeModel.toLowerCase().startsWith(dossier.manufacturer.toLowerCase()) ? dossier.manufacturer + ' ' : ''}{dossier.fullTypeModel}</p>}
+          {dossier?.registeredOwner && <p className="text-[11px] text-slate-400">Registered owner: {dossier.registeredOwner}{dossier.ownerCountry ? ` (${dossier.ownerCountry})` : ''}</p>}
+          {dossier?.airlineName && <p className="text-[11px] text-slate-400">Published callsign airline: {dossier.airlineName}</p>}
+          {identityReferences.map(ref => ref && <p key={ref.sourceName} className="text-[11px] text-slate-400 mt-1">
+            Aircraft reference: <a className="text-cyan-400 underline" href={ref.sourceUrl} target="_blank" rel="noopener noreferrer">{ref.sourceName}</a>
+            {ref.sourceName.startsWith('Mictronics') ? ' · source date ' : ref.sourceName.startsWith('ADSBDB') ? ' · looked up ' : ' · checked '}{ref.checkedAt.slice(0,10)}
+            {ref.sourceName.startsWith('Mictronics') && <> · <a className="underline" href="/aircraft-directory/LICENSE.txt" target="_blank" rel="noopener noreferrer">ODC-By</a></>}
+          </p>)}
         </div>
 
         <div className="flex gap-1.5 shrink-0">
@@ -393,7 +240,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
       </div>
 
       {/* Real Aircraft Photograph Banner (Planespotters.net / ADSBDB) */}
-      {dossier?.photoUrl && (
+      {dossier?.photoUrl && !photoFailed ? (
         <div className="relative rounded-lg overflow-hidden border border-slate-800 bg-slate-950">
           <a
             href={dossier.photoLink || dossier.photoUrl}
@@ -403,7 +250,8 @@ export const FlightDossierPanel: React.FC<Props> = ({
           >
             <img
               src={dossier.photoUrl}
-              alt={`${flight.registration} ${flight.typeFullName}`}
+              alt={`${displayFlight.registration} ${displayFlight.typeFullName} — reference photograph`}
+              onError={() => setPhotoFailed(true)}
               className="w-full h-36 sm:h-40 object-cover object-center"
               loading="lazy"
             />
@@ -411,16 +259,19 @@ export const FlightDossierPanel: React.FC<Props> = ({
               <span className="flex items-center gap-1 truncate">
                 <Camera className="w-3 h-3 text-cyan-400 shrink-0" />
                 <span className="truncate">
-                  {dossier.photographer ? `Photo © ${dossier.photographer}` : `Reg ${flight.registration}`}
+                  {dossier.photographer ? `Photo © ${dossier.photographer}` : `Photo via ${dossier.photoSource}`}
                 </span>
               </span>
               <span className="flex items-center gap-0.5 text-cyan-300 font-mono shrink-0 group-hover:underline">
-                Planespotters.net <ExternalLink className="w-2.5 h-2.5" />
+                {dossier.photoSource} <ExternalLink className="w-2.5 h-2.5" />
               </span>
             </div>
           </a>
         </div>
-      )}
+      ) : <div role="status" aria-label="Aircraft photo availability" className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-[11px] text-slate-400 flex items-center gap-2">
+        <Camera className="h-4 w-4 shrink-0" />
+        <span>{loadingDossier ? 'Looking up aircraft photo…' : photoFailed || dossier?.photoStatus === 'unavailable' ? 'Aircraft photo unavailable — the image service could not supply it.' : 'No aircraft photo returned by our photo sources.'}</span>
+      </div>}
 
       {/* Turnback / RTB Alert Banner */}
       {!stalePosition && flight.turnback && (

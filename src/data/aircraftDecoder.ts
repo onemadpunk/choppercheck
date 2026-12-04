@@ -13,7 +13,7 @@ export const AIRCRAFT_TYPE_NAMES: Record<string, { fullName: string; isRotary: b
   EC55: { fullName: 'Airbus EC155 B1 Dauphin', isRotary: true },
   AS65: { fullName: 'Airbus AS365 N3 Dauphin', isRotary: true },
   EC35: { fullName: 'Airbus H135 Helimed / Offshore Wind', isRotary: true },
-  EC45: { fullName: 'Airbus H145 D3', isRotary: true },
+  EC45: { fullName: 'Airbus / Eurocopter EC145 / H145', isRotary: true },
   S76: { fullName: 'Sikorsky S-76C++', isRotary: true },
   B412: { fullName: 'Bell 412EP', isRotary: true },
   R44: { fullName: 'Robinson R44 Raven II', isRotary: true },

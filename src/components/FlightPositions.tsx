@@ -24,6 +24,7 @@ export function FlightPositions({ flights, lastSeenFlights, groundReports = [], 
       retained: lastSeenFlights.filter(flight => match(flight) && flight.observedAt !== undefined && now - flight.observedAt <= LAST_SEEN_LIMIT_MS).sort((a,b) => (b.observedAt ?? 0) - (a.observedAt ?? 0)) };
   }, [flights, lastSeenFlights, groundReports, facility, nearOnly, search, now]);
   return <section aria-label="Helicopter positions" className="space-y-4">
+    {[...flights,...lastSeenFlights,...groundReports].some(f=>f.identityReference?.sourceName.startsWith('Mictronics')) && <p className="text-[11px] text-slate-400">Aircraft identities: <a href="https://github.com/Mictronics/aircraft-database" target="_blank" rel="noopener noreferrer" className="underline">Mictronics</a> · <a href="/aircraft-directory/LICENSE.txt" target="_blank" rel="noopener noreferrer" className="underline">ODC-By</a></p>}
     <div><h2 className="text-xl font-bold text-white">Helicopter positions</h2><p className="mt-1 text-sm text-slate-400">Reports from the current coverage area. Proximity does not confirm a destination.</p></div>
     <label className="block text-xs text-slate-400">Find a helicopter
       <input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Callsign, registration or operator" className="mt-1 w-full min-h-12 rounded-xl border border-slate-700 bg-slate-900 px-4 text-base text-white" />

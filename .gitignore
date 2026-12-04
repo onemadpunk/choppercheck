@@ -11,3 +11,4 @@ public/assets/aistudio/
 !.env.example
 tmp/
 relay/.wrangler/
+public/aircraft-directory/

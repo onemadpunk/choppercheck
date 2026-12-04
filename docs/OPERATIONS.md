@@ -136,6 +136,27 @@ The baseline had a reproduced cache-order bug: provider cooldown was checked bef
 
 There are two browser fallback stores: raw responses up to twelve hours old and processed per-rig forecasts up to 48 hours old, with elapsed hours removed and age indicated. A cold browser has neither. The audit observed marine and METAR data despite missing atmospheric forecasts; inspect these separately.
 
+## Aircraft identity directory
+
+`npm run build` requires Python 3 as well as Node. Its standard-library
+builder prepares `public/aircraft-directory/` from the attributed Mictronics
+ODC-By export, pinned to the fetched upstream commit. These generated files
+are ignored by Git and deployed with Pages; they are not included in PWA
+precache. Do not deploy a build without the manifest, versioned shards and
+licence. `npm run update:aircraft-directory` forces a refresh; a complete local
+snapshot under seven days old is otherwise reused. The Pages workflow has a
+weekly Monday 05:23 UTC schedule. Source failures fail publication rather than
+replacing the live directory with an empty dataset.
+
+Checked exceptions are in `src/data/aircraftCorrections.ts`, with evidence,
+dates and expiry. Do not infer registrations from callsigns or nearby hexes,
+copy photo URLs into these records without permission, or treat a registered
+owner as a confirmed operator. No live position or mission fields belong in
+this dataset. The current G-XSAS record expires 4 June 2027 and then falls back
+to other available references. See the
+[implementation report](audits/2026-12-04-aircraft-directory.md) for client
+caches, photo API limitations and release evidence.
+
 ## Receiver operations
 
 The FR24 comparison account is supported by the independent user unit

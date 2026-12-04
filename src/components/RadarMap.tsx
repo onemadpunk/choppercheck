@@ -540,11 +540,14 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     if (!map) return;
     const displayed = [...flights, ...groundReports, ...(showLastSeen ? lastSeenFlights : [])];
     const credits = feedCredits([...new Set(displayed.map((f) => f.provider).filter(Boolean))].join(' + '));
-    const notice = credits.length
+    const positionNotice = credits.length
       ? 'Aircraft: ' + credits.map((c) => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>` +
           (c.licence ? ` · <a href="${c.licence.url}" target="_blank" rel="noopener">${c.licence.name}</a>` : '') +
           (c.citation ? ` · <a href="${c.citation.url}" target="_blank" rel="noopener">${c.citation.name}</a>` : '')).join(' + ')
       : '';
+    const identityNotice = displayed.some(f => f.identityReference?.sourceName.startsWith('Mictronics'))
+      ? 'Aircraft identities: <a href="https://github.com/Mictronics/aircraft-database" target="_blank" rel="noopener">Mictronics</a> · <a href="/aircraft-directory/LICENSE.txt" target="_blank" rel="noopener">ODC-By</a>' : '';
+    const notice = [positionNotice, identityNotice].filter(Boolean).join(' · ');
     if (notice === aircraftAttributionRef.current) return;
     if (aircraftAttributionRef.current)
       map.attributionControl.removeAttribution(aircraftAttributionRef.current);
