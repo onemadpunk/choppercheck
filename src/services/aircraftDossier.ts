@@ -201,7 +201,7 @@ export async function fetchAircraftDossier(
     const entry = { value: result, expires: Date.now() + (incomplete ? 1 : result.photoUrl ? 30 : 5) * 60_000 };
     dossierCache.set(cacheKey, entry);
     if (result.registration) dossierCache.set(`${hex}:${callsign}:${result.registration}:${reportedTypeCode || ''}`, entry);
-    if (dossierCache.size > 200) dossierCache.delete(dossierCache.keys().next().value!);
+    while (dossierCache.size > 200) dossierCache.delete(dossierCache.keys().next().value!);
   }
   return result;
 }
