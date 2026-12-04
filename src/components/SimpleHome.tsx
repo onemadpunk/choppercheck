@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { AircraftTarget, AirframePresetId, DayFlightWindowSummary, InstallationOrAirport, WeatherModelId } from '../types/radar';
 import { ScheduleBoard } from './ScheduleBoard';
+import { CrewNavigation } from './CrewNavigation';
 import { FlightPositions } from './FlightPositions';
 import { reportAge } from '../utils/aircraftMemory';
 import { isRotaryAircraft } from '../utils/dataQuality';
@@ -187,33 +188,13 @@ export function SimpleHome({
     }
   };
 
-  const nav = (
-    <nav aria-label="Main" className="fixed bottom-0 inset-x-0 z-[700] pb-[env(safe-area-inset-bottom)] border-t border-[#1c2840] bg-[#0a101c]">
-      <div className="max-w-3xl mx-auto grid grid-cols-4 h-16">
-      {[
-        { label: 'Today', active: screen === 'home', onClick: () => setScreen('home'), d: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' },
-        { label: 'Flights', active: screen === 'flights', onClick: () => setScreen('flights'), d: 'm3 10 7 2 3 8 2-1-1-7 6-7-2-2-7 6-7-1z' },
-        { label: 'Map', active: false, onClick: onOpenMap, d: 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15' },
-        { label: 'Rigs', active: screen === 'rigs', onClick: () => setScreen('rigs'), d: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3' },
-      ].map((t) => (
-        <button
-          key={t.label}
-          onClick={t.onClick}
-          aria-current={t.active ? 'page' : undefined}
-          className={`flex flex-col items-center justify-center gap-0.5 text-[12px] font-semibold cursor-pointer ${t.active ? 'text-[#38bdf8]' : 'text-[#9fb0c8]'}`}
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d={t.d} />
-          </svg>
-          {t.label}
-        </button>
-      ))}
-      </div>
-    </nav>
-  );
+  const nav = <CrewNavigation active={screen === 'home' ? 'today' : screen} onNavigate={tab => {
+    if (tab === 'map') onOpenMap();
+    else setScreen(tab === 'today' ? 'home' : tab);
+  }} />;
 
   const header = (
-    <header className="flex items-center justify-between px-4 pt-4 pb-2">
+    <header className="cc-app-header flex items-center justify-between px-4 pt-4 pb-2">
       <div className="flex items-center gap-2.5">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 6h18" /><path d="M12 6v3" /><rect x="6" y="9" width="10" height="6" rx="3" /><path d="M16 12h5" /><path d="M8 18h6" /><path d="M11 15v3" />

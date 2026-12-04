@@ -49,6 +49,7 @@ import { buildMarineTrafficUrl } from '../services/rigPositionService';
 import { calculateDistanceNm } from '../data/aircraftDecoder';
 import { LAST_SEEN_LIMIT_MS, reportAge } from '../utils/aircraftMemory';
 import type { PublishedRouteGuide } from '../utils/flightBoardMatch';
+import { nonOverlappingFacilityLabels } from '../utils/installationFilter';
 import {
   Building2,
   Calendar,
@@ -83,6 +84,8 @@ interface RadarMapProps {
   compactCrewMap?: boolean;
   isVisible?: boolean;
   installations: InstallationOrAirport[];
+  favoriteFacilityIds: string[];
+  installationFilterControl: React.ReactNode;
   selectedFlight: AircraftTarget | null;
   flightDetailsOpen?: boolean;
   publishedRoute?: PublishedRouteGuide | null;
@@ -237,19 +240,19 @@ function createFacilityIconHtml(
   const shouldRenderLabel = isActive || (showLabel && currentZoom >= 7);
 
   const labelHtml = shouldRenderLabel
-    ? `<div style="margin-top:3px;padding:1px 4px;border-radius:2px;background:rgba(7,9,14,0.88);color:${
+    ? `<div class="cc-facility-label" style="margin-top:5px;padding:2px 5px;border-radius:4px;background:rgba(7,9,14,0.9);color:${
         isActive ? '#ffffff' : '#cbd5e1'
       };border:1px solid ${
         isActive ? '#06b6d4' : 'rgba(30,41,59,0.9)'
-      };font-family:'JetBrains Mono',monospace;font-size:9px;white-space:nowrap;font-weight:${
-        isActive ? '700' : '500'
+      };font-family:var(--font-sans);font-size:${isActive ? '12' : '11'}px;white-space:nowrap;font-weight:${
+        isActive ? '600' : '500'
       };">
         ${escapeHtml(fac.shortName)}
       </div>`
     : '';
 
   return `
-    <div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);cursor:pointer;">
+    <div class="cc-facility-marker" data-facility-id="${escapeHtml(fac.id)}" style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);cursor:pointer;">
       ${shapeHtml}
       ${labelHtml}
     </div>
@@ -283,6 +286,8 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   compactCrewMap = false,
   isVisible = true,
   installations,
+  favoriteFacilityIds,
+  installationFilterControl,
   selectedFlight,
   flightDetailsOpen = false,
   publishedRoute,
@@ -376,6 +381,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   const [vesselsLoading, setVesselsLoading] = useState<boolean>(false);
   const [vesselsConfigured, setVesselsConfigured] = useState<boolean | null>(null);
   const [currentZoom, setCurrentZoom] = useState<number>(mapViewTarget.zoom);
+  const [labelViewRevision, setLabelViewRevision] = useState(0);
   const [cursorCoords, setCursorCoords] = useState<{ lat: number; lon: number }>({
     lat: activeFacility.lat,
     lon: activeFacility.lon,
@@ -503,6 +509,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       const c = map.getCenter();
       const b = map.getBounds();
       setCurrentZoom(map.getZoom());
+      setLabelViewRevision(revision => revision + 1);
       onMapCenterChanged(c.lat, c.lng, {
         south: b.getSouth(),
         north: b.getNorth(),
@@ -708,8 +715,20 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   // Render Platforms, FPSOs, SAR Bases & UK Airports
   useEffect(() => {
     const group = facilityLayerRef.current;
-    if (!group) return;
+    const map = mapInstance;
+    if (!group || !map) return;
     group.clearLayers();
+
+    const viewport = map.getSize();
+    const labelIds = nonOverlappingFacilityLabels(installations.flatMap(facility => {
+      const point = map.latLngToContainerPoint([facility.lat, facility.lon]);
+      if (point.x < 0 || point.y < 0 || point.x > viewport.x || point.y > viewport.y) return [];
+      const selected = facility.id === activeFacility.id;
+      if (!selected && (!showFacilityLabels || currentZoom < 7)) return [];
+      return [{ id: facility.id, x: point.x, y: point.y,
+        width: facility.shortName.length * (selected ? 7.5 : 6.7) + 22,
+        priority: selected ? 1000 : favoriteFacilityIds.includes(facility.id) ? 100 : 0 }];
+    }));
 
     installations.forEach((fac) => {
       const isActive = fac.id === activeFacility.id;
@@ -717,7 +736,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
         title: fac.shortName + ' · ' + fac.assetType,
         icon: L.divIcon({
           className: '',
-          html: createFacilityIconHtml(fac, isActive, showFacilityLabels, currentZoom),
+          html: createFacilityIconHtml(fac, isActive, labelIds.has(fac.id), currentZoom),
           iconSize: [0, 0],
         }),
         zIndexOffset: isActive ? 600 : 100,
@@ -740,7 +759,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
 
       marker.addTo(group);
     });
-  }, [installations, activeFacility, showFacilityLabels, currentZoom, onSelectFacility]);
+  }, [installations, activeFacility, favoriteFacilityIds, showFacilityLabels, currentZoom, labelViewRevision, mapInstance, onSelectFacility]);
 
   // Render Selected Flight Trail
   useEffect(() => {
@@ -1135,6 +1154,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       {/* Top-left stack: rig card + overlay key flow in one column so they can never overlap.
           Each card folds down to a tappable chip to keep the map clear on phones. */}
       <div className="map-top-left-stack map-floating absolute top-2.5 left-2.5 right-[68px] lg:right-auto z-[400] flex flex-col items-start gap-1.5 pointer-events-none max-h-[calc(100%-7rem)] overflow-y-auto no-scrollbar">
+        {installationFilterControl}
         {rigCardCollapsed ? (
           <button
             onClick={() => compactCrewMap ? onOpenWeather() : setRigCardCollapsed(false)}
@@ -1819,7 +1839,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       </div>
 
       {/* Bottom-Left Live Ventusky-Style Spot-Check Cursor / Tap Weather Readout */}
-      <div className="map-floating hidden xl:flex flex-wrap max-w-[calc(100%-610px)] absolute bottom-3 left-3 z-[400] items-center gap-x-2.5 gap-y-1 bg-slate-950/92 backdrop-blur-md border border-slate-800 rounded-lg px-3 py-1.5 text-[11px] font-mono text-slate-300 pointer-events-auto">
+      <div role="group" aria-label="Map coordinates and spot weather" className={`map-floating hidden xl:flex flex-wrap absolute ${compactCrewMap ? 'bottom-14 max-w-[calc(100%-6rem)]' : 'bottom-3 max-w-[calc(100%-610px)]'} left-3 z-[400] items-center gap-x-2.5 gap-y-1 bg-slate-950/92 backdrop-blur-md border border-slate-800 rounded-lg px-3 py-1.5 text-[11px] font-mono text-slate-300 pointer-events-auto`}>
         <span className="text-slate-400 tabular-nums">
           SPOT ({fmtLatLon(cursorCoords.lat, cursorCoords.lon)}):
         </span>
