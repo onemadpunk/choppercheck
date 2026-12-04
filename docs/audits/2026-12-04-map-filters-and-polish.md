@@ -100,3 +100,18 @@ The [sanitised release receipt](2026-12-04-map-filters-release.json) separates
 local fixture checks from public-browser evidence. This confirms the first
 UI release; it does not claim more aircraft coverage, validate operational
 weather limits or complete a full-site visual overhaul.
+
+## Post-release browser preference correction
+
+The user subsequently reported that the root address showed Crew Today
+instead of the familiar map layout. Inspection confirmed that the existing
+`?new=1` preview link writes `choppercheck_new_look=1` in local storage;
+the release QA visit had therefore changed the shared browser's preference.
+The release did not change this initializer or the global site default.
+
+The agent-created preview tab was closed so reopening it could not repeat
+the preference change. The user's existing tab was opened with `?new=0`,
+then navigated back to the plain root address. The original map/sidebar,
+region shortcuts, weather dock and new installation filters were visibly
+present. No feature was rolled back and no application code changed.
+`AGENTS.md` now requires isolated or restored browser preferences during QA.

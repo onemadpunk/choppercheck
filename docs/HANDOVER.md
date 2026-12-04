@@ -13,6 +13,14 @@ Crew navigation are the first slice. Do not replace this with a wholesale
 redesign, mandatory role selection or an FR24 copy. This is a first bounded
 tidy-up, not a claim that every interface panel has been restyled.
 
+Post-release browser correction: the live QA visit used `?new=1`, whose
+existing behaviour saves Crew view in the shared browser profile. The user
+then found the normal address opening Today instead of the familiar map.
+The agent-created preview tab was closed, original layout restored with
+`?new=0`, and the plain root URL verified to retain the original map/sidebar
+and new installation controls. No global default or production code changed.
+Future browser checks must isolate or restore saved view preferences.
+
 Latest release: [HKS18F and Norwegian refresh-gap repair](audits/2026-12-04-refresh-gaps.md),
 PR #47, merge `5b4073a`. All 166 tests, phone/desktop checks and both deployments
 passed. Faster daytime collection uses accumulated unused elapsed-month

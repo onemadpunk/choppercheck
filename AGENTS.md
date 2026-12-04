@@ -15,6 +15,7 @@
 - Shared-cache hits and simultaneous cold-cache requests are different cases. Check both. In-memory state is local to a Worker instance; Cache API storage is not a global quota coordinator.
 - Aircraft proximity/track does not confirm destination, an approach clearance, a rig landing, a rescue task or the reason for a turnback.
 - Keep observations and model estimates separate, preserve timestamps and missing-data labels, and avoid claiming operational or regulatory validation from passing software tests.
+- Live browser checks must preserve the user's saved interface preferences. `?new=1` and `?new=0` persist the Crew/original layout choice across tabs on the same browser profile. Use an isolated test context where possible; otherwise restore the original preference and close agent-created preview tabs before finishing. Leaving the map visible is not sufficient to restore its opening layout.
 
 ## Verification
 
