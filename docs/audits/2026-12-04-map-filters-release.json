@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-12-04T18:57:25Z",
+  "repository": "onemadpunk/choppercheck",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/48",
+  "branchCommit": "eb48e2a5d2e55769927d44a8962a508088472c63",
+  "releaseCommit": "52896ce6b51066a53fa804df212e04458bf8cc06",
+  "ci": {
+    "url": "https://github.com/onemadpunk/choppercheck/actions/runs/47401825383",
+    "conclusion": "success"
+  },
+  "pages": {
+    "url": "https://github.com/onemadpunk/choppercheck/actions/runs/47402392617",
+    "conclusion": "success",
+    "completedBy": "2026-12-04T18:55:33Z"
+  },
+  "localValidation": {
+    "typeCheck": "passed",
+    "hookOrderLint": "passed",
+    "tests": 172,
+    "build": "passed",
+    "crewFixtureChecks": { "phone": 18, "desktop": 18 },
+    "narrowPhoneWidthPx": 320,
+    "normalSmoke": { "phone": "passed", "desktop": "passed" },
+    "fixtures": "Synthetic aircraft, boards and weather; not operational evidence."
+  },
+  "publicBrowser": {
+    "url": "https://choppercheck.com/?new=1&rig=wos-glen-lyon-fpso",
+    "checkedBetween": ["2026-12-04T18:56:00Z", "2026-12-04T18:57:25Z"],
+    "observed": [
+      "New map installation controls visible after reload",
+      "BP and EnQuest selected together",
+      "Company selection retained after reload",
+      "Favourites selected independently without replacing the saved list",
+      "Airports and SAR context remained available",
+      "Full Glen Lyon weather, calendar, restrictions, model comparison, estimated deck motion and SAR reference remained accessible",
+      "All installations restored before leaving the live map open"
+    ]
+  },
+  "limitations": [
+    "This is the first bounded interface tidy-up, not a full-site restyle.",
+    "Company filtering reuses existing directory metadata; this release does not revalidate asset ownership.",
+    "No new position source, aircraft coverage guarantee, paid service, provider allowance change, Worker deployment or Pi change."
+  ]
+}

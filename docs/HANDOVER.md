@@ -1,12 +1,17 @@
 # Project handover
 
-Interface tidy-up in progress: [map filters and shared navigation](audits/2026-12-04-map-filters-and-polish.md).
+Latest interface release: [map filters and shared navigation](audits/2026-12-04-map-filters-and-polish.md),
+[PR #48](https://github.com/onemadpunk/choppercheck/pull/48), merge `52896ce`.
+CI and Pages deployment succeeded. The public browser verified multi-company
+choice/reload, favourites, the new map layout and full Glen Lyon weather access
+at 18:56–18:57 UTC on 4 December. The [release receipt](audits/2026-12-04-map-filters-release.json)
+records the check scope and limitations.
 The user authorised a gradual polish that preserves features, the current
 identity and the weather workflow. Favourites / All / multi-company map
 controls, remembered browser choices, label collision avoidance and consistent
 Crew navigation are the first slice. Do not replace this with a wholesale
-redesign, mandatory role selection or an FR24 copy. Publication is recorded
-in the linked report when verified.
+redesign, mandatory role selection or an FR24 copy. This is a first bounded
+tidy-up, not a claim that every interface panel has been restyled.
 
 Latest release: [HKS18F and Norwegian refresh-gap repair](audits/2026-12-04-refresh-gaps.md),
 PR #47, merge `5b4073a`. All 166 tests, phone/desktop checks and both deployments

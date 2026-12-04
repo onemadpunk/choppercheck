@@ -2,7 +2,7 @@
 
 Baseline: main `60edaa6`, deployed application `5b4073a`. This is the first
 bounded interface tidy-up, keeping the current dark/cyan identity and the
-existing weather workflow. Publication evidence is recorded below when complete.
+existing weather workflow. Publication evidence is recorded below.
 
 ## Agreed design scope
 
@@ -81,5 +81,22 @@ or factual/operational validation of directory metadata or weather limits.
 
 ## Release
 
-Implementation and release checks are in progress on
-`codex/map-filters-and-polish`; this report does not yet assert publication.
+[PR #48](https://github.com/onemadpunk/choppercheck/pull/48) merged as
+`52896ce6b51066a53fa804df212e04458bf8cc06` after the
+[Checks run](https://github.com/onemadpunk/choppercheck/actions/runs/47401825383)
+passed. The [Pages deployment](https://github.com/onemadpunk/choppercheck/actions/runs/47402392617)
+completed successfully at 18:55 UTC on 4 December, including its own checks
+and phone/desktop smoke. No Worker deployment or Pi change was needed.
+
+The actual public Chrome page was then reloaded. At 18:56–18:57 UTC it showed
+Favourites / All / Companies, accepted BP and EnQuest together, retained those
+choices after reload, switched to Favourites independently, and opened the
+existing full Glen Lyon weather panel including the calendar, restrictions,
+model comparison, estimated deck motion and SAR reference. All installations
+was restored before leaving the updated map open. Existing favourites were
+not replaced or cleared. The map and expanded filter were visually inspected.
+
+The [sanitised release receipt](2026-12-04-map-filters-release.json) separates
+local fixture checks from public-browser evidence. This confirms the first
+UI release; it does not claim more aircraft coverage, validate operational
+weather limits or complete a full-site visual overhaul.
