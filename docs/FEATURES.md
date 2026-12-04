@@ -1,10 +1,15 @@
 # Feature status
 
-Weather-event separation prepared:
+Ireland weather extension prepared:
+[48-point background grid](audits/2026-12-04-ireland-weather.md).
+Southern rows include Ireland's Atlantic coast without increasing the point
+count; the report records the spacing tradeoff, checks and release state.
+
+Weather-event separation live in PR #49, `aea90ff`:
 [4 December colour correction](audits/2026-12-04-weather-events.md).
 Forecast event types have separate colours/labels and reported lightning
 remains a separate layer. The linked report records release status, the
-fixed background-grid coverage and the budget work needed before expansion.
+fixed background-grid coverage and the budget work needed before adding points.
 
 Interface tidy-up live: [4 December map filters](audits/2026-12-04-map-filters-and-polish.md),
 PR #48, `52896ce`; CI and Pages publication passed.

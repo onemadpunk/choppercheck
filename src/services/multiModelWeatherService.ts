@@ -1,4 +1,5 @@
 import { fetchWeatherJson } from './weatherFetch';
+import { WEATHER_GRID_POINTS } from '../data/weatherGrid';
 import {
   AirframeLimitPreset,
   AirframePresetId,
@@ -1731,8 +1732,8 @@ const spatialGridRawCache = new Map<
 >();
 
 /**
- * Fetches an 8x6 (48-point) background weather & marine grid across Scotland, the North Sea,
- * West of Shetland & Irish Sea. Grid points are 55-110 NM apart, so this grid shows the broad
+ * Fetches a fixed 48-point background weather & marine grid across Britain, Ireland,
+ * the North Sea and West of Shetland. Grid points are roughly 55-110 NM apart, so this shows the broad
  * pattern only: it cannot resolve individual shower cells. Route-level checks use
  * fetchCorridorTrackSamples, which samples the model directly along each track.
  */
@@ -1740,16 +1741,7 @@ export async function fetchSpatialWeatherGrid(
   modelId: WeatherModelId,
   selectedHourIso?: string
 ): Promise<SpatialWeatherGridPoint[]> {
-  const latSteps = [51.5, 53.3, 55.0, 56.4, 57.6, 58.8, 60.0, 61.3];
-  const lonSteps = [-6.0, -4.2, -2.5, -1.0, 0.6, 2.4];
-
-  const coords: Array<{ lat: number; lon: number }> = [];
-  for (const lat of latSteps) {
-    for (const lon of lonSteps) {
-      coords.push({ lat, lon });
-    }
-  }
-  return fetchWeatherPointsAt(coords, modelId, selectedHourIso, `grid_${modelId}`);
+  return fetchWeatherPointsAt(WEATHER_GRID_POINTS, modelId, selectedHourIso, `grid_ireland_v2_${modelId}`);
 }
 
 /**

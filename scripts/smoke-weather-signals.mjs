@@ -99,8 +99,34 @@ try {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       await page.screenshot({path:`${output}/${name}-event-colours-320.png`,fullPage:true});
     }
+    let irelandPixels;
+    if(name==='desktop'){
+      await page.getByRole('button',{name:'Show UK, Ireland and North Sea tracking area',exact:true}).click();
+      await page.waitForTimeout(900);
+      await page.getByRole('button',{name:'Hide all boxes for a clean map',exact:true}).click();
+      // Project the known UK/IRE fit bounds into this canvas using Web Mercator.
+      // This checks actual western-Ireland pixels without exposing map internals.
+      irelandPixels=await canvas.evaluate(element=>{
+        const y=lat=>(1-Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))/Math.PI)/2;
+        const width=element.width,height=element.height;
+        const zoom=Math.floor(Math.min(Math.log2((width-40)/(13/360*256)),Math.log2((height-40)/((y(49.6)-y(61.2))*256))));
+        const world=256*2**zoom;
+        const centreY=(y(49.6)+y(61.2))/2;
+        return [[51.4,-10.7],[53.5,-10.2],[55.4,-8.3]].map(([lat,lon])=>{
+          const px=Math.round(width/2+(lon+4.5)/360*world);
+          const py=Math.round(height/2+(y(lat)-centreY)*world);
+          const rgba=Array.from(element.getContext('2d').getImageData(px,py,1,1).data);
+          return {lat,lon,px,py,rgba};
+        });
+      });
+      for(const pixel of irelandPixels){
+        assert.ok(pixel.rgba[3]>20,`Western Ireland shading missing: ${JSON.stringify(pixel)}`);
+        assert.ok([192,132,252].every((channel,i)=>Math.abs(pixel.rgba[i]-channel)<=5),`Expected triggered fixture colour: ${JSON.stringify(pixel)}`);
+      }
+      await page.screenshot({path:`${output}/ireland-coverage.png`,fullPage:true});
+    }
     assert.deepEqual(errors,[]);
-    report.cases.push({name,renderedPixelCounts:{triggered:counts[0],thunderstorm:counts[1],showers:counts[2]},errors});
+    report.cases.push({name,renderedPixelCounts:{triggered:counts[0],thunderstorm:counts[1],showers:counts[2]},irelandPixels,errors});
     console.log(JSON.stringify({name,passed:true,counts}));
     await context.close();
   }

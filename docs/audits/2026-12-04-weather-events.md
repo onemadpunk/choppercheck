@@ -94,4 +94,10 @@ configuration and bundle-size warnings remain.
 The existing Crew smoke passed all 18 checks on each viewport, and the
 normal phone/desktop site and weather-panel smoke passed too.
 
-Release checks are in progress on `codex/weather-event-colours`.
+Released in [PR #49](https://github.com/onemadpunk/choppercheck/pull/49),
+merge `aea90ff`. [CI](https://github.com/onemadpunk/choppercheck/actions/runs/47422546369)
+and [Pages](https://github.com/onemadpunk/choppercheck/actions/runs/47423058871)
+both passed. Public HTTP verification found the expected JS/CSS assets and
+new category/key labels without interacting with the user's browser.
+See the [release receipt](2026-12-04-weather-events-release.json). Ireland's
+subsequent grid extension is recorded separately.

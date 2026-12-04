@@ -1,12 +1,20 @@
 # Project handover
 
-Weather-event colour correction in progress:
+Ireland weather extension prepared:
+[48-point coverage and verification](audits/2026-12-04-ireland-weather.md).
+The southern rows now include western Ireland with the same 48-location
+request shape; northern offshore rows retain their original points. Southern
+spacing is wider. Check the linked report for release status and quota limits.
+
+Weather-event colour correction live in PR #49, merge `aea90ff`:
 [4 December findings and implementation](audits/2026-12-04-weather-events.md).
 Keep triggered conditions, natural thunderstorm signals, generic showers
 and reported strikes visibly distinct. The user also asked about expanding
 weather coverage while remaining free: the existing sparse fixed grid and
 absence of a global weather budget are documented in that report. This
-colour change does not expand the area or increase provider requests.
+colour change did not expand the area or increase provider requests. CI and
+Pages passed; public HTTP assets/labels matched. The subsequent Ireland
+extension above is separate. No shared browser was used for these checks.
 
 Latest interface release: [map filters and shared navigation](audits/2026-12-04-map-filters-and-polish.md),
 [PR #48](https://github.com/onemadpunk/choppercheck/pull/48), merge `52896ce`.

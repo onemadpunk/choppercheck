@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
+import { WEATHER_MAP_BOUNDS, WEATHER_FLOW_BOUNDS } from '../data/weatherGrid';
 import { sampleWeatherSignal, weatherSignalPresentation, type WeatherSignalSample } from '../utils/weatherSignals';
 import {
   SpatialWeatherGridPoint,
@@ -516,12 +517,12 @@ export const WeatherStreamlineCanvas: React.FC<WeatherStreamlineCanvasProps> = (
           const latLng = map.containerPointToLatLng(containerPt);
 
           const idx = (py * w + px) * 4;
-          // Restrict heatmap to UK & North Sea sector bounds
+          // Shared display bounds include western Ireland, backed by the southern grid rows.
           if (
-            latLng.lat < 49.5 ||
-            latLng.lat > 63.0 ||
-            latLng.lng < -10.5 ||
-            latLng.lng > 6.5
+            latLng.lat < WEATHER_MAP_BOUNDS.south ||
+            latLng.lat > WEATHER_MAP_BOUNDS.north ||
+            latLng.lng < WEATHER_MAP_BOUNDS.west ||
+            latLng.lng > WEATHER_MAP_BOUNDS.east
           ) {
             data[idx + 3] = 0;
             continue;
@@ -544,10 +545,10 @@ export const WeatherStreamlineCanvas: React.FC<WeatherStreamlineCanvasProps> = (
       drawTriggeredLightningAnnotations();
     };
 
-    // Initialize particles inside UK / North Sea bounds
+    // Fill the same supported area, including Ireland's Atlantic coast.
     const spawnParticle = (): Particle => ({
-      lat: 51.0 + Math.random() * 11.0,
-      lon: -7.5 + Math.random() * 11.5,
+      lat: WEATHER_FLOW_BOUNDS.south + Math.random() * (WEATHER_FLOW_BOUNDS.north - WEATHER_FLOW_BOUNDS.south),
+      lon: WEATHER_FLOW_BOUNDS.west + Math.random() * (WEATHER_FLOW_BOUNDS.east - WEATHER_FLOW_BOUNDS.west),
       age: Math.floor(Math.random() * 90),
       maxAge: 75 + Math.floor(Math.random() * 55),
     });
@@ -626,10 +627,10 @@ export const WeatherStreamlineCanvas: React.FC<WeatherStreamlineCanvasProps> = (
         const p = particles[i];
         if (
           p.age >= p.maxAge ||
-          p.lat < 50.0 ||
-          p.lat > 62.5 ||
-          p.lon < -9.5 ||
-          p.lon > 5.5
+          p.lat < WEATHER_FLOW_BOUNDS.south ||
+          p.lat > WEATHER_FLOW_BOUNDS.north ||
+          p.lon < WEATHER_FLOW_BOUNDS.west ||
+          p.lon > WEATHER_FLOW_BOUNDS.east
         ) {
           particles[i] = spawnParticle();
           particles[i].age = 0;
