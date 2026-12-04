@@ -4,6 +4,7 @@ import { regionsForView, TRACKING_REGIONS, ViewBounds } from '../utils/trackingR
 import { INSTALLATIONS_AND_AIRPORTS } from '../data/installationsAndAirports';
 import { RecentTurnback, TurnbackTracker } from '../utils/turnbackDetection';
 import { LAST_SEEN_LIMIT_MS } from '../utils/aircraftMemory';
+import { applyAircraftReference } from './aircraftDirectory';
 
 import { FLIGHT_API_ORIGIN } from './apiOrigin';
 export { FLIGHT_API_ORIGIN };
@@ -128,7 +129,7 @@ export function classifyLiveAircraft(raw: RawAdsbAircraft, facility: Installatio
   const distance = calculateDistanceNm(facility.lat, facility.lon, raw.lat, raw.lon);
   return {
     hex, callsign, flightNumber: callsign, registration, typeCode: decoded.code,
-    typeFullName: decoded.fullName, category: isCoastguard ? 'coastguard_sar' : rotary ? 'offshore_heli' : 'commercial_fixed_wing',
+    typeFullName: decoded.code === 'ACFT' && rotary ? 'Helicopter (model unavailable)' : decoded.fullName, category: isCoastguard ? 'coastguard_sar' : rotary ? 'offshore_heli' : 'commercial_fixed_wing',
     operator, helicopterOperator, isRotary: rotary, isMilitary, lat: raw.lat, lon: raw.lon, reportedLat: raw.lat, reportedLon: raw.lon,
     altitudeFt: Math.round(altitude), groundSpeedKts: Math.round(speed), groundSpeedMph: Math.round(speed * 1.15078),
     verticalRateFpm: Math.round(rate), trackDeg: Math.round(track), squawk: raw.squawk || 'Unknown',
@@ -303,11 +304,11 @@ export async function fetchHybridRadarTraffic(lat: number, lon: number, facility
       } catch { invalidFeed = true; }
     }
     if (!validFeeds) throw new Error('No fresh regional positions');
-    const positions = [...unique.values()].map((f) => keepIdentity(f));
+    const positions = [...unique.values()].map((f) => applyAircraftReference(keepIdentity(f)));
     const flights = annotateTurnbacks(positions.filter(f => !f.onGround));
     const groundFlights = positions.filter(f => f.onGround);
     const retries = responses.map((data: any) => data.retryAfterMs).filter(finite);
-    return { flights, groundFlights, lastSeenFlights: [...lastSeen.values()].filter(report => !unique.has(report.hex)), liveCount: flights.length, feedAvailable: responses.some((data: any) => data.feedAvailable !== false),
+    return { flights, groundFlights, lastSeenFlights: [...lastSeen.values()].filter(report => !unique.has(report.hex)).map(f => applyAircraftReference(f)), liveCount: flights.length, feedAvailable: responses.some((data: any) => data.feedAvailable !== false),
       provider: [...new Set(feeds.map((feed: any) => feed.source).filter(Boolean))].join(' + ') || undefined,
       partial: responses.length < regions.length || invalidFeed || responses.some((data: any) => data.partial || data.unavailableRegions?.length),
       coverageLabel: 'UK / Ireland / North Sea', retryAfterMs: retries.length ? Math.min(...retries) : undefined };

@@ -130,6 +130,7 @@ export interface AircraftTarget {
   callsign: string;
   flightNumber: string;
   registration: string;
+  identityReference?: { sourceName: string; sourceUrl: string; checkedAt: string; fields: string[] };
   typeCode: string; // e.g., 'S92', 'H175', 'A189', 'B738'
   typeFullName: string; // e.g., 'Sikorsky S-92A Helibus'
   category: TrafficCategory;

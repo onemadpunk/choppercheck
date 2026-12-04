@@ -1,6 +1,14 @@
 # Project handover
 
-Latest read-only investigation: [G-XSAS identity/photo gaps](audits/2026-12-04-aircraft-identity-gaps.md).
+Aircraft identity/photo improvement prepared:
+[implementation and release state](audits/2026-12-04-aircraft-directory.md).
+A free shared Mictronics snapshot, checked G-XSAS correction, missing-field
+enrichment and repaired registration-photo fallback are implemented. The
+specific G-XSAS photo is still unavailable from the checked photo APIs;
+no photographer image was copied or permission email sent. Keep reference
+identity separate from live position time and owner separate from operator.
+
+Previous read-only investigation: [G-XSAS identity/photo gaps](audits/2026-12-04-aircraft-identity-gaps.md).
 The live feed lacks identity fields; ADSBDB and the checked community exports
 also miss this aircraft. The report records a free-directory/correction plan,
 unused ADSBDB registration/type fields in the current dossier, the photo

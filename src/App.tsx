@@ -1930,6 +1930,7 @@ export default function App() {
           </div>
 
           {/* Creator Signature Footer */}
+          {[...visibleFlights,...visibleGroundReports].some(f=>f.identityReference?.sourceName.startsWith('Mictronics')) && <p className="px-3 py-1 text-[10px] text-slate-400 bg-slate-950">Aircraft identities: <a className="underline" href="https://github.com/Mictronics/aircraft-database" target="_blank" rel="noopener noreferrer">Mictronics</a> · <a className="underline" href="/aircraft-directory/LICENSE.txt" target="_blank" rel="noopener noreferrer">ODC-By</a></p>}
           <div className="px-3 py-1.5 bg-slate-950 border-t border-slate-800/90 flex items-center justify-between text-[11px] font-mono text-slate-400 shrink-0">
             <a
               href={

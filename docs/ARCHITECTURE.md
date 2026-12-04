@@ -85,6 +85,24 @@ The instance-local memory is not a global store. Cloudflare's programmatic [Cach
 
 See the [repair report](audits/2026-11-30-pooling-fix.md) for normal/restart acceptance tests, limits, deployment state and remaining coverage gaps. With four configured regions, adsb.lol uses a 60-second per-region interval for a configured feeder key and 780 seconds without one; stale live positions are omitted. FlyItaly defaults to 40 seconds per region until whitelisted upstream quota headers demonstrate that five-second collection fits both minute and monthly limits. Provider requests are also paced globally within the collector. An account-wide entitlement/quota guarantee across unrelated key users is not implied.
 
+## Aircraft identity references and photographs
+
+Live-feed identities are pooled first. `aircraftDirectory.ts` then fills gaps
+from checked exceptions or selected-aircraft references already loaded in
+that browser, preserving all observation timestamps/telemetry. Conflicting
+reported registration/type wins. `identityReference` labels the supplied
+fields, source and check date separately from position provenance.
+
+The shared Mictronics snapshot is generated at Pages build time and weekly
+from a versioned, ODC-By export. Small static JSON shards are loaded lazily
+from ChopperCheck; visitors do not download the whole dataset or contact
+Mictronics. `aircraftDossier.ts` combines reference lookup, remaining ADSBDB
+metadata and separately credited photo services. A registration learned from
+metadata participates in the photo fallback. Photo/ADSBDB requests are still
+per-selected-aircraft browser requests with short result/error caching, not
+part of the globally coordinated position collector. See the
+[release report](audits/2026-12-04-aircraft-directory.md).
+
 ## Weather and observations
 
 `weatherFetch.ts` tries a recent memory result, the shared relay, direct Open-Meteo, then a saved raw response. Raw-response freshness is eight minutes; stale fallback is allowed up to twelve hours and has a stale notice. Duplicate in-browser weather requests are combined. A direct 429 creates a one-minute cooldown.
