@@ -6,6 +6,9 @@ const MAX_TRIAL_MS = 32 * 86400_000;
 const MAX_ATTEMPTS = RADIXWAVE_MONTHLY_CEILING;
 const STATE_KEY = 'radixwave-offshore-v2';
 const SOURCE = 'radixwave';
+const PUBLIC_ERROR_CODES = new Set(['invalid_request', 'unauthorized', 'invalid_api_key', 'api_key_required',
+  'account_suspended', 'request_shape_not_allowed', 'rate_limited', 'monthly_quota_exceeded',
+  'policy_store_unavailable', 'usage_unavailable']);
 const ATTRIBUTION = 'Aircraft data: Radixwave (https://radixwave.com/) / adsb.win (https://adsb.win/)';
 interface Store { get<T>(key: string): Promise<T | undefined>; put<T>(key: string, value: T): Promise<void> }
 interface State {
@@ -105,6 +108,7 @@ export class RadixwaveTrial {
     this.lastRequestAt = this.now();
     return this.fetcher('https://api.radixwave.com' + path, { headers: {
       Accept: 'application/json', Authorization: 'Bearer ' + this.env.RADIXWAVE_API_KEY,
+      'User-Agent': 'ChopperCheck/1.0 (+https://choppercheck.com)',
     }, signal: AbortSignal.timeout(8_000) });
   }
 
@@ -114,14 +118,21 @@ export class RadixwaveTrial {
     try {
       if (!this.state.policyOk || now - this.state.policyCheckedAt >= 15 * 60_000) {
         const response = await this.request('/v1/usage');
-        const body: any = response.ok ? await response.json() : null;
+        const body: any = await response.json().catch(() => null);
         const usage = body?.usage;
         this.state.policyCheckedAt = now;
-        this.state.policyOk = response.ok && usage?.plan === 'free' && usage.overage_billed === false &&
-          finite(usage.units) && usage.units >= 0 && finite(usage.unit_quota) && usage.unit_quota >= 0 &&
-          !body.suspended && body?.limits?.maximum_rest_aircraft >= 250;
+        const checks = {
+          responseOk: response.ok, freePlan: usage?.plan === 'free', noBilledOverage: usage?.overage_billed === false,
+          validUnits: finite(usage?.units) && usage.units >= 0,
+          validQuota: finite(usage?.unit_quota) && usage.unit_quota >= 0,
+          notSuspended: !!body && !body.suspended, restCapacity: finite(body?.limits?.maximum_rest_aircraft) && body.limits.maximum_rest_aircraft >= 250,
+        };
+        const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([name]) => name);
+        this.state.policyOk = failed.length === 0;
         if (!this.state.policyOk) {
-          this.state.result = 'free allowance not verified';
+          // Only status and fixed check names; never copy a provider body, key or error into public health.
+          const code = PUBLIC_ERROR_CODES.has(body?.error) ? ` ${body.error}` : '';
+          this.state.result = `free allowance not verified: HTTP ${response.status}${code}; ${failed.join(', ')}`;
           this.state.nextAt = now + 60_000;
           await this.store.put(STATE_KEY, this.state);
           return;
