@@ -1,12 +1,22 @@
 # Project handover
 
-Night coverage scout prepared: [policy and checks](audits/2026-12-04-night-coverage-scout.md).
+Night coverage scout live in PR #52, merge `792753b`:
+[policy and checks](audits/2026-12-04-night-coverage-scout.md).
 The user requested a one-minute shared comparison scan, clarified as roughly
 two minutes per area with both offshore rectangles active. Night scouts use
 released surplus; fresh airborne helicopters absent from loaded browser feeds
 can enable ten-second global follow-up. Day priority/bursts remain unchanged.
 Hard cap, reserve, Free verification, idle expiry, backoff and 1 January expiry
-remain. Tests pass locally; deployment verification is recorded in the report.
+remain. All 202 tests, CI, Pages and Worker deployment passed. Bounded live
+checks at 01:50–01:53 UTC on 5 December confirmed the new browser code and
+Norway / North Sea / Norway snapshots about one minute apart, 123 seconds
+between Norway snapshots. No extra airborne helicopters appeared in the
+sample; ten-second follow-up is tested synthetically, not claimed from a live
+helicopter. See the [release receipt](audits/2026-12-05-night-scout-release.json).
+The user's subsequent question about keeping aircraft moving during slower
+updates was answered: normal extrapolation is ten seconds, and some matched
+published routes have a separate 45–120-second guide. A broader faded
+speed/heading estimate with explicit age/uncertainty was discussed, not added.
 
 Aircraft identity/photo improvement live in PR #51, merge `e11350e`:
 [implementation and release state](audits/2026-12-04-aircraft-directory.md).

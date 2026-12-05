@@ -1,0 +1,630 @@
+{
+  "applicationCommit": "792753b2a20b9146f39f0d6b62c6129b63cfec2d",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/52",
+  "ci": "https://github.com/onemadpunk/choppercheck/actions/runs/47441041649",
+  "pages": "https://github.com/onemadpunk/choppercheck/actions/runs/47463780012",
+  "worker": "https://github.com/onemadpunk/choppercheck/actions/runs/47463779883",
+  "workflowConclusions": "All completed successfully",
+  "scope": "Four bounded HTTP canaries; no upstream concurrency/load test and no shared browser used. No additional airborne helicopters found in the sampled relay feeds; direct Airplanes.live was not independently queried by this canary. Live ten-second helicopter follow-up was not exercised.",
+  "canaries": [
+    {
+      "phase": "first",
+      "scope": "Bounded HTTP canary, not a provider/concurrency load test or proof of full coverage.",
+      "before": {
+        "checkedAt": "2026-12-05T01:50:30.658Z",
+        "storageAvailable": true,
+        "status": "active",
+        "transport": "pi",
+        "lastResult": "ok, 7 aircraft",
+        "nightScout": {
+          "enabled": true,
+          "mode": "scout",
+          "targetGlobalIntervalSeconds": 60,
+          "scoutIntervalSeconds": 60,
+          "normalNightIntervalSeconds": 600,
+          "additionalReports": 0,
+          "comparison": "Fresh Radixwave airborne helicopters absent from loaded browser inputs; unavailable feeds cannot be compared."
+        },
+        "activeAreas": [],
+        "collectorJob": null,
+        "nextRequestAt": 1796426673207,
+        "reservedUnits": 408,
+        "unitCeiling": 23994,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796426062812,
+        "snapshots": {
+          "north-sea": {
+            "collectedAt": 1796426073000,
+            "aircraft": 7
+          },
+          "norwegian-sea": {
+            "collectedAt": 1796420856001,
+            "aircraft": 6
+          }
+        }
+      },
+      "regions": [
+        {
+          "region": "north-sea",
+          "checkedAt": "2026-12-05T01:50:31.151Z",
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796435430503,
+              "aircraft": 4,
+              "freshPositions": 4,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.lol",
+              "snapshotTime": 1796435431004,
+              "aircraft": 4,
+              "freshPositions": 4,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796435431586,
+              "aircraft": 7,
+              "freshPositions": 7,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796435431586,
+              "aircraft": 4,
+              "freshPositions": 4,
+              "freshAirborneHelicopters": []
+            }
+          ]
+        },
+        {
+          "region": "norway-central",
+          "checkedAt": "2026-12-05T01:50:31.71Z",
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796435431501,
+              "aircraft": 2,
+              "freshPositions": 2,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.lol",
+              "snapshotTime": 1796435431501,
+              "aircraft": 2,
+              "freshPositions": 2,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796435432148,
+              "aircraft": 0,
+              "freshPositions": 0,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796435432148,
+              "aircraft": 2,
+              "freshPositions": 2,
+              "freshAirborneHelicopters": []
+            }
+          ]
+        }
+      ],
+      "after": {
+        "checkedAt": "2026-12-05T01:50:31.791Z",
+        "storageAvailable": true,
+        "status": "active",
+        "transport": "pi",
+        "lastResult": "ok, 7 aircraft",
+        "nightScout": {
+          "enabled": true,
+          "mode": "scout",
+          "targetGlobalIntervalSeconds": 60,
+          "scoutIntervalSeconds": 60,
+          "normalNightIntervalSeconds": 600,
+          "additionalReports": 0,
+          "comparison": "Fresh Radixwave airborne helicopters absent from loaded browser inputs; unavailable feeds cannot be compared."
+        },
+        "activeAreas": [
+          "north-sea",
+          "norwegian-sea"
+        ],
+        "collectorJob": null,
+        "nextRequestAt": 1796426673207,
+        "reservedUnits": 408,
+        "unitCeiling": 23994,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796426062812,
+        "snapshots": {
+          "north-sea": {
+            "collectedAt": 1796426073000,
+            "aircraft": 7
+          },
+          "norwegian-sea": {
+            "collectedAt": 1796420856001,
+            "aircraft": 6
+          }
+        }
+      },
+      "assets": [
+        "./assets/index-KVdsQFVB.js",
+        "./assets/index-BRej0_d2.css"
+      ],
+      "browserComparisonPublished": false
+    },
+    {
+      "phase": "second",
+      "scope": "Bounded HTTP canary, not a provider/concurrency load test or proof of full coverage.",
+      "before": {
+        "checkedAt": "2026-12-05T01:51:32.961Z",
+        "storageAvailable": true,
+        "status": "active",
+        "transport": "pi",
+        "lastResult": "ok, 1 aircraft",
+        "nightScout": {
+          "enabled": true,
+          "mode": "scout",
+          "targetGlobalIntervalSeconds": 60,
+          "scoutIntervalSeconds": 60,
+          "normalNightIntervalSeconds": 600,
+          "additionalReports": 0,
+          "comparison": "Fresh Radixwave airborne helicopters absent from loaded browser inputs; unavailable feeds cannot be compared."
+        },
+        "activeAreas": [
+          "north-sea",
+          "norwegian-sea"
+        ],
+        "collectorJob": null,
+        "nextRequestAt": 1796435516269,
+        "reservedUnits": 409,
+        "unitCeiling": 23994,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796435446015,
+        "snapshots": {
+          "north-sea": {
+            "collectedAt": 1796426073000,
+            "aircraft": 7
+          },
+          "norwegian-sea": {
+            "collectedAt": 1796435456000,
+            "aircraft": 1
+          }
+        }
+      },
+      "regions": [
+        {
+          "region": "north-sea",
+          "checkedAt": "2026-12-05T01:51:33.066Z",
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796435491003,
+              "aircraft": 4,
+              "freshPositions": 4,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796435493511,
+              "aircraft": 7,
+              "freshPositions": 7,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796435493511,
+              "aircraft": 4,
+              "freshPositions": 4,
+              "freshAirborneHelicopters": []
+            }
+          ]
+        },
+        {
+          "region": "norway-central",
+          "checkedAt": "2026-12-05T01:51:33.242Z",
+          "coverageTrial": {
+            "source": "radixwave",
+            "freshAdditionalHelicoptersInRelay": 0,
+            "comparison": "Current relay inputs only; direct browser feeds may also contain these aircraft."
+          },
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796435493501,
+              "aircraft": 2,
+              "freshPositions": 2,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796435493688,
+              "aircraft": 0,
+              "freshPositions": 0,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796435493688,
+              "aircraft": 2,
+              "freshPositions": 2,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796435456000,
+              "aircraft": 1,
+              "freshPositions": 1,
+              "freshAirborneHelicopters": []
+            }
+          ]
+        }
+      ],
+      "after": {
+        "checkedAt": "2026-12-05T01:51:33.302Z",
+        "storageAvailable": true,
+        "status": "active",
+        "transport": "pi",
+        "lastResult": "ok, 1 aircraft",
+        "nightScout": {
+          "enabled": true,
+          "mode": "scout",
+          "targetGlobalIntervalSeconds": 60,
+          "scoutIntervalSeconds": 60,
+          "normalNightIntervalSeconds": 600,
+          "additionalReports": 0,
+          "comparison": "Fresh Radixwave airborne helicopters absent from loaded browser inputs; unavailable feeds cannot be compared."
+        },
+        "activeAreas": [
+          "north-sea",
+          "norwegian-sea"
+        ],
+        "collectorJob": null,
+        "nextRequestAt": 1796435516269,
+        "reservedUnits": 409,
+        "unitCeiling": 23994,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796435446015,
+        "snapshots": {
+          "north-sea": {
+            "collectedAt": 1796426073000,
+            "aircraft": 7
+          },
+          "norwegian-sea": {
+            "collectedAt": 1796435456000,
+            "aircraft": 1
+          }
+        }
+      },
+      "assets": [
+        "./assets/index-KVdsQFVB.js",
+        "./assets/index-BRej0_d2.css"
+      ],
+      "browserComparisonPublished": false
+    },
+    {
+      "phase": "third",
+      "scope": "Bounded HTTP canary, not a provider/concurrency load test or proof of full coverage.",
+      "before": {
+        "checkedAt": "2026-12-05T01:52:52.133Z",
+        "storageAvailable": true,
+        "status": "active",
+        "transport": "pi",
+        "lastResult": "ok, 2 aircraft",
+        "nightScout": {
+          "enabled": true,
+          "mode": "scout",
+          "targetGlobalIntervalSeconds": 60,
+          "scoutIntervalSeconds": 60,
+          "normalNightIntervalSeconds": 600,
+          "additionalReports": 0,
+          "comparison": "Fresh Radixwave airborne helicopters absent from loaded browser inputs; unavailable feeds cannot be compared."
+        },
+        "activeAreas": [
+          "north-sea",
+          "norwegian-sea"
+        ],
+        "collectorJob": null,
+        "nextRequestAt": 1796435577946,
+        "reservedUnits": 410,
+        "unitCeiling": 23994,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796435446015,
+        "snapshots": {
+          "north-sea": {
+            "collectedAt": 1796435517000,
+            "aircraft": 2
+          },
+          "norwegian-sea": {
+            "collectedAt": 1796435456000,
+            "aircraft": 1
+          }
+        }
+      },
+      "regions": [
+        {
+          "region": "north-sea",
+          "checkedAt": "2026-12-05T01:52:52.338Z",
+          "coverageTrial": {
+            "source": "radixwave",
+            "freshAdditionalHelicoptersInRelay": 0,
+            "comparison": "Current relay inputs only; direct browser feeds may also contain these aircraft."
+          },
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796435572501,
+              "aircraft": 4,
+              "freshPositions": 4,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796435572781,
+              "aircraft": 7,
+              "freshPositions": 7,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796435572781,
+              "aircraft": 5,
+              "freshPositions": 5,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796435572781,
+              "aircraft": 2,
+              "freshPositions": 0,
+              "freshAirborneHelicopters": []
+            }
+          ]
+        },
+        {
+          "region": "norway-central",
+          "checkedAt": "2026-12-05T01:52:52.58Z",
+          "coverageTrial": {
+            "source": "radixwave",
+            "freshAdditionalHelicoptersInRelay": 0,
+            "comparison": "Current relay inputs only; direct browser feeds may also contain these aircraft."
+          },
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796435572501,
+              "aircraft": 2,
+              "freshPositions": 1,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796435573020,
+              "aircraft": 1,
+              "freshPositions": 1,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796435573020,
+              "aircraft": 2,
+              "freshPositions": 1,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796435573020,
+              "aircraft": 1,
+              "freshPositions": 0,
+              "freshAirborneHelicopters": []
+            }
+          ]
+        }
+      ],
+      "after": {
+        "checkedAt": "2026-12-05T01:52:52.644Z",
+        "storageAvailable": true,
+        "status": "active",
+        "transport": "pi",
+        "lastResult": "ok, 2 aircraft",
+        "nightScout": {
+          "enabled": true,
+          "mode": "scout",
+          "targetGlobalIntervalSeconds": 60,
+          "scoutIntervalSeconds": 60,
+          "normalNightIntervalSeconds": 600,
+          "additionalReports": 0,
+          "comparison": "Fresh Radixwave airborne helicopters absent from loaded browser inputs; unavailable feeds cannot be compared."
+        },
+        "activeAreas": [
+          "north-sea",
+          "norwegian-sea"
+        ],
+        "collectorJob": null,
+        "nextRequestAt": 1796435577946,
+        "reservedUnits": 410,
+        "unitCeiling": 23994,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796435446015,
+        "snapshots": {
+          "north-sea": {
+            "collectedAt": 1796435517000,
+            "aircraft": 2
+          },
+          "norwegian-sea": {
+            "collectedAt": 1796435456000,
+            "aircraft": 1
+          }
+        }
+      },
+      "assets": [
+        "./assets/index-CKTfYadU.js",
+        "./assets/index-BRej0_d2.css"
+      ],
+      "browserComparisonPublished": true
+    },
+    {
+      "phase": "final",
+      "scope": "Bounded HTTP canary, not a provider/concurrency load test or proof of full coverage.",
+      "before": {
+        "checkedAt": "2026-12-05T01:53:47.02Z",
+        "storageAvailable": true,
+        "status": "active",
+        "transport": "pi",
+        "lastResult": "ok, 1 aircraft",
+        "nightScout": {
+          "enabled": true,
+          "mode": "scout",
+          "targetGlobalIntervalSeconds": 60,
+          "scoutIntervalSeconds": 60,
+          "normalNightIntervalSeconds": 600,
+          "additionalReports": 0,
+          "comparison": "Fresh Radixwave airborne helicopters absent from loaded browser inputs; unavailable feeds cannot be compared."
+        },
+        "activeAreas": [
+          "north-sea",
+          "norwegian-sea"
+        ],
+        "collectorJob": null,
+        "nextRequestAt": 1796435639855,
+        "reservedUnits": 411,
+        "unitCeiling": 23994,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796435446015,
+        "snapshots": {
+          "north-sea": {
+            "collectedAt": 1796435517000,
+            "aircraft": 2
+          },
+          "norwegian-sea": {
+            "collectedAt": 1796435579000,
+            "aircraft": 1
+          }
+        }
+      },
+      "regions": [
+        {
+          "region": "north-sea",
+          "checkedAt": "2026-12-05T01:53:47.225Z",
+          "coverageTrial": {
+            "source": "radixwave",
+            "freshAdditionalHelicoptersInRelay": 0,
+            "comparison": "Current relay inputs only; direct browser feeds may also contain these aircraft."
+          },
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796435627501,
+              "aircraft": 4,
+              "freshPositions": 4,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796435627675,
+              "aircraft": 7,
+              "freshPositions": 7,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796435627675,
+              "aircraft": 5,
+              "freshPositions": 5,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796435627675,
+              "aircraft": 2,
+              "freshPositions": 0,
+              "freshAirborneHelicopters": []
+            }
+          ]
+        },
+        {
+          "region": "norway-central",
+          "checkedAt": "2026-12-05T01:53:47.404Z",
+          "coverageTrial": {
+            "source": "radixwave",
+            "freshAdditionalHelicoptersInRelay": 0,
+            "comparison": "Current relay inputs only; direct browser feeds may also contain these aircraft."
+          },
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796435627501,
+              "aircraft": 1,
+              "freshPositions": 1,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796435627852,
+              "aircraft": 1,
+              "freshPositions": 1,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796435627852,
+              "aircraft": 1,
+              "freshPositions": 1,
+              "freshAirborneHelicopters": []
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796435627852,
+              "aircraft": 1,
+              "freshPositions": 0,
+              "freshAirborneHelicopters": []
+            }
+          ]
+        }
+      ],
+      "after": {
+        "checkedAt": "2026-12-05T01:53:47.464Z",
+        "storageAvailable": true,
+        "status": "active",
+        "transport": "pi",
+        "lastResult": "ok, 1 aircraft",
+        "nightScout": {
+          "enabled": true,
+          "mode": "scout",
+          "targetGlobalIntervalSeconds": 60,
+          "scoutIntervalSeconds": 60,
+          "normalNightIntervalSeconds": 600,
+          "additionalReports": 0,
+          "comparison": "Fresh Radixwave airborne helicopters absent from loaded browser inputs; unavailable feeds cannot be compared."
+        },
+        "activeAreas": [
+          "north-sea",
+          "norwegian-sea"
+        ],
+        "collectorJob": null,
+        "nextRequestAt": 1796435639855,
+        "reservedUnits": 411,
+        "unitCeiling": 23994,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796435446015,
+        "snapshots": {
+          "north-sea": {
+            "collectedAt": 1796435517000,
+            "aircraft": 2
+          },
+          "norwegian-sea": {
+            "collectedAt": 1796435579000,
+            "aircraft": 1
+          }
+        }
+      },
+      "assets": [
+        "./assets/index-CKTfYadU.js",
+        "./assets/index-BRej0_d2.css"
+      ],
+      "browserComparisonPublished": true
+    }
+  ]
+}

@@ -69,6 +69,39 @@ Production build passed with the existing Vite config and bundle-size warnings.
 Worker dry-run packaging passed. The normal phone/desktop built-app smoke
 passed. Crew smoke initially collided with the other local preview server's
 Vite process lock; the sequential rerun passed all 18 checks per viewport.
-Release verification is pending.
+Released in [PR #52](https://github.com/onemadpunk/choppercheck/pull/52), merge
+`792753b2a20b9146f39f0d6b62c6129b63cfec2d`.
+[CI](https://github.com/onemadpunk/choppercheck/actions/runs/47441041649),
+[Pages](https://github.com/onemadpunk/choppercheck/actions/runs/47463780012)
+and [Worker](https://github.com/onemadpunk/choppercheck/actions/runs/47463779883)
+all completed successfully.
+
+Four bounded two-area HTTP canaries at 01:50–01:53 UTC on 5 December confirmed
+the feature-specific health field, active Pi transport and storage, fresh
+Free-policy verification, unchanged 23,994 ceiling and 1 January expiry.
+Reservations advanced from 408 to 411. Accepted original snapshot times were
+Norway 01:50:56, North Sea 01:51:57 and Norway 01:52:59 UTC: 61/62 seconds
+between areas and 123 seconds between Norway observations. Original position
+ages still exceeded the live cutoff between slots. A second-phase Norwegian
+feed had a fresh position; later stale rows were correctly not counted as live.
+The public site published `index-CKTfYadU.js`, `index-BRej0_d2.css` and the
+new comparison endpoint code. The [receipt](2026-12-05-night-scout-release.json)
+preserves the summaries. No concurrent/provider load tests or shared-browser
+visits were used; diagnostics stop here and demand expires normally.
+
+No additional airborne helicopter appeared in the sampled relay feeds.
+Direct Airplanes.live was not independently probed by these HTTP canaries;
+its participation in the browser comparison is established by code/tests,
+not this live sample. Ten-second follow-up was not exercised by a live extra
+helicopter. No new FR24 comparison or parity claim is made.
 This is a scheduling improvement, not proof that Radixwave sees any particular
 missing helicopter or that ChopperCheck now matches FR24.
+
+## Follow-up movement question
+
+The user asked whether slower reports could be bridged by predicting speed
+and direction. Existing general smoothing stops at ten seconds; the separate
+published-route guide estimates only for qualified 45–120-second gaps and
+stops before the destination. A broader faded predicted marker retaining the
+last real report and showing increasing uncertainty was explained as a
+possible improvement. It was not implemented in this scheduling release.

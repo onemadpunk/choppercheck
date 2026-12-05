@@ -1,12 +1,16 @@
 # Feature status
 
-Night coverage scout implementation: [4 December report](audits/2026-12-04-night-coverage-scout.md).
+Night coverage scout live in PR #52, `792753b`:
+[4 December implementation / 5 December release](audits/2026-12-04-night-coverage-scout.md).
 One globally shared night scout per minute is a surplus-funded target, roughly
 two minutes per area when both are active. Browser comparisons include direct
 Airplanes.live; validated extra airborne Radixwave reports enable faster
 follow-up. Incomplete inputs cannot establish universal absence. This does
 not create receiver coverage, automate FR24 or keep old positions live.
-202 local tests pass; release evidence is recorded separately in the report.
+All 202 tests, CI and both deployments passed. Live canaries confirmed global
+minute rotation and published browser comparison code. No additional airborne
+helicopter appeared in this night sample; follow-up remains a synthetic test
+result rather than proof of any particular missing flight's reception.
 
 Aircraft identity/photo improvement live in PR #51, `e11350e`:
 [shared reference snapshot and lookup repair](audits/2026-12-04-aircraft-directory.md).
