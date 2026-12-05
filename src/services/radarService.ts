@@ -1,5 +1,6 @@
 import { AircraftTarget, HelideckWeatherState, HelicopterOperator, InstallationOrAirport, TrailPoint } from '../types/radar';
 import { calculateBearingDeg, calculateDistanceNm, decodeAircraftType } from '../data/aircraftDecoder';
+import { additionalScoutHelicopters, isScoutNight } from './coverageScout';
 import { regionsForView, TRACKING_REGIONS, ViewBounds } from '../utils/trackingRegions';
 import { INSTALLATIONS_AND_AIRPORTS } from '../data/installationsAndAirports';
 import { RecentTurnback, TurnbackTracker } from '../utils/turnbackDetection';
@@ -197,8 +198,21 @@ export function normalizeTraffic(data: any, facility: InstallationOrAirport, now
 // that fails. Its terms: non-commercial use, credit airplanes.live.
 const DIRECT_URL = (lat: number, lon: number, nm: number) => `https://api.airplanes.live/v2/point/${lat}/${lon}/${nm}`;
 let directCooldownUntil = 0, lastDirectAt = 0;
-export const resetDirectCooldown = () => { directCooldownUntil = 0; lastDirectAt = 0; };
+export const resetDirectCooldown = () => { directCooldownUntil = 0; lastDirectAt = 0; lastScoutHint.clear(); };
 const DIRECT_SPACING_MS = 1100;
+const lastScoutHint = new Map<string, number>();
+
+function reportScoutComparison(region: string, feeds: any[], signal: AbortSignal, fetcher: typeof fetch, now: number) {
+  if (!isScoutNight(now) || !['north-sea', 'norway-central'].includes(region) || signal.aborted ||
+    (typeof document !== 'undefined' && document.hidden) || now - (lastScoutHint.get(region) ?? 0) < 20_000) return;
+  const hexes = additionalScoutHelicopters(feeds, now);
+  if (!hexes.length) return;
+  lastScoutHint.set(region, now);
+  // Only Radixwave's own identifiers leave this browser. No other provider's positions or dataset are uploaded.
+  void fetcher(FLIGHT_API_ORIGIN + '/api/coverage-hint', { method: 'POST',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ region, hexes }),
+    signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]) }).catch(() => {});
+}
 
 async function fetchDirect(regionId: string, signal: AbortSignal, fetcher: typeof fetch, now: number): Promise<any | null> {
   const region = TRACKING_REGIONS.find(r => r.id === regionId);
@@ -242,8 +256,9 @@ export async function fetchRegionSnapshot(regionId: string, signal: AbortSignal,
   const relayData = relay.status === 'fulfilled' ? relay.value : null;
   if (!directData && !relayData) throw relay.status === 'rejected' ? relay.reason : new Error('Region unavailable');
   if (!relayData) return directData;
-  if (!directData) return relayData;
   const relayFeeds = Array.isArray(relayData.feeds) ? relayData.feeds : [relayData];
+  reportScoutComparison(regionId, [...(directData ? [directData] : []), ...relayFeeds], signal, fetcher, now);
+  if (!directData) return relayData;
   return { ...relayData, source: ['airplanes.live', relayData.source].filter(Boolean).join(' + '), feeds: [directData, ...relayFeeds] };
 }
 

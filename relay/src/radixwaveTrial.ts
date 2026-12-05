@@ -1,6 +1,7 @@
 import { calculateDistanceNm, decodeAircraftType } from '../../src/data/aircraftDecoder';
 import { REGIONS, type Env, type Snapshot } from './relay';
 import { OFFSHORE_AREAS, areaForRegion, monthlyQueryDelay, radixwaveQueryPlan, monthEnd, RADIXWAVE_MONTHLY_CEILING, RADIXWAVE_RESERVE, type OffshoreArea } from './offshoreBudget';
+import { freshScoutReport, flyingScoutHelicopter, isScoutNight } from '../../src/services/coverageScout';
 
 const MAX_TRIAL_MS = 32 * 86400_000;
 const MAX_ATTEMPTS = RADIXWAVE_MONTHLY_CEILING;
@@ -18,6 +19,10 @@ interface State {
   piJob?: RadixwavePiJob;
   burst?: boolean;
   demand?: Partial<Record<OffshoreArea, number>>;
+  gaps?: Partial<Record<OffshoreArea, { at: number; hexes: string[] }>>;
+  // Only normal cadence deadlines can be shortened. Provider backoffs/lease failures never can.
+  cadenceAt?: number;
+  reservedAt?: number;
 }
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
 const monthOf = (now: number) => new Date(now).toISOString().slice(0, 7);
@@ -73,20 +78,77 @@ export class RadixwaveTrial {
   async health() {
     await this.ready;
     const burst = this.env.RADIXWAVE_UNUSED_QUOTA_BURST === 'true';
-    const plan = radixwaveQueryPlan(this.now(), this.state.limit - this.state.attempts, this.state.limit, this.state.burst);
+    const plan = this.queryPlan();
     return { status: this.configuration(this.now()), lastResult: this.state.result,
       transport: this.env.RADIXWAVE_TRANSPORT === 'pi' ? 'pi' : 'cloud',
       collectorJob: this.state.piJob ? { kind: this.state.piJob.area ? 'aircraft' : 'usage', expiresAt: this.state.piJob.expiresAt } : null,
       activeAreas: this.activeDemands(this.now()).map(([area]) => area),
       startsAt: this.env.RADIXWAVE_TRIAL_START ?? null, endsAt: this.env.RADIXWAVE_TRIAL_UNTIL ?? null,
-      areas: OFFSHORE_AREAS, minimumDayIntervalSeconds: burst ? 10 : 75, minimumNightIntervalSeconds: 600,
+      areas: OFFSHORE_AREAS, minimumDayIntervalSeconds: burst ? 10 : 75,
+      minimumNightIntervalSeconds: this.env.RADIXWAVE_NIGHT_SCOUT === 'true' ? (burst ? 10 : 60) : 600,
       unusedQuotaBurst: { enabled: burst, active: burst && plan.burst, unusedReleasedUnits: plan.unusedReleasedUnits,
         normalDayIntervalSeconds: 75, burstIntervalSeconds: 10 },
+      nightScout: { enabled: this.env.RADIXWAVE_NIGHT_SCOUT === 'true',
+        mode: plan.burst ? 'follow-up/burst' : plan.scout ? 'scout' : 'budget-paced',
+        targetGlobalIntervalSeconds: ((burst && plan.burst) || plan.scout ? plan.delayMs : monthlyQueryDelay(this.now(), this.state.limit - this.state.attempts)) / 1000,
+        scoutIntervalSeconds: 60, normalNightIntervalSeconds: 600,
+        additionalReports: this.gapCount(this.now()), comparison: 'Fresh Radixwave airborne helicopters absent from loaded browser inputs; unavailable feeds cannot be compared.' },
       priorityHoursUtc: '05:00–19:00', nextRequestAt: this.state.nextAt,
       month: this.state.month, reservedUnits: this.state.attempts, unitCeiling: this.state.limit,
       freePlanVerifiedAt: this.state.policyOk ? this.state.policyCheckedAt : null,
       snapshots: Object.fromEntries(Object.entries(this.state.snapshots).map(([area, snap]) => [area, { collectedAt: snap!.now, aircraft: snap!.total }])),
       truncated: this.state.truncated ?? false };
+  }
+
+  private gapCount(now: number): number {
+    return this.activeDemands(now).reduce((count, [area]) => {
+      const gap = this.state.gaps?.[area], snap = this.state.snapshots[area];
+      if (!gap || now - gap.at > 45_000 || gap.at > now || !snap) return count;
+      return count + gap.hexes.filter(hex => snap.ac.some(a => a.hex === hex &&
+        freshScoutReport(a, snap.now, now) && flyingScoutHelicopter(a))).length;
+    }, 0);
+  }
+
+  private queryPlan() {
+    const plan = radixwaveQueryPlan(this.now(), this.state.limit - this.state.attempts, this.state.limit, this.state.burst,
+      { nightScout: this.env.RADIXWAVE_NIGHT_SCOUT === 'true', additionalHelicopter: this.gapCount(this.now()) > 0 });
+    return plan.burst && this.env.RADIXWAVE_UNUSED_QUOTA_BURST !== 'true'
+      ? { ...plan, burst: false, delayMs: plan.scout ? 60_000 : monthlyQueryDelay(this.now(), this.state.limit - this.state.attempts) }
+      : plan;
+  }
+
+  /** Receives only identifiers already supplied by our own Radixwave snapshot, not another provider's data. */
+  async reportCoverage(regionId: string, hexes: string[], otherFeeds: any[] = []): Promise<number> {
+    await this.ready;
+    return this.queuePi(async () => {
+      const now = this.now(), area = areaForRegion(regionId);
+      if (!isScoutNight(now) || !area || this.env.RADIXWAVE_NIGHT_SCOUT !== 'true' || this.configuration(now) !== 'active' ||
+        !this.storageAvailable || !this.activeDemands(now).some(([id]) => id === area)) return 0;
+      const snap = this.state.snapshots[area];
+      const known = new Set(otherFeeds.flatMap(f => (f.ac ?? []).filter((a: any) => freshScoutReport(a, f.now, now))
+        .map((a: any) => String(a.hex).toLowerCase())));
+      const valid = [...new Set(hexes)].filter(hex => !known.has(hex) && snap?.ac.some(a => a.hex === hex &&
+        freshScoutReport(a, snap.now, now) && flyingScoutHelicopter(a)));
+      if (!valid.length) return 0;
+      // A negative comparison from one viewer must not erase another viewer's recent positive comparison.
+      const previous = this.state.gaps?.[area];
+      if (previous && now - previous.at < 10_000) return previous.hexes.length;
+      this.state.gaps = { ...this.state.gaps, [area]: { at: now, hexes: valid } };
+      this.reconsiderCadence();
+      try { await this.store.put(STATE_KEY, this.state); }
+      catch { this.storageAvailable = false; this.state.result = 'Coverage hint storage unavailable'; return 0; }
+      return valid.length;
+    });
+  }
+
+  private reconsiderCadence() {
+    if (this.state.piJob || !this.state.policyOk || this.state.nextAt !== this.state.cadenceAt ||
+      !finite(this.state.reservedAt)) return;
+    const plan = this.queryPlan();
+    const delay = (this.env.RADIXWAVE_UNUSED_QUOTA_BURST === 'true' && plan.burst) || plan.scout
+      ? plan.delayMs : monthlyQueryDelay(this.now(), this.state.limit - this.state.attempts);
+    // Always use the last reservation as origin; repeated visitors cannot slide or multiply the deadline.
+    this.state.nextAt = this.state.cadenceAt = this.state.reservedAt + delay;
   }
 
   async getSnapshot(regionId: string): Promise<Snapshot | null> {
@@ -111,6 +173,7 @@ export class RadixwaveTrial {
       return this.currentSnapshot(area);
     }
     if (this.pending) { await this.pending; return this.currentSnapshot(area); }
+    this.reconsiderCadence();
     if (now < this.state.nextAt) return this.currentSnapshot(area);
     const pending = this.collect();
     this.pending = pending;
@@ -151,6 +214,7 @@ export class RadixwaveTrial {
     const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([name]) => name);
     this.state.policyOk = failed.length === 0;
     if (!this.state.policyOk) {
+      delete this.state.cadenceAt;
       const code = PUBLIC_ERROR_CODES.has(body?.error) ? ` ${body.error}` : '';
       this.state.result = `free allowance not verified: HTTP ${status}${code}; ${failed.join(', ')}`;
       this.state.nextAt = now + 60_000;
@@ -164,6 +228,7 @@ export class RadixwaveTrial {
 
   private acceptAircraft(status: number, data: any, area: OffshoreArea, retry = 60) {
     if (status < 200 || status >= 300) {
+      delete this.state.cadenceAt;
       this.state.nextAt = Math.max(this.state.nextAt, this.now() + Math.max(60_000, Math.min(3600_000, finite(retry) && retry > 0 ? retry * 1000 : 60_000)));
       this.state.result = 'HTTP ' + status;
       if (status === 401 || status === 403) this.state.policyOk = false;
@@ -201,6 +266,7 @@ export class RadixwaveTrial {
   private exhausted(now: number) {
     if (this.state.attempts < this.state.limit) return false;
     this.state.result = 'trial budget exhausted';
+    delete this.state.cadenceAt;
     this.state.nextAt = Math.min(monthEnd(now), Date.parse(this.env.RADIXWAVE_TRIAL_UNTIL!));
     return true;
   }
@@ -208,9 +274,11 @@ export class RadixwaveTrial {
   private reserve(area: OffshoreArea) {
     const box = OFFSHORE_AREAS[area];
     this.state.attempts++;
-    const plan = radixwaveQueryPlan(this.now(), this.state.limit - this.state.attempts, this.state.limit, this.state.burst);
+    const plan = this.queryPlan();
     this.state.burst = this.env.RADIXWAVE_UNUSED_QUOTA_BURST === 'true' && plan.burst;
-    this.state.nextAt = this.now() + (this.state.burst ? plan.delayMs : monthlyQueryDelay(this.now(), this.state.limit - this.state.attempts));
+    this.state.reservedAt = this.now();
+    this.state.nextAt = this.state.cadenceAt = this.now() + (this.state.burst || plan.scout
+      ? plan.delayMs : monthlyQueryDelay(this.now(), this.state.limit - this.state.attempts));
     this.state.result = 'collection reserved';
     return `/v1/aircraft?bbox=${box.south},${box.north},${box.west},${box.east}&limit=250`;
   }
@@ -239,24 +307,27 @@ export class RadixwaveTrial {
         const status = Number.isInteger(result.status) && result.status >= 100 && result.status <= 599 ? result.status : 503;
         if (pending.area) this.acceptAircraft(status, result.body, pending.area, result.retryAfter);
         else {
+          delete this.state.cadenceAt;
           this.verifyUsage(status, result.body, now);
           if (this.state.policyOk) this.state.nextAt = now + 1100;
         }
         delete this.state.piJob;
         await this.store.put(STATE_KEY, this.state);
       } else if (pending && pending.expiresAt < now) {
+        delete this.state.cadenceAt;
         delete this.state.piJob;
         this.state.result = 'Pi collection job expired';
         this.state.nextAt = Math.max(this.state.nextAt, now + 60_000);
         await this.store.put(STATE_KEY, this.state);
       }
+      this.reconsiderCadence();
       if (this.state.piJob || now < this.state.nextAt) return reply;
       const area = this.activeArea(now);
       if (!area) return reply;
       const policyNeeded = !this.state.policyOk || now - this.state.policyCheckedAt >= 15 * 60_000;
       if (!policyNeeded && this.exhausted(now)) { await this.store.put(STATE_KEY, this.state); return reply; }
       const path = policyNeeded ? '/v1/usage' : this.reserve(area);
-      if (policyNeeded) this.state.result = 'Pi allowance check leased';
+      if (policyNeeded) { this.state.result = 'Pi allowance check leased'; delete this.state.cadenceAt; }
       const job: RadixwavePiJob = { id: crypto.randomUUID(), path, expiresAt: now + 45_000, ...(policyNeeded ? {} : { area }) };
       this.state.piJob = job;
       // Persist the lease and data reservation before the Pi can spend a provider unit.
@@ -291,6 +362,7 @@ export class RadixwaveTrial {
       await this.store.put(STATE_KEY, this.state);
     } catch {
       this.state.result = 'trial collection unavailable';
+      delete this.state.cadenceAt;
       this.state.nextAt = Math.max(this.state.nextAt, this.now() + 60_000);
     }
   }

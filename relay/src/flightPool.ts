@@ -6,6 +6,7 @@ import { collectSchedule, scheduleSupported, validScheduleDate } from './schedul
 import { SCHEDULE_BOARDS, supportsScheduleDate, ukScheduleDate, type ScheduleSource } from '../../src/types/schedules';
 import { activeSupplementalState, IngestError, readSupplemental, supplementalHealth, supplementRegion, type SupplementalState } from './supplemental';
 import { addRadixwaveTrial, RadixwaveTrial } from './radixwaveTrial';
+import { coverageHint } from './coverageHint';
 
 interface PoolContext {
   storage: { get<T>(key: string): Promise<T | undefined>; put<T>(key: string, value: T): Promise<void> };
@@ -99,6 +100,11 @@ export class FlightPool {
   async fetch(request: Request): Promise<Response> {
     await this.ready;
     const url = new URL(request.url);
+    if (url.pathname === '/api/coverage-hint') return coverageHint(request, (region, hexes) => {
+      const answer = this.answers.get(region);
+      const base = supplementRegion(answer?.status === 200 ? JSON.parse(answer.body) : null, this.supplemental, region, this.now());
+      return this.radixwave.reportCoverage(region, hexes, base?.feeds ?? (base ? [base] : []));
+    });
     if (url.pathname === '/api/ingest/supplemental') {
       if (request.method !== 'POST') return new Response('POST only', { status: 405 });
       try {

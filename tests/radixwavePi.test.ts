@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { RadixwaveTrial } from '../relay/src/radixwaveTrial';
 import { FlightPool } from '../relay/src/flightPool';
+import worker from '../relay/src/index';
 import type { Env } from '../relay/src/relay';
 
 const START = Date.parse('2026-12-04T10:00:00Z');
@@ -17,6 +18,118 @@ function storage() {
     async put(key: string, value: unknown) { values.set(key, structuredClone(value)); } };
 }
 const noCloud = (async () => { throw new Error('Pi transport must not query the provider from Cloudflare'); }) as typeof fetch;
+
+async function nightScout() {
+  let now = Date.parse('2026-12-04T22:00:00Z');
+  const store = storage(), env: Env = { ...ENV, RADIXWAVE_UNUSED_QUOTA_BURST: 'true', RADIXWAVE_NIGHT_SCOUT: 'true' };
+  const trial = new RadixwaveTrial(store, env, noCloud, () => now);
+  await trial.getSnapshot('north-sea');
+  const check = (await trial.exchangePi(undefined)).job!;
+  now += 10_000; await trial.exchangePi({ jobId: check.id, status: 200, body: usage() });
+  now += 10_000; const first = (await trial.exchangePi(undefined)).job!;
+  now += 10_000; await trial.exchangePi({ jobId: first.id, status: 200, body: data(now) });
+  return { trial, store, env, now: () => now, set: (time: number) => { now = time; } };
+}
+
+test('one global scout minute rotates the two active offshore areas, including after restart', async () => {
+  const x = await nightScout(); let trial = x.trial;
+  assert.equal((await trial.health()).nightScout.mode, 'scout');
+  assert.equal((await trial.health()).nextRequestAt, x.now() + 50_000);
+  await trial.getSnapshot('norway-central');
+  assert.equal((await trial.exchangePi(undefined)).job, null);
+  x.set((await trial.health()).nextRequestAt);
+  trial = new RadixwaveTrial(x.store, x.env, noCloud, x.now);
+  const second = (await trial.exchangePi(undefined)).job!;
+  assert.equal(second.area, 'norwegian-sea');
+  assert.equal((await trial.health()).nextRequestAt, x.now() + 60_000);
+  x.set(x.now() + 10_000);
+  await trial.exchangePi({ jobId: second.id, status: 200, body: data(x.now(), { lat: 65, lon: 7 }) });
+  x.set((await trial.health()).nextRequestAt);
+  await trial.getSnapshot('north-sea'); await trial.getSnapshot('norway-central');
+  const third = (await trial.exchangePi(undefined)).job!;
+  assert.equal(third.area, 'north-sea');
+  assert.equal((await trial.health()).reservedUnits, 3);
+});
+
+test('validated browser comparison enables shared ten-second follow-up; 100 viewers and restarts cannot multiply leases', async () => {
+  const x = await nightScout();
+  const positives = await Promise.all(Array.from({ length: 100 }, () => x.trial.reportCoverage('north-sea', ['407abc'])));
+  assert.ok(positives.every(count => count === 1));
+  assert.equal((await x.trial.health()).nightScout.additionalReports, 1);
+  assert.equal((await x.trial.health()).nightScout.targetGlobalIntervalSeconds, 10);
+  const trial = new RadixwaveTrial(x.store, x.env, noCloud, x.now);
+  const replies = await Promise.all(Array.from({ length: 100 }, () => trial.exchangePi(undefined)));
+  assert.equal(replies.filter(r => r.job).length, 1);
+  assert.equal((await trial.health()).reservedUnits, 2);
+  const job = replies.find(r => r.job)!.job!;
+  x.set(x.now() + 10_000);
+  await trial.exchangePi({ jobId: job.id, status: 200, body: data(x.now()) });
+  // The positive hint expires even if no viewer sends a later comparison; an empty result cannot sustain fast mode.
+  x.set(x.now() + 40_000);
+  assert.equal((await trial.health()).nightScout.additionalReports, 0);
+  assert.equal((await trial.health()).nightScout.targetGlobalIntervalSeconds, 60);
+});
+
+test('forged, stale, ground, unknown-altitude and relay-duplicate nominations cannot enable fast collection', async () => {
+  const x = await nightScout();
+  assert.equal(await x.trial.reportCoverage('north-sea', ['abcdef']), 0);
+  assert.equal(await x.trial.reportCoverage('norway-central', ['407abc']), 0);
+  assert.equal(await x.trial.reportCoverage('north-sea', ['407abc'], [{ now: x.now(), ac: data(x.now()).aircraft }]), 0);
+  const next = (await x.trial.health()).nextRequestAt;
+  x.set(x.now() + 50_000);
+  assert.equal(await x.trial.reportCoverage('north-sea', ['407abc']), 0);
+  const job = (await x.trial.exchangePi(undefined)).job!;
+  x.set(x.now() + 10_000);
+  await x.trial.exchangePi({ jobId: job.id, status: 200, body: data(x.now(), { alt_baro: 'ground' }) });
+  assert.equal(await x.trial.reportCoverage('north-sea', ['407abc']), 0);
+  assert.equal((await x.trial.health()).nextRequestAt, next + 60_000);
+  x.set((await x.trial.health()).nextRequestAt); await x.trial.getSnapshot('north-sea');
+  const unknown = (await x.trial.exchangePi(undefined)).job!;
+  x.set(x.now() + 10_000);
+  await x.trial.exchangePi({ jobId: unknown.id, status: 200, body: data(x.now(), { alt_baro: undefined }) });
+  assert.equal(await x.trial.reportCoverage('north-sea', ['407abc']), 0);
+});
+
+test('coverage hints cannot shorten provider backoff or revive idle demand', async () => {
+  const x = await nightScout();
+  await x.trial.reportCoverage('north-sea', ['407abc']);
+  const job = (await x.trial.exchangePi(undefined)).job!;
+  x.set(x.now() + 10_000);
+  await x.trial.exchangePi({ jobId: job.id, status: 429, retryAfter: 180, body: {} });
+  const deadline = (await x.trial.health()).nextRequestAt;
+  await x.trial.reportCoverage('north-sea', ['407abc']);
+  assert.equal((await x.trial.health()).nextRequestAt, deadline);
+  assert.ok(deadline >= x.now() + 180_000);
+  assert.equal((await x.trial.exchangePi(undefined)).job, null);
+  x.set(deadline + 1);
+  assert.equal(await x.trial.reportCoverage('north-sea', ['407abc']), 0);
+  assert.deepEqual((await x.trial.health()).activeAreas, []);
+  assert.equal((await x.trial.exchangePi(undefined)).job, null);
+});
+
+test('browser control bypasses the edge flight cache and reaches the same durable coordinator without reserving another unit', async () => {
+  const x = await nightScout();
+  const pool = new FlightPool({ storage: x.store, blockConcurrencyWhile: fn => fn() }, x.env,
+    { now: x.now, fetch: noCloud, sleep: async () => {} });
+  const env: Env = { ...x.env, FLIGHT_POOL: { idFromName: name => { assert.equal(name, 'all-regions-v1'); return name; },
+    get: () => ({ fetch: request => pool.fetch(request) }) } };
+  const response = await worker.fetch(new Request('https://relay/api/coverage-hint', { method: 'POST',
+    headers: { Origin: 'https://choppercheck.com' }, body: JSON.stringify({ region: 'north-sea', hexes: ['407abc'] }) }), env);
+  assert.equal(response.status, 200); assert.equal((await response.json()).accepted, 1);
+  const health: any = await (await pool.fetch(new Request('https://pool/health'))).json();
+  assert.equal(health.radixwaveTrial.reservedUnits, 1);
+  assert.equal(health.radixwaveTrial.nightScout.additionalReports, 1);
+});
+
+test('disabling bursts keeps the minute scout even when a valid additional helicopter is nominated', async () => {
+  const x = await nightScout();
+  const trial = new RadixwaveTrial(x.store, { ...x.env, RADIXWAVE_UNUSED_QUOTA_BURST: undefined }, noCloud, x.now);
+  assert.equal(await trial.reportCoverage('north-sea', ['407abc']), 1);
+  const health = await trial.health();
+  assert.equal(health.nightScout.mode, 'scout'); assert.equal(health.nightScout.targetGlobalIntervalSeconds, 60);
+  assert.equal(health.nextRequestAt, x.now() + 50_000);
+  assert.equal((await trial.exchangePi(undefined)).job, null);
+});
 
 test('unused-quota burst keeps fresh regional reports while 100 viewers still share one persisted lease', async () => {
   let now = START; const store = storage(), env: Env = { ...ENV, RADIXWAVE_UNUSED_QUOTA_BURST: 'true' };

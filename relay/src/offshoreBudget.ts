@@ -35,10 +35,14 @@ export function monthlyQueryDelay(now: number, remainingUnits: number): number {
  * Hysteresis keeps fast collection running until the accumulated surplus is nearly spent.
  * The caller still persists every reservation and enforces the independent hard monthly cap.
  */
-export function radixwaveQueryPlan(now: number, remainingUnits: number, ceiling: number, wasBurst = false) {
+export function radixwaveQueryPlan(now: number, remainingUnits: number, ceiling: number, wasBurst = false,
+  options: { nightScout?: boolean; additionalHelicopter?: boolean } = {}) {
   const month = weightedMonth(now);
   const released = ceiling > 0 ? Math.floor(ceiling * (month.total - month.remaining) / month.total) : 0;
   const unusedReleasedUnits = Math.max(0, released - (ceiling - remainingUnits));
-  const burst = remainingUnits > 0 && month.daytime && unusedReleasedUnits >= (wasBurst ? 10 : 120);
-  return { burst, unusedReleasedUnits, delayMs: burst ? 10_000 : monthlyQueryDelay(now, remainingUnits) };
+  const burst = remainingUnits > 0 && (month.daytime || (options.nightScout === true && options.additionalHelicopter === true)) &&
+    unusedReleasedUnits >= (wasBurst ? 10 : 120);
+  const scout = !month.daytime && options.nightScout === true && remainingUnits > 0 && unusedReleasedUnits >= 10;
+  return { burst, scout, unusedReleasedUnits,
+    delayMs: burst ? 10_000 : scout ? 60_000 : monthlyQueryDelay(now, remainingUnits) };
 }

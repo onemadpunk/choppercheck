@@ -59,3 +59,23 @@ test('quota-consuming queries are scoped to offshore views; adjacent shore bases
   assert.ok(ns.south <= 57.2 && ns.west <= -2.2); // Aberdeen ground context
   assert.ok(no.south <= 65.3 && no.north >= 66.1 && no.east >= 8.1); // Heidrun/Norne area
 });
+
+test('night scouting and follow-up spend only released surplus, then return to weighted pacing', () => {
+  const now = Date.parse('2026-12-04T22:00:00Z');
+  assert.equal(radixwaveQueryPlan(now, 23500, 24000, false, { nightScout: true }).delayMs, 60_000);
+  assert.equal(radixwaveQueryPlan(now, 23500, 24000, false,
+    { nightScout: true, additionalHelicopter: true }).delayMs, 10_000);
+  assert.ok(radixwaveQueryPlan(now, 20000, 24000, true,
+    { nightScout: true, additionalHelicopter: true }).delayMs >= 600_000);
+  for (const date of ['2026-12-01', '2027-02-01', '2028-02-01']) for (const idleDays of [0, 3, 10]) {
+    const start = Date.parse(date + 'T00:00:00Z'), end = monthEnd(start);
+    let time = start + idleDays * 86400_000, used = 0, last = time, burst = false;
+    while (time < end && used < 24000) {
+      last = time; used++;
+      const plan = radixwaveQueryPlan(time, 24000 - used, 24000, burst,
+        { nightScout: true, additionalHelicopter: true });
+      burst = plan.burst; time += plan.delayMs;
+    }
+    assert.ok(used <= 24000); assert.ok(last > end - 86400_000);
+  }
+});

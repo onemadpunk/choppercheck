@@ -5,8 +5,9 @@ declare const caches: { default: { match(key: string): Promise<Response | undefi
 
 export default {
   fetch(request: Request, env: Env): Promise<Response> {
-    if (new URL(request.url).pathname === '/api/ingest/supplemental') {
-      if (request.method !== 'POST') return Promise.resolve(new Response('POST only', { status: 405 }));
+    const path = new URL(request.url).pathname;
+    if (path === '/api/ingest/supplemental' || path === '/api/coverage-hint') {
+      if (path === '/api/ingest/supplemental' && request.method !== 'POST') return Promise.resolve(new Response('POST only', { status: 405 }));
       if (!env.FLIGHT_POOL) return Promise.resolve(new Response('Collector unavailable', { status: 503 }));
       return env.FLIGHT_POOL.get(env.FLIGHT_POOL.idFromName('all-regions-v1')).fetch(request)
         .catch(() => new Response('Collector unavailable', { status: 503 }));
