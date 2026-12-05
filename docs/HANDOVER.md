@@ -1,6 +1,6 @@
 # Project handover
 
-Journey consolidation implemented on `codex/journey-view`:
+Journey consolidation live in PR #54, merge `078b130`:
 [behaviour and verification](audits/2026-12-05-journey-view.md).
 Flights has an optional My journey tab in Crew and Pro, with up to six
 browser-local published flights/manual connections, ordering and explicit
@@ -10,7 +10,13 @@ callsign matches can open existing aircraft reports, including ground context,
 without confirming the flown leg or changing saved traffic filters/home rig.
 Official resources remain available in a compact disclosure. The existing
 two-minute schedule cache is reused; flight quota policy and relay are unchanged.
-Release state is recorded in the linked report; broader polish, quota
+All 217 tests, local browser checks, CI and Pages passed. At 21:37–21:39 UTC
+the public bundle matched and an isolated phone browser displayed both tabs,
+all resource links, and a manual test connection across reload/Crew/Pro before
+removal. Sumburgh's three retrieved boards were empty at night; a populated
+published-leg save/match is tested synthetically, not established by that live
+sample. See the [release receipt](audits/2026-12-05-journey-release.json).
+Broader polish, quota
 prioritisation and full factual review remain separate work.
 
 Tracking-gap improvement live in PR #53, merge `068aee4`:

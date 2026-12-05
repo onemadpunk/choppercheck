@@ -69,6 +69,18 @@ three widths) and whole-site phone/desktop checks pass. Reviewed journey
 screenshots preserve the existing colours and clear per-leg hierarchy.
 The build retains the existing Vite config/chunk-size warnings.
 
-Release results will be recorded after publication. The user’s browser and its
-saved layout are not used for tests. No Worker deployment is needed for this
-frontend change.
+PR #54 is merged as `078b130`. CI and Pages deployment completed successfully;
+no Worker deployment was triggered or needed. The
+[release receipt](2026-12-05-journey-release.json) records the runs and checks.
+At 21:37–21:39 UTC the public bundle `index-Bvt2mL-d.js` matched the local build.
+An isolated phone browser rendered My journey in Crew and Pro, all nine official
+links and no page errors/overflow. Sumburgh, Bristow and OHS boards for EGPB
+were retrieved but empty in this night sample. No populated live published-leg
+save, callsign association or complete flight coverage is claimed from it.
+
+A clearly labelled manual UI-test connection, without a flight identifier,
+was created only in a disposable browser context, retained across reload,
+shown in Pro and removed. The home rig stayed unchanged. The first manual
+canary used an over-specific label selector and timed out; correcting the
+harness to use the form combobox passed without an application change.
+The user's browser/profile and saved layout/favourites were not used.

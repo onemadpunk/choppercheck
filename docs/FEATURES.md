@@ -1,12 +1,16 @@
 # Feature status
 
-Journey consolidation implemented on `codex/journey-view`:
+Journey consolidation live in PR #54, `078b130`:
 [5 December journey report](audits/2026-12-05-journey-view.md).
 The optional Crew/Pro My journey tab saves published flights and manual
 connections on this browser. Ordered legs, current dated callsign associations,
 source/status freshness and ground context are separate from confirmed flown
 legs or through connections. It adds no aircraft coverage or paid service.
-The linked report records verification and release state.
+All 217 tests, local browser checks, CI and Pages passed. A 21:37–21:39 UTC
+isolated live phone check confirmed the deployed bundle, Crew/Pro tabs,
+resource links and manual-connection persistence/removal. The night boards
+were empty; populated published-leg associations remain synthetic checks.
+See the [receipt](audits/2026-12-05-journey-release.json).
 
 Tracking-gap display live in PR #53, `068aee4`:
 [5 December report](audits/2026-12-05-tracking-gaps.md).

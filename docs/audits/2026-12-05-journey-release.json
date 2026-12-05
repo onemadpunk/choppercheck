@@ -1,0 +1,65 @@
+{
+  "applicationCommit": "078b130e094fb98ede25bf03ceb29f07e67cdf36",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/54",
+  "ci": "https://github.com/onemadpunk/choppercheck/actions/runs/47571522140",
+  "pages": "https://github.com/onemadpunk/choppercheck/actions/runs/47571877889",
+  "workflowConclusions": "Both completed successfully; Worker deployment not required or triggered.",
+  "local": {
+    "typecheck": "pass",
+    "hookOrderLint": "pass",
+    "tests": 217,
+    "build": "pass",
+    "journeySmokes": {
+      "widths": [
+        390,
+        320,
+        1366
+      ],
+      "checksPerWidth": 15
+    },
+    "existingSmokes": "Crew, weather, aircraft, tracking and whole-site phone/desktop passed"
+  },
+  "live": {
+    "at": "2026-12-05T21:37:49.297Z",
+    "scope": "Bounded public UI check in a disposable browser context; not a connection or aircraft-coverage verification.",
+    "bundle": "./assets/index-Bvt2mL-d.js",
+    "matchesLocalBundle": true,
+    "errors": [],
+    "checks": [
+      "Deployed bundle contains journey UI and storage key",
+      "Crew empty journey rendered",
+      "Empty journey retained on reload",
+      "Same plan visible in Pro",
+      "All nine official-resource links retained",
+      "No page errors or horizontal overflow"
+    ],
+    "publishedBoardCheck": {
+      "base": "EGPB",
+      "date": "2026-12-05",
+      "availablePublishedRows": 0,
+      "retrievedEmpty": [
+        "Sumburgh Airport",
+        "Bristow",
+        "OHS"
+      ],
+      "chc": "Official link only",
+      "nhv": "Not imported for this base",
+      "limit": "No populated live published-leg save or aircraft association established in this night sample."
+    },
+    "manualCanary": {
+      "at": "2026-12-05T21:39:50.001Z",
+      "scope": "A clearly labelled, user-entered UI test connection in a disposable browser; no published flight was fabricated or plan uploaded.",
+      "added": true,
+      "persistedOnReload": true,
+      "visibleInPro": true,
+      "removed": true,
+      "homeRigPreserved": true
+    },
+    "harnessNote": "The first manual canary attempt timed out on an over-specific label selector. Corrected to the form combobox and passed; no application change was needed."
+  },
+  "limitations": [
+    "Synthetic populated-board/cancellation/aircraft cases validate software behaviour, not actual flown legs, connections or coverage.",
+    "Plans are browser-local; user browser and its saved layout/favourites were not touched.",
+    "No new aircraft source, free allowance change, Pi change or paid plan."
+  ]
+}
