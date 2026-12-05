@@ -1,5 +1,12 @@
 # Feature status
 
+Pro flight-panel/header polish implemented on `codex/flight-panel-polish`:
+[5 December panel report](audits/2026-12-05-flight-panels.md).
+Tools groups existing secondary actions; aircraft/operator selectors, clear
+filter results and keyboard report buttons improve the narrow flight panel.
+Existing weather and data semantics are unchanged. Verification and release
+state are recorded in the report; this adds no aircraft coverage.
+
 Journey consolidation live in PR #54, `078b130`:
 [5 December journey report](audits/2026-12-05-journey-view.md).
 The optional Crew/Pro My journey tab saves published flights and manual

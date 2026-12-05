@@ -42,7 +42,7 @@
   border-bottom: 1px solid #233348;
 }
 .cc-app-header button { border-radius: 9px; }
-.cc-app-header button:focus-visible,
+.cc-app-header :is(button, summary, select):focus-visible,
 .cc-main-nav button:focus-visible,
 .map-installation-filter :is(button, summary, input):focus-visible {
   outline: 2px solid var(--cc-accent);

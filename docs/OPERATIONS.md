@@ -217,6 +217,14 @@ removes a plan without clearing favourites or interface preferences. No source
 time or original aircraft timestamp is renewed by a saved journey. See the
 [journey report](audits/2026-12-05-journey-view.md).
 
+`npm run smoke:panels` uses isolated synthetic aircraft and intercepts every
+non-local request. It checks Pro header Tools, viewport bounds/layering,
+keyboard/dismissal, existing selectors/actions and flight filtering/pinning at
+320/390/768/1366/1920 pixels. It owns preview port 4182 and runs in both CI and
+Pages after the journey smoke. Run preview smokes sequentially. See the
+[flight-panel report](audits/2026-12-05-flight-panels.md); no relay deployment or
+provider configuration is needed for this interface change.
+
 ### Recorded live entitlement
 
 The Pi's additional adsb.fi snapshot path uses the contributing home network,

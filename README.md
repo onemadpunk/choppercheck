@@ -39,6 +39,11 @@ The [crew dashboard report](docs/audits/2026-11-30-crew-dashboard.md) describes 
 
 ## Published flight boards
 
+The Pro header's **Tools** groups location/region selection, feed details,
+alerts, view switching, compass, GPS and installation. The flight panel has
+labelled aircraft/operator filters and keyboard report buttons. See the
+[flight-panel report](docs/audits/2026-12-05-flight-panels.md) for release checks.
+
 Published flight information is available under **Flights → Flight boards**
 in Crew view and the Pro flight panel. It combines separate Sumburgh airport
 movements and supported operator boards, with source links, date, search and
