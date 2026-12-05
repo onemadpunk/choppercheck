@@ -4,6 +4,7 @@ import { ScheduleBoard } from './ScheduleBoard';
 import { CrewNavigation } from './CrewNavigation';
 import { FlightPositions } from './FlightPositions';
 import { reportAge } from '../utils/aircraftMemory';
+import type { OffshoreCheck } from '../types/coverage';
 import { isRotaryAircraft } from '../utils/dataQuality';
 import { plainDayAnswer } from '../utils/solarAndMetUtils';
 import { calculateDistanceNm } from '../data/aircraftDecoder';
@@ -73,7 +74,7 @@ export function SimpleHome({
   hasForecast,
   flights,
   feedState,
-  lastSeenFlights, groundReports = [], feedProvider, feedCheckedAt, weatherLoading, forecastCheckedAt,
+  lastSeenFlights, groundReports = [], feedProvider, feedCheckedAt, offshoreChecks, motionEnabled, weatherLoading, forecastCheckedAt,
   cachedForecastSavedAt, weatherModelId, airframePresetId, shoreBase, shoreBases,
   onRefreshWeather, onOpenWeather,
   initialScreen = 'home',
@@ -95,6 +96,8 @@ export function SimpleHome({
   groundReports?: AircraftTarget[];
   feedProvider: string;
   feedCheckedAt: number | null;
+  offshoreChecks?: OffshoreCheck[];
+  motionEnabled?: boolean;
   weatherLoading: boolean;
   forecastCheckedAt: number | null;
   cachedForecastSavedAt: string | null;
@@ -265,7 +268,7 @@ export function SimpleHome({
     <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1" aria-label="Flight views">
       {(['positions','schedule'] as const).map(tab => <button key={tab} aria-pressed={flightTab === tab} onClick={() => setFlightTab(tab)} className={`min-h-11 rounded-lg text-sm font-semibold cursor-pointer ${flightTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{tab === 'positions' ? 'Helicopters' : 'Flight boards'}</button>)}
     </div>
-    {flightTab === 'positions' ? <FlightPositions flights={flights} lastSeenFlights={lastSeenFlights} groundReports={groundReports} facility={facility} facilities={facilities} feedState={feedState} onSelectFlight={onSelectFlight} /> : <ScheduleBoard base={shoreBase} bases={shoreBases} />}
+    {flightTab === 'positions' ? <FlightPositions flights={flights} lastSeenFlights={lastSeenFlights} groundReports={groundReports} facility={facility} facilities={facilities} feedState={feedState} offshoreChecks={offshoreChecks} motionEnabled={motionEnabled} onSelectFlight={onSelectFlight} /> : <ScheduleBoard base={shoreBase} bases={shoreBases} />}
   </main></div>{nav}</div>;
 
   return (

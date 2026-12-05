@@ -90,7 +90,11 @@ export class FlightPool {
   private async response(answer: Answer, region?: string): Promise<Response> {
     const ttl = Math.max(0, Math.ceil((answer.expires - this.now()) / 1000));
     let body = region ? supplementRegion(answer.status === 200 ? JSON.parse(answer.body) : null, this.supplemental, region, this.now()) : null;
-    if (region) body = addRadixwaveTrial(body, await this.radixwave.getSnapshot(region), region, this.now());
+    if (region) {
+      body = addRadixwaveTrial(body, await this.radixwave.getSnapshot(region), region, this.now());
+      const offshoreCheck = await this.radixwave.publicCadence(region);
+      if (body && offshoreCheck) body = { ...body, offshoreCheck };
+    }
     const status = body ? 200 : answer.status;
     return new Response(body ? JSON.stringify(body) : answer.body, { status, headers: {
       ...HEADERS, 'Cache-Control': `public, max-age=${ttl}`, ...(status === 503 ? { 'Retry-After': '10' } : {}),

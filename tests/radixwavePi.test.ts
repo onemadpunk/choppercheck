@@ -131,6 +131,21 @@ test('disabling bursts keeps the minute scout even when a valid additional helic
   assert.equal((await trial.exchangePi(undefined)).job, null);
 });
 
+test('public cadence describes the shared deadline without spending quota or exposing private policy data', async () => {
+  const x = await nightScout();
+  const before = (await x.trial.health()).reservedUnits;
+  const cadence = (await x.trial.publicCadence('north-sea'))!;
+  assert.equal(cadence.state,'scheduled'); assert.equal(cadence.mode,'scout');
+  assert.equal(cadence.targetIntervalSeconds,60);
+  assert.equal(cadence.nextSharedCheckAt,(await x.trial.health()).nextRequestAt);
+  assert.equal((await x.trial.health()).reservedUnits,before);
+  assert.equal(await x.trial.publicCadence('south-uk'),null);
+  assert.ok(!JSON.stringify(cadence).includes('private-test-key'));
+  assert.ok(!JSON.stringify(cadence).includes('unitCeiling'));
+  const expired = new RadixwaveTrial(x.store,x.env,noCloud,()=>Date.parse(ENV.RADIXWAVE_TRIAL_UNTIL!));
+  assert.equal(await expired.publicCadence('north-sea'),null);
+});
+
 test('unused-quota burst keeps fresh regional reports while 100 viewers still share one persisted lease', async () => {
   let now = START; const store = storage(), env: Env = { ...ENV, RADIXWAVE_UNUSED_QUOTA_BURST: 'true' };
   let trial = new RadixwaveTrial(store, env, noCloud, () => now);

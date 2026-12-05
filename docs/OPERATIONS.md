@@ -58,6 +58,9 @@ node scripts/audit-interactions.mjs
 
 # Simulate concurrent cache misses locally; no external requests are made.
 npx tsx scripts/audit-cache.ts
+
+# Bounded paired relay/direct helicopter comparison; always choose a new output name.
+npx tsx scripts/audit-helicopter-coverage.ts --output docs/audits/YYYY-MM-DD-coverage.json --samples 3 --interval 30
 ```
 
 Browser scripts write to `docs/audits/<UTC-date>-browser/` and `...-interactions/`. They use `CHROMIUM_PATH` if supplied, otherwise Playwright's installed Chromium. A fresh same-day run replaces those same-day files; archive them first when retaining multiple runs.

@@ -229,10 +229,10 @@ try {
     await page.getByLabel('Known destination for BHL64B',{exact:true}).selectOption('wos-glen-lyon-fpso');
     await page.getByRole('button',{name:'View report and route context on map',exact:true}).click();
     await page.getByText(/Coverage gap · current position unknown/).waitFor();
-    await page.locator('.leaflet-tooltip').filter({hasText:/ESTIMATE.*last real report/}).waitFor();
+    await page.getByText(/EST · BHL64B/).waitFor();
     assert.equal(await page.locator('.leaflet-tooltip').filter({hasText:/BHL64B/}).filter({hasNotText:/ESTIMATE/}).count(),0);
     if (name === 'phone') await page.waitForFunction(() => {
-      const estimate = [...document.querySelectorAll('.leaflet-tooltip')].find(el => el.textContent.includes('ESTIMATE'));
+      const estimate = document.querySelector('[data-estimated-hex="A00505"]');
       const panel = document.querySelector('section[aria-label="Published flight-board match"]')?.closest('.fixed');
       return estimate && panel && estimate.getBoundingClientRect().bottom < panel.getBoundingClientRect().top;
     });

@@ -127,6 +127,21 @@ The model route check samples the selected model along the direct track and 18 N
 
 The configured wind/sea/cloud thresholds and HCA categories are code assumptions with cited comments and tests. This audit checks software behaviour, not operator-specific approval or a full independent validation of the underlying standards. The released SAR reference panel now supplies distances and estimated transit information without choosing a winch or landing transfer. It does not determine a routine crew-change method.
 
+## Tracking gap display
+
+The subsequent [tracking-gap display](audits/2026-12-05-tracking-gaps.md)
+uses independent `helicopterMotion.ts` geometry. Guarded 10–120-second
+estimates have a faded marker, age, fixed source point and dashed tether.
+Qualified selected route estimates can supply the displayed geometry.
+Live arrays, trails, alerts and ETA inputs remain unchanged. The remembered
+`choppercheck_motion_estimates` setting changes display only. The report
+documents the guards and their unvalidated accuracy limits.
+
+`offshoreCheck` in regular region replies exposes only shared-slot state,
+deadline, target interval, active-area count and metadata time. Frontend
+status uses these replies, with no independent health/provider polling.
+A shared deadline is not a per-aircraft refresh or arrival guarantee.
+
 ## Night coverage scout
 
 The night coverage scout uses `src/services/coverageScout.ts` to compare raw

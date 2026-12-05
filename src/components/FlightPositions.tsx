@@ -6,10 +6,15 @@ import { LAST_SEEN_LIMIT_MS, reportAge } from '../utils/aircraftMemory';
 import { GroundReports } from './GroundReports';
 import { PublishedFlightRoute } from './PublishedFlightRoute';
 import { INSTALLATIONS_AND_AIRPORTS } from '../data/installationsAndAirports';
+import { TrackingStatus } from './TrackingStatus';
+import { OffshoreCheckStatus } from './OffshoreCheckStatus';
+import type { OffshoreCheck } from '../types/coverage';
 
-export function FlightPositions({ flights, lastSeenFlights, groundReports = [], facility, facilities = INSTALLATIONS_AND_AIRPORTS, feedState, onSelectFlight }: {
+export function FlightPositions({ flights, lastSeenFlights, groundReports = [], facility, facilities = INSTALLATIONS_AND_AIRPORTS, feedState, offshoreChecks, motionEnabled, onSelectFlight }: {
   flights: AircraftTarget[]; lastSeenFlights: AircraftTarget[]; groundReports?: AircraftTarget[]; facility: InstallationOrAirport;
   facilities?: InstallationOrAirport[];
+  offshoreChecks?: OffshoreCheck[];
+  motionEnabled?: boolean;
   feedState: 'loading' | 'available' | 'partial' | 'unavailable'; onSelectFlight: (flight: AircraftTarget) => void;
 }) {
   const [search, setSearch] = useState('');
@@ -24,6 +29,7 @@ export function FlightPositions({ flights, lastSeenFlights, groundReports = [], 
       retained: lastSeenFlights.filter(flight => match(flight) && flight.observedAt !== undefined && now - flight.observedAt <= LAST_SEEN_LIMIT_MS).sort((a,b) => (b.observedAt ?? 0) - (a.observedAt ?? 0)) };
   }, [flights, lastSeenFlights, groundReports, facility, nearOnly, search, now]);
   return <section aria-label="Helicopter positions" className="space-y-4">
+    <OffshoreCheckStatus checks={offshoreChecks} />
     {[...flights,...lastSeenFlights,...groundReports].some(f=>f.identityReference?.sourceName.startsWith('Mictronics')) && <p className="text-[11px] text-slate-400">Aircraft identities: <a href="https://github.com/Mictronics/aircraft-database" target="_blank" rel="noopener noreferrer" className="underline">Mictronics</a> · <a href="/aircraft-directory/LICENSE.txt" target="_blank" rel="noopener noreferrer" className="underline">ODC-By</a></p>}
     <div><h2 className="text-xl font-bold text-white">Helicopter positions</h2><p className="mt-1 text-sm text-slate-400">Reports from the current coverage area. Proximity does not confirm a destination.</p></div>
     <label className="block text-xs text-slate-400">Find a helicopter
@@ -43,7 +49,8 @@ export function FlightPositions({ flights, lastSeenFlights, groundReports = [], 
       {filtered.retained.map(flight => <div key={flight.hex} className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-4 text-slate-400">
         <button aria-expanded={expanded === flight.hex} onClick={() => setExpanded(expanded === flight.hex ? null : flight.hex)} className="flex min-h-10 w-full items-center justify-between gap-3 text-left cursor-pointer"><span><strong className="font-mono">{flight.callsign}</strong><span className="mt-1 block text-xs">{flight.registration} · last report {reportAge(flight.observedAt)}</span></span><span className="text-xs">{expanded === flight.hex ? 'Hide' : 'Report'}</span></button>
         {expanded === flight.hex && <div className="mt-3 space-y-3"><p className="text-xs leading-relaxed">Recorded at {new Date(flight.observedAt!).toLocaleTimeString('en-GB', { timeZone: 'UTC' })} UTC · {(flight.reportedLat ?? flight.lat).toFixed(4)}, {(flight.reportedLon ?? flight.lon).toFixed(4)} · {Math.round(distance(flight))} NM from {facility.code}. Source: {flight.provider ?? 'ADS-B'}. This report is not a live position.</p>
-          <PublishedFlightRoute flight={flight} facility={facility} facilities={facilities} />
+          <PublishedFlightRoute flight={flight} facility={facility} facilities={facilities} motionEnabled={motionEnabled} />
+          <TrackingStatus flight={flight} sites={facilities} enabled={motionEnabled} />
           <button onClick={() => onSelectFlight(flight)} className="min-h-11 rounded-lg border border-slate-600 px-3 text-sm text-cyan-300">View report and route context on map</button>
         </div>}
       </div>)}

@@ -1,5 +1,14 @@
 # Project handover
 
+Tracking-gap improvement prepared: [implementation and daytime comparison](audits/2026-12-05-tracking-gaps.md).
+The first requested slice adds separate faded movement through two minutes,
+clearer report/estimate labels and the next shared coverage-check status.
+The 13:49 UTC comparison found HKS343 airborne and BHL45D on the ground
+only in Radixwave among checked inputs, including direct Airplanes.live.
+All 209 code tests and local phone/desktop checks pass. Deployment evidence
+is recorded in the report. Journey consolidation, broader polish, quota
+prioritisation and full factual review remain separate work.
+
 Night coverage scout live in PR #52, merge `792753b`:
 [policy and checks](audits/2026-12-04-night-coverage-scout.md).
 The user requested a one-minute shared comparison scan, clarified as roughly
@@ -16,7 +25,8 @@ helicopter. See the [release receipt](audits/2026-12-05-night-scout-release.json
 The user's subsequent question about keeping aircraft moving during slower
 updates was answered: normal extrapolation is ten seconds, and some matched
 published routes have a separate 45–120-second guide. A broader faded
-speed/heading estimate with explicit age/uncertainty was discussed, not added.
+speed/heading estimate with explicit age/uncertainty was discussed then;
+the subsequent implementation is described above.
 
 Aircraft identity/photo improvement live in PR #51, merge `e11350e`:
 [implementation and release state](audits/2026-12-04-aircraft-directory.md).

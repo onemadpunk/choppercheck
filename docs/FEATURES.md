@@ -1,5 +1,13 @@
 # Feature status
 
+Tracking-gap display prepared: [5 December report](audits/2026-12-05-tracking-gaps.md).
+Separate, guarded estimates cover up to two minutes without changing live
+observations, counts or alerts. Report states and shared-check deadlines
+are clearer. The daytime comparison found one extra airborne helicopter
+and one ground report in Radixwave; an empty Norway sample does not prove
+absence. All 209 code tests and local browser checks pass; release evidence
+remains separate.
+
 Night coverage scout live in PR #52, `792753b`:
 [4 December implementation / 5 December release](audits/2026-12-04-night-coverage-scout.md).
 One globally shared night scout per minute is a surplus-funded target, roughly

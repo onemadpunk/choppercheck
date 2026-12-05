@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { feedCredits } from './data/feedCredits';
+import { helicopterMotion } from './utils/helicopterMotion';
 import {
   AircraftTarget,
   AirframePresetId,
@@ -300,6 +301,10 @@ export default function App() {
   // Flights & Selection State
   const [flights, setFlights] = useState<AircraftTarget[]>([]);
   const [lastSeenFlights, setLastSeenFlights] = useState<AircraftTarget[]>([]);
+  const [offshoreChecks, setOffshoreChecks] = useState<import('./types/coverage').OffshoreCheck[]>([]);
+  const [showMotionEstimates, setShowMotionEstimates] = useState(() => {
+    try { return localStorage.getItem('choppercheck_motion_estimates') !== 'false'; } catch { return true; }
+  });
   const [groundReports, setGroundReports] = useState<AircraftTarget[]>([]);
   const [feedCheckedAt, setFeedCheckedAt] = useState<number | null>(null);
   const liveCount = flights.length;
@@ -529,6 +534,7 @@ export default function App() {
     firedAlertKeysRef.current.clear();
     setFlights([]);
     setLastSeenFlights([]);
+    setOffshoreChecks([]);
     setGroundReports([]);
     setFeedCheckedAt(null);
     setFeedState('loading');
@@ -547,6 +553,7 @@ export default function App() {
         center.bounds
       );
       if (signal.aborted) return;
+      setOffshoreChecks(result.offshoreChecks ?? []);
       setFeedState(
         result.feedAvailable ? (result.partial ? 'partial' : 'available') : 'unavailable'
       );
@@ -988,7 +995,7 @@ export default function App() {
   }, []);
 
   // Filter flights shown on map
-  const { airborne: visibleFlights, ground: visibleGroundReports } = useMemo(() => {
+  const { airborne: visibleFlights, ground: visibleGroundReports, motion: visibleMotionReports } = useMemo(() => {
     const match = (f: AircraftTarget) => {
       if (categoryFilter === 'active_facility') {
         const matches =
@@ -1017,8 +1024,8 @@ export default function App() {
 
       return true;
     };
-    return { airborne: flights.filter(match), ground: groundReports.filter(match) };
-  }, [flights, groundReports, categoryFilter, heliOpFilter, selectedFieldOperator, activeFacility]);
+    return { airborne: flights.filter(match), ground: groundReports.filter(match), motion: [...flights, ...lastSeenFlights].filter(match) };
+  }, [flights, groundReports, lastSeenFlights, categoryFilter, heliOpFilter, selectedFieldOperator, activeFacility]);
 
   const selectedFlight = useMemo(
     () => [...flights, ...lastSeenFlights].find((f) => f.hex === selectedFlightHex) || null,
@@ -1103,15 +1110,16 @@ export default function App() {
   }, []);
 
   const handleSelectFlight = useCallback((flight: AircraftTarget) => {
+    const motion = showMotionEstimates ? helicopterMotion(flight, facilities, Date.now(), selectedFlightHex === flight.hex ? boardRoute.guide : null) : null;
     setSelectedFlightHex(flight.hex);
     setMobileDetailsOpen(true);
     setMapViewTarget((prev) => ({
-      lat: flight.lat,
-      lon: flight.lon,
+      lat: motion?.lat ?? flight.lat,
+      lon: motion?.lon ?? flight.lon,
       zoom: 8,
       seq: prev.seq + 1,
     }));
-  }, []);
+  }, [showMotionEstimates, facilities, selectedFlightHex, boardRoute.guide]);
 
   const handleUseMyGps = useCallback(() => {
     if ('geolocation' in navigator) {
@@ -1267,6 +1275,8 @@ export default function App() {
         groundReports={groundReports}
         feedProvider={feedProvider}
         feedCheckedAt={feedCheckedAt}
+        offshoreChecks={offshoreChecks}
+        motionEnabled={showMotionEstimates}
         weatherLoading={ensembleLoading}
         forecastCheckedAt={forecastCheckedAt}
         cachedForecastSavedAt={cachedForecastSavedAt}
@@ -1702,6 +1712,13 @@ export default function App() {
         >
           <RadarMap
             flights={visibleFlights}
+            motionReports={visibleMotionReports}
+            landingSites={facilities}
+            showMotionEstimates={showMotionEstimates}
+            onToggleMotionEstimates={() => setShowMotionEstimates(previous => {
+              try { localStorage.setItem('choppercheck_motion_estimates', String(!previous)); } catch { /* in-memory setting */ }
+              return !previous;
+            })}
             lastSeenFlights={lastSeenFlights}
             groundReports={visibleGroundReports}
             compactCrewMap={crewMode}
@@ -1770,6 +1787,9 @@ export default function App() {
               <FlightDossierPanel
                 flight={selectedFlight}
                 boardRoute={boardRoute}
+                offshoreChecks={offshoreChecks}
+                landingSites={facilities}
+                motionEnabled={showMotionEstimates}
                 activeFacility={activeFacility}
                 isPinned={pinnedFlightHex === selectedFlight.hex}
                 onTogglePin={handleTogglePin}
@@ -1842,6 +1862,7 @@ export default function App() {
             {dockTab === 'flights' && (
               <CrewAndFlightBoard
                 flights={flights}
+                offshoreChecks={offshoreChecks}
                 groundReports={groundReports}
                 activeFacility={activeFacility}
                 shoreBase={shoreBaseFacility}

@@ -4,7 +4,7 @@ import { useFlightBoardRoute, type FlightBoardRouteState } from '../hooks/useFli
 import { INSTALLATIONS_AND_AIRPORTS } from '../data/installationsAndAirports';
 import { reportAge } from '../utils/aircraftMemory';
 
-export function PublishedFlightRouteCard({ flight, state }: { flight: AircraftTarget; state: FlightBoardRouteState }) {
+export function PublishedFlightRouteCard({ flight, state, motionEnabled = true }: { flight: AircraftTarget; state: FlightBoardRouteState; motionEnabled?: boolean }) {
   if (!state.match) return <p className="text-sm text-slate-400">{state.loading ? 'Checking current flight boards…' : state.unavailable ? 'Some flight boards are unavailable; no current match established.' : 'No current flight-board match established.'}</p>;
   const { match, guide } = state;
   return <section aria-label="Published flight-board match" className="rounded-xl border border-slate-700 bg-slate-950 p-3 space-y-2 text-sm">
@@ -18,12 +18,12 @@ export function PublishedFlightRouteCard({ flight, state }: { flight: AircraftTa
         {match.destinations.map(stop => <option key={stop.id} value={stop.id}>{stop.shortName} ({stop.code}) — I know this destination</option>)}
       </select>
     </label>}
-    {guide && <p className="text-amber-200">{guide.estimated ? 'Estimated position during coverage gap' : 'Published route guide only'} · last real report {reportAge(flight.observedAt)}. {guide.estimated ? 'Assumes a direct flight at the last reported speed; estimate stops after two minutes and before the destination.' : 'The dashed guide does not show the aircraft’s current position.'}</p>}
+    {guide && <p className="text-amber-200">{guide.estimated && motionEnabled ? 'Estimated position during coverage gap' : 'Published route guide only'} · last real report {reportAge(flight.observedAt)}. {guide.estimated && motionEnabled ? 'Assumes a direct flight at the last reported speed; estimate stops after two minutes and before the destination.' : 'The dashed guide does not show the aircraft’s current position.'}</p>}
     {flight.onGround && <p className="text-amber-200">A board match provides published flight context. This ground report does not confirm departure or readiness to collect passengers.</p>}
   </section>;
 }
 
-export function PublishedFlightRoute({ flight, facility, facilities = INSTALLATIONS_AND_AIRPORTS }: { flight: AircraftTarget; facility: InstallationOrAirport; facilities?: InstallationOrAirport[] }) {
+export function PublishedFlightRoute({ flight, facility, facilities = INSTALLATIONS_AND_AIRPORTS, motionEnabled }: { flight: AircraftTarget; facility: InstallationOrAirport; facilities?: InstallationOrAirport[]; motionEnabled?: boolean }) {
   const state = useFlightBoardRoute(flight, facility, facilities);
-  return <PublishedFlightRouteCard flight={flight} state={state} />;
+  return <PublishedFlightRouteCard flight={flight} state={state} motionEnabled={motionEnabled} />;
 }
