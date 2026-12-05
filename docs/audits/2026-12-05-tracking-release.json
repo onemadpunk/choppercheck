@@ -1,0 +1,319 @@
+{
+  "applicationCommit": "068aee49bb66a0a89da47237e9378ae7d0694e4b",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/53",
+  "ci": "https://github.com/onemadpunk/choppercheck/actions/runs/47529517556",
+  "pages": "https://github.com/onemadpunk/choppercheck/actions/runs/47529898963",
+  "worker": "https://github.com/onemadpunk/choppercheck/actions/runs/47529898942",
+  "workflowConclusions": "All completed successfully",
+  "scope": "Bounded HTTP checks and isolated phone browser. Synthetic tests establish expiry/guards; no real-world prediction-accuracy or full-coverage guarantee. User browser/profile not used.",
+  "checks": [
+    {
+      "at": "2026-12-05T14:21:37.844Z",
+      "scope": "Bounded post-release HTTP/UI canary; not a coverage or estimate-accuracy guarantee.",
+      "regions": [
+        {
+          "region": "north-sea",
+          "offshoreCheck": {
+            "region": "north-sea",
+            "state": "scheduled",
+            "mode": "follow-up",
+            "nextSharedCheckAt": 1796480499746,
+            "targetIntervalSeconds": 10,
+            "sharedAreas": 1,
+            "checkedAt": 1796480499746
+          },
+          "feedAvailable": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796480499001,
+              "aircraft": 67,
+              "freshPositions": 65
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796480499746,
+              "aircraft": 68,
+              "freshPositions": 56
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796480499746,
+              "aircraft": 65,
+              "freshPositions": 63
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796480499746,
+              "aircraft": 24,
+              "freshPositions": 0
+            }
+          ]
+        },
+        {
+          "region": "norway-central",
+          "offshoreCheck": {
+            "region": "norway-central",
+            "state": "scheduled",
+            "mode": "follow-up",
+            "nextSharedCheckAt": 1796480499977,
+            "targetIntervalSeconds": 10,
+            "sharedAreas": 2,
+            "checkedAt": 1796480499977
+          },
+          "feedAvailable": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796480499001,
+              "aircraft": 13,
+              "freshPositions": 13
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796480499977,
+              "aircraft": 13,
+              "freshPositions": 12
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796480499977,
+              "aircraft": 14,
+              "freshPositions": 14
+            }
+          ]
+        }
+      ],
+      "collector": {
+        "storageAvailable": true,
+        "status": "active",
+        "lastResult": "ok, 24 aircraft",
+        "unitCeiling": 23994,
+        "reservedUnits": 570,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796480298934
+      },
+      "assets": [
+        "./assets/index-CKTfYadU.js",
+        "./assets/index-BRej0_d2.css"
+      ],
+      "movementPublished": false,
+      "statusPublished": false
+    },
+    {
+      "at": "2026-12-05T14:24:49.676Z",
+      "scope": "Bounded post-release HTTP/UI canary; not a coverage or estimate-accuracy guarantee.",
+      "regions": [
+        {
+          "region": "north-sea",
+          "offshoreCheck": {
+            "region": "north-sea",
+            "state": "checking",
+            "mode": "follow-up",
+            "nextSharedCheckAt": null,
+            "targetIntervalSeconds": 10,
+            "sharedAreas": 1,
+            "checkedAt": 1796480691115
+          },
+          "feedAvailable": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796480691002,
+              "aircraft": 70,
+              "freshPositions": 69
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796480691115,
+              "aircraft": 73,
+              "freshPositions": 65
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796480691115,
+              "aircraft": 69,
+              "freshPositions": 68
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796480673005,
+              "aircraft": 22,
+              "freshPositions": 20
+            }
+          ]
+        },
+        {
+          "region": "norway-central",
+          "offshoreCheck": {
+            "region": "norway-central",
+            "state": "checking",
+            "mode": "follow-up",
+            "nextSharedCheckAt": null,
+            "targetIntervalSeconds": 10,
+            "sharedAreas": 2,
+            "checkedAt": 1796480691384
+          },
+          "feedAvailable": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796480690502,
+              "aircraft": 12,
+              "freshPositions": 12
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796480691384,
+              "aircraft": 12,
+              "freshPositions": 11
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796480691384,
+              "aircraft": 13,
+              "freshPositions": 13
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796480691384,
+              "aircraft": 9,
+              "freshPositions": 0
+            }
+          ]
+        }
+      ],
+      "collector": {
+        "storageAvailable": true,
+        "status": "active",
+        "lastResult": "collection reserved",
+        "unitCeiling": 23994,
+        "reservedUnits": 588,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796480298934
+      },
+      "assets": [
+        "./assets/index-DoqAhoub.js",
+        "./assets/index-BT0WFdWX.css"
+      ],
+      "movementPublished": true,
+      "statusPublished": true,
+      "browser": {
+        "isolated": true,
+        "checkLabel": "Checking offshore feed…",
+        "errors": [],
+        "selectedCard": "HKS18F\n17 NM · Details →\n\nS92 · G-EMEF\n\nReport 24s ago · radixwave",
+        "trackingLabel": "Estimated movement · last real report 24s ago\n\nFaded marker uses last reported speed and track. Assumes steady flight; reliability decreases as this report ages. Stops after two minutes."
+      }
+    },
+    {
+      "at": "2026-12-05T14:25:44.324Z",
+      "scope": "Bounded post-release HTTP/UI canary; not a coverage or estimate-accuracy guarantee.",
+      "regions": [
+        {
+          "region": "north-sea",
+          "offshoreCheck": {
+            "region": "north-sea",
+            "state": "checking",
+            "mode": "follow-up",
+            "nextSharedCheckAt": null,
+            "targetIntervalSeconds": 10,
+            "sharedAreas": 2,
+            "checkedAt": 1796480745694
+          },
+          "feedAvailable": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796480745502,
+              "aircraft": 66,
+              "freshPositions": 64
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796480745694,
+              "aircraft": 73,
+              "freshPositions": 60
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796480745694,
+              "aircraft": 70,
+              "freshPositions": 0
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796480726001,
+              "aircraft": 21,
+              "freshPositions": 21
+            }
+          ]
+        },
+        {
+          "region": "norway-central",
+          "offshoreCheck": {
+            "region": "norway-central",
+            "state": "checking",
+            "mode": "follow-up",
+            "nextSharedCheckAt": null,
+            "targetIntervalSeconds": 10,
+            "sharedAreas": 2,
+            "checkedAt": 1796480745931
+          },
+          "feedAvailable": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "snapshotTime": 1796480745501,
+              "aircraft": 12,
+              "freshPositions": 12
+            },
+            {
+              "source": "adsbhub",
+              "snapshotTime": 1796480745931,
+              "aircraft": 12,
+              "freshPositions": 11
+            },
+            {
+              "source": "adsb.fi",
+              "snapshotTime": 1796480745931,
+              "aircraft": 13,
+              "freshPositions": 0
+            },
+            {
+              "source": "radixwave",
+              "snapshotTime": 1796480715001,
+              "aircraft": 9,
+              "freshPositions": 9
+            }
+          ]
+        }
+      ],
+      "collector": {
+        "storageAvailable": true,
+        "status": "active",
+        "lastResult": "collection reserved",
+        "unitCeiling": 23994,
+        "reservedUnits": 593,
+        "endsAt": "2027-01-01T00:00:00Z",
+        "freePlanVerifiedAt": 1796480298934
+      },
+      "assets": [
+        "./assets/index-DoqAhoub.js",
+        "./assets/index-BT0WFdWX.css"
+      ],
+      "movementPublished": true,
+      "statusPublished": true,
+      "browser": {
+        "isolated": true,
+        "checkLabel": "Checking offshore feed… · shared between 2 areas",
+        "errors": [],
+        "selectedCard": "HKS18F\n18 NM · Details →\n\nS92 · G-EMEF\n\nReport 25s ago · radixwave",
+        "trackingLabel": "Estimated movement · last real report 25s ago\n\nFaded marker uses last reported speed and track. Assumes steady flight; reliability decreases as this report ages. Stops after two minutes.",
+        "visibleEstimateLabels": [
+          "\n        \n          \n          \n          \n        EST · HKS18F · 25s"
+        ]
+      }
+    }
+  ]
+}

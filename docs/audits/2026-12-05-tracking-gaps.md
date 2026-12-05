@@ -81,5 +81,24 @@ movement bounds. Existing timestamp, alert, pooling,
 quota and hidden-page tests pass. Build and Worker dry-run passed with the
 existing Vite config/bundle warnings. Tracking smoke passed ten checks each
 at 390px, 320px and desktop; Crew, weather and aircraft browser checks passed.
-Normal phone/desktop smoke also passed. Release verification is pending;
-deployed behaviour is not claimed until the release receipt is added.
+Normal phone/desktop smoke also passed. Released in
+[PR #53](https://github.com/onemadpunk/choppercheck/pull/53), merge
+`068aee49bb66a0a89da47237e9378ae7d0694e4b`.
+[CI](https://github.com/onemadpunk/choppercheck/actions/runs/47529517556),
+[Pages](https://github.com/onemadpunk/choppercheck/actions/runs/47529898963)
+and [Worker](https://github.com/onemadpunk/choppercheck/actions/runs/47529898942)
+all completed successfully.
+
+The [release receipt](2026-12-05-tracking-release.json) records bounded
+post-release HTTP checks and isolated phone browsing. At 14:24–14:25 UTC,
+public assets were `index-DoqAhoub.js` and `index-BT0WFdWX.css`, containing
+the new overlay/status code. Both actual region replies exposed the new
+shared-check fields. Fresh and aged source rows remained distinct. Storage
+was available, the cap remained 23,994 and the trial still ended on 1 January.
+
+The isolated public-site phone view selected HKS18F / G-EMEF from a real
+Radixwave report aged 24–25 seconds, showed Estimated movement with the real
+report age and the visible EST marker, and rendered the shared-check status.
+No page errors occurred. The user browser/profile was not used, and no
+provider keys were exposed. This verifies publication and visible behaviour;
+it does not validate the estimate against the aircraft's true later position.
