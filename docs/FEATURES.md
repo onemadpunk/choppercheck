@@ -1,5 +1,12 @@
 # Feature status
 
+Direct seven-day weather access correction on `codex/direct-rig-weather`:
+[user feedback and checks](audits/2026-12-05-direct-weather.md).
+The user found that preserved features had become harder to reach. The repair
+puts the week first, exposes all seven phone day cards and explicit shortcuts,
+restores desktop quick location selection and checks the actual click paths.
+This changes access/presentation only; release state is recorded in the report.
+
 Pro flight-panel/header polish live in PR #55, `e5f051c`:
 [5 December panel report](audits/2026-12-05-flight-panels.md).
 Tools groups existing secondary actions; aircraft/operator selectors, clear

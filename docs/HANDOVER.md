@@ -1,5 +1,18 @@
 # Project handover
 
+User correction: preserve direct access, not only feature presence. The user
+rejected tidying by hiding useful information or adding steps. In particular,
+selecting Glen Lyon and seeing its seven-day overview must remain obvious and
+quick. Check action count and the information visible on arrival, not just
+whether a feature still exists somewhere in the DOM.
+
+Direct weather access is being repaired on `codex/direct-rig-weather`:
+[scope and acceptance checks](audits/2026-12-05-direct-weather.md).
+Explicit seven-day shortcuts, calendar-first weather, the complete phone week,
+scroll reset on deliberate reopening and the desktop quick location selector
+restore the main path. Forecast calculations and budgets remain unchanged.
+Release state is recorded in the linked report.
+
 Pro flight-panel/header polish live in PR #55, merge `e5f051c`:
 [scope and checks](audits/2026-12-05-flight-panels.md).
 Secondary controls are grouped in Tools; phone location/region controls and

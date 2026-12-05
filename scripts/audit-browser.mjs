@@ -52,11 +52,11 @@ try {
           entry.actions.push('Opened Map from preview Today screen');
         }
       }
-      const detail = page.getByRole('button', { name: /More detail/ }).first();
+      const detail = page.getByRole('button', { name: /7-day weather|More detail/i }).first();
       if (await detail.isVisible()) {
         await detail.click();
         await page.waitForTimeout(5000);
-        entry.actions.push('Opened weather using More detail');
+        entry.actions.push('Opened seven-day weather');
       }
       entry.afterActions = await page.evaluate(() => ({
         rootChildren: document.getElementById('root')?.childElementCount ?? 0,

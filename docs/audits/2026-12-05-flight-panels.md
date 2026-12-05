@@ -86,3 +86,8 @@ The disposable context was closed without using the user's browser/profile.
 This frontend change adds no provider, paid plan, feed polling, quota changes,
 Pi changes, aircraft observations or forecast calculations. Software/display
 checks do not establish operational accuracy or close missing-aircraft coverage.
+
+The user subsequently reported a usability regression: the seven-day rig
+outlook required extra navigation and was harder to discover. The
+[direct-weather correction](2026-12-05-direct-weather.md) records the repair
+and action/viewport checks missing from the original acceptance criteria.
