@@ -568,7 +568,7 @@ export default function App() {
       setFlights(current);
       setLastSeenFlights(reports.lastSeen);
       setGroundReports(reports.groundReports);
-      setSelectedFlightHex((prev) => ([...current, ...reports.lastSeen].some((f) => f.hex === prev) ? prev : null));
+      setSelectedFlightHex((prev) => ([...current, ...reports.lastSeen, ...reports.groundReports].some((f) => f.hex === prev) ? prev : null));
       return result.retryAfterMs;
     });
     return stop;
@@ -997,6 +997,8 @@ export default function App() {
   // Filter flights shown on map
   const { airborne: visibleFlights, ground: visibleGroundReports, motion: visibleMotionReports } = useMemo(() => {
     const match = (f: AircraftTarget) => {
+      // An explicitly opened report stays visible without changing the user's traffic filters.
+      if (f.hex === selectedFlightHex) return true;
       if (categoryFilter === 'active_facility') {
         const matches =
           f.destinationCode === activeFacility.code ||
@@ -1025,11 +1027,11 @@ export default function App() {
       return true;
     };
     return { airborne: flights.filter(match), ground: groundReports.filter(match), motion: [...flights, ...lastSeenFlights].filter(match) };
-  }, [flights, groundReports, lastSeenFlights, categoryFilter, heliOpFilter, selectedFieldOperator, activeFacility]);
+  }, [flights, groundReports, lastSeenFlights, categoryFilter, heliOpFilter, selectedFieldOperator, activeFacility, selectedFlightHex]);
 
   const selectedFlight = useMemo(
-    () => [...flights, ...lastSeenFlights].find((f) => f.hex === selectedFlightHex) || null,
-    [flights, lastSeenFlights, selectedFlightHex]
+    () => [...flights, ...lastSeenFlights, ...groundReports].find((f) => f.hex === selectedFlightHex) || null,
+    [flights, lastSeenFlights, groundReports, selectedFlightHex]
   );
   const boardRoute = useFlightBoardRoute(mobileDetailsOpen ? selectedFlight : null, activeFacility, facilities);
 
@@ -1862,6 +1864,8 @@ export default function App() {
             {dockTab === 'flights' && (
               <CrewAndFlightBoard
                 flights={flights}
+                lastSeenFlights={lastSeenFlights}
+                onOpenWeather={openRigDetails}
                 offshoreChecks={offshoreChecks}
                 groundReports={groundReports}
                 activeFacility={activeFacility}
@@ -2002,6 +2006,7 @@ export default function App() {
             setActiveTab('flights');
             setDockTab('flights');
           }}
+          aria-label="Flights"
           className={`min-h-[44px] flex flex-col items-center justify-center cursor-pointer relative ${
             activeTab === 'flights' ? 'text-cyan-400' : 'text-slate-400'
           }`}

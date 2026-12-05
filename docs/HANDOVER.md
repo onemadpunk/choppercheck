@@ -1,5 +1,18 @@
 # Project handover
 
+Journey consolidation implemented on `codex/journey-view`:
+[behaviour and verification](audits/2026-12-05-journey-view.md).
+Flights has an optional My journey tab in Crew and Pro, with up to six
+browser-local published flights/manual connections, ordering and explicit
+source/status labels. A published row alone does not establish transport type;
+manual fixed-wing connections do not gain invented schedules. Fresh dated
+callsign matches can open existing aircraft reports, including ground context,
+without confirming the flown leg or changing saved traffic filters/home rig.
+Official resources remain available in a compact disclosure. The existing
+two-minute schedule cache is reused; flight quota policy and relay are unchanged.
+Release state is recorded in the linked report; broader polish, quota
+prioritisation and full factual review remain separate work.
+
 Tracking-gap improvement live in PR #53, merge `068aee4`:
 [implementation and daytime comparison](audits/2026-12-05-tracking-gaps.md).
 The first requested slice adds separate faded movement through two minutes,
@@ -11,7 +24,7 @@ At 14:24–14:25 UTC the public app/metadata matched, and an isolated phone
 browser displayed HKS18F's 24–25-second real report, estimated-movement
 label and EST marker without page errors. Existing cap/expiry remain intact.
 See the [release receipt](audits/2026-12-05-tracking-release.json).
-Journey consolidation, broader polish, quota
+Journey consolidation is implemented separately above; broader polish, quota
 prioritisation and full factual review remain separate work.
 
 Night coverage scout live in PR #52, merge `792753b`:

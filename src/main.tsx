@@ -1,5 +1,6 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
+import { JourneyProvider } from './hooks/JourneyPlan';
 import 'leaflet/dist/leaflet.css';
 import './index.css';
 
@@ -13,5 +14,5 @@ if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
   });
 }
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(<JourneyProvider><App /></JourneyProvider>);
 

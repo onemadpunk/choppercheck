@@ -91,7 +91,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
 
   // Geometric offshore session origin & heading-aligned facility for helicopters / flights without an airline route
   const geometricTrackContext = useMemo(() => {
-    if (stalePosition) return { observedStartFacility: null, alignedAheadFacility: null };
+    if (stalePosition || flight.onGround) return { observedStartFacility: null, alignedAheadFacility: null };
     let observedStartFacility: { facility: InstallationOrAirport; distNm: number } | null = null;
     if (flight.trail && flight.trail.length > 0) {
       const firstPt = flight.trail[0];
@@ -138,17 +138,17 @@ export const FlightDossierPanel: React.FC<Props> = ({
     }
 
     return { observedStartFacility, alignedAheadFacility };
-  }, [stalePosition, flight.lat, flight.lon, flight.trackDeg, flight.trackReported, flight.speedReported, flight.groundSpeedKts, flight.isRotary, flight.trail]);
+  }, [stalePosition, flight.onGround, flight.lat, flight.lon, flight.trackDeg, flight.trackReported, flight.speedReported, flight.groundSpeedKts, flight.isRotary, flight.trail]);
 
   const destDistanceAndEta = useMemo(() => {
-    if (stalePosition || !dossier?.destination?.lat || !dossier?.destination?.lon) return null;
+    if (stalePosition || flight.onGround || !dossier?.destination?.lat || !dossier?.destination?.lon) return null;
     const distNm = calculateDistanceNm(flight.lat, flight.lon, dossier.destination.lat, dossier.destination.lon);
     const etaMin =
       flight.speedReported && flight.groundSpeedKts >= 40
         ? Math.max(1, Math.round((distNm / flight.groundSpeedKts) * 60))
         : null;
     return { distNm: Math.round(distNm), etaMin };
-  }, [stalePosition, dossier?.destination, flight.lat, flight.lon, flight.speedReported, flight.groundSpeedKts]);
+  }, [stalePosition, flight.onGround, dossier?.destination, flight.lat, flight.lon, flight.speedReported, flight.groundSpeedKts]);
 
   const trail = flight.trail;
   const maxAlt = Math.max(4000, ...trail.map((t) => t.altFt));
@@ -458,7 +458,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
           <p className="font-mono text-cyan-300">{flight.distanceFromRefNm} NM</p>
           <p className="text-slate-400 mt-1">
             {flight.bearingFromRefDeg}°
-            {!stalePosition && flight.speedReported &&
+            {!stalePosition && !flight.onGround && flight.speedReported &&
             flight.groundSpeedKts >= 25 &&
             activeFacility.id !== 'map-reference'
               ? ` · ~${Math.max(1, Math.round((flight.distanceFromRefNm / flight.groundSpeedKts) * 60))}m GS`

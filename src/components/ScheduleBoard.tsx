@@ -3,9 +3,13 @@ import type { InstallationOrAirport } from '../types/radar';
 import { supportsScheduleDate, ukScheduleDate, type OperatorSchedule, type ScheduleSource } from '../types/schedules';
 import { fetchOperatorSchedule, OPERATOR_BOARDS, supportsSchedule } from '../services/scheduleService';
 import { startVisiblePolling } from '../utils/visiblePolling';
+import { useJourneyPlan } from '../hooks/JourneyPlan';
+import { makePublishedLeg, publishedLegId, MAX_JOURNEY_LEGS } from '../utils/journey';
 
 const clock = (timestamp: number) => new Date(timestamp).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
-export function ScheduleBoard({ base, bases }: { base: InstallationOrAirport; bases: InstallationOrAirport[] }) {
+export function ScheduleBoard({ base, bases, onOpenJourney }: { base: InstallationOrAirport; bases: InstallationOrAirport[]; onOpenJourney?:()=>void }) {
+  const journey=useJourneyPlan();
+  const [saveError,setSaveError]=useState('');
   const [baseCode, setBaseCode] = useState(base.code);
   const [date, setDate] = useState(ukScheduleDate());
   const [filter, setFilter] = useState<'all' | ScheduleSource>('all');
@@ -60,7 +64,8 @@ export function ScheduleBoard({ base, bases }: { base: InstallationOrAirport; ba
     {baseCode === 'EGPB' && <div className="flex flex-wrap gap-2" aria-label="Airport movements">
       {(['all', 'departure', 'arrival'] as const).map(value => <button key={value} aria-pressed={movement === value} onClick={() => { setMovement(value); if (value !== 'all') setFilter('Sumburgh Airport'); }} className={`min-h-10 rounded-full px-4 text-sm cursor-pointer ${movement === value ? 'bg-slate-600 text-white' : 'bg-slate-800 text-slate-300'}`}>{value === 'all' ? 'All movements' : value === 'departure' ? 'Airport departures' : 'Airport arrivals'}</button>)}
     </div>}
-    <p className="rounded-xl border border-slate-700/70 bg-slate-900/60 p-3 text-xs leading-relaxed text-slate-300">Times as published · retrieval time UTC. Sources may disagree or list the same flight. “On Time” does not confirm departure or landing. Board entries are not matched to tracked helicopters. Follow your employer’s check-in time.</p>
+    <p className="rounded-xl border border-slate-700/70 bg-slate-900/60 p-3 text-xs leading-relaxed text-slate-300">Times as published · retrieval time UTC. Sources may disagree or list the same flight. “On Time” does not confirm departure or landing. Save an entry to My journey to look for a callsign match; the flown leg stays unconfirmed. Follow your employer’s check-in time.</p>
+    {saveError&&<p role="alert" className="text-xs text-amber-200">{saveError}</p>}
     {sources.filter(source => filter === 'all' || filter === source.operator).map(source => {
       const operator = source.operator;
       const entry = boards[operator], board = entry?.data;
@@ -91,6 +96,14 @@ export function ScheduleBoard({ base, bases }: { base: InstallationOrAirport; ba
                 ] as Array<[string, string | null | undefined]>).filter(([label, value]) => value || (row.direction ? label.startsWith('Scheduled') || label.startsWith('Actual') : label !== 'Scheduled arrival' && label !== 'Estimated departure')).map(([label, value]) => <div key={label}><dt className="text-slate-500">{label}</dt><dd className="mt-0.5 font-mono text-slate-200">{value ?? '—'}</dd></div>)}
               </dl>
               {row.notes && <p className="text-xs text-amber-200">{row.notes}</p>}
+              <button aria-label={journey.legs.some(leg=>leg.id===publishedLegId(board,row))?`View saved ${operator} ${row.flightNumber} in my journey`:`Save ${operator} ${row.flightNumber} to my journey`} onClick={()=>{
+                const selected=journey.legs.some(leg=>leg.id===publishedLegId(board,row));
+                if(selected){onOpenJourney?.();return;}
+                if(!journey.add(makePublishedLeg(board,row))){setSaveError(`Unable to save this entry. Your journey can hold up to ${MAX_JOURNEY_LEGS} legs.`);return;}
+                setSaveError('');onOpenJourney?.();
+              }} className="min-h-11 rounded-lg border border-cyan-900/70 px-3 text-xs font-semibold text-cyan-300">
+                {journey.legs.some(leg=>leg.id===publishedLegId(board,row))?'Saved · View journey →':'Save to my journey →'}
+              </button>
             </li>)}
           </ul>}
         </>}
