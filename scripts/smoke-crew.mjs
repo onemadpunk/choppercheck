@@ -89,7 +89,7 @@ try {
     // Open details before the map has ever been visible: the original route mounted a hidden Leaflet
     // viewport and crashed in flyTo with Invalid LatLng (NaN, NaN).
     onCrewLanding = false;
-    await page.getByRole('button',{name:'Full rig details for Glen Lyon FPSO',exact:true}).click();
+    await page.getByRole('button',{name:'7-day weather for Glen Lyon FPSO',exact:true}).click();
     await page.getByRole('button',{name:'Deck Restrictions / Hdg',exact:true}).waitFor();
     assert.match(await page.locator('aside').innerText(),/SAR REFERENCE/);
     assert.match(await page.locator('aside').innerText(),/5-Model Agreement/);

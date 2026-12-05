@@ -225,6 +225,14 @@ Pages after the journey smoke. Run preview smokes sequentially. See the
 [flight-panel report](audits/2026-12-05-flight-panels.md); no relay deployment or
 provider configuration is needed for this interface change.
 
+`npm run smoke:weather-access` owns preview port 4183 and intercepts all
+non-local traffic. It checks Crew/Pro weather access and the initially visible
+week at 320/390/1366 pixels, legacy Simple and forecast-unavailable states,
+direct location selection and deliberate reopen/scroll behaviour. Both CI and
+Pages run it. Its multi-model fixtures include suffixed fields; source-model
+absence must not be mistaken for a populated forecast. See the
+[direct-weather correction](audits/2026-12-05-direct-weather.md).
+
 ### Recorded live entitlement
 
 The Pi's additional adsb.fi snapshot path uses the contributing home network,

@@ -1,6 +1,6 @@
 import { WeatherStaleNote } from './WeatherStaleNote';
 import { weatherSignalPresentation } from '../utils/weatherSignals';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ukLocalTime, windWords, seaWords, cloudWords } from '../utils/plainWords';
 import {
   AircraftTarget,
@@ -118,6 +118,7 @@ interface HelideckWeatherPanelProps {
   onChangeViewMode?: (mode: 'simple' | 'detailed') => void;
   allFacilities?: InstallationOrAirport[];
   onSelectFacility?: (fac: InstallationOrAirport) => void;
+  outlookRequest?: number;
 }
 
 export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
@@ -152,7 +153,10 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
   onChangeViewMode: externalOnChangeViewMode,
   allFacilities = [],
   onSelectFacility,
+  outlookRequest = 0,
 }) => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; }, [facility.id, outlookRequest]);
   const [copiedOutlook, setCopiedOutlook] = useState(false);
   const [copiedRigLink, setCopiedRigLink] = useState(false);
   const [cardExportStatus, setCardExportStatus] = useState<'idle' | 'working' | 'shared' | 'downloaded'>('idle');
@@ -377,9 +381,12 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
 
   if (!weather && hourlyForecast.length === 0) {
     return (
-      <div className="p-6 text-center text-slate-400 text-sm">
-        Loading 7-day multi-model (UKV · ICON · ECMWF · GFS · GEM), marine & METAR/TAF telemetry for{' '}
-        {facility.name}...
+      <div ref={scrollRef} data-weather-panel className="h-full overflow-y-auto p-4 text-sm text-slate-300">
+        <section aria-label="Seven-day weather outlook" className="rounded-lg border border-slate-700 bg-slate-900 p-4">
+          <h3 className="font-bold text-white">7-day weather · {facility.shortName}</h3>
+          <p className="mt-2">{loading || ensembleLoading ? 'Loading the seven-day forecast…' : 'The seven-day forecast is unavailable. Try refreshing it.'}</p>
+          <button onClick={onRefresh} disabled={loading || ensembleLoading} className="mt-3 min-h-11 rounded-lg border border-slate-600 px-3 font-semibold text-cyan-300 disabled:opacity-50">Refresh forecast</button>
+        </section>
       </div>
     );
   }
@@ -796,7 +803,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
   );
 
   return (
-    <div className="flex flex-col h-full min-w-0 w-full bg-slate-950 text-slate-100 overflow-y-auto overflow-x-hidden p-3 sm:p-5 space-y-4">
+    <div ref={scrollRef} data-weather-panel className="flex flex-col h-full min-w-0 w-full bg-slate-950 text-slate-100 overflow-y-auto overflow-x-hidden p-3 sm:p-5 space-y-4">
       <div className={isFullScreen ? 'max-w-6xl mx-auto w-full min-w-0 space-y-4' : 'w-full min-w-0 space-y-4'}>
         <WeatherStaleNote />
         {/* Header, Copy Outlook, Full-Screen Expand Toggle & Refresh */}
@@ -901,6 +908,198 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             </button>
           </div>
         </div>
+
+        {daySummaries.length === 0 && <section aria-label="Seven-day weather outlook" className="rounded-lg border border-slate-700 bg-slate-900 p-4 text-sm text-slate-300"><h4 className="font-bold text-white">7-day weather</h4><p className="mt-2">{ensembleLoading?'Loading the seven-day forecast…':'The seven-day forecast is unavailable. Try the refresh button above.'}</p></section>}
+        {/* The week is the first weather content, before settings and detailed reports. */}
+        {daySummaries.length > 0 && (
+          <section aria-label="Seven-day weather outlook" className="p-3 bg-slate-900/95 border border-cyan-500/35 rounded-lg space-y-2.5 min-w-0 max-w-full overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                {isSimple ? 'Next 7 days (tap a day)' : <>7-Day Crew-Change Calendar (Tap Your Flight Day &amp; Hour)</>}
+              </span>
+              {selectedHourIdx > 0 && (
+                <button
+                  onClick={() => onChangeSelectedHourIdx(0)}
+                  className="text-[10px] font-mono text-cyan-400 hover:underline cursor-pointer"
+                >
+                  Back to Live NOW
+                </button>
+              )}
+            </div>
+            <p className="text-[11px] text-slate-400">Forecast estimate. The helicopter operator decides whether flights run.</p>
+            {isSimple ? (
+              <p className="text-[11px] text-slate-400 leading-snug">
+                Each day is judged on the daytime hours when crew changes usually fly.
+              </p>
+            ) : (
+            <p className="text-[11px] text-slate-400 leading-snug">
+              Each day shows: <strong className="text-emerald-300">GO</strong> (Good) /{' '}
+              <strong className="text-amber-300">CAUTION</strong> (Possible Delay) /{' '}
+              <strong className="text-rose-300">HOLD</strong> (Weather Hold) ·{' '}
+              <strong className="text-slate-200">Peak Wind (kt)</strong> ·{' '}
+              <strong className="text-cyan-300">Peak Waves (m)</strong> ·{' '}
+              <strong className="text-slate-300">Models Agreeing (e.g. 5/5)</strong>
+            </p>
+            )}
+
+            <div role="group" aria-label="Forecast days" className="grid w-full min-w-0 grid-cols-4 gap-1.5 sm:grid-cols-7 sm:gap-1">
+              {daySummaries.slice(0, 7).map((day) => {
+                const isSelectedDay = day.dayKey === activeDayKey;
+                const pillClr =
+                  day.overallStatus === 'HOLD'
+                    ? 'border-rose-500/60 bg-rose-950/40 text-rose-300'
+                    : day.overallStatus === 'CAUTION'
+                    ? 'border-amber-500/60 bg-amber-950/40 text-amber-300'
+                    : 'border-emerald-500/50 bg-emerald-950/30 text-emerald-300';
+
+                return (
+                  <button
+                    key={day.dayKey}
+                    aria-pressed={isSelectedDay}
+                    onClick={() => onChangeSelectedHourIdx(day.representativeHourIndex)}
+                    className={`min-w-0 p-2 sm:p-1.5 rounded-lg border flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
+                      isSelectedDay
+                        ? 'ring-2 ring-cyan-400 bg-slate-800 border-cyan-400'
+                        : pillClr
+                    }`}
+                  >
+                    <span className="text-xs sm:text-[10px] font-bold text-white leading-tight flex items-center gap-0.5">
+                      {day.dayNameShort}
+                      {day.hasLightningRisk && (
+                        <span title={`${day.lightningHoursCount}h estimated lightning / squall risk`}>
+                          ⚡
+                        </span>
+                      )}
+                    </span>
+                    <span className="text-[10px] sm:text-[8px] font-mono text-slate-400 leading-tight">
+                      {day.dateShort}
+                    </span>
+                    <span
+                      className={`mt-1 px-1.5 sm:px-1 py-0.5 sm:py-0.2 rounded text-[9px] sm:text-[8px] font-mono font-bold ${
+                        day.overallStatus === 'HOLD'
+                          ? 'bg-rose-500 text-white'
+                          : day.overallStatus === 'CAUTION'
+                          ? 'bg-amber-400 text-slate-950'
+                          : 'bg-emerald-500 text-slate-950'
+                      }`}
+                    >
+                      {isSimple
+                        ? day.overallStatus === 'GO'
+                          ? 'Likely'
+                          : day.overallStatus === 'CAUTION'
+                          ? 'Delays?'
+                          : 'Not likely'
+                        : day.overallStatus}
+                    </span>
+                    {!isSimple && <><span className="text-[10px] sm:text-[8px] font-mono text-slate-300 mt-1 sm:mt-0.5 tabular-nums">{day.maxGustKts}kt</span><span className="text-[10px] sm:text-[8px] font-mono text-cyan-300 tabular-nums">{day.maxWaveM === null ? '—' : `${day.maxWaveM}m`}</span></>}
+                    {isSimple && day.overallStatus !== 'GO' && day.plainCause && (
+                      <span className="max-w-full break-words text-[9px] sm:text-[8px] text-slate-300 leading-tight mt-0.5">{day.plainCause}</span>
+                    )}
+                    {!isSimple && day.consensusBadge && (
+                      <span className="text-[9px] sm:text-[7px] font-mono text-slate-400 tabular-nums">
+                        {day.consensusBadge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Selected Day Summary & Hour-by-Hour Scrubber with Day/Night & Lightning Indicators */}
+            {activeDaySummary && (
+              <div className="pt-2 border-t border-slate-800 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
+                  <span className="font-semibold text-cyan-300">
+                    {activeDaySummary.dayNameFull} ({activeDaySummary.dateShort}) ·{' '}
+                    <span className="font-mono text-white">
+                      {isSimple
+                        ? `${activeHour ? ukLocalTime(activeHour.hourIso) : ''} UK time${isNightHour ? ' (after dark)' : ''}`
+                        : `${activeHour?.hourLabel} UTC (${isNightHour ? 'NIGHT' : 'DAY'})`}
+                    </span>
+                  </span>
+                  {!isSimple && (
+                  <span className="text-[10px] font-mono text-slate-400">
+                    {activeDaySummary.goHoursCount}h GO · {activeDaySummary.cautionHoursCount}h
+                    CAUT · {activeDaySummary.holdHoursCount}h HOLD
+                    {activeDaySummary.hasLightningRisk
+                      ? ` · ⚡${activeDaySummary.lightningHoursCount}h`
+                      : ''}
+                  </span>
+                  )}
+                </div>
+
+                {isSimple && activeDaySummary.overallStatus !== 'GO' && (
+                  <div className="px-2 py-1 rounded bg-slate-950/80 border border-slate-800 text-[11px] text-amber-200">
+                    {plainDayAnswer(activeDaySummary).headline}
+                    {activeDaySummary.plainCause ? ` (${activeDaySummary.plainCause})` : ''}
+                  </div>
+                )}
+                {!isSimple && activeDaySummary.overallStatus !== 'GO' && (
+                  <div className="px-2 py-1 rounded bg-slate-950/80 border border-slate-800 text-[10px] font-mono text-amber-200 truncate">
+                    Day Limit Driver: {activeDaySummary.primaryRiskReason}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-1">
+                  {activeDayHours.map((hr) => {
+                    const snap = hr.models[weatherModelId];
+                    const hrNight = Boolean(hr.isNight);
+                    const hrLightning =
+                      snap?.lightningRisk === 'HIGH' || snap?.lightningRisk === 'MODERATE';
+                    const hrEval = snap
+                      ? evaluateFacilityHour({
+                          snap,
+                          hour: hr,
+                          isNight: hrNight,
+                          isFpso,
+                          isSemiSub,
+                          preset,
+                          flightOpsMode,
+                          customOverride,
+                        })
+                      : null;
+                    const st = hrEval?.status || snap?.status || 'CAUTION';
+                    const isSelHr = hr.hourIndex === selectedHourIdx;
+                    const badgeClr =
+                      st === 'HOLD'
+                        ? 'bg-rose-500/85 text-white'
+                        : st === 'CAUTION'
+                        ? 'bg-amber-400 text-slate-950'
+                        : 'bg-emerald-500/80 text-slate-950';
+                    return (
+                      <button
+                        key={hr.hourIso}
+                        onClick={() => onChangeSelectedHourIdx(hr.hourIndex)}
+                        title={`${hr.hourLabel} UTC (${hrNight ? 'CAA Night' : 'Daylight'})${
+                          hrLightning ? ' · ⚡ Lightning Risk (est.)' : ''
+                        } — ${hrEval?.reason || ''}`}
+                        className={`py-2 sm:py-1 rounded text-[10px] sm:text-[9px] font-mono font-bold flex flex-col items-center cursor-pointer border ${
+                          isSelHr
+                            ? 'border-white ring-2 ring-cyan-300 scale-105'
+                            : 'border-transparent opacity-85 hover:opacity-100'
+                        } ${badgeClr}`}
+                      >
+                        <span className="flex items-center gap-0.5">
+                          {isSimple ? ukLocalTime(hr.hourIso).slice(0, 2) : hr.hourLabel.slice(0, 2)}
+                          <span className="text-[8px] sm:text-[7px] opacity-85">
+                            {hrLightning ? '⚡' : hrNight ? '☾' : '☀'}
+                          </span>
+                        </span>
+                        {!isSimple && (
+                          <span className="text-[9px] sm:text-[8px]">
+                            {snap?.deckWindGustKts ?? snap?.windGust10mKts}k
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
 
         {(facility.isMobileUnit || facility.mmsi) && (() => {
           const mtUrl = buildMarineTrafficUrl(facility.mmsi);
@@ -1777,203 +1976,6 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             </div>
           )}
         </div>
-        )}
-
-        {/* 1. 7-DAY CREW-CHANGE FLIGHT DELAY PLANNER */}
-        {daySummaries.length > 0 && (
-          <div className="p-3 bg-slate-900/95 border border-cyan-500/35 rounded-lg space-y-2.5 min-w-0 max-w-full overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                {isSimple ? 'Next 7 days (tap a day)' : <>7-Day Crew-Change Calendar (Tap Your Flight Day &amp; Hour)</>}
-              </span>
-              {selectedHourIdx > 0 && (
-                <button
-                  onClick={() => onChangeSelectedHourIdx(0)}
-                  className="text-[10px] font-mono text-cyan-400 hover:underline cursor-pointer"
-                >
-                  Back to Live NOW
-                </button>
-              )}
-            </div>
-            {isSimple ? (
-              <p className="text-[11px] text-slate-400 leading-snug">
-                Each day is judged on the daytime hours when crew changes usually fly.
-              </p>
-            ) : (
-            <p className="text-[11px] text-slate-400 leading-snug">
-              Each day shows: <strong className="text-emerald-300">GO</strong> (Good) /{' '}
-              <strong className="text-amber-300">CAUTION</strong> (Possible Delay) /{' '}
-              <strong className="text-rose-300">HOLD</strong> (Weather Hold) ·{' '}
-              <strong className="text-slate-200">Peak Wind (kt)</strong> ·{' '}
-              <strong className="text-cyan-300">Peak Waves (m)</strong> ·{' '}
-              <strong className="text-slate-300">Models Agreeing (e.g. 5/5)</strong>
-            </p>
-            )}
-
-            <div className="flex w-full min-w-0 overflow-x-auto gap-1.5 pb-1 no-scrollbar sm:grid sm:grid-cols-7 sm:gap-1 sm:pb-0">
-              {daySummaries.slice(0, 7).map((day) => {
-                const isSelectedDay = day.dayKey === activeDayKey;
-                const pillClr =
-                  day.overallStatus === 'HOLD'
-                    ? 'border-rose-500/60 bg-rose-950/40 text-rose-300'
-                    : day.overallStatus === 'CAUTION'
-                    ? 'border-amber-500/60 bg-amber-950/40 text-amber-300'
-                    : 'border-emerald-500/50 bg-emerald-950/30 text-emerald-300';
-
-                return (
-                  <button
-                    key={day.dayKey}
-                    onClick={() => onChangeSelectedHourIdx(day.representativeHourIndex)}
-                    className={`min-w-[74px] shrink-0 sm:min-w-0 p-2 sm:p-1.5 rounded-lg border flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
-                      isSelectedDay
-                        ? 'ring-2 ring-cyan-400 bg-slate-800 border-cyan-400'
-                        : pillClr
-                    }`}
-                  >
-                    <span className="text-xs sm:text-[10px] font-bold text-white leading-tight flex items-center gap-0.5">
-                      {day.dayNameShort}
-                      {day.hasLightningRisk && (
-                        <span title={`${day.lightningHoursCount}h estimated lightning / squall risk`}>
-                          ⚡
-                        </span>
-                      )}
-                    </span>
-                    <span className="text-[10px] sm:text-[8px] font-mono text-slate-400 leading-tight">
-                      {day.dateShort}
-                    </span>
-                    <span
-                      className={`mt-1 px-1.5 sm:px-1 py-0.5 sm:py-0.2 rounded text-[9px] sm:text-[8px] font-mono font-bold ${
-                        day.overallStatus === 'HOLD'
-                          ? 'bg-rose-500 text-white'
-                          : day.overallStatus === 'CAUTION'
-                          ? 'bg-amber-400 text-slate-950'
-                          : 'bg-emerald-500 text-slate-950'
-                      }`}
-                    >
-                      {isSimple
-                        ? day.overallStatus === 'GO'
-                          ? 'Likely'
-                          : day.overallStatus === 'CAUTION'
-                          ? 'Delays?'
-                          : 'Not likely'
-                        : day.overallStatus}
-                    </span>
-                    {!isSimple && (
-                      <>
-                        <span className="text-[10px] sm:text-[8px] font-mono text-slate-300 mt-1 sm:mt-0.5 tabular-nums">
-                          {day.maxGustKts}kt
-                        </span>
-                        <span className="text-[10px] sm:text-[8px] font-mono text-cyan-300 tabular-nums">
-                          {day.maxWaveM === null ? "—" : `${day.maxWaveM}m`}
-                        </span>
-                      </>
-                    )}
-                    {isSimple && day.overallStatus !== 'GO' && day.plainCause && (
-                      <span className="text-[9px] sm:text-[8px] text-slate-300 leading-tight mt-0.5">{day.plainCause}</span>
-                    )}
-                    {!isSimple && day.consensusBadge && (
-                      <span className="text-[9px] sm:text-[7px] font-mono text-slate-400 tabular-nums">
-                        {day.consensusBadge}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Selected Day Summary & Hour-by-Hour Scrubber with Day/Night & Lightning Indicators */}
-            {activeDaySummary && (
-              <div className="pt-2 border-t border-slate-800 space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
-                  <span className="font-semibold text-cyan-300">
-                    {activeDaySummary.dayNameFull} ({activeDaySummary.dateShort}) ·{' '}
-                    <span className="font-mono text-white">
-                      {isSimple
-                        ? `${activeHour ? ukLocalTime(activeHour.hourIso) : ''} UK time${isNightHour ? ' (after dark)' : ''}`
-                        : `${activeHour?.hourLabel} UTC (${isNightHour ? 'NIGHT' : 'DAY'})`}
-                    </span>
-                  </span>
-                  {!isSimple && (
-                  <span className="text-[10px] font-mono text-slate-400">
-                    {activeDaySummary.goHoursCount}h GO · {activeDaySummary.cautionHoursCount}h
-                    CAUT · {activeDaySummary.holdHoursCount}h HOLD
-                    {activeDaySummary.hasLightningRisk
-                      ? ` · ⚡${activeDaySummary.lightningHoursCount}h`
-                      : ''}
-                  </span>
-                  )}
-                </div>
-
-                {isSimple && activeDaySummary.overallStatus !== 'GO' && (
-                  <div className="px-2 py-1 rounded bg-slate-950/80 border border-slate-800 text-[11px] text-amber-200">
-                    {plainDayAnswer(activeDaySummary).headline}
-                    {activeDaySummary.plainCause ? ` (${activeDaySummary.plainCause})` : ''}
-                  </div>
-                )}
-                {!isSimple && activeDaySummary.overallStatus !== 'GO' && (
-                  <div className="px-2 py-1 rounded bg-slate-950/80 border border-slate-800 text-[10px] font-mono text-amber-200 truncate">
-                    Day Limit Driver: {activeDaySummary.primaryRiskReason}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-1">
-                  {activeDayHours.map((hr) => {
-                    const snap = hr.models[weatherModelId];
-                    const hrNight = Boolean(hr.isNight);
-                    const hrLightning =
-                      snap?.lightningRisk === 'HIGH' || snap?.lightningRisk === 'MODERATE';
-                    const hrEval = snap
-                      ? evaluateFacilityHour({
-                          snap,
-                          hour: hr,
-                          isNight: hrNight,
-                          isFpso,
-                          isSemiSub,
-                          preset,
-                          flightOpsMode,
-                          customOverride,
-                        })
-                      : null;
-                    const st = hrEval?.status || snap?.status || 'CAUTION';
-                    const isSelHr = hr.hourIndex === selectedHourIdx;
-                    const badgeClr =
-                      st === 'HOLD'
-                        ? 'bg-rose-500/85 text-white'
-                        : st === 'CAUTION'
-                        ? 'bg-amber-400 text-slate-950'
-                        : 'bg-emerald-500/80 text-slate-950';
-                    return (
-                      <button
-                        key={hr.hourIso}
-                        onClick={() => onChangeSelectedHourIdx(hr.hourIndex)}
-                        title={`${hr.hourLabel} UTC (${hrNight ? 'CAA Night' : 'Daylight'})${
-                          hrLightning ? ' · ⚡ Lightning Risk (est.)' : ''
-                        } — ${hrEval?.reason || ''}`}
-                        className={`py-2 sm:py-1 rounded text-[10px] sm:text-[9px] font-mono font-bold flex flex-col items-center cursor-pointer border ${
-                          isSelHr
-                            ? 'border-white ring-2 ring-cyan-300 scale-105'
-                            : 'border-transparent opacity-85 hover:opacity-100'
-                        } ${badgeClr}`}
-                      >
-                        <span className="flex items-center gap-0.5">
-                          {isSimple ? ukLocalTime(hr.hourIso).slice(0, 2) : hr.hourLabel.slice(0, 2)}
-                          <span className="text-[8px] sm:text-[7px] opacity-85">
-                            {hrLightning ? '⚡' : hrNight ? '☾' : '☀'}
-                          </span>
-                        </span>
-                        {!isSimple && (
-                          <span className="text-[9px] sm:text-[8px]">
-                            {snap?.deckWindGustKts ?? snap?.windGust10mKts}k
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
         )}
 
         {viewMode === 'simple' && (

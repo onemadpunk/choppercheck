@@ -37,6 +37,7 @@ import { RadarMap } from './components/RadarMap';
 import { FlightDossierPanel } from './components/FlightDossierPanel';
 import { CrewAndFlightBoard } from './components/CrewAndFlightBoard';
 import { HeaderTools } from './components/HeaderTools';
+import { LocationSelector } from './components/LocationSelector';
 import { RigsAndAirportsDirectory } from './components/RigsAndAirportsDirectory';
 import { HelideckWeatherPanel } from './components/HelideckWeatherPanel';
 import { InstallAndGitHubModal } from './components/InstallAndGitHubModal';
@@ -418,7 +419,9 @@ export default function App() {
   const [homeTab, setHomeTab] = useState<'today' | 'flights' | 'rigs' | 'map'>('today');
   const crewMode = newLook && viewMode === 'simple';
   const [crewWeatherView, setCrewWeatherView] = useState<'simple' | 'detailed'>('detailed');
+  const [weatherOutlookRequest, setWeatherOutlookRequest] = useState(0);
   const openRigDetails = useCallback(() => {
+    setWeatherOutlookRequest(value => value + 1);
     setCrewWeatherView('detailed');
     setHomeTab('map');
     setDockTab('weather');
@@ -1352,12 +1355,12 @@ export default function App() {
         <button onClick={() => setHomeTab('today')} className="min-w-0 text-left cursor-pointer"><span className="block text-sm font-bold text-white">ChopperCheck</span><span className="block truncate text-xs text-slate-400">{activeFacility.shortName}</span></button>
         <div className="flex items-center gap-2">
           {activeTab === 'radar' && <select aria-label="Map aircraft filter" value={categoryFilter} onChange={event => setCategoryFilter(event.target.value as typeof categoryFilter)} className="min-h-10 max-w-36 rounded-lg border border-slate-700 bg-slate-900 px-2 text-xs text-white"><option value="offshore_heli">Helicopters</option><option value="all">All aircraft</option><option value="coastguard_sar">Coastguard</option></select>}
-          <button onClick={activeTab === 'weather' ? () => setActiveTab('radar') : openRigDetails} className="min-h-10 px-2 text-xs text-cyan-300 cursor-pointer">{activeTab === 'weather' ? 'Back to map' : 'Full rig details'}</button>
+          <button onClick={activeTab === 'weather' ? () => setActiveTab('radar') : openRigDetails} className="min-h-10 px-2 text-xs text-cyan-300 cursor-pointer">{activeTab === 'weather' ? 'Back to map' : '7-day weather'}</button>
         </div>
       </header>}
       <header className={crewMode ? 'hidden' : 'cc-app-header min-h-13 px-2.5 sm:px-3 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] bg-slate-950/95 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-[650]'}>
         {/* Left: Brand Identity & Active Locked Rig/Airport */}
-        <div className="flex items-center gap-2 min-w-0">
+        <button onClick={openRigDetails} aria-label={`7-day weather for ${activeFacility.shortName}`} className="flex items-center gap-2 min-w-0 text-left cursor-pointer">
           <div className="hidden sm:flex w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 items-center justify-center text-cyan-400 shrink-0">
             <Radar className="w-4 h-4" />
           </div>
@@ -1384,8 +1387,9 @@ export default function App() {
                 : `${activeFacility.shortName} (${activeFacility.code})`}
               <span className="hidden sm:inline text-cyan-400"> · Made by onemadpunk</span>
             </div>
+            <span className="block text-xs font-semibold text-cyan-300">7-day weather →</span>
           </div>
-        </div>
+        </button>
 
         {/* Center Desktop Quick Sector Switcher */}
         <div className="hidden xl:flex items-center gap-1 bg-slate-900/90 p-1 rounded-lg border border-slate-800">
@@ -1413,92 +1417,11 @@ export default function App() {
             setNewLook(true); handleSetViewMode('simple'); setHasChosenRig(true); setHomeTab('today');
             try { localStorage.setItem('choppercheck_new_look', '1'); const url = new URL(window.location.href); url.searchParams.set('new', '1'); window.history.replaceState(null, '', url); } catch { /* preferences may be unavailable */ }
           }} className="min-h-10 rounded-lg bg-cyan-400 px-3 text-xs font-bold text-slate-950 cursor-pointer">Crew view</button>}
+          <LocationSelector facilities={facilities} value={activeFacility.id} onSelect={handleSelectFacility} label="Quick rig or airport" className="hidden lg:block min-h-11 w-44 min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 text-xs text-white" />
           <HeaderTools>
           {/* Quick Rig / Airport Selector */}
           <label className="text-xs text-slate-400">Location
-          <select
-            aria-label="Choose rig or airport"
-            value={activeFacility.id === 'map-reference' ? '' : activeFacility.id}
-            onChange={(e) => {
-              const found = facilities.find((f) => f.id === e.target.value);
-              if (found) handleSelectFacility(found);
-            }}
-            className="mt-1 min-h-11 w-full min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
-          >
-            <option value="">Map reference (GPS / pan)</option>
-            <optgroup label="Apache North Sea (Forties & Beryl)">
-              {facilities
-                .filter((f) => f.sector === 'apache_north_sea')
-                .map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.shortName.includes(`(${f.code})`) ? f.shortName : `${f.shortName} (${f.code})`}
-                  </option>
-                ))}
-            </optgroup>
-            <optgroup label="West of Shetland (Clair, Glen Lyon, Rosebank)">
-              {facilities
-                .filter((f) => f.sector === 'west_of_shetland')
-                .map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.shortName.includes(`(${f.code})`) ? f.shortName : `${f.shortName} (${f.code})`}
-                  </option>
-                ))}
-            </optgroup>
-            <optgroup label="Scotland heliports, airports & SAR spots">
-              {facilities
-                .filter((f) => f.sector === 'scotland_airports')
-                .map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.shortName}
-                  </option>
-                ))}
-            </optgroup>
-            <optgroup label="UK Central & Northern North Sea">
-              {facilities
-                .filter((f) => f.sector === 'uk_north_sea')
-                .map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.shortName.includes(`(${f.code})`) ? f.shortName : `${f.shortName} (${f.code})`}
-                  </option>
-                ))}
-            </optgroup>
-            <optgroup label="Irish Sea (Blackpool / Morecambe & Liverpool Bay)">
-              {facilities
-                .filter((f) => f.sector === 'irish_sea')
-                .map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.shortName.includes(`(${f.code})`) ? f.shortName : `${f.shortName} (${f.code})`}
-                  </option>
-                ))}
-            </optgroup>
-            <optgroup label="Southern North Sea (Norwich / Humberside)">
-              {facilities
-                .filter((f) => f.sector === 'southern_north_sea')
-                .map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.shortName.includes(`(${f.code})`) ? f.shortName : `${f.shortName} (${f.code})`}
-                  </option>
-                ))}
-            </optgroup>
-            <optgroup label="All UK Regional, SAR & Onward Airports">
-              {facilities
-                .filter((f) => f.sector === 'uk_airports')
-                .map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.shortName}
-                  </option>
-                ))}
-            </optgroup>
-            <optgroup label="Norwegian Continental Shelf">
-              {facilities
-                .filter((f) => f.sector === 'norway_ncs')
-                .map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.shortName.includes(`(${f.code})`) ? f.shortName : `${f.shortName} (${f.code})`}
-                  </option>
-                ))}
-            </optgroup>
-          </select>
+          <LocationSelector facilities={facilities} value={activeFacility.id} onSelect={handleSelectFacility} />
           </label>
           <label className="text-xs text-slate-400">Map region
             <select aria-label="Map region" value={SECTOR_PRESETS.some(preset=>preset.id===activeSector)?activeSector:''} onChange={event=>{
@@ -1942,6 +1865,7 @@ export default function App() {
                 </div>
               ) : (
                 <HelideckWeatherPanel
+                  outlookRequest={weatherOutlookRequest}
                   facility={activeFacility}
                   shoreBaseFacility={shoreBaseFacility}
                   availableShoreBases={availableShoreBases}

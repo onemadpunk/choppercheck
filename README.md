@@ -39,6 +39,11 @@ The [crew dashboard report](docs/audits/2026-11-30-crew-dashboard.md) describes 
 
 ## Published flight boards
 
+For the rig outlook, use the visible **7-day weather** action beside the
+selected rig. The week is first in weather, with all seven day cards visible
+together on phones. The desktop location picker is also available directly
+outside Tools. See the [access correction](docs/audits/2026-12-05-direct-weather.md).
+
 The Pro header's **Tools** groups location/region selection, feed details,
 alerts, view switching, compass, GPS and installation. The flight panel has
 labelled aircraft/operator filters and keyboard report buttons. See the

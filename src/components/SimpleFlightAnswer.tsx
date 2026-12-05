@@ -85,7 +85,7 @@ export function SimpleFlightAnswer({
           onClick={onOpenWeather}
           className="min-h-[36px] rounded-lg text-[12px] font-semibold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800 cursor-pointer"
         >
-          More detail →
+          7-day weather →
         </button>
         <button
           onClick={onOpenDirectory}

@@ -283,7 +283,7 @@ export function SimpleHome({
           <div
             className="lg:col-span-2 flex items-center justify-between gap-3 min-h-[76px] px-4 py-3 rounded-2xl bg-[#131c2e] border border-[#22304a]"
           >
-            <button onClick={onOpenWeather} aria-label={`Full rig details for ${rigLabel(facility)}`} className="flex flex-1 flex-col gap-0.5 min-w-0 text-left cursor-pointer">
+            <button onClick={onOpenWeather} aria-label={`7-day weather for ${rigLabel(facility)}`} className="flex flex-1 flex-col gap-0.5 min-w-0 text-left cursor-pointer">
               <span className="text-[12px] text-[#9fb0c8] font-medium">Your rig</span>
               <span className="text-[18px] font-bold truncate">{rigLabel(facility)}</span>
               {facility.primaryShoreBase && (
@@ -291,7 +291,7 @@ export function SimpleHome({
                   {facility.regionLabel ? facility.regionLabel.split('·')[0].trim() : `Base ${facility.primaryShoreBase}`}
                 </span>
               )}
-              <span className="mt-1 text-sm font-semibold text-cyan-300">Full rig details →</span>
+              <span className="mt-1 text-sm font-semibold text-cyan-300">7-day weather →</span>
             </button>
             <button onClick={() => setScreen('rigs')} aria-label="Change rig" className="min-h-11 px-2 text-[14px] text-[#7dd3fc] font-semibold shrink-0 cursor-pointer">Change</button>
           </div>

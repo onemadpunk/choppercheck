@@ -1226,10 +1226,11 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       <div className="map-top-left-stack map-floating absolute top-2.5 left-2.5 right-[68px] lg:right-auto z-[400] flex flex-col items-start gap-1.5 pointer-events-none max-h-[calc(100%-7rem)] overflow-y-auto no-scrollbar">
         {installationFilterControl}
         {rigCardCollapsed ? (
+          <div className="flex max-w-full items-center gap-1.5">
           <button
             onClick={() => compactCrewMap ? onOpenWeather() : setRigCardCollapsed(false)}
             aria-expanded={compactCrewMap ? undefined : false}
-            title={compactCrewMap ? 'Open full rig details' : 'Show rig card'}
+            title={compactCrewMap ? 'Open 7-day weather' : 'Show rig card'}
             className="pointer-events-auto min-h-[36px] max-w-full px-2.5 py-1.5 rounded-full bg-slate-950/92 backdrop-blur-md border border-slate-700 shadow-xl flex items-center gap-1.5 text-[11px] font-mono text-slate-200 cursor-pointer hover:border-cyan-500/60"
           >
             <MapPin className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
@@ -1245,7 +1246,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
                     : 'text-rose-400'
               }`}
             >
-              {compactCrewMap ? 'Full rig details' : <>● {viewMode === 'simple'
+              {compactCrewMap ? '7-day weather' : <>● {viewMode === 'simple'
                 ? hudStatus === 'NODATA'
                   ? 'LOADING'
                   : hudStatus === 'GO'
@@ -1257,6 +1258,8 @@ export const RadarMap: React.FC<RadarMapProps> = ({
             </span>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           </button>
+          {!compactCrewMap && <button onClick={onOpenWeather} aria-label={`7-day weather for ${activeFacility.shortName}`} className="pointer-events-auto min-h-10 shrink-0 rounded-full border border-cyan-700 bg-slate-950/95 px-3 text-xs font-semibold text-cyan-300">7-day weather →</button>}
+          </div>
         ) : (
           <div className="map-reference-card pointer-events-auto w-full sm:w-80 max-w-full bg-slate-950/92 backdrop-blur-md border border-slate-800 rounded-xl p-2 sm:p-2.5 shadow-xl">
             <div className="flex items-center justify-between gap-2">
