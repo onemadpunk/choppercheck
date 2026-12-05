@@ -1,12 +1,17 @@
 # Project handover
 
-Pro flight-panel/header polish implemented on `codex/flight-panel-polish`:
+Pro flight-panel/header polish live in PR #55, merge `e5f051c`:
 [scope and checks](audits/2026-12-05-flight-panels.md).
 Secondary controls are grouped in Tools; phone location/region controls and
 readable aircraft/operator selectors replace clipped controls. Existing map,
 weather, journey, pinning and source semantics stay available. This is a
-frontend change with no new coverage or quota policy; release state is in the
-linked report.
+frontend change with no new coverage or quota policy. All 217 tests, five-size
+panel checks, existing browser smokes, CI and Pages passed. At 23:09 UTC an
+isolated public phone browser confirmed the bundle, Tools bounds/Escape,
+filter/reset actions and keyboard opening of RYR4315. It displayed 14 airborne
+cards, zero ground reports and explicit partial coverage; this is not a complete
+coverage claim. Home-rig choice remained intact and the user's profile was not
+used. See the [release receipt](audits/2026-12-05-flight-panels-release.json).
 
 Journey consolidation live in PR #54, merge `078b130`:
 [behaviour and verification](audits/2026-12-05-journey-view.md).

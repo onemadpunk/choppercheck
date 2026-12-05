@@ -70,7 +70,19 @@ the offline warning. Existing Crew (18 phone/desktop), weather, aircraft
 (8 phone/desktop), tracking (10 at three sizes), journey (15 at three sizes)
 and whole-site phone/desktop smokes pass. Screenshots at phone and desktop
 widths were inspected. Existing Vite config/chunk-size warnings remain.
-Release verification will be recorded after publication.
+PR #55 is merged as `e5f051c`; CI and Pages completed successfully. The
+[release receipt](2026-12-05-flight-panels-release.json) records the runs and
+verification. At 23:09 UTC the public bundle `index-BibzLxWd.js` matched the
+local build. An isolated phone browser verified Tools controls/bounds/Escape,
+aircraft/operator/search filtering and clear reset, and keyboard opening of
+the real RYR4315 report. The panel displayed 14 airborne cards, no ground
+reports and explicit partial coverage. That sample does not establish full
+coverage or helicopter reception. No page errors or horizontal overflow were
+observed; the home rig remained Glen Lyon. Phone screenshots were inspected.
+The screenshot also rendered GXSAS / G-XSAS, Airbus Helicopters H145 and
+Gama Aviation. This is a visible identity/report observation; no paired-feed,
+FR24 or position-accuracy comparison was performed during this UI canary.
+The disposable context was closed without using the user's browser/profile.
 This frontend change adds no provider, paid plan, feed polling, quota changes,
 Pi changes, aircraft observations or forecast calculations. Software/display
 checks do not establish operational accuracy or close missing-aircraft coverage.

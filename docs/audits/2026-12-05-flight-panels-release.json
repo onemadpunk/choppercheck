@@ -1,0 +1,46 @@
+{
+  "applicationCommit": "e5f051ca0970cd3ec9bee5261302d493409b90b4",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/55",
+  "ci": "https://github.com/onemadpunk/choppercheck/actions/runs/47580020355",
+  "pages": "https://github.com/onemadpunk/choppercheck/actions/runs/47580454074",
+  "workflowConclusions": "Both completed successfully; no Worker deployment required or triggered by this change.",
+  "local": {
+    "typecheck": "pass",
+    "hookOrderLint": "pass",
+    "tests": 217,
+    "build": "pass",
+    "panelSmokes": {
+      "widths": [
+        320,
+        390,
+        768,
+        1366,
+        1920
+      ],
+      "checksPerWidth": 16
+    },
+    "existingSmokes": "Crew, weather, aircraft, tracking, journey and whole-site phone/desktop passed; relevant small-phone cases also passed."
+  },
+  "live": {
+    "at": "2026-12-05T23:09:48.599Z",
+    "scope": "Single disposable phone browser and bounded public asset reads; display verification, not coverage or operational validation.",
+    "checks": [
+      "Tools actions/location/region present, panel in bounds and Escape closes",
+      "Aircraft/operator/search filters and clear reset work on public app",
+      "Real aircraft report opens with keyboard",
+      "Home rig preserved, no page errors or horizontal overflow; user profile unused"
+    ],
+    "errors": [],
+    "bundle": "./assets/index-BibzLxWd.js",
+    "matchesLocalBundle": true,
+    "location": "wos-glen-lyon-fpso",
+    "visibleResults": "14 airborne · 0 ground · partial coverage",
+    "renderedAirborneCards": 14,
+    "openedReport": "View aircraft report RYR4315"
+  },
+  "limitations": [
+    "Display/interaction verification does not establish receiver completeness, forecast accuracy or operational validity.",
+    "Existing feed quotas, pooling, Pi configuration and provider plans are unchanged.",
+    "User browser/profile was not used; the isolated context was closed."
+  ]
+}
