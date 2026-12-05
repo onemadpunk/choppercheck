@@ -22,6 +22,7 @@ const hhmm = (t: number) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-d
 
 interface CrewAndFlightBoardProps {
   flights: AircraftTarget[];
+  feedState?: 'loading' | 'available' | 'partial' | 'unavailable';
   offshoreChecks?: OffshoreCheck[];
   groundReports?: AircraftTarget[];
   lastSeenFlights?: AircraftTarget[];
@@ -41,6 +42,7 @@ interface CrewAndFlightBoardProps {
 
 export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
   flights,
+  feedState,
   offshoreChecks,
   groundReports = [],
   lastSeenFlights = [],
@@ -118,54 +120,32 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
         <div className="relative">
           <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
-            type="text"
+            type="search"
+            aria-label="Search aircraft"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search callsign, registration, aircraft type or operator…"
+            placeholder="Callsign, registration, type or operator"
             className="w-full pl-9 pr-3 py-2.5 sm:py-2 bg-slate-900 border border-slate-800 rounded-lg text-base sm:text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
           />
         </div>
 
-        {/* Category Segmented Filter */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          {[
-            { id: 'all', label: 'All Sky' },
-            { id: 'offshore_heli', label: 'Helicopters' },
-            ...(activeFacility.id !== 'map-reference' ? [{ id: 'active_facility', label: `Near ${activeFacility.code}` }] : []),
-            { id: 'coastguard_sar', label: 'Coastguard' },
-            { id: 'commercial_fixed_wing', label: 'Fixed Wing' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() =>
-                onChangeCategoryFilter(tab.id as 'all' | TrafficCategory | 'active_facility')
-              }
-              className={`min-h-[36px] px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                categoryFilter === tab.id
-                  ? 'bg-cyan-500 text-slate-950 font-semibold'
-                  : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="grid min-w-0 grid-cols-2 gap-3">
+          <label className="min-w-0 text-xs text-slate-400">Aircraft
+            <select aria-label="Flight aircraft filter" value={categoryFilter} onChange={event=>onChangeCategoryFilter(event.target.value as typeof categoryFilter)} className="mt-1 min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 text-sm text-slate-100">
+              <option value="all">All aircraft</option><option value="offshore_heli">Helicopters</option>
+              <option value="active_facility">Near {activeFacility.code}</option><option value="coastguard_sar">Coastguard</option><option value="commercial_fixed_wing">Fixed wing</option>
+              {categoryFilter==='military_cargo'&&<option value="military_cargo">Other aircraft</option>}
+            </select>
+          </label>
+          <label className="min-w-0 text-xs text-slate-400">Helicopter operator
+            <select aria-label="Flight helicopter operator" value={heliOpFilter} onChange={event=>onChangeHeliOpFilter(event.target.value as typeof heliOpFilter)} className="mt-1 min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 text-sm text-slate-100">
+              {heliOperators.map(op=><option key={op} value={op}>{op==='all'?'All operators':op}</option>)}
+            </select>
+          </label>
         </div>
-
-        {/* Helicopter / Flight Operator Filter */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          {heliOperators.map((op) => (
-            <button
-              key={op}
-              onClick={() => onChangeHeliOpFilter(op)}
-              className={`min-h-[34px] px-2.5 py-1 rounded text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                heliOpFilter === op
-                  ? 'bg-slate-800 text-cyan-300 border border-cyan-500/60'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              {op === 'all' ? 'All Operators' : op}
-            </button>
-          ))}
+        <div className="flex min-h-6 items-center justify-between gap-2 text-xs text-slate-400" aria-label="Flight filter results">
+          <span>{filteredFlights.length} airborne · {filteredGroundReports.length} ground{feedState==='partial'?' · partial coverage':feedState==='unavailable'?' · feed unavailable':feedState==='loading'?' · connecting':''}</span>
+          {(categoryFilter!=='all'||heliOpFilter!=='all'||searchQuery.trim())&&<button onClick={()=>{onChangeCategoryFilter('all');onChangeHeliOpFilter('all');setSearchQuery('');}} className="min-h-9 px-2 font-semibold text-cyan-300">Clear filters</button>}
         </div>
       </div>
 
@@ -199,7 +179,7 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
 
       {/* Flight Board List */}
       <div className="flex-1 overflow-y-auto divide-y divide-slate-800/80">
-        <div className="p-3"><GroundReports reports={filteredGroundReports} facility={activeFacility} /></div>
+        <div className="p-3"><GroundReports reports={filteredGroundReports} facility={activeFacility} compactEmpty /></div>
         {filteredFlights.length === 0 ? (
           <div className="p-8 text-center">
             <p className="text-sm text-slate-400">
@@ -223,10 +203,10 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
             const isSar = flight.category === 'coastguard_sar';
 
             return (
-              <div
+              <article
                 key={flight.hex}
-                onClick={() => onSelectFlight(flight)}
-                className={`p-3 transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                aria-label={`Aircraft report ${flight.callsign}`}
+                className={`p-3 transition-colors flex items-center justify-between gap-3 ${
                   isSelected
                     ? 'bg-cyan-950/40'
                     : isPinned
@@ -234,11 +214,11 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
                     : 'hover:bg-slate-900/70'
                 }`}
               >
-                <div className="min-w-0 flex-1">
+                <button onClick={() => onSelectFlight(flight)} aria-label={`View aircraft report ${flight.callsign}`} className="min-h-11 min-w-0 flex-1 text-left cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-cyan-300">
                   {/* Top Line: Callsign, Aircraft Type & Field/Operator */}
                   <div className="flex items-center gap-1.5 text-xs">
                     {isSar && <ShieldAlert className="w-3.5 h-3.5 text-orange-400 shrink-0" />}
-                    <span className="font-mono font-bold text-white whitespace-nowrap">
+                    <span className="font-mono text-sm font-bold text-white whitespace-nowrap">
                       {flight.callsign}
                     </span>
                     {flight.turnback && (
@@ -249,23 +229,15 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
                         RTB
                       </span>
                     )}
-                    <span aria-hidden="true" className="text-slate-600">·</span>
-                    <span className="text-cyan-400 font-medium truncate">
-                      {flight.typeFullName}
-                    </span>
-                    <span aria-hidden="true" className="text-slate-600">·</span>
-                    <span className="font-mono text-slate-400 text-[11px] whitespace-nowrap">
-                      {flight.registration}
-                    </span>
                   </div>
-
-                  <div className="text-xs text-slate-400 mt-1">{flight.operator}</div>
+                  <span title={flight.typeFullName} className="mt-1 block truncate text-xs font-medium text-cyan-300">{flight.typeFullName}</span>
+                  <span title={`${flight.registration} · ${flight.operator}`} className="mt-1 block truncate text-[11px] text-slate-400">{flight.registration} · {flight.operator}</span>
                   {flight.turnback ? (
                     <div className="text-[11px] text-red-300 mt-1">{describeTurnback(flight.turnback)} · {positionLabel(flight)}</div>
                   ) : (
                     <div className="text-[11px] text-slate-400 mt-1">Route & times not reported · {positionLabel(flight)}</div>
                   )}
-                </div>
+                </button>
 
                 {/* Right Column: Live Speed/Alt & Pin Button */}
                 <div className="flex items-center gap-2 shrink-0">
@@ -293,7 +265,7 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
                     <Pin className="w-4 h-4" />
                   </button>
                 </div>
-              </div>
+              </article>
             );
           })
         )}

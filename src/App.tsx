@@ -36,6 +36,7 @@ import {
 import { RadarMap } from './components/RadarMap';
 import { FlightDossierPanel } from './components/FlightDossierPanel';
 import { CrewAndFlightBoard } from './components/CrewAndFlightBoard';
+import { HeaderTools } from './components/HeaderTools';
 import { RigsAndAirportsDirectory } from './components/RigsAndAirportsDirectory';
 import { HelideckWeatherPanel } from './components/HelideckWeatherPanel';
 import { InstallAndGitHubModal } from './components/InstallAndGitHubModal';
@@ -1345,7 +1346,7 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          TOP COMMAND BAR (Compact, Mobile-Safe, Zero Clutter)
+          RESPONSIVE HEADER AND SECONDARY TOOLS
          ===================================================================== */}
       {crewMode && <header className="cc-app-header z-30 flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-slate-950 px-4 py-3">
         <button onClick={() => setHomeTab('today')} className="min-w-0 text-left cursor-pointer"><span className="block text-sm font-bold text-white">ChopperCheck</span><span className="block truncate text-xs text-slate-400">{activeFacility.shortName}</span></button>
@@ -1354,10 +1355,10 @@ export default function App() {
           <button onClick={activeTab === 'weather' ? () => setActiveTab('radar') : openRigDetails} className="min-h-10 px-2 text-xs text-cyan-300 cursor-pointer">{activeTab === 'weather' ? 'Back to map' : 'Full rig details'}</button>
         </div>
       </header>}
-      <header className={crewMode ? 'hidden' : 'cc-app-header min-h-13 px-2.5 sm:px-3 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] bg-slate-950/95 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-30'}>
+      <header className={crewMode ? 'hidden' : 'cc-app-header min-h-13 px-2.5 sm:px-3 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] bg-slate-950/95 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-[650]'}>
         {/* Left: Brand Identity & Active Locked Rig/Airport */}
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shrink-0">
+          <div className="hidden sm:flex w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 items-center justify-center text-cyan-400 shrink-0">
             <Radar className="w-4 h-4" />
           </div>
           <div className="min-w-0">
@@ -1367,7 +1368,7 @@ export default function App() {
                 <span className="hidden sm:inline">ChopperCheck.com</span>
               </span>
               <span
-                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold shrink-0 ${
+                className={`${isOnline?'hidden sm:inline-flex':'inline-flex'} items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold shrink-0 ${
                   isOnline
                     ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-500/40'
                     : 'bg-amber-950/80 text-amber-400 border border-amber-500/40'
@@ -1412,69 +1413,9 @@ export default function App() {
             setNewLook(true); handleSetViewMode('simple'); setHasChosenRig(true); setHomeTab('today');
             try { localStorage.setItem('choppercheck_new_look', '1'); const url = new URL(window.location.href); url.searchParams.set('new', '1'); window.history.replaceState(null, '', url); } catch { /* preferences may be unavailable */ }
           }} className="min-h-10 rounded-lg bg-cyan-400 px-3 text-xs font-bold text-slate-950 cursor-pointer">Crew view</button>}
-          {/* Pinned Due-Off Flight Pill (if active) */}
-          {pinnedFlight && (
-            <button
-              onClick={() => handleSelectFlight(pinnedFlight)}
-              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 text-xs font-mono cursor-pointer"
-            >
-              <Pin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>{pinnedFlight.callsign}</span>
-            </button>
-          )}
-
-          {newLook && viewMode === 'simple' && (
-            <button
-              onClick={() => setHomeTab('today')}
-              className="hidden lg:inline-flex items-center min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 cursor-pointer"
-            >
-              ← Today
-            </button>
-          )}
-          {/* Global Simple Crew View vs Pro Heli-Admin View Toggle Button */}
-          <button
-            onClick={() => handleSetViewMode(viewMode === 'simple' ? 'detailed' : 'simple')}
-            title={
-              viewMode === 'simple'
-                ? 'Currently in Simple Crew View (Plain English). Click to switch to Heli-Admin Pro View.'
-                : 'Currently in Heli-Admin Pro View (Full Telemetry). Click to switch to Simple Crew View.'
-            }
-            className={`min-h-[40px] sm:min-h-[36px] px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border cursor-pointer transition-colors ${
-              viewMode === 'simple'
-                ? 'bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-500/50 text-emerald-300'
-                : 'bg-amber-500/20 hover:bg-amber-500/30 border-amber-500/50 text-amber-300'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-current" />
-            <span className="whitespace-nowrap">
-              {viewMode === 'simple' ? 'Simple View' : 'Pro View'}
-            </span>
-          </button>
-
-          {/* 360° Overhead Sky Compass Button (Desktop — mobile uses bottom Compass tab). Pro view only. */}
-          {viewMode !== 'simple' && (
-          <button
-            onClick={() => setShowSkyCompassModal(true)}
-            title="Open 360° Overhead Sky Compass (Spot Helicopters & Planes From Your Rig or Home)"
-            className="hidden lg:flex min-h-[36px] px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold items-center gap-1.5 cursor-pointer"
-          >
-            <Compass className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-            <span className="whitespace-nowrap">Sky Compass</span>
-          </button>
-          )}
-
-          {/* GPS Home / Spotter Button */}
-          <button
-            onClick={handleUseMyGps}
-            title="Centre on My GPS"
-            aria-label="Centre on My GPS"
-            className="min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-0 px-2 sm:px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-amber-300 flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <LocateFixed className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
-            <span className="hidden md:inline whitespace-nowrap">My GPS</span>
-          </button>
-
+          <HeaderTools>
           {/* Quick Rig / Airport Selector */}
+          <label className="text-xs text-slate-400">Location
           <select
             aria-label="Choose rig or airport"
             value={activeFacility.id === 'map-reference' ? '' : activeFacility.id}
@@ -1482,7 +1423,7 @@ export default function App() {
               const found = facilities.find((f) => f.id === e.target.value);
               if (found) handleSelectFacility(found);
             }}
-            className="hidden sm:block max-w-[195px] bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500"
+            className="mt-1 min-h-11 w-full min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
           >
             <option value="">Map reference (GPS / pan)</option>
             <optgroup label="Apache North Sea (Forties & Beryl)">
@@ -1558,24 +1499,104 @@ export default function App() {
                 ))}
             </optgroup>
           </select>
+          </label>
+          <label className="text-xs text-slate-400">Map region
+            <select aria-label="Map region" value={SECTOR_PRESETS.some(preset=>preset.id===activeSector)?activeSector:''} onChange={event=>{
+              const preset=SECTOR_PRESETS.find(item=>item.id===event.target.value);if(preset)handleSelectSector(preset);
+            }} className="mt-1 min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-3 text-sm text-white">
+              <option value="" disabled>Selected location</option>
+              {SECTOR_PRESETS.map(preset=><option key={preset.id} value={preset.id}>{preset.label}</option>)}
+            </select>
+          </label>
+          <div className="rounded-lg border border-slate-800 p-3 text-xs text-slate-400">
+            <p className="font-semibold text-slate-200">Aircraft feed · {feedState}</p>
+            <p className="mt-1">{liveCount} airborne · {groundReports.length} ground reports</p>
+            <p className="mt-1 break-words">{feedProvider}</p>
+          </div>
+          <button onClick={handleToggleAlerts} aria-label="Toggle page alerts" aria-pressed={alertsEnabled} className="flex min-h-11 items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 text-xs text-slate-200">
+            <Bell className="h-4 w-4" />Page alerts {alertsEnabled?'on':'off'}
+          </button>
+          {/* Pinned Due-Off Flight Pill (if active) */}
+          {pinnedFlight && (
+            <button
+              onClick={() => handleSelectFlight(pinnedFlight)}
+              className="min-h-11 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 text-xs font-mono cursor-pointer"
+            >
+              <Pin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>{pinnedFlight.callsign}</span>
+            </button>
+          )}
+
+          {newLook && viewMode === 'simple' && (
+            <button
+              onClick={() => setHomeTab('today')}
+              className="hidden lg:inline-flex items-center min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 cursor-pointer"
+            >
+              ← Today
+            </button>
+          )}
+          {/* Global Simple Crew View vs Pro Heli-Admin View Toggle Button */}
+          <button
+            onClick={() => handleSetViewMode(viewMode === 'simple' ? 'detailed' : 'simple')}
+            title={
+              viewMode === 'simple'
+                ? 'Currently in Simple Crew View (Plain English). Click to switch to Heli-Admin Pro View.'
+                : 'Currently in Heli-Admin Pro View (Full Telemetry). Click to switch to Simple Crew View.'
+            }
+            className={`min-h-11 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border cursor-pointer transition-colors ${
+              viewMode === 'simple'
+                ? 'bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-500/50 text-emerald-300'
+                : 'bg-amber-500/20 hover:bg-amber-500/30 border-amber-500/50 text-amber-300'
+            }`}
+          >
+            <span className="w-2 h-2 rounded-full bg-current" />
+            <span className="whitespace-nowrap">
+              {viewMode === 'simple' ? 'Use Pro view' : 'Use Simple view'}
+            </span>
+          </button>
+
+          {/* Compass remains available here and in Pro's mobile navigation. */}
+          {viewMode !== 'simple' && (
+          <button
+            onClick={() => setShowSkyCompassModal(true)}
+            title="Open 360° Overhead Sky Compass (Spot Helicopters & Planes From Your Rig or Home)"
+            className="flex min-h-11 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold items-center gap-1.5 cursor-pointer"
+          >
+            <Compass className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span className="whitespace-nowrap">Sky Compass</span>
+          </button>
+          )}
+
+          {/* GPS Home / Spotter Button */}
+          <button
+            onClick={handleUseMyGps}
+            title="Centre on My GPS"
+            aria-label="Centre on My GPS"
+            className="min-h-11 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-amber-300 flex items-center gap-1.5 cursor-pointer"
+          >
+            <LocateFixed className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
+            <span>My GPS</span>
+          </button>
+
+
 
           <button
             onClick={() => setShowInstallModal(true)}
             title="Install App on Phone"
-            className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+            className="min-h-11 px-3 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <span className="whitespace-nowrap sm:hidden">Install</span>
-            <span className="hidden sm:inline whitespace-nowrap">Install App</span>
+            <span>Install App</span>
           </button>
+          </HeaderTools>
         </div>
       </header>
 
       {/* =====================================================================
           SECOND SUB-BAR: FAVOURITE RIGS + SINGLE-RIG FOCUS + HELICOPTER FILTER
          ===================================================================== */}
-      <div className={crewMode ? 'hidden' : 'bg-slate-900/95 border-b border-slate-800 px-2.5 sm:px-3 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0 z-20'}>
+      <div className={crewMode ? 'hidden' : 'bg-slate-900/95 border-b border-slate-800 px-2.5 sm:px-3 py-1.5 flex flex-col xl:flex-row xl:items-center gap-2 shrink-0 z-20'}>
         {/* Left: Starred Favourite Rigs 1-Tap Bar + Single-Rig Focus Toggle */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Saved locations">
           {viewMode !== 'simple' && (
           <>
           <button
@@ -1623,9 +1644,13 @@ export default function App() {
         </div>
 
         {/* Right: Helicopter Operator Filter Pills + Alerts + Live Feed Status */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className={`${activeTab==='flights'?'hidden xl:flex':'flex'} min-w-0 items-center gap-1.5`}>
+          <select aria-label="Quick aircraft filter" value={categoryFilter} onChange={event=>setCategoryFilter(event.target.value as typeof categoryFilter)} className="xl:hidden min-h-10 min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2 text-xs text-slate-200">
+            <option value="all">All aircraft</option><option value="active_facility">Near {activeFacility.code}</option><option value="offshore_heli">Helicopters</option><option value="coastguard_sar">Coastguard</option><option value="commercial_fixed_wing">Fixed wing</option>
+            {categoryFilter==='military_cargo'&&<option value="military_cargo">Other aircraft</option>}
+          </select>
           {/* Quick Traffic Category Pills */}
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="hidden xl:flex items-center gap-1 shrink-0">
             {(
               [
                 { id: 'all', label: 'All' },
@@ -1637,6 +1662,7 @@ export default function App() {
             ).map((cat) => (
               <button
                 key={cat.id}
+                aria-pressed={categoryFilter===cat.id}
                 onClick={() => setCategoryFilter(cat.id)}
                 className={`min-h-[34px] px-2.5 py-1 rounded text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   categoryFilter === cat.id
@@ -1651,6 +1677,7 @@ export default function App() {
 
           <button
             onClick={handleToggleAlerts}
+            aria-pressed={alertsEnabled}
             title="Alerts while this page runs: airborne detection and 25 / 10 NM proximity rings"
             className={`min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-medium border flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ${
               alertsEnabled
@@ -1670,6 +1697,8 @@ export default function App() {
           </button>
 
           <div
+            aria-label={`Aircraft feed: ${feedState}. ${liveCount} airborne, ${groundReports.length} ground reports. ${feedProvider}`}
+            title={`Aircraft feed: ${feedState} · ${feedProvider}`}
             className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-medium bg-slate-950 border flex items-center whitespace-nowrap shrink-0 ${
               feedState === 'unavailable'
                 ? 'text-amber-300 border-amber-500/40'
@@ -1681,16 +1710,14 @@ export default function App() {
                 ? 'Feed: Syncing…'
                 : feedState === 'unavailable'
                 ? 'Feed paused'
-                : `${liveCount} live`}
+                : `${feedState==='partial'?'Partial · ':''}${liveCount} live`}
             </span>
             <span className="hidden sm:inline">
               {feedState === 'loading'
                 ? 'Connecting to aircraft feed…'
                 : feedState === 'unavailable'
                 ? 'Feed unavailable · last known positions'
-                : (feedState === 'partial' ? 'Partial feed · ' : 'UK/IRE · ') +
-                  feedProvider +
-                  ' · ' +
+                : (feedState === 'partial' ? 'Partial · ' : '') +
                   liveCount +
                   ' airborne · ' + groundReports.length + ' ground reports'}
             </span>
@@ -1864,6 +1891,7 @@ export default function App() {
             {dockTab === 'flights' && (
               <CrewAndFlightBoard
                 flights={flights}
+                feedState={feedState}
                 lastSeenFlights={lastSeenFlights}
                 onOpenWeather={openRigDetails}
                 offshoreChecks={offshoreChecks}

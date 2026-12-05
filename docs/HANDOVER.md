@@ -1,5 +1,13 @@
 # Project handover
 
+Pro flight-panel/header polish implemented on `codex/flight-panel-polish`:
+[scope and checks](audits/2026-12-05-flight-panels.md).
+Secondary controls are grouped in Tools; phone location/region controls and
+readable aircraft/operator selectors replace clipped controls. Existing map,
+weather, journey, pinning and source semantics stay available. This is a
+frontend change with no new coverage or quota policy; release state is in the
+linked report.
+
 Journey consolidation live in PR #54, merge `078b130`:
 [behaviour and verification](audits/2026-12-05-journey-view.md).
 Flights has an optional My journey tab in Crew and Pro, with up to six

@@ -6,7 +6,7 @@ import { isRotaryAircraft } from '../utils/dataQuality';
 import { PublishedFlightRoute } from './PublishedFlightRoute';
 
 /** Fixed, explicitly reported ground observations. A nearby position is not a confirmed deck landing. */
-export function GroundReports({ reports, facility, facilities }: { reports: AircraftTarget[]; facility: InstallationOrAirport; facilities?: InstallationOrAirport[] }) {
+export function GroundReports({ reports, facility, facilities, compactEmpty=false }: { reports: AircraftTarget[]; facility: InstallationOrAirport; facilities?: InstallationOrAirport[]; compactEmpty?:boolean }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const now = Date.now();
   const distance = (flight: AircraftTarget) => calculateDistanceNm(facility.lat, facility.lon,
@@ -15,8 +15,8 @@ export function GroundReports({ reports, facility, facilities }: { reports: Airc
     f.observedAt <= now && now - f.observedAt <= LAST_SEEN_LIMIT_MS).sort((a, b) => distance(a) - distance(b));
   return <section aria-label="Ground helicopter reports" className="space-y-2">
     <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-300">Ground reports · {shown.length}</h3>
-    <p className="text-xs text-slate-400">General traffic context. Ground status does not confirm a departure, your flight or a rig assignment.</p>
-    {shown.length === 0 ? <p className="text-sm text-slate-400">No recent ground helicopter reports in this view.</p> : shown.map(flight => {
+    {(!compactEmpty||shown.length>0)&&<p className="text-xs text-slate-400">General traffic context. Ground status does not confirm a departure, your flight or a rig assignment.</p>}
+    {shown.length === 0 ? <p className={compactEmpty?'text-xs text-slate-400':'text-sm text-slate-400'}>No recent ground helicopter reports in this view.</p> : shown.map(flight => {
       const fresh = now - flight.observedAt! <= FRESH_POSITION_MS;
       const nm = distance(flight);
       return <div key={flight.hex} className={`rounded-2xl border p-4 ${fresh ? 'border-amber-800/70 bg-amber-950/20' : 'border-dashed border-slate-700 bg-slate-900/40'}`}>
