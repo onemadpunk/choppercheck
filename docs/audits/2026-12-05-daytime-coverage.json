@@ -1,0 +1,403 @@
+{
+  "startedAt": "2026-12-05T13:48:31.404Z",
+  "scope": "Three or fewer paired GET samples of our feeds. Missing inputs and incomplete reception cannot establish universal absence. No FR24 comparison or browser rendering claim.",
+  "samples": [
+    {
+      "checkedAt": "2026-12-05T13:48:31.405Z",
+      "utcPriorityWindow": true,
+      "regions": [
+        {
+          "region": "north-sea",
+          "relayHttp": 200,
+          "directHttp": 200,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "valid": true,
+              "freshPositions": 69,
+              "helicopterPositions": 1,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "valid": true,
+              "freshPositions": 56,
+              "helicopterPositions": 1,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "valid": true,
+              "freshPositions": 68,
+              "helicopterPositions": 2,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "airplanes.live (direct)",
+              "valid": true,
+              "freshPositions": 71,
+              "helicopterPositions": 2,
+              "onlySourceForHelicopters": []
+            }
+          ],
+          "airborneHelicopters": [
+            {
+              "hex": "40789E",
+              "callsign": "BHL45C",
+              "registration": "G-CLHW",
+              "type": "S92",
+              "onGround": false,
+              "reportAgeSeconds": 0,
+              "freshestSource": "airplanes.live (direct)",
+              "sources": [
+                "flyitalyadsb",
+                "adsbhub",
+                "adsb.fi",
+                "airplanes.live (direct)"
+              ],
+              "reportedAt": "2026-12-05T13:48:32.002Z"
+            },
+            {
+              "hex": "478123",
+              "callsign": "TRITON02",
+              "registration": "0262",
+              "type": "EH10",
+              "onGround": false,
+              "reportAgeSeconds": 2,
+              "freshestSource": "airplanes.live (direct)",
+              "sources": [
+                "adsb.fi",
+                "airplanes.live (direct)"
+              ],
+              "reportedAt": "2026-12-05T13:48:30.621Z"
+            }
+          ],
+          "groundHelicopters": []
+        },
+        {
+          "region": "norway-central",
+          "relayHttp": 200,
+          "directHttp": 200,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "valid": true,
+              "freshPositions": 11,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "valid": true,
+              "freshPositions": 9,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "valid": true,
+              "freshPositions": 12,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "airplanes.live (direct)",
+              "valid": true,
+              "freshPositions": 11,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            }
+          ],
+          "airborneHelicopters": [],
+          "groundHelicopters": []
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-05T13:49:03.098Z",
+      "utcPriorityWindow": true,
+      "regions": [
+        {
+          "region": "north-sea",
+          "relayHttp": 200,
+          "directHttp": 200,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "valid": true,
+              "freshPositions": 70,
+              "helicopterPositions": 1,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "valid": true,
+              "freshPositions": 58,
+              "helicopterPositions": 1,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "valid": true,
+              "freshPositions": 64,
+              "helicopterPositions": 2,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "airplanes.live (direct)",
+              "valid": true,
+              "freshPositions": 72,
+              "helicopterPositions": 2,
+              "onlySourceForHelicopters": []
+            }
+          ],
+          "airborneHelicopters": [
+            {
+              "hex": "40789E",
+              "callsign": "BHL45C",
+              "registration": "G-CLHW",
+              "type": "S92",
+              "onGround": false,
+              "reportAgeSeconds": 0,
+              "freshestSource": "airplanes.live (direct)",
+              "sources": [
+                "flyitalyadsb",
+                "adsbhub",
+                "adsb.fi",
+                "airplanes.live (direct)"
+              ],
+              "reportedAt": "2026-12-05T13:49:03.095Z"
+            },
+            {
+              "hex": "478123",
+              "callsign": "TRITON02",
+              "registration": "0262",
+              "type": "EH10",
+              "onGround": false,
+              "reportAgeSeconds": 0,
+              "freshestSource": "airplanes.live (direct)",
+              "sources": [
+                "adsb.fi",
+                "airplanes.live (direct)"
+              ],
+              "reportedAt": "2026-12-05T13:49:03.445Z"
+            }
+          ],
+          "groundHelicopters": []
+        },
+        {
+          "region": "norway-central",
+          "relayHttp": 200,
+          "directHttp": 200,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "valid": true,
+              "freshPositions": 9,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "valid": true,
+              "freshPositions": 9,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "valid": true,
+              "freshPositions": 11,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "airplanes.live (direct)",
+              "valid": true,
+              "freshPositions": 10,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            }
+          ],
+          "airborneHelicopters": [],
+          "groundHelicopters": []
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-05T13:49:34.364Z",
+      "utcPriorityWindow": true,
+      "regions": [
+        {
+          "region": "north-sea",
+          "relayHttp": 200,
+          "directHttp": 200,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "valid": true,
+              "freshPositions": 69,
+              "helicopterPositions": 1,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "valid": true,
+              "freshPositions": 57,
+              "helicopterPositions": 1,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "valid": true,
+              "freshPositions": 31,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "radixwave",
+              "valid": true,
+              "freshPositions": 27,
+              "helicopterPositions": 4,
+              "onlySourceForHelicopters": [
+                "BHL45D",
+                "HKS343"
+              ]
+            },
+            {
+              "source": "airplanes.live (direct)",
+              "valid": true,
+              "freshPositions": 70,
+              "helicopterPositions": 2,
+              "onlySourceForHelicopters": []
+            }
+          ],
+          "airborneHelicopters": [
+            {
+              "hex": "40789E",
+              "callsign": "BHL45C",
+              "registration": "G-CLHW",
+              "type": "S92",
+              "onGround": false,
+              "reportAgeSeconds": 0,
+              "freshestSource": "airplanes.live (direct)",
+              "sources": [
+                "flyitalyadsb",
+                "adsbhub",
+                "radixwave",
+                "airplanes.live (direct)"
+              ],
+              "reportedAt": "2026-12-05T13:49:34.739Z"
+            },
+            {
+              "hex": "478794",
+              "callsign": "HKS343",
+              "registration": "LN-OQN",
+              "type": "S92",
+              "onGround": false,
+              "reportAgeSeconds": 25,
+              "freshestSource": "radixwave",
+              "sources": [
+                "radixwave"
+              ],
+              "reportedAt": "2026-12-05T13:49:10.000Z"
+            },
+            {
+              "hex": "478123",
+              "callsign": "TRITON02",
+              "registration": "0262",
+              "type": "EH10",
+              "onGround": false,
+              "reportAgeSeconds": 1,
+              "freshestSource": "airplanes.live (direct)",
+              "sources": [
+                "radixwave",
+                "airplanes.live (direct)"
+              ],
+              "reportedAt": "2026-12-05T13:49:33.292Z"
+            }
+          ],
+          "groundHelicopters": [
+            {
+              "hex": "40783D",
+              "callsign": "BHL45D",
+              "registration": "G-CLGF",
+              "type": "S92",
+              "onGround": true,
+              "reportAgeSeconds": 26,
+              "freshestSource": "radixwave",
+              "sources": [
+                "radixwave"
+              ],
+              "reportedAt": "2026-12-05T13:49:09.000Z"
+            }
+          ]
+        },
+        {
+          "region": "norway-central",
+          "relayHttp": 200,
+          "directHttp": 200,
+          "partial": true,
+          "feeds": [
+            {
+              "source": "flyitalyadsb",
+              "valid": true,
+              "freshPositions": 9,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsbhub",
+              "valid": true,
+              "freshPositions": 8,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "adsb.fi",
+              "valid": true,
+              "freshPositions": 0,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "radixwave",
+              "valid": true,
+              "freshPositions": 8,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            },
+            {
+              "source": "airplanes.live (direct)",
+              "valid": true,
+              "freshPositions": 9,
+              "helicopterPositions": 0,
+              "onlySourceForHelicopters": []
+            }
+          ],
+          "airborneHelicopters": [],
+          "groundHelicopters": []
+        }
+      ]
+    }
+  ],
+  "completedAt": "2026-12-05T13:49:35.752Z",
+  "collector": {
+    "status": "active",
+    "mode": "follow-up/burst",
+    "reservedUnits": 546,
+    "unitCeiling": 23994,
+    "freePlanVerifiedAt": 1796478533794,
+    "flyItalyQuota": {
+      "X-FIA-Plan": "feeder",
+      "X-FIA-Limit-Per-Min": "300",
+      "X-FIA-Quota-Month": "10000000",
+      "X-FIA-Used-Month": "14167"
+    }
+  }
+}

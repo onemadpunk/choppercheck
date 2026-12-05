@@ -81,6 +81,11 @@ Repeatable diagnostic commands, their scope and expected failures are in [Operat
 
 ## Data handling
 
+The [tracking-gap display](docs/audits/2026-12-05-tracking-gaps.md) adds
+separate faded estimates through two minutes for eligible helicopters.
+These overlays never renew observations or extend live counts/alerts.
+Their own Estimates switch is remembered in the browser.
+
 Aircraft reports retain their source and observation time. The browser pools replies by aircraft hex, takes the freshest position, preserves previously known identity, removes positions from the live set after 45 seconds, and predicts at most 10 seconds of movement. Helicopter reports can remain for ten minutes in a separate last-seen list and optional fixed-position map layer; they are excluded from live alerts and ETAs. Forecasts, estimated deck motion, measured METAR/buoy observations and operator schedules are different inputs; see [Architecture](docs/ARCHITECTURE.md).
 
 API keys belong in server-side secrets. Do not commit keys, SSH credentials, receiver UUIDs, private receiver addresses or exact home antenna coordinates. The public aircraft-data notice and app metadata describe the current implementation; provider terms and actual availability still need separate checks.

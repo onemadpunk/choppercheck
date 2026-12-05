@@ -3,6 +3,7 @@ import { feedCredits } from '../data/feedCredits';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { reported, positionLabel } from '../utils/dataQuality';
+import { helicopterMotion } from '../utils/helicopterMotion';
 import {
   AircraftTarget,
   AirframePresetId,
@@ -82,6 +83,10 @@ const escapeHtml = (s: string) =>
 interface RadarMapProps {
   flights: AircraftTarget[];
   lastSeenFlights?: AircraftTarget[];
+  motionReports?: AircraftTarget[];
+  landingSites?: InstallationOrAirport[];
+  showMotionEstimates: boolean;
+  onToggleMotionEstimates: () => void;
   groundReports?: AircraftTarget[];
   compactCrewMap?: boolean;
   isVisible?: boolean;
@@ -284,6 +289,10 @@ const writeStoredFlag = (key: string, value: boolean): void => {
 export const RadarMap: React.FC<RadarMapProps> = ({
   flights,
   lastSeenFlights = [],
+  motionReports,
+  landingSites,
+  showMotionEstimates,
+  onToggleMotionEstimates,
   groundReports = [],
   compactCrewMap = false,
   isVisible = true,
@@ -345,6 +354,15 @@ export const RadarMap: React.FC<RadarMapProps> = ({
 
   const [mapStyle, setMapStyle] = useState<MapStyleMode>('dark_radar');
   const [showLastSeen, setShowLastSeen] = useState(false);
+  const motionMarkers = useRef(new Map<string, { marker: L.Marker; origin: L.CircleMarker; line: L.Polyline; flight: AircraftTarget; html: string }>());
+  const motionEstimates = useMemo(() => {
+    const estimates = new Map<string, { flight: AircraftTarget; estimate: NonNullable<ReturnType<typeof helicopterMotion>> }>();
+    if (showMotionEstimates) for (const flight of motionReports ?? [...flights, ...lastSeenFlights]) {
+      const estimate = helicopterMotion(flight, landingSites ?? installations, Date.now(), selectedFlight?.hex === flight.hex ? publishedRoute : null);
+      if (estimate) estimates.set(flight.hex, { flight, estimate });
+    }
+    return estimates;
+  }, [flights, lastSeenFlights, motionReports, landingSites, installations, selectedFlight, publishedRoute, showMotionEstimates]);
   const retainedMarkers = useRef(new Map<string, L.CircleMarker>());
   const [mobileDockOpen, setMobileDockOpen] = useState<boolean>(false);
   // Floating map cards can be folded into small chips so they never pile up over the map on phones.
@@ -538,7 +556,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const displayed = [...flights, ...groundReports, ...(showLastSeen ? lastSeenFlights : [])];
+    const displayed = [...flights, ...groundReports, ...(showLastSeen ? lastSeenFlights : []), ...[...motionEstimates.values()].map(m => m.flight)];
     const credits = feedCredits([...new Set(displayed.map((f) => f.provider).filter(Boolean))].join(' + '));
     const positionNotice = credits.length
       ? 'Aircraft: ' + credits.map((c) => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>` +
@@ -553,7 +571,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       map.attributionControl.removeAttribution(aircraftAttributionRef.current);
     if (notice) map.attributionControl.addAttribution(notice);
     aircraftAttributionRef.current = notice;
-  }, [flights, lastSeenFlights, groundReports, showLastSeen]);
+  }, [flights, lastSeenFlights, groundReports, showLastSeen, motionEstimates]);
 
   // Switch Map Tile Layer
   useEffect(() => {
@@ -674,7 +692,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     // Keep the selected report above the mobile details sheet instead of behind it.
     const focus = selectedFlight && flightDetailsOpen && map.getSize().x < 1024
       ? map.unproject(map.project([mapViewTarget.lat, mapViewTarget.lon], mapViewTarget.zoom)
-        .add([0, map.getSize().y * 0.34]), mapViewTarget.zoom)
+        .add([0, map.getSize().y * 0.23]), mapViewTarget.zoom)
       : L.latLng(mapViewTarget.lat, mapViewTarget.lon);
     map.flyTo(focus, mapViewTarget.zoom, {
       duration: 0.7,
@@ -783,13 +801,13 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       }).addTo(group);
     }
     if (publishedRoute) {
-      if (publishedRoute.reportAgeSeconds > 45) L.circleMarker([publishedRoute.from.lat, publishedRoute.from.lon], {
+      if (publishedRoute.reportAgeSeconds > 45 && !motionEstimates.has(selectedFlight.hex)) L.circleMarker([publishedRoute.from.lat, publishedRoute.from.lon], {
         radius: 5, color: '#a8b0bf', fillOpacity: 0.25,
       }).bindTooltip(`Last real report · ${Math.floor(publishedRoute.reportAgeSeconds)}s ago`, { className: 'radar-hover-tooltip' }).addTo(group);
       L.polyline([[publishedRoute.from.lat, publishedRoute.from.lon], [publishedRoute.destination.lat, publishedRoute.destination.lon]], {
         color: '#fbbf24', weight: 2, dashArray: '7 8', opacity: 0.6,
       }).bindTooltip('Published route guide; not an observed flight path', { className: 'radar-hover-tooltip' }).addTo(group);
-      if (publishedRoute.estimated) {
+      if (showMotionEstimates && publishedRoute.estimated && !motionEstimates.has(selectedFlight.hex)) {
         L.circleMarker([publishedRoute.estimated.lat, publishedRoute.estimated.lon], {
           radius: 9, color: '#fbbf24', dashArray: '3 3', fillOpacity: 0.08, weight: 2,
         }).bindTooltip(`ESTIMATE · last real report ${Math.floor(publishedRoute.reportAgeSeconds)}s ago${mapRef.current && mapRef.current.getSize().x >= 600 ? ' · ' + escapeHtml(publishedRoute.basis) : ''}`, {
@@ -797,7 +815,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
         }).addTo(group);
       }
     }
-  }, [selectedFlight, publishedRoute]);
+  }, [selectedFlight, publishedRoute, motionEstimates, showMotionEstimates]);
 
   // Render Live Helicopters and Aircraft.
   // Markers are kept and updated in place (keyed by hex) rather than cleared and rebuilt on every
@@ -809,11 +827,55 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   const onSelectFlightRef = useRef(onSelectFlight);
   onSelectFlightRef.current = onSelectFlight;
 
+  // Separate display overlays: never write these coordinates into a flight or its history.
+  useEffect(() => {
+    if (!mapInstance) return;
+    const wanted = new Set<string>();
+    for (const [hex, { flight, estimate }] of motionEstimates) {
+      wanted.add(hex);
+      const seconds = Math.floor(estimate.ageSeconds);
+      const label = `EST · ${flight.callsign} · ${seconds}s`;
+      const html = `<div data-estimated-hex="${escapeHtml(hex)}" style="display:flex;width:max-content;flex-direction:column;align-items:center;transform:translate(-50%,-50%);cursor:pointer;color:#fbbf24;">
+        <svg width="28" height="28" viewBox="0 0 32 32" style="transform:rotate(${flight.trackDeg}deg)">
+          <circle cx="16" cy="14" r="11" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>
+          <path d="M16 5 C18.2 8 18.5 13 18 18 L17 25 L20 27 L12 27 L15 25 L14 18 C13.5 13 13.8 8 16 5 Z" fill="currentColor" stroke="#07090e"/>
+          <path d="M6 14H26M16 4V24" stroke="currentColor" stroke-width="2"/>
+        </svg><span style="padding:2px 4px;border:1px dashed #b45309;border-radius:4px;background:#1c1917;font:10px monospace;white-space:nowrap">${escapeHtml(label)}</span></div>`;
+      const tooltip = `${escapeHtml(flight.callsign)} · ESTIMATED movement<br>Last real report ${seconds}s ago · ${escapeHtml(flight.provider ?? 'ADS-B')}<br>Uses ${escapeHtml(estimate.basis)}; reliability decreases with age.`;
+      const origin: L.LatLngExpression = [estimate.from.lat, estimate.from.lon], predicted: L.LatLngExpression = [estimate.lat, estimate.lon];
+      let entry = motionMarkers.current.get(hex);
+      if (!entry) {
+        const marker = L.marker(predicted, { title: label, icon: L.divIcon({ className: '', html, iconSize: [0,0] }), zIndexOffset: 850 })
+          .bindTooltip(tooltip, { className: 'radar-hover-tooltip', direction: 'top', offset: [0,-16] }).addTo(mapInstance);
+        entry = { marker, origin: L.circleMarker(origin, { radius: 4, color: '#cbd5e1', fillOpacity: 0.4, weight: 1 })
+          .bindTooltip(`Last received position · ${seconds}s ago`, { className: 'radar-hover-tooltip' }).addTo(mapInstance),
+          line: L.polyline([origin,predicted], { color: '#fbbf24', weight: 1, dashArray: '3 6', opacity: 0.4 }).addTo(mapInstance), flight, html };
+        const owned = entry; marker.on('click', () => onSelectFlightRef.current(owned.flight));
+        entry.origin.on('click', () => onSelectFlightRef.current(owned.flight));
+        motionMarkers.current.set(hex, entry);
+      }
+      entry.flight = flight; entry.marker.setLatLng(predicted); entry.marker.setOpacity(estimate.opacity);
+      entry.marker.setZIndexOffset(selectedFlight?.hex === hex ? 1050 : pinnedFlightHex === hex ? 950 : 850);
+      if (entry.html !== html) { entry.html = html; const element = entry.marker.getElement();
+        if (element) element.innerHTML = html; else entry.marker.setIcon(L.divIcon({ className: '', html, iconSize: [0,0] })); }
+      entry.marker.getElement()?.setAttribute('aria-label', label + ' · estimated position');
+      entry.marker.getElement()?.setAttribute('title', label + ' · estimated position');
+      entry.marker.setTooltipContent(tooltip); entry.origin.setLatLng(origin).setTooltipContent(`Last received position · ${seconds}s ago`);
+      entry.line.setLatLngs([origin,predicted]);
+    }
+    for (const [hex, entry] of motionMarkers.current) if (!wanted.has(hex)) {
+      entry.marker.remove(); entry.origin.remove(); entry.line.remove(); motionMarkers.current.delete(hex);
+    }
+  }, [motionEstimates, mapInstance, selectedFlight, pinnedFlightHex]);
+  useEffect(() => () => { for (const entry of motionMarkers.current.values()) { entry.marker.remove(); entry.origin.remove(); entry.line.remove(); }
+    motionMarkers.current.clear(); }, [mapInstance]);
+
   // Fixed ground and historical reports have no extrapolation, airborne selection, alert or ETA path.
   useEffect(() => {
     if (!mapInstance) return;
     const wanted = new Set<string>();
     for (const report of [...groundReports, ...(showLastSeen ? lastSeenFlights : [])]) {
+      if (motionEstimates.has(report.hex)) continue;
       if (report.observedAt === undefined || Date.now() - report.observedAt > LAST_SEEN_LIMIT_MS) continue;
       wanted.add(report.hex);
       let marker = retainedMarkers.current.get(report.hex);
@@ -836,7 +898,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       }
     }
     for (const [hex, marker] of retainedMarkers.current) if (!wanted.has(hex)) { marker.remove(); retainedMarkers.current.delete(hex); }
-  }, [lastSeenFlights, groundReports, showLastSeen, showFacilityLabels, mapInstance]);
+  }, [lastSeenFlights, groundReports, showLastSeen, showFacilityLabels, mapInstance, motionEstimates]);
   useEffect(() => () => { retainedMarkers.current.forEach(marker => marker.remove()); retainedMarkers.current.clear(); }, [mapInstance]);
 
   useEffect(() => {
@@ -846,6 +908,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     const seen = new Set<string>();
 
     flights.forEach((flight) => {
+      if (motionEstimates.has(flight.hex)) return;
       const isSelected = selectedFlight?.hex === flight.hex;
       const isPinned = pinnedFlightHex === flight.hex;
       const html = createAircraftIconHtml(flight, isSelected, isPinned, currentZoom, showFacilityLabels);
@@ -906,7 +969,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
         markers.delete(hex);
       }
     }
-  }, [flights, selectedFlight, pinnedFlightHex, currentZoom, showFacilityLabels]);
+  }, [flights, selectedFlight, pinnedFlightHex, currentZoom, showFacilityLabels, motionEstimates]);
 
   // Live Blitzortung UK / North Sea lightning WebSocket (connects only while toggled ON)
   useEffect(() => {
@@ -1378,6 +1441,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       {/* Right Map Floating Tactical Controls */}
       <div className="map-controls absolute top-3 right-3 z-[400] flex flex-col gap-1.5 pointer-events-auto">
         <button aria-label="Show last seen helicopter reports" aria-pressed={showLastSeen} onClick={() => setShowLastSeen(previous => !previous)} title="Grey fixed reports up to 10 minutes old; current positions unknown" className={`min-w-11 min-h-11 rounded-lg border px-1 text-[10px] font-semibold cursor-pointer ${showLastSeen ? 'border-slate-300 bg-slate-600 text-white' : 'border-slate-700 bg-slate-950/90 text-slate-300'}`}>Last seen</button>
+        <button aria-label="Show estimated helicopter movement" aria-pressed={showMotionEstimates} onClick={onToggleMotionEstimates} title="Faded speed/track estimates for up to two minutes, with last received positions" className={`min-w-11 min-h-11 rounded-lg border px-1 text-[10px] font-semibold cursor-pointer ${showMotionEstimates ? 'border-amber-600 bg-amber-950/80 text-amber-200' : 'border-slate-700 bg-slate-950/90 text-slate-300'}`}>Estimates</button>
         <button
           data-clean-map-toggle="true"
           onClick={() => setBoxesHidden((prev) => !prev)}

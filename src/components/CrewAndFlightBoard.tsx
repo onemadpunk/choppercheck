@@ -13,11 +13,14 @@ import { getRecentTurnbacks } from '../services/radarService';
 import { describeTurnback } from '../utils/turnbackDetection';
 import { GroundReports } from './GroundReports';
 import { ScheduleBoard } from './ScheduleBoard';
+import { OffshoreCheckStatus } from './OffshoreCheckStatus';
+import type { OffshoreCheck } from '../types/coverage';
 
 const hhmm = (t: number) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
 interface CrewAndFlightBoardProps {
   flights: AircraftTarget[];
+  offshoreChecks?: OffshoreCheck[];
   groundReports?: AircraftTarget[];
   activeFacility: InstallationOrAirport;
   shoreBase: InstallationOrAirport;
@@ -34,6 +37,7 @@ interface CrewAndFlightBoardProps {
 
 export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
   flights,
+  offshoreChecks,
   groundReports = [],
   activeFacility,
   shoreBase,
@@ -100,6 +104,7 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
   return (
     <div className="flex flex-col h-full bg-slate-950 text-slate-100">
       {boardTabs}
+      {!!offshoreChecks?.length && <div className="px-3 pt-2"><OffshoreCheckStatus checks={offshoreChecks} /></div>}
       {/* Search & Traffic Filter Controls */}
       <div className="p-3 border-b border-slate-800 space-y-2.5"><OperatorStatusLinks />
         <div className="relative">

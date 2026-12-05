@@ -60,6 +60,7 @@ jobs:
           npm run smoke:crew
           npm run smoke:weather
           npm run smoke:aircraft
+          npm run smoke:tracking
           npm run smoke
 
       - name: Configure GitHub Pages

@@ -2,6 +2,7 @@ import { calculateDistanceNm, decodeAircraftType } from '../../src/data/aircraft
 import { REGIONS, type Env, type Snapshot } from './relay';
 import { OFFSHORE_AREAS, areaForRegion, monthlyQueryDelay, radixwaveQueryPlan, monthEnd, RADIXWAVE_MONTHLY_CEILING, RADIXWAVE_RESERVE, type OffshoreArea } from './offshoreBudget';
 import { freshScoutReport, flyingScoutHelicopter, isScoutNight } from '../../src/services/coverageScout';
+import type { OffshoreCheck } from '../../src/types/coverage';
 
 const MAX_TRIAL_MS = 32 * 86400_000;
 const MAX_ATTEMPTS = RADIXWAVE_MONTHLY_CEILING;
@@ -107,6 +108,18 @@ export class RadixwaveTrial {
       return count + gap.hexes.filter(hex => snap.ac.some(a => a.hex === hex &&
         freshScoutReport(a, snap.now, now) && flyingScoutHelicopter(a))).length;
     }, 0);
+  }
+
+  async publicCadence(region: string): Promise<OffshoreCheck | null> {
+    await this.ready;
+    const now = this.now();
+    if (!areaForRegion(region) || this.configuration(now) !== 'active') return null;
+    const plan = this.queryPlan();
+    const state = !this.storageAvailable ? 'unavailable' : this.state.piJob ? 'checking' :
+      this.state.attempts >= this.state.limit ? 'paused' : !this.state.policyOk ? 'unavailable' : 'scheduled';
+    return { region, state, mode: plan.burst ? 'follow-up' : plan.scout ? 'scout' : 'paced',
+      nextSharedCheckAt: state === 'scheduled' ? Math.max(now, this.state.nextAt) : null,
+      targetIntervalSeconds: plan.delayMs / 1000, sharedAreas: this.activeDemands(now).length, checkedAt: now };
   }
 
   private queryPlan() {

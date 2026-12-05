@@ -11,6 +11,7 @@
     "smoke:crew": "node scripts/smoke-crew.mjs",
     "smoke:weather": "node scripts/smoke-weather-signals.mjs",
     "smoke:aircraft": "node scripts/smoke-aircraft-details.mjs",
+    "smoke:tracking": "node scripts/smoke-tracking-gaps.mjs",
     "dev": "vite --port 3000 --host 0.0.0.0",
     "build": "python scripts/build-aircraft-directory.py && vite build",
     "update:aircraft-directory": "python scripts/build-aircraft-directory.py --refresh",

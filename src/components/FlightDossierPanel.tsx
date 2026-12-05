@@ -3,7 +3,7 @@ import { applyAircraftReference } from '../services/aircraftDirectory';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AircraftTarget, InstallationOrAirport } from '../types/radar';
 import { buildFlightShareText, getWhatsAppShareUrl, playCockpitAlertChime } from '../utils/alertsAndShare';
-import { coordinate, positionLabel, reported } from '../utils/dataQuality';
+import { coordinate, reported } from '../utils/dataQuality';
 import { OperatorStatusLinks } from './OperatorStatusLinks';
 import { describeTurnback } from '../utils/turnbackDetection';
 import { INSTALLATIONS_AND_AIRPORTS } from '../data/installationsAndAirports';
@@ -11,10 +11,16 @@ import { calculateBearingDeg, calculateDistanceNm } from '../data/aircraftDecode
 import { Bell, Camera, Compass, Copy, ExternalLink, Navigation, Pin, PlaneTakeoff, PlaneLanding, Share2, Volume2, Wind, X } from 'lucide-react';
 import type { FlightBoardRouteState } from '../hooks/useFlightBoardRoute';
 import { PublishedFlightRouteCard } from './PublishedFlightRoute';
+import { TrackingStatus } from './TrackingStatus';
+import { OffshoreCheckStatus } from './OffshoreCheckStatus';
+import type { OffshoreCheck } from '../types/coverage';
 
 interface Props {
   flight: AircraftTarget;
   boardRoute?: FlightBoardRouteState;
+  offshoreChecks?: OffshoreCheck[];
+  landingSites?: InstallationOrAirport[];
+  motionEnabled?: boolean;
   activeFacility: InstallationOrAirport;
   isPinned: boolean;
   onTogglePin: (hex: string) => void;
@@ -27,6 +33,9 @@ interface Props {
 export const FlightDossierPanel: React.FC<Props> = ({
   flight,
   boardRoute,
+  offshoreChecks,
+  landingSites = INSTALLATIONS_AND_AIRPORTS,
+  motionEnabled,
   activeFacility,
   isPinned,
   onTogglePin,
@@ -182,7 +191,6 @@ export const FlightDossierPanel: React.FC<Props> = ({
       <div className="flex justify-between items-start gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
-            <p className="text-cyan-400">{positionLabel(flight)}</p>
             {flight.isMilitary && (
               <span className="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/50 text-amber-300 font-mono text-[10px] font-bold">
                 MILITARY / GOV
@@ -240,6 +248,8 @@ export const FlightDossierPanel: React.FC<Props> = ({
       </div>
 
       {/* Real Aircraft Photograph Banner (Planespotters.net / ADSBDB) */}
+      <TrackingStatus flight={flight} sites={landingSites} route={boardRoute?.guide} enabled={motionEnabled} />
+      <OffshoreCheckStatus checks={offshoreChecks} compact />
       {dossier?.photoUrl && !photoFailed ? (
         <div className="relative rounded-lg overflow-hidden border border-slate-800 bg-slate-950">
           <a
@@ -295,8 +305,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
       )}
 
       {/* From -> To Route Card (Published Callsign Route OR Observed Offshore Session Track) */}
-      {boardRoute && <PublishedFlightRouteCard flight={flight} state={boardRoute} />}
-      {stalePosition && <p role="status" className="rounded-lg border border-amber-800 bg-amber-950/20 p-2 text-sm text-amber-200">Coverage gap · current position unknown. Telemetry below belongs to the last real report.</p>}
+      {boardRoute && <PublishedFlightRouteCard flight={flight} state={boardRoute} motionEnabled={motionEnabled} />}
       {!boardRoute?.match && <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2">
         {dossier?.origin || dossier?.destination ? (
           <>
@@ -445,11 +454,11 @@ export const FlightDossierPanel: React.FC<Props> = ({
           <p className="text-slate-400 mt-1">Sq {flight.squawk}</p>
         </div>
         <div>
-          <p className="text-slate-400">From {activeFacility.code}</p>
+          <p className="text-slate-400">{stalePosition ? 'At report · from ' : 'From '}{activeFacility.code}</p>
           <p className="font-mono text-cyan-300">{flight.distanceFromRefNm} NM</p>
           <p className="text-slate-400 mt-1">
             {flight.bearingFromRefDeg}°
-            {flight.speedReported &&
+            {!stalePosition && flight.speedReported &&
             flight.groundSpeedKts >= 25 &&
             activeFacility.id !== 'map-reference'
               ? ` · ~${Math.max(1, Math.round((flight.distanceFromRefNm / flight.groundSpeedKts) * 60))}m GS`
@@ -548,7 +557,7 @@ export const FlightDossierPanel: React.FC<Props> = ({
         {flight.observedAt
           ? new Date(flight.observedAt).toLocaleTimeString('en-GB', { timeZone: 'UTC' }) + ' UTC'
           : 'Observation time unavailable'}
-        . Position estimates stop 10 seconds after the report; targets expire at 45 seconds.
+        . Live reports expire at 45 seconds. Separate faded movement estimates can continue for up to two minutes; recorded telemetry keeps its original age.
       </p>
 
       {/* Action Buttons */}

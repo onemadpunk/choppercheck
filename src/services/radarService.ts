@@ -1,6 +1,7 @@
 import { AircraftTarget, HelideckWeatherState, HelicopterOperator, InstallationOrAirport, TrailPoint } from '../types/radar';
 import { calculateBearingDeg, calculateDistanceNm, decodeAircraftType } from '../data/aircraftDecoder';
 import { additionalScoutHelicopters, isScoutNight } from './coverageScout';
+import type { OffshoreCheck } from '../types/coverage';
 import { regionsForView, TRACKING_REGIONS, ViewBounds } from '../utils/trackingRegions';
 import { INSTALLATIONS_AND_AIRPORTS } from '../data/installationsAndAirports';
 import { RecentTurnback, TurnbackTracker } from '../utils/turnbackDetection';
@@ -263,7 +264,7 @@ export async function fetchRegionSnapshot(regionId: string, signal: AbortSignal,
 }
 
 export async function fetchHybridRadarTraffic(lat: number, lon: number, facility: InstallationOrAirport,
-  _tick: number, _includeSchedule: boolean, signal?: AbortSignal, bounds?: ViewBounds): Promise<{ flights: AircraftTarget[]; groundFlights?: AircraftTarget[]; lastSeenFlights?: AircraftTarget[]; liveCount: number; feedAvailable: boolean; provider?: string; retryAfterMs?: number; partial?: boolean; coverageLabel?: string }> {
+  _tick: number, _includeSchedule: boolean, signal?: AbortSignal, bounds?: ViewBounds): Promise<{ flights: AircraftTarget[]; groundFlights?: AircraftTarget[]; lastSeenFlights?: AircraftTarget[]; liveCount: number; feedAvailable: boolean; provider?: string; retryAfterMs?: number; partial?: boolean; coverageLabel?: string; offshoreChecks?: OffshoreCheck[] }> {
   try {
     const regions = regionsForView(lat, lon, bounds);
     if (!regions.length) return { flights: [], liveCount: 0, feedAvailable: true, coverageLabel: 'Outside configured tracking regions' };
@@ -326,7 +327,11 @@ export async function fetchHybridRadarTraffic(lat: number, lon: number, facility
     return { flights, groundFlights, lastSeenFlights: [...lastSeen.values()].filter(report => !unique.has(report.hex)).map(f => applyAircraftReference(f)), liveCount: flights.length, feedAvailable: responses.some((data: any) => data.feedAvailable !== false),
       provider: [...new Set(feeds.map((feed: any) => feed.source).filter(Boolean))].join(' + ') || undefined,
       partial: responses.length < regions.length || invalidFeed || responses.some((data: any) => data.partial || data.unavailableRegions?.length),
-      coverageLabel: 'UK / Ireland / North Sea', retryAfterMs: retries.length ? Math.min(...retries) : undefined };
+      coverageLabel: 'UK / Ireland / North Sea', retryAfterMs: retries.length ? Math.min(...retries) : undefined,
+      offshoreChecks: responses.map(data => data.offshoreCheck).filter(check => check && Number.isFinite(check.checkedAt) &&
+        ['checking','scheduled','paused','unavailable'].includes(check.state) && ['scout','follow-up','paced'].includes(check.mode) &&
+        Number.isFinite(check.targetIntervalSeconds) && Number.isFinite(check.sharedAreas) &&
+        (check.nextSharedCheckAt === null || Number.isFinite(check.nextSharedCheckAt))) };
   } catch {
     return { flights: [], liveCount: 0, feedAvailable: false };
   }
