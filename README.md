@@ -50,6 +50,15 @@ positions or confirmed flight-to-rig assignments. The subsequent
 associates exact, current flight identifiers with published routes and keeps
 any short coverage-gap estimate separate from measured traffic.
 
+## My journey
+
+**Flights → My journey**, in Crew and Pro, keeps up to six selected published
+flights or manually entered connections on this browser. A direct helicopter
+trip can be one leg; a fixed-wing trip via Sumburgh can be entered separately.
+Current callsign matches use loaded aircraft reports; they do not confirm
+which leg is being flown or a through connection. See the
+[journey report](docs/audits/2026-12-05-journey-view.md) for checks and limitations.
+
 ## Run locally
 
 Requires Node.js and Python 3. The production build generates the shared,

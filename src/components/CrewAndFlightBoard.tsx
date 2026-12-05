@@ -13,6 +13,8 @@ import { getRecentTurnbacks } from '../services/radarService';
 import { describeTurnback } from '../utils/turnbackDetection';
 import { GroundReports } from './GroundReports';
 import { ScheduleBoard } from './ScheduleBoard';
+import { JourneyView } from './JourneyView';
+import { useJourneyPlan } from '../hooks/JourneyPlan';
 import { OffshoreCheckStatus } from './OffshoreCheckStatus';
 import type { OffshoreCheck } from '../types/coverage';
 
@@ -22,6 +24,8 @@ interface CrewAndFlightBoardProps {
   flights: AircraftTarget[];
   offshoreChecks?: OffshoreCheck[];
   groundReports?: AircraftTarget[];
+  lastSeenFlights?: AircraftTarget[];
+  onOpenWeather?:()=>void;
   activeFacility: InstallationOrAirport;
   shoreBase: InstallationOrAirport;
   shoreBases: InstallationOrAirport[];
@@ -39,6 +43,8 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
   flights,
   offshoreChecks,
   groundReports = [],
+  lastSeenFlights = [],
+  onOpenWeather,
   activeFacility,
   shoreBase,
   shoreBases,
@@ -52,7 +58,8 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
   onChangeHeliOpFilter,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [showSchedule, setShowSchedule] = useState(false);
+  const [flightTab, setFlightTab] = useState<'positions'|'schedule'|'journey'>('positions');
+  const journey=useJourneyPlan();
 
   const { airborne: filteredFlights, ground: filteredGroundReports } = useMemo(() => {
     const match = (f: AircraftTarget) => {
@@ -97,10 +104,11 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
     'Unknown',
   ];
 
-  const boardTabs = <div className="grid grid-cols-2 gap-1 border-b border-slate-800 p-2">
-    {[false, true].map(schedule => <button key={String(schedule)} onClick={() => setShowSchedule(schedule)} aria-pressed={showSchedule === schedule} className={`min-h-10 rounded-lg text-sm font-semibold cursor-pointer ${showSchedule === schedule ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{schedule ? 'Flight boards' : 'Helicopters'}</button>)}
+  const boardTabs = <div className="grid grid-cols-3 gap-1 border-b border-slate-800 p-2">
+    {(['positions','schedule','journey'] as const).map(tab => <button key={tab} onClick={() => setFlightTab(tab)} aria-pressed={flightTab === tab} className={`min-h-10 rounded-lg text-sm font-semibold cursor-pointer ${flightTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{tab==='positions'?'Helicopters':tab==='schedule'?'Flight boards':`My journey${journey.legs.length?' ('+journey.legs.length+')':''}`}</button>)}
   </div>;
-  if (showSchedule) return <div className="flex h-full min-h-0 flex-col bg-slate-950 text-slate-100">{boardTabs}<div className="min-h-0 flex-1 overflow-y-auto p-3"><ScheduleBoard base={shoreBase} bases={shoreBases} /></div></div>;
+  if (flightTab!=='positions') return <div className="flex h-full min-h-0 flex-col bg-slate-950 text-slate-100">{boardTabs}<div className="min-h-0 flex-1 overflow-y-auto p-3">{flightTab==='schedule'?<ScheduleBoard base={shoreBase} bases={shoreBases} onOpenJourney={()=>setFlightTab('journey')}/>:
+    <JourneyView reports={[...flights,...lastSeenFlights,...groundReports]} facility={activeFacility} onSelectFlight={onSelectFlight} onBrowseBoards={()=>setFlightTab('schedule')} onOpenWeather={onOpenWeather}/>}</div></div>;
   return (
     <div className="flex flex-col h-full bg-slate-950 text-slate-100">
       {boardTabs}

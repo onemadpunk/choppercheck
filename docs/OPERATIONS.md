@@ -206,6 +206,17 @@ No SSH login was authenticated during the audit, so current feeder/service statu
 
 For a bounded live release check, inspect `/health` → `flightPool`, one region reply and its original feed timestamps, and one supported operator/base/date board. A schedule retrieval time is not an ADS-B observation time or the provider's update time. Do not treat last-seen markers as current aircraft positions. Keep actual quota headers in release evidence, excluding credentials.
 
+`npm run smoke:journey` checks saved published/manual legs, reload/order/edit/
+remove, cancellation, exact report selection, ground state and Crew/Pro parity
+at 390/320/1366 pixels using isolated synthetic fixtures. Run it after a build
+and before the normal smoke; it owns preview port 4181. Both CI and Pages run it.
+My journey uses the same existing free schedule cache, at 120-second visible
+refreshes grouped per source/base/date. It changes neither aircraft quotas nor
+the relay/Pi. Plans live only in `choppercheck_journey_v1`; clearing that key
+removes a plan without clearing favourites or interface preferences. No source
+time or original aircraft timestamp is renewed by a saved journey. See the
+[journey report](audits/2026-12-05-journey-view.md).
+
 ### Recorded live entitlement
 
 The Pi's additional adsb.fi snapshot path uses the contributing home network,

@@ -40,6 +40,7 @@ jobs:
           npm run smoke:weather
           npm run smoke:aircraft
           npm run smoke:tracking
+          npm run smoke:journey
           npm run smoke
   relay:
     runs-on: ubuntu-latest

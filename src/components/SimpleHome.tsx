@@ -3,6 +3,8 @@ import type { AircraftTarget, AirframePresetId, DayFlightWindowSummary, Installa
 import { ScheduleBoard } from './ScheduleBoard';
 import { CrewNavigation } from './CrewNavigation';
 import { FlightPositions } from './FlightPositions';
+import { JourneyView } from './JourneyView';
+import { useJourneyPlan } from '../hooks/JourneyPlan';
 import { reportAge } from '../utils/aircraftMemory';
 import type { OffshoreCheck } from '../types/coverage';
 import { isRotaryAircraft } from '../utils/dataQuality';
@@ -115,7 +117,8 @@ export function SimpleHome({
   onUseOldLook: () => void;
 }) {
   const [screen, setScreen] = useState<'home' | 'rigs' | 'flights'>(hasChosenRig ? initialScreen : 'rigs');
-  const [flightTab, setFlightTab] = useState<'positions' | 'schedule'>('positions');
+  const [flightTab, setFlightTab] = useState<'positions' | 'schedule' | 'journey'>('positions');
+  const journey=useJourneyPlan();
   const [query, setQuery] = useState('');
   const [shareNote, setShareNote] = useState<string | null>(null);
   const [exportingCard, setExportingCard] = useState(false);
@@ -265,10 +268,11 @@ export function SimpleHome({
 
   if (screen === 'flights') return <div className="min-h-[100dvh] bg-[#0b1220] text-[#e6edf7] pb-24"><div className="max-w-3xl mx-auto">{header}<main className="space-y-5 px-4 pt-3 pb-6">
     <div className="flex items-center justify-between gap-3"><div><p className="text-xs text-slate-400">Your rig</p><h1 className="text-lg font-bold">{rigLabel(facility)}</h1></div><button onClick={() => setScreen('rigs')} className="min-h-11 px-3 text-sm font-semibold text-cyan-300 cursor-pointer">Change</button></div>
-    <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1" aria-label="Flight views">
-      {(['positions','schedule'] as const).map(tab => <button key={tab} aria-pressed={flightTab === tab} onClick={() => setFlightTab(tab)} className={`min-h-11 rounded-lg text-sm font-semibold cursor-pointer ${flightTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{tab === 'positions' ? 'Helicopters' : 'Flight boards'}</button>)}
+    <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1" aria-label="Flight views">
+      {(['positions','schedule','journey'] as const).map(tab => <button key={tab} aria-pressed={flightTab === tab} onClick={() => setFlightTab(tab)} className={`min-h-11 rounded-lg text-sm font-semibold cursor-pointer ${flightTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{tab === 'positions' ? 'Helicopters' : tab==='schedule'?'Flight boards':`My journey${journey.legs.length?' ('+journey.legs.length+')':''}`}</button>)}
     </div>
-    {flightTab === 'positions' ? <FlightPositions flights={flights} lastSeenFlights={lastSeenFlights} groundReports={groundReports} facility={facility} facilities={facilities} feedState={feedState} offshoreChecks={offshoreChecks} motionEnabled={motionEnabled} onSelectFlight={onSelectFlight} /> : <ScheduleBoard base={shoreBase} bases={shoreBases} />}
+    {flightTab === 'positions' ? <FlightPositions flights={flights} lastSeenFlights={lastSeenFlights} groundReports={groundReports} facility={facility} facilities={facilities} feedState={feedState} offshoreChecks={offshoreChecks} motionEnabled={motionEnabled} onSelectFlight={onSelectFlight} /> : flightTab==='schedule'?<ScheduleBoard base={shoreBase} bases={shoreBases} onOpenJourney={()=>setFlightTab('journey')}/>:
+      <JourneyView reports={[...flights,...lastSeenFlights,...groundReports]} facility={facility} onSelectFlight={onSelectFlight} onBrowseBoards={()=>setFlightTab('schedule')} onOpenWeather={onOpenWeather}/>}
   </main></div>{nav}</div>;
 
   return (

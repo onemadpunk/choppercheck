@@ -10,4 +10,9 @@ export const OPERATOR_STATUS_LINKS = [
   { name: 'HeliMet (HMS)', url: 'https://www.helimet.com/' },
   { name: 'Kingfisher (Rig Moves)', url: 'https://kingfisherbulletin.org/' },
 ];
-export const OperatorStatusLinks = () => <div className="space-y-1.5 text-xs"><p className="text-slate-400">Operator schedules & check-in information</p><div className="flex flex-wrap gap-2">{OPERATOR_STATUS_LINKS.map(link => <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">{link.name} ↗</a>)}</div><p className="text-[11px] text-slate-500">External boards; schedules are not automatically matched to radar aircraft.</p></div>;
+export const OperatorStatusLinks = () => <details className="rounded-lg border border-slate-800 px-3 text-xs">
+  <summary className="min-h-11 cursor-pointer py-3 font-semibold text-slate-300">Official boards &amp; resources</summary>
+  <div className="space-y-3 pb-3">{[{label:'Flight boards',links:OPERATOR_STATUS_LINKS.slice(0,5)},{label:'Offshore resources',links:OPERATOR_STATUS_LINKS.slice(5)}].map(({label,links})=><div key={label}><p className="mb-2 text-[11px] text-slate-500">{label}</p><div className="flex flex-wrap gap-x-3 gap-y-2">{links.map(link=><a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" className="min-h-6 text-cyan-300 underline">{link.name} ↗</a>)}</div></div>)}
+    <p className="text-[11px] leading-relaxed text-slate-500">Check your operator’s instructions for check-in and flight changes.</p>
+  </div>
+</details>;

@@ -177,6 +177,18 @@ backoff deadlines cannot be shortened. Existing Pi software needs no update.
 
 ## PWA and sharing
 
+`JourneyProvider` holds up to six legs in `choppercheck_journey_v1` localStorage.
+`JourneyView` is a tab in Crew and Pro; manual connections remain user entries,
+and published legs retain a source/base/date/row snapshot. It groups supported
+near-date source refreshes through the existing 120-second schedule cache and
+visibility-aware polling. Five-minute current-board and fifteen-minute saved
+status limits are distinct from aircraft report expiry. `journeyPositionMatch`
+uses exact dated callsigns (or qualified short operator numbers), latest state
+per hex and explicit ambiguity/date/completion guards. It returns original
+reports, never new positions, routes, alerts, departures or confirmed legs.
+The plan is not uploaded or synchronised between devices. See the
+[journey report](audits/2026-12-05-journey-view.md) for its limits and checks.
+
 Vite's PWA plugin precaches the application shell and caches map tiles/fonts. Forecast persistence is handled separately as described above. Cached shell availability does not imply live radar, a full offline basemap or a preloaded forecast.
 
 Shared links accept rig IDs/codes and optional `gust`, `wave`, `ceil`, `hdg`, `pr`, `inc`, `shr` and `daylight` parameters. Restrictions/favourites live on the browser, not a server account. PNG cards are drawn on a 1080-pixel-wide canvas; native sharing or download depends on browser support and loaded forecast summaries.
