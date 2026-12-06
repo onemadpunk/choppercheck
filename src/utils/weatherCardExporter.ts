@@ -267,7 +267,7 @@ export async function shareOrDownloadWeatherCard(
       // Metrics right side
       const metricsX = pad + 240;
       const metricsLine = [
-        `Gust ${d.maxGustKts}kt`,
+        d.maxGustKts === null ? 'No gust data' : `Gust ${d.maxGustKts}kt`,
         d.maxWaveM !== null ? `Wave ${d.maxWaveM}m` : 'No sea data',
         `Ceil ${formatCeilingFt(d.minCeilingFt).replace('no low cloud (5,000+ ft)', '5,000+ ft')}`,
       ].join('  ·  ');

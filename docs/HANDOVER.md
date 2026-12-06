@@ -1,5 +1,11 @@
 # Project handover
 
+6 December repair in progress: three reproduced weather calculation defects
+(circular wind direction, incomplete daily assessment, following-swell angle)
+and phone map space. See [scope and checks](audits/2026-12-06-weather-math-phone-map.md).
+Preserve direct weather/installation filters and all existing map actions.
+This does not validate the remaining vessel/weather heuristics or thresholds.
+
 User correction: preserve direct access, not only feature presence. The user
 rejected tidying by hiding useful information or adding steps. In particular,
 selecting Glen Lyon and seeing its seven-day overview must remain obvious and

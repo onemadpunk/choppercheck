@@ -296,7 +296,7 @@ export function interpolateSpotWeatherAtLatLon(
 ): {
   windSpeed10mKts: number;
   windGust10mKts: number;
-  windDir10mDeg: number;
+  windDir10mDeg: number | null;
   windSpeed950hPaKts: number;
   waveHeightM: number | null;
   freezingLevelFt: number;
@@ -317,7 +317,9 @@ export function interpolateSpotWeatherAtLatLon(
   let sstW = 0;
   let ws10 = 0;
   let wg10 = 0;
-  let wd10 = 0;
+  let windSin = 0;
+  let windCos = 0;
+  let directionWeight = 0;
   let ws950 = 0;
   let wave = 0;
   let freeze = 0;
@@ -342,7 +344,13 @@ export function interpolateSpotWeatherAtLatLon(
     wSum += w;
     ws10 += pt.windSpeed10mKts * w;
     wg10 += pt.windGust10mKts * w;
-    wd10 += pt.windDir10mDeg * w;
+    // Directions are circular: 359° and 1° bracket north, not south.
+    // Use the same spatial weights as the scalar fields. Calm points have no bearing.
+    if (pt.windSpeed10mKts > 0 && Number.isFinite(pt.windDir10mDeg)) {
+      windSin += Math.sin(pt.windDir10mDeg * Math.PI / 180) * w;
+      windCos += Math.cos(pt.windDir10mDeg * Math.PI / 180) * w;
+      directionWeight += w;
+    }
     ws950 += pt.windSpeed950hPaKts * w;
     if (pt.waveHeightM !== null) {
       wave += pt.waveHeightM * w;
@@ -365,7 +373,10 @@ export function interpolateSpotWeatherAtLatLon(
 
   const finalWs10 = Math.round(ws10 / wSum);
   const finalWg10 = Math.round(wg10 / wSum);
-  const finalWd10 = Math.round(wd10 / wSum);
+  // Opposing bearings can cancel; do not invent a direction for that or calm air.
+  const finalWd10 = directionWeight > 0 && Math.hypot(windSin, windCos) / directionWeight > 1e-8
+    ? (Math.round(Math.atan2(windSin, windCos) * 180 / Math.PI) + 360) % 360
+    : null;
   const finalWs950 = Math.round(ws950 / wSum);
   // Only report waves where the nearest point has sea data (no waves over land)
   const finalWave =

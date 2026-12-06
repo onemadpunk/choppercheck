@@ -1205,6 +1205,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     <div
       className="radar-map-root relative w-full h-full bg-[#07090e] overflow-hidden select-none"
       data-clean-map={boxesHidden ? 'true' : undefined}
+      data-flight-details-open={flightDetailsOpen ? 'true' : undefined}
     >
       {/* Main Leaflet Canvas */}
       <div ref={containerRef} className="w-full h-full z-0" />
@@ -1226,7 +1227,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       <div className="map-top-left-stack map-floating absolute top-2.5 left-2.5 right-[68px] lg:right-auto z-[400] flex flex-col items-start gap-1.5 pointer-events-none max-h-[calc(100%-7rem)] overflow-y-auto no-scrollbar">
         {installationFilterControl}
         {rigCardCollapsed ? (
-          <div className="flex max-w-full items-center gap-1.5">
+          <div className="cc-rig-shortcuts flex max-w-full flex-wrap items-center gap-1.5">
           <button
             onClick={() => compactCrewMap ? onOpenWeather() : setRigCardCollapsed(false)}
             aria-expanded={compactCrewMap ? undefined : false}

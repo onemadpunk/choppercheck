@@ -1,5 +1,12 @@
 # Operations and verification
 
+The 6 December [weather/phone repair](audits/2026-12-06-weather-math-phone-map.md)
+adds formula regressions and phone geometry checks to the existing
+`smoke:weather-access` command. The test uses disposable contexts and mocked
+provider responses; it does not change user preferences or consume API quota.
+Daily extrema may be null when no real reading exists; keep missing-data
+labels in consumers and exports. The FPSO estimate is still a generic heuristic.
+
 ## Local setup
 
 The app uses React, TypeScript, Vite and Leaflet. The backend is a separate Cloudflare Worker. CI currently uses Node 20; the audit machine used Node 26.13.0 and npm 11.20.0. Check the installed Vite version's Node engine requirement when choosing a local runtime.

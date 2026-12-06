@@ -1,5 +1,11 @@
 # Feature status
 
+6 December calculation/phone-layout repair: [scope and evidence](audits/2026-12-06-weather-math-phone-map.md).
+Circular wind interpolation, incomplete-day CAUTION and swell encounter
+geometry are repaired locally; release verification is pending. Phone controls
+are paired and installation choices stay directly visible. This adds no
+aircraft coverage and does not establish operational validation of estimates.
+
 Direct seven-day weather access correction live in PR #56, `c78e755`:
 [user feedback and checks](audits/2026-12-05-direct-weather.md).
 The user found that preserved features had become harder to reach. The repair
