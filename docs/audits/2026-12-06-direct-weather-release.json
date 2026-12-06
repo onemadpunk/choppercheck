@@ -1,0 +1,65 @@
+{
+  "applicationCommit": "c78e7550ff33db0c5084158e5d73f457815dea6f",
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/56",
+  "ci": "https://github.com/onemadpunk/choppercheck/actions/runs/47584905700",
+  "pages": "https://github.com/onemadpunk/choppercheck/actions/runs/47585247015",
+  "workflowConclusions": "Both completed successfully. No relay deployment was required or triggered by this change.",
+  "local": {
+    "typecheck": "pass",
+    "hookOrderLint": "pass",
+    "tests": 217,
+    "build": "pass",
+    "weatherAccess": {
+      "populatedCases": 7,
+      "checkGroupsPerPopulatedCase": 9,
+      "unavailableCases": 1,
+      "unavailableCheckGroups": 3
+    },
+    "existingSmokes": "Crew, weather signals, aircraft, tracking, journey, panels and whole-site checks passed."
+  },
+  "live": {
+    "at": "2026-12-06T00:02:50.139Z",
+    "scope": "One disposable phone browser, public assets and normal forecast reads; checks access/layout, not forecast accuracy or operating approval.",
+    "checks": [
+      "One visible Pro rig-weather action opens the week first",
+      "Repeated weather action returns directly from deep details to the week",
+      "One visible Crew rig-weather action opens the week first",
+      "Home rig preserved; no page errors or horizontal overflow; user browser/profile unused"
+    ],
+    "errors": [],
+    "bundle": "./assets/index-QfFXxOWa.js",
+    "matchesLocalBundle": true,
+    "pro": {
+      "availableDays": 7,
+      "allAvailableDaysVisibleWithoutScrolling": true,
+      "dayLabels": [
+        "Today6 DecCAUTION22kt4.1m2/2",
+        "Mon7 DecCAUTION17kt3.5m2/2",
+        "Tue8 DecHOLD29kt2.5mSplit 1/2",
+        "Wed9 DecCAUTION37kt3.3m2/2",
+        "Thu10 DecCAUTION15kt4.5m2/2",
+        "Fri11 DecCAUTION20kt3.4m2/2",
+        "Sat12 DecCAUTION35kt1.9mSplit 1/2"
+      ]
+    },
+    "crew": {
+      "availableDays": 7,
+      "allAvailableDaysVisibleWithoutScrolling": true,
+      "dayLabels": [
+        "Today6 DecCAUTION22kt4.1m2/2",
+        "Mon7 DecCAUTION17kt3.5m2/2",
+        "Tue8 DecHOLD29kt2.5mSplit 1/2",
+        "Wed9 DecCAUTION37kt3.3m2/2",
+        "Thu10 DecCAUTION15kt4.5m2/2",
+        "Fri11 DecCAUTION20kt3.4m2/2",
+        "Sat12 DecCAUTION35kt1.9mSplit 1/2"
+      ]
+    }
+  },
+  "limitations": [
+    "Forecast values/statuses remain model estimates and have not been operationally validated.",
+    "The live canary verifies the Glen Lyon access path at a point in time, not every possible setting or provider availability.",
+    "No source quota, model calculation, operating threshold, Pi configuration or paid service was changed.",
+    "Disposable browser context closed; user preferences/profile not touched."
+  ]
+}

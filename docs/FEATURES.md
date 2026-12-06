@@ -1,11 +1,16 @@
 # Feature status
 
-Direct seven-day weather access correction on `codex/direct-rig-weather`:
+Direct seven-day weather access correction live in PR #56, `c78e755`:
 [user feedback and checks](audits/2026-12-05-direct-weather.md).
 The user found that preserved features had become harder to reach. The repair
 puts the week first, exposes all seven phone day cards and explicit shortcuts,
 restores desktop quick location selection and checks the actual click paths.
-This changes access/presentation only; release state is recorded in the report.
+This changes access/presentation only. All 217 tests, eight access cases,
+existing browser checks, CI and Pages passed. At 00:02 UTC on 6 December an
+isolated live phone check opened all seven Glen Lyon day cards immediately
+in Pro and Crew and verified direct return after deep scrolling. See the
+[receipt](audits/2026-12-06-direct-weather-release.json); forecast accuracy and
+the remaining factual-review items are separate from this access verification.
 
 Pro flight-panel/header polish live in PR #55, `e5f051c`:
 [5 December panel report](audits/2026-12-05-flight-panels.md).

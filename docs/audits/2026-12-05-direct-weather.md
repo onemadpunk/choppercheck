@@ -54,6 +54,16 @@ The access smoke passes seven populated cases (nine check groups each) and
 the unavailable case (three groups). Existing Crew, weather-signal, aircraft,
 tracking, journey, panel and whole-site smokes pass. Phone and desktop weather
 screenshots were inspected. Existing Vite config/chunk-size warnings remain.
-Release evidence will be recorded after publication.
+PR #56 is merged as `c78e755`. CI and Pages completed successfully; no relay
+deployment was needed. The [release receipt](2026-12-06-direct-weather-release.json)
+records the run identifiers and checks. At 00:02 UTC on 6 December the public
+bundle `index-QfFXxOWa.js` matched the local build. One disposable phone context
+opened Glen Lyon's weather in Pro, then Crew, using one visible weather action
+in each. Both rendered seven real forecast day cards entirely inside the first
+viewport, with no sideways scrolling. Deliberate reopening from deep details
+returned to the week. No page errors or horizontal overflow were observed;
+the home rig stayed Glen Lyon. The live phone screenshot was inspected.
+These observations establish access and layout, not accuracy of the displayed
+forecast statuses or operating thresholds.
 The user's browser/profile is not used for checks; public QA uses a disposable
 context so `?new=1/0` cannot change the user's saved opening choice.

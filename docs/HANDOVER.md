@@ -6,12 +6,18 @@ selecting Glen Lyon and seeing its seven-day overview must remain obvious and
 quick. Check action count and the information visible on arrival, not just
 whether a feature still exists somewhere in the DOM.
 
-Direct weather access is being repaired on `codex/direct-rig-weather`:
+Direct weather access repaired and live in PR #56, merge `c78e755`:
 [scope and acceptance checks](audits/2026-12-05-direct-weather.md).
 Explicit seven-day shortcuts, calendar-first weather, the complete phone week,
 scroll reset on deliberate reopening and the desktop quick location selector
 restore the main path. Forecast calculations and budgets remain unchanged.
-Release state is recorded in the linked report.
+All 217 tests, eight access cases, existing smokes, CI and Pages passed. At
+00:02 UTC on 6 December the public bundle matched, and a disposable phone
+browser opened Glen Lyon's complete seven-day week with one weather action in
+both Pro and Crew. All seven cards were visible without scrolling; deliberate
+reopening returned from deep details to the week. Home-rig choice was retained
+and the user's profile was not used. See the
+[release receipt](audits/2026-12-06-direct-weather-release.json).
 
 Pro flight-panel/header polish live in PR #55, merge `e5f051c`:
 [scope and checks](audits/2026-12-05-flight-panels.md).
