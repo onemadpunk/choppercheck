@@ -64,7 +64,7 @@ export function MapInstallationFilter({ value, companies, favouriteIds, installa
             setCompaniesOpen(false); companyButton.current?.focus();
           }}>Done</button>
         </div>
-    <div className="cc-filter-context" role="status">
+    <div className="cc-filter-context" data-phone-context={singleRigFocus || selectedOutside || value.mode !== 'all' ? 'true' : undefined} role="status">
       {singleRigFocus ? <><span>Single-rig focus is on.</span> <button type="button" onClick={() => choose(value.mode)}>Show this selection</button></>
         : value.mode === 'favourites' ? <><Star size={12} aria-hidden="true" />{savedCount === 0 ? 'No favourite installations saved yet.' : `${savedCount} saved installation${savedCount === 1 ? '' : 's'}`}</>
         : value.mode === 'companies' ? companySummary || 'Choose companies from the dropdown.'

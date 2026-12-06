@@ -336,10 +336,10 @@ export interface DayFlightWindowSummary {
   dateShort: string;
   representativeHourIndex: number;
   overallStatus: 'GO' | 'CAUTION' | 'HOLD';
-  maxGustKts: number;
+  maxGustKts: number | null;
   maxWaveM: number | null;
-  minCeilingFt: number;
-  minFreezingFt: number;
+  minCeilingFt: number | null;
+  minFreezingFt: number | null;
   goHoursCount: number;
   cautionHoursCount: number;
   holdHoursCount: number;

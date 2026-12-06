@@ -450,9 +450,11 @@ export function computeEstimatedFpsoDeckMotion(params: {
     typeof params.swellDirDeg === 'number' && Number.isFinite(params.swellDirDeg)
       ? params.swellDirDeg
       : refHeading;
-  const rawDiff = Math.abs(((swellDir - refHeading + 540) % 360) - 180);
-  // Turret-moored FPSO typically aligns within 0-90° of dominant wind/wave
-  const encounterAngleDeg = Math.round(Math.min(90, rawDiff));
+  const relativeDir = ((swellDir - refHeading) % 360 + 360) % 360;
+  // Keep the true 0–180° angle: following seas are longitudinal, not beam seas.
+  // The existing generic sine-based exposure model is symmetric fore/aft;
+  // this geometry correction does not supply a vessel-specific motion response.
+  const encounterAngleDeg = Math.round(Math.min(relativeDir, 360 - relativeDir));
   const beamSwellFactor = 1 + 0.32 * Math.sin((encounterAngleDeg * Math.PI) / 180);
 
   const estPitchRollDeg = Number(
@@ -955,10 +957,10 @@ export function buildContextAwareSevenDaySummaries(
         ? daytimeWindow
         : dayHours;
 
-    let maxGustKts = 0;
+    let maxGustKts: number | null = null;
     let maxWaveM: number | null = null;
-    let minCeilingFt = 99999;
-    let minFreezingFt = 99999;
+    let minCeilingFt: number | null = null;
+    let minFreezingFt: number | null = null;
     let goCount = 0;
     let cautionCount = 0;
     let holdCount = 0;
@@ -969,7 +971,12 @@ export function buildContextAwareSevenDaySummaries(
 
     for (const h of evalSet) {
       const snap = h.models[modelId];
-      if (!snap) continue;
+      if (!snap) {
+        cautionCount++;
+        cautionCauses.set('forecast incomplete', (cautionCauses.get('forecast incomplete') || 0) + 1);
+        if (!worstReason) worstReason = 'NO DATA: selected forecast model unavailable';
+        continue;
+      }
       if (snap.lightningRisk === 'MODERATE' || snap.lightningRisk === 'HIGH') {
         lightningCount++;
       }
@@ -990,10 +997,16 @@ export function buildContextAwareSevenDaySummaries(
       }
 
       const gustReading = snap.deckWindGustKts ?? snap.windGust10mKts;
-      if (gustReading > maxGustKts) maxGustKts = gustReading;
+      if (!snap.missingData?.includes('gusts') && Number.isFinite(gustReading)) {
+        maxGustKts = maxGustKts === null ? gustReading : Math.max(maxGustKts, gustReading);
+      }
       if (h.waveHeightM !== null && (maxWaveM === null || h.waveHeightM > maxWaveM)) maxWaveM = h.waveHeightM;
-      if (snap.cloudCeilingFt < minCeilingFt) minCeilingFt = snap.cloudCeilingFt;
-      if (snap.freezingLevelFt < minFreezingFt) minFreezingFt = snap.freezingLevelFt;
+      if (!snap.missingData?.includes('low cloud') && Number.isFinite(snap.cloudCeilingFt)) {
+        minCeilingFt = minCeilingFt === null ? snap.cloudCeilingFt : Math.min(minCeilingFt, snap.cloudCeilingFt);
+      }
+      if (!snap.missingData?.includes('freezing level') && Number.isFinite(snap.freezingLevelFt)) {
+        minFreezingFt = minFreezingFt === null ? snap.freezingLevelFt : Math.min(minFreezingFt, snap.freezingLevelFt);
+      }
 
       if (ev.status === 'HOLD') {
         holdCount++;
@@ -1011,7 +1024,7 @@ export function buildContextAwareSevenDaySummaries(
     const overallStatus: 'GO' | 'CAUTION' | 'HOLD' =
       holdCount >= 2
         ? 'HOLD'
-        : holdCount >= 1 || cautionCount >= 2
+        : holdCount >= 1 || cautionCount >= 1 || goCount === 0
         ? 'CAUTION'
         : 'GO';
 
@@ -1042,8 +1055,8 @@ export function buildContextAwareSevenDaySummaries(
       overallStatus,
       maxGustKts,
       maxWaveM,
-      minCeilingFt: minCeilingFt === 99999 ? 2500 : minCeilingFt,
-      minFreezingFt: minFreezingFt === 99999 ? 4000 : minFreezingFt,
+      minCeilingFt,
+      minFreezingFt,
       goHoursCount: goCount,
       cautionHoursCount: cautionCount,
       holdHoursCount: holdCount,
@@ -1200,7 +1213,7 @@ export function formatCrewOutlookSummary(params: {
   lines.push('7-Day Window (Model Guidance):');
   for (const d of daySummaries.slice(0, 7)) {
     lines.push(
-      `• ${d.dayNameShort} ${d.dateShort}: ${d.overallStatus} (Max ${d.maxGustKts}kt, ${d.maxWaveM === null ? "no sea data" : `${d.maxWaveM}m`}, ${d.goHoursCount}h GO)`
+      `• ${d.dayNameShort} ${d.dateShort}: ${d.overallStatus} (${d.maxGustKts === null ? 'no gust data' : `Max ${d.maxGustKts}kt`}, ${d.maxWaveM === null ? "no sea data" : `${d.maxWaveM}m`}, ${d.goHoursCount}h GO)`
     );
   }
   lines.push('');

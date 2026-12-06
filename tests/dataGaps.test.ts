@@ -4,6 +4,8 @@ import {
   computeFiveModelConsensus,
   evaluateFacilityHour,
   evaluateHourWithLimits,
+  buildContextAwareSevenDaySummaries,
+  computeEstimatedFpsoDeckMotion,
 } from '../src/utils/solarAndMetUtils.ts';
 import {
   AIRFRAME_PRESETS,
@@ -53,6 +55,62 @@ const hour = (models: Partial<Record<string, ModelPointSnapshot>>, waveHeightM: 
   swellDirDeg: waveHeightM === null ? null : 240,
   seaSurfaceTempC: waveHeightM === null ? null : 10,
   models: models as MultiModelHourEntry['models'],
+});
+
+test('a partial day cannot turn a lone caution or missing model into GO', () => {
+  const summary = (models: Partial<Record<string, ModelPointSnapshot>>) =>
+    buildContextAwareSevenDaySummaries([hour(models)], 'ukmo_seamless', preset, false, '24h_ops')[0];
+  const good = summary({ ukmo_seamless: snap() });
+  assert.equal(good.overallStatus, 'GO');
+  assert.equal(good.goHoursCount, 1);
+  const gap = summary({ ukmo_seamless: snap({ windGust10mKts: 0, missingData: ['gusts'] }) });
+  assert.equal(gap.overallStatus, 'CAUTION');
+  assert.equal(gap.goHoursCount, 0);
+  assert.equal(gap.cautionHoursCount, 1);
+  assert.equal(gap.maxGustKts, null);
+  assert.equal(gap.plainCause, 'forecast incomplete');
+  const absent = summary({});
+  assert.equal(absent.overallStatus, 'CAUTION');
+  assert.equal(absent.maxGustKts, null);
+  assert.equal(absent.minCeilingFt, null);
+  assert.equal(absent.minFreezingFt, null);
+  assert.match(absent.primaryRiskReason, /NO DATA/);
+  // Keep the established policy: one hold hour warns; two make the day HOLD.
+  const bad = hour({ ukmo_seamless: snap({ windGust10mKts: 70 }) });
+  assert.equal(buildContextAwareSevenDaySummaries([bad], 'ukmo_seamless', preset, false, '24h_ops')[0].overallStatus, 'CAUTION');
+  assert.equal(buildContextAwareSevenDaySummaries([bad, { ...bad, hourIndex: 1 }], 'ukmo_seamless', preset, false, '24h_ops')[0].overallStatus, 'HOLD');
+});
+
+test('spatial wind bearings wrap through north and leave cancelling/calm bearings undefined', () => {
+  const point = (lat: number, dir: number, speed = 20): SpatialWeatherGridPoint => ({
+    ...snap(), lat, lon: 0, windSpeed10mKts: speed, windDir10mDeg: dir,
+    waveHeightM: null, waveDirDeg: null, seaSurfaceTempC: null,
+  });
+  const sample = (points: SpatialWeatherGridPoint[]) => interpolateSpotWeatherAtLatLon(60, 0, points, preset)!;
+  const north = sample([point(59, 359), point(61, 1)]);
+  assert.equal(north.windDir10mDeg, 0);
+  assert.equal(north.windSpeed10mKts, 20);
+  assert.equal(sample([point(59, 90), point(61, 180)]).windDir10mDeg, 135);
+  assert.equal(sample([point(60, 359), point(65, 90)]).windDir10mDeg, 359);
+  assert.equal(sample([point(59, 90), point(61, 270)]).windDir10mDeg, null);
+  assert.equal(sample([point(60, 120, 0)]).windDir10mDeg, null);
+  assert.equal(sample([point(59, 120, 0), point(61, 15)]).windDir10mDeg, 15);
+});
+
+test('swell geometry preserves following, beam and wrapped encounter angles', () => {
+  const motion = (swellDirDeg: number, vesselHeadingDeg = 0) => computeEstimatedFpsoDeckMotion({
+    waveHeightM: 4, swellPeriodSec: 10, swellDirDeg, vesselHeadingDeg,
+  });
+  const head = motion(0), following = motion(180), beam = motion(90);
+  assert.equal(following.encounterAngleDeg, 180);
+  assert.equal(beam.encounterAngleDeg, 90);
+  assert.equal(following.estPitchRollDeg, head.estPitchRollDeg);
+  assert.equal(following.estShrMs, head.estShrMs);
+  assert.ok(beam.estPitchRollDeg > following.estPitchRollDeg);
+  assert.equal(motion(359, 1).encounterAngleDeg, 2);
+  assert.equal(motion(-180, 720).encounterAngleDeg, 180);
+  assert.equal(motion(270).estPitchRollDeg, beam.estPitchRollDeg);
+  assert.match(following.summaryLabel, /ESTIMATE/);
 });
 
 test('an hour with missing forecast values is never GO', () => {

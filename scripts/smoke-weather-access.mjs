@@ -5,7 +5,7 @@ const base='http://127.0.0.1:4183',output='tmp/weather-access-smoke';await mkdir
 const frozenNow=new Date().setUTCHours(12,0,0,0);
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--port','4183','--strictPort','--host','127.0.0.1'],{stdio:'ignore'});
 const report={scope:'Synthetic seven-day forecasts in disposable contexts; not operational weather evidence.',cases:[]};let browser;
-const forecast = url => {
+const forecast = (url,missingGusts=false) => {
   const time = Array.from({ length: 168 }, (_, index) => new Date(new Date(frozenNow).setUTCHours(0,0,0,0) + index * 3600_000).toISOString().slice(0,16));
   const values = { wind_speed_10m: 14, wind_gusts_10m: 20, wind_direction_10m: 240,
     wind_speed_80m: 18, wind_direction_80m: 240, wind_speed_950hPa: 20, wind_direction_950hPa: 250,
@@ -17,7 +17,7 @@ const forecast = url => {
     swell_wave_height: 1, swell_wave_period: 8, swell_wave_direction: 240 };
   const fields = (url.searchParams.get('hourly') || '').split(',');
   const models=(url.searchParams.get('models')||'').split(',').filter(Boolean);
-  const sample=(field,index)=>field==='wind_gusts_10m'?[20,48,65][Math.floor(index/24)%3]:values[field]??null;
+  const sample=(field,index)=>field==='wind_gusts_10m'?(missingGusts?null:[20,48,65][Math.floor(index/24)%3]):values[field]??null;
   const point = () => ({ latitude: 60, longitude: -4, elevation: 0, hourly: Object.fromEntries([['time',time], ...fields.flatMap(field => [[field, time.map((_,i) => sample(field,i))],...models.map(model=>[`${field}_${model}`,time.map((_,i)=>sample(field,i))])])]),
     current: { time: frozenNow/1000, temperature_2m: 9, wind_speed_10m: 14, wind_direction_10m: 240, wind_gusts_10m: 20, visibility: 15000, pressure_msl: 1012 }, utc_offset_seconds: 0 });
   const count = (url.searchParams.get('latitude') || '').split(',').length;
@@ -26,14 +26,14 @@ const forecast = url => {
 try{
  for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,250));}
  browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
- const cases=[...['crew','pro'].flatMap(mode=>[[mode,320,760],[mode,390,844],[mode,1366,900]]),['simple',390,844],['unavailable',390,844]];
+ const cases=[...['crew','pro'].flatMap(mode=>[[mode,320,760],[mode,390,844],[mode,1366,900]]),['pro',390,680],['gaps',390,680],['simple',390,844],['unavailable',390,844]];
  for(const[mode,width,height]of cases){
   const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block'}),page=await context.newPage(),errors=[];
   await context.addInitScript(mode=>localStorage.setItem('choppercheck_wx_view_mode',mode==='simple'?'simple':'detailed'),mode);
   await page.clock.setFixedTime(new Date(frozenNow));page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
    const url=new URL(route.request().url()),json=body=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
-   if(url.pathname.startsWith('/api/om/')||/open-meteo\.com$/.test(url.hostname))return mode==='unavailable'?route.fulfill({status:503,body:'Unavailable fixture'}):json(forecast(url));
+   if(url.pathname.startsWith('/api/om/')||/open-meteo\.com$/.test(url.hostname))return mode==='unavailable'?route.fulfill({status:503,body:'Unavailable fixture'}):json(forecast(url,mode==='gaps'));
    if(url.pathname==='/api/flights'||url.hostname==='api.airplanes.live')return json({source:'airplanes.live',now:frozenNow,ac:[]});
    if(url.pathname==='/api/rigs')return json({positions:{}});if(url.pathname==='/api/buoys')return json({stations:[]});if(url.pathname==='/api/vessels')return json({vessels:[]});
    if(url.origin===base)return route.continue();return json({});
@@ -44,6 +44,7 @@ try{
    await days.nth(6).waitFor();assert.equal(await days.count(),7);
    for(const day of await days.all()){
     const box=await day.boundingBox();assert.ok(box&&box.x>=0&&box.x+box.width<=width&&box.y>=0&&box.y+box.height<=height-56,'all seven days visible without scrolling or a drawer');
+    assert.equal(await day.evaluate(el=>{const b=el.getBoundingClientRect();return el.contains(document.elementFromPoint(b.x+b.width/2,b.bottom-2));}),true,'day card bottom is not clipped or covered by the footer');
    }
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   };
@@ -55,7 +56,9 @@ try{
    report.cases.push({mode,width,height,checks:3,errors});console.log(JSON.stringify({mode,width,passed:true,checks:3}));await context.close();continue;
   }
   await visibleWeek();
-  if(mode!=='simple'){assert.match(await days.first().innerText(),/[1-9]\d*kt/);assert.match(await days.first().innerText(),/2m/);}
+  if(mode==='gaps'){
+   assert.match(await days.first().innerText(),/no gust data/);assert.match(await days.first().innerText(),/CAUTION/);
+  }else if(mode!=='simple'){assert.match(await days.first().innerText(),/[1-9]\d*kt/);assert.match(await days.first().innerText(),/2m/);}
   await days.nth(1).click();assert.equal(await days.nth(1).getAttribute('aria-pressed'),'true');
   await page.screenshot({path:`${output}/${mode}-${width}-week.png`,fullPage:true});
   const scroller=page.locator('[data-weather-panel]');await scroller.evaluate(el=>el.scrollTop=el.scrollHeight);
@@ -69,7 +72,32 @@ try{
    const radar=page.getByRole('button',{name:'Radar',exact:true});if(await radar.isVisible())await radar.click();else await page.getByRole('button',{name:'Split Map + WX',exact:true}).click();
    if(mode==='pro'){
     await page.getByRole('button',{name:'Minimise rig card',exact:true}).click();
-    const map=page.locator('.radar-map-root');await map.getByRole('button',{name:/^7-day weather for Glen Lyon/}).click();await visibleWeek();
+    const map=page.locator('.radar-map-root');
+    if(width<640){
+     const filters=map.getByRole('region',{name:'Map installations',exact:true});
+     const all=filters.getByRole('button',{name:'All',exact:true});await all.click();
+     const filterBox=await filters.boundingBox(),mapBox=await map.boundingBox();
+     assert.ok(filterBox.height<=54,'installation choices occupy a single slim row');
+     assert.ok(mapBox.height>=height*.65,'map retains at least 65% of the phone viewport');
+     for(const name of ['Favourites','All','Companies']){
+      const control=filters.getByRole('button',{name,exact:true}),b=await control.boundingBox();
+      assert.ok(b.height>=44&&b.x>=0&&b.x+b.width<=width,'filters stay visible with touch targets');
+     }
+     await filters.getByRole('button',{name:'Companies',exact:true}).click();
+     await filters.getByRole('group',{name:'Installation companies'}).waitFor();await page.keyboard.press('Escape');
+     const controls=map.locator('.map-controls'),controlsBox=await controls.boundingBox();
+     assert.ok(controlsBox.height<=240,'paired controls no longer form a full-height stack');
+     for(const name of ['Zoom In','Zoom Out','Center on Active Rig or Airport','Centre map on my GPS']){
+      const control=controls.getByRole('button',{name,exact:true}),b=await control.boundingBox();
+      assert.ok(b.width>=44&&b.height>=44&&b.y>=mapBox.y&&b.y+b.height<=mapBox.y+mapBox.height-60);
+      assert.equal(await control.evaluate(el=>{const b=el.getBoundingClientRect();return el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));}),true,'control is not covered');
+     }
+     const weather=map.getByRole('button',{name:/^7-day weather for Glen Lyon/}),b=await weather.boundingBox();
+     assert.ok(b.x>=0&&b.x+b.width<=width,'rig weather shortcut is not clipped');
+     await page.screenshot({path:`${output}/pro-${width}-map.png`,fullPage:true});
+     report.cases.push({mode:'phone-map',width,height,mapHeight:mapBox.height,filterHeight:filterBox.height,controlsHeight:controlsBox.height});
+    }
+    await map.getByRole('button',{name:/^7-day weather for Glen Lyon/}).click();await visibleWeek();
    }else{
     await page.locator('header').getByRole('button',{name:/^7-day weather for Glen Lyon/}).click();await visibleWeek();
    }
