@@ -1387,7 +1387,9 @@ export default function App() {
                 : `${activeFacility.shortName} (${activeFacility.code})`}
               <span className="hidden sm:inline text-cyan-400"> · Made by onemadpunk</span>
             </div>
-            <span className="block text-xs font-semibold text-cyan-300">7-day weather →</span>
+            <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-cyan-300"><span className="whitespace-nowrap">7-day weather<span className="hidden sm:inline"> →</span></span>
+              <span className={`sm:hidden flex items-center gap-1 text-[9px] ${feedState==='unavailable'?'text-rose-300':feedState==='partial'||feedState==='loading'?'text-amber-300':'text-emerald-300'}`} aria-label={`Aircraft feed: ${feedState}. ${liveCount} airborne, ${groundReports.length} ground reports. ${feedProvider}`} title={`Aircraft feed: ${feedState} · ${liveCount} airborne`}><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />{feedState==='partial'?'Partial':feedState==='loading'?'Sync':feedState==='unavailable'?'Paused':'Live'}</span>
+            </span>
           </div>
         </button>
 
@@ -1525,7 +1527,7 @@ export default function App() {
           <button
             onClick={handleToggleSingleRigFocus}
             title="Hide all other rigs on the map and focus exclusively on your active rig"
-            className={`min-h-[34px] px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1 border transition-colors cursor-pointer whitespace-nowrap ${
+            className={`hidden sm:flex min-h-[34px] px-2.5 py-1 rounded-md text-xs font-semibold items-center gap-1 border transition-colors cursor-pointer whitespace-nowrap ${
               singleRigFocus
                 ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
                 : 'bg-slate-950 text-slate-300 border-slate-800 hover:text-white'
@@ -1538,7 +1540,7 @@ export default function App() {
             </span>
           </button>
 
-          <span className="text-slate-700">|</span>
+          <span className="hidden sm:inline text-slate-700">|</span>
           </>
           )}
 
@@ -1567,7 +1569,7 @@ export default function App() {
         </div>
 
         {/* Right: Helicopter Operator Filter Pills + Alerts + Live Feed Status */}
-        <div className={`${activeTab==='flights'?'hidden xl:flex':'flex'} min-w-0 items-center gap-1.5`}>
+        <div className={`${activeTab==='flights'?'hidden xl:flex':'flex'} cc-traffic-shortcuts min-w-0 items-center gap-1.5`}>
           <select aria-label="Quick aircraft filter" value={categoryFilter} onChange={event=>setCategoryFilter(event.target.value as typeof categoryFilter)} className="xl:hidden min-h-10 min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2 text-xs text-slate-200">
             <option value="all">All aircraft</option><option value="active_facility">Near {activeFacility.code}</option><option value="offshore_heli">Helicopters</option><option value="coastguard_sar">Coastguard</option><option value="commercial_fixed_wing">Fixed wing</option>
             {categoryFilter==='military_cargo'&&<option value="military_cargo">Other aircraft</option>}
@@ -1600,9 +1602,10 @@ export default function App() {
 
           <button
             onClick={handleToggleAlerts}
+            aria-label={`Page alerts ${alertsEnabled?'on':'off'}`}
             aria-pressed={alertsEnabled}
             title="Alerts while this page runs: airborne detection and 25 / 10 NM proximity rings"
-            className={`min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-medium border flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`cc-quick-alert min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-medium border flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ${
               alertsEnabled
                 ? 'bg-slate-950 text-cyan-300 border-cyan-500/40'
                 : 'bg-slate-950 text-slate-400 border-slate-800'
@@ -1622,7 +1625,7 @@ export default function App() {
           <div
             aria-label={`Aircraft feed: ${feedState}. ${liveCount} airborne, ${groundReports.length} ground reports. ${feedProvider}`}
             title={`Aircraft feed: ${feedState} · ${feedProvider}`}
-            className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-medium bg-slate-950 border flex items-center whitespace-nowrap shrink-0 ${
+            className={`cc-quick-feed min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-medium bg-slate-950 border flex items-center whitespace-nowrap shrink-0 ${
               feedState === 'unavailable'
                 ? 'text-amber-300 border-amber-500/40'
                 : 'text-emerald-400 border-emerald-500/40'
@@ -1684,6 +1687,7 @@ export default function App() {
               installations={facilities}
               activeFacility={activeFacility}
               singleRigFocus={singleRigFocus}
+              onToggleSingleRigFocus={handleToggleSingleRigFocus}
               onChange={handleInstallationFilterChange}
             />}
             selectedFlight={selectedFlight}

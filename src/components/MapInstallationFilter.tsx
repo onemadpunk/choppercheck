@@ -10,10 +10,11 @@ interface Props {
   installations: InstallationOrAirport[];
   activeFacility: InstallationOrAirport;
   singleRigFocus: boolean;
+  onToggleSingleRigFocus: () => void;
   onChange: (value: InstallationFilter) => void;
 }
 
-export function MapInstallationFilter({ value, companies, favouriteIds, installations, activeFacility, singleRigFocus, onChange }: Props) {
+export function MapInstallationFilter({ value, companies, favouriteIds, installations, activeFacility, singleRigFocus, onToggleSingleRigFocus, onChange }: Props) {
   const container = useRef<HTMLElement>(null);
   const companyButton = useRef<HTMLButtonElement>(null);
   const optionsId = useId();
@@ -46,6 +47,7 @@ export function MapInstallationFilter({ value, companies, favouriteIds, installa
   return <section ref={container} className="map-installation-filter cc-panel" aria-label="Map installations">
     <div className="cc-filter-heading">Show installations</div>
     <div className="cc-installation-choices">
+      <button type="button" className="cc-filter-choice cc-filter-current" aria-label={`Focus only on ${activeFacility.shortName}`} aria-pressed={singleRigFocus} onClick={onToggleSingleRigFocus}>This site</button>
       <button type="button" className="cc-filter-choice" aria-pressed={!singleRigFocus && value.mode === 'favourites'} onClick={() => choose('favourites')}>Favourites</button>
       <button type="button" className="cc-filter-choice" aria-pressed={!singleRigFocus && value.mode === 'all'} onClick={() => choose('all')}>All</button>
       <button ref={companyButton} type="button" className="cc-filter-choice" data-active={!singleRigFocus && value.mode === 'companies'} aria-pressed={!singleRigFocus && value.mode === 'companies'} aria-expanded={companiesOpen} aria-controls={optionsId} onClick={() => setCompaniesOpen(open => !open)}>Companies<ChevronDown size={13} aria-hidden="true" /></button>
@@ -64,8 +66,8 @@ export function MapInstallationFilter({ value, companies, favouriteIds, installa
             setCompaniesOpen(false); companyButton.current?.focus();
           }}>Done</button>
         </div>
-    <div className="cc-filter-context" data-phone-context={singleRigFocus || selectedOutside || value.mode !== 'all' ? 'true' : undefined} role="status">
-      {singleRigFocus ? <><span>Single-rig focus is on.</span> <button type="button" onClick={() => choose(value.mode)}>Show this selection</button></>
+    <div className="cc-filter-context" data-phone-context={!singleRigFocus && (selectedOutside || value.mode !== 'all') ? 'true' : undefined} role="status">
+      {singleRigFocus ? <><span>Single-rig focus is on.</span> <button type="button" className="hidden sm:inline-block" onClick={() => choose(value.mode)}>Show this selection</button></>
         : value.mode === 'favourites' ? <><Star size={12} aria-hidden="true" />{savedCount === 0 ? 'No favourite installations saved yet.' : `${savedCount} saved installation${savedCount === 1 ? '' : 's'}`}</>
         : value.mode === 'companies' ? companySummary || 'Choose companies from the dropdown.'
         : 'All installation companies'}
