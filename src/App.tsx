@@ -1517,7 +1517,7 @@ export default function App() {
       {/* =====================================================================
           SECOND SUB-BAR: FAVOURITE RIGS + SINGLE-RIG FOCUS + HELICOPTER FILTER
          ===================================================================== */}
-      <div className={crewMode ? 'hidden' : 'bg-slate-900/95 border-b border-slate-800 px-2.5 sm:px-3 py-1.5 flex flex-col xl:flex-row xl:items-center gap-2 shrink-0 z-20'}>
+      <div className={crewMode ? 'hidden' : 'cc-map-subbar bg-slate-900/95 border-b border-slate-800 px-2.5 sm:px-3 py-1.5 flex flex-col xl:flex-row xl:items-center gap-2 shrink-0 z-20'}>
         {/* Left: Starred Favourite Rigs 1-Tap Bar + Single-Rig Focus Toggle */}
         <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Saved locations">
           {viewMode !== 'simple' && (

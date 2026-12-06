@@ -928,21 +928,6 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
               )}
             </div>
             <p className="text-[11px] text-slate-400">Forecast estimate. The helicopter operator decides whether flights run.</p>
-            {isSimple ? (
-              <p className="text-[11px] text-slate-400 leading-snug">
-                Each day is judged on the daytime hours when crew changes usually fly.
-              </p>
-            ) : (
-            <p className="text-[11px] text-slate-400 leading-snug">
-              Each day shows: <strong className="text-emerald-300">GO</strong> (Good) /{' '}
-              <strong className="text-amber-300">CAUTION</strong> (Possible Delay) /{' '}
-              <strong className="text-rose-300">HOLD</strong> (Weather Hold) ·{' '}
-              <strong className="text-slate-200">Peak Wind (kt)</strong> ·{' '}
-              <strong className="text-cyan-300">Peak Waves (m)</strong> ·{' '}
-              <strong className="text-slate-300">Models Agreeing (e.g. 5/5)</strong>
-            </p>
-            )}
-
             <div role="group" aria-label="Forecast days" className="grid w-full min-w-0 grid-cols-4 gap-1.5 sm:grid-cols-7 sm:gap-1">
               {daySummaries.slice(0, 7).map((day) => {
                 const isSelectedDay = day.dayKey === activeDayKey;
@@ -992,7 +977,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                           : 'Not likely'
                         : day.overallStatus}
                     </span>
-                    {!isSimple && <><span className="text-[10px] sm:text-[8px] font-mono text-slate-300 mt-1 sm:mt-0.5 tabular-nums">{day.maxGustKts}kt</span><span className="text-[10px] sm:text-[8px] font-mono text-cyan-300 tabular-nums">{day.maxWaveM === null ? '—' : `${day.maxWaveM}m`}</span></>}
+                    {!isSimple && <><span className="text-[10px] sm:text-[8px] font-mono text-slate-300 mt-1 sm:mt-0.5 tabular-nums">{day.maxGustKts === null ? 'no gust data' : `${day.maxGustKts}kt`}</span><span className="text-[10px] sm:text-[8px] font-mono text-cyan-300 tabular-nums">{day.maxWaveM === null ? '—' : `${day.maxWaveM}m`}</span></>}
                     {isSimple && day.overallStatus !== 'GO' && day.plainCause && (
                       <span className="max-w-full break-words text-[9px] sm:text-[8px] text-slate-300 leading-tight mt-0.5">{day.plainCause}</span>
                     )}
@@ -1005,6 +990,21 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                 );
               })}
             </div>
+
+            {isSimple ? (
+              <p className="text-[11px] text-slate-400 leading-snug">
+                Each day is judged on the daytime hours when crew changes usually fly.
+              </p>
+            ) : (
+              <p className="text-[11px] text-slate-400 leading-snug">
+                Each day shows: <strong className="text-emerald-300">GO</strong> (Good) /{' '}
+                <strong className="text-amber-300">CAUTION</strong> (Possible Delay) /{' '}
+                <strong className="text-rose-300">HOLD</strong> (Weather Hold) ·{' '}
+                <strong className="text-slate-200">Peak Wind (kt)</strong> ·{' '}
+                <strong className="text-cyan-300">Peak Waves (m)</strong> ·{' '}
+                <strong className="text-slate-300">Models Agreeing (e.g. 5/5)</strong>
+              </p>
+            )}
 
             {/* Selected Day Summary & Hour-by-Hour Scrubber with Day/Night & Lightning Indicators */}
             {activeDaySummary && (
