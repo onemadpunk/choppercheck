@@ -77,6 +77,7 @@
 .map-installation-filter { width: 100%; max-width: 320px; padding: 10px; pointer-events: auto; color: #e6edf7; }
 .cc-filter-heading { margin-bottom: 7px; font-size: 12px; font-weight: 600; color: #c7d7e8; }
 .cc-installation-choices { display: grid; grid-template-columns: 1fr auto 1.35fr; gap: 4px; }
+.cc-filter-choice.cc-filter-current { display: none; }
 .cc-filter-choice {
   display: flex;
   align-items: center;
@@ -225,11 +226,20 @@ a {
     padding-top: max(6px, env(safe-area-inset-top));
     padding-bottom: 6px;
   }
-  .cc-map-subbar { gap: 4px; padding-top: 4px; padding-bottom: 4px; }
+  .cc-map-subbar { flex-direction: row; gap: 6px; padding-top: 4px; padding-bottom: 4px; }
+  .cc-map-subbar [aria-label='Saved locations'] { flex: 1 1 0; }
+  .cc-map-subbar [aria-label='Saved locations'] > div button { max-width: 150px; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .cc-traffic-shortcuts { flex: 0 0 auto; }
+  .cc-traffic-shortcuts select { width: 110px; flex: none; font-size: 11px; }
+  .cc-quick-alert { width: 44px; justify-content: center; padding: 0; }
+  .cc-quick-alert span, .cc-quick-feed { display: none; }
   .cc-map-subbar [aria-label='Saved locations'] button { min-height: 44px; }
   .cc-map-subbar > div:last-child > :is(button, select) { min-height: 44px; }
   .map-top-left-stack { right: 10px; }
   .map-installation-filter { max-width: none; padding: 3px; border-radius: 9px; }
+  .cc-installation-choices { grid-template-columns: .9fr 1.2fr .6fr 1.3fr; }
+  .cc-filter-choice.cc-filter-current { display: flex; }
+  .map-top-left-stack:has(.cc-company-options:not([hidden])) { z-index: 410; }
   /* All three installation choices remain one tap away. Descriptive copy stays
      available to screen readers, and selection exceptions remain visible. */
   .map-installation-filter .cc-filter-heading,
@@ -245,12 +255,13 @@ a {
     grid-template-columns: repeat(2, 44px); gap: 4px;
   }
   .map-controls > button { width: 44px; min-width: 44px; height: 44px; padding: 0; font-size: 9px; }
-  .map-controls > button[data-clean-map-toggle] { grid-column: span 2; width: auto; flex-direction: row; gap: 6px; }
+  .map-controls > button[data-clean-map-toggle], .map-controls > button[data-map-style] { order: 1; }
   /* Keep the tracking toggles above the mobile aircraft sheet while it is open. */
   .radar-map-root[data-flight-details-open='true'] .map-controls {
     top: 10px; bottom: auto; grid-template-columns: 44px;
   }
   .radar-map-root[data-flight-details-open='true'] .map-controls > button[data-clean-map-toggle] { grid-column: auto; }
+  .radar-map-root[data-flight-details-open='true'] .map-controls > button[data-clean-map-toggle] { order: 0; }
   .radar-map-root[data-flight-details-open='true'] .map-top-left-stack { right: 68px; }
   .radar-map-root[data-clean-map='true'] .map-controls { bottom: auto; top: 10px; }
   .map-reference-card > div.text-\[11px\] {

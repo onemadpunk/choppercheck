@@ -1259,7 +1259,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
             </span>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           </button>
-          {!compactCrewMap && <button onClick={onOpenWeather} aria-label={`7-day weather for ${activeFacility.shortName}`} className="pointer-events-auto min-h-10 shrink-0 rounded-full border border-cyan-700 bg-slate-950/95 px-3 text-xs font-semibold text-cyan-300">7-day weather →</button>}
+          {!compactCrewMap && <button onClick={onOpenWeather} aria-label={`7-day weather for ${activeFacility.shortName}`} className="hidden sm:block pointer-events-auto min-h-10 shrink-0 rounded-full border border-cyan-700 bg-slate-950/95 px-3 text-xs font-semibold text-cyan-300">7-day weather →</button>}
           </div>
         ) : (
           <div className="map-reference-card pointer-events-auto w-full sm:w-80 max-w-full bg-slate-950/92 backdrop-blur-md border border-slate-800 rounded-xl p-2 sm:p-2.5 shadow-xl">
@@ -1531,6 +1531,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
         </button>
         <button
           onClick={cycleMapStyle}
+          data-map-style="true"
           title={`Switch Map Layer (Current: ${mapStyleLabel})`}
           aria-label={`Switch Map Layer (Current: ${mapStyleLabel})`}
           className="min-w-[44px] min-h-[44px] bg-slate-950/90 hover:bg-slate-900 text-emerald-400 border border-slate-800 rounded-lg flex flex-col items-center justify-center transition-colors cursor-pointer px-1"

@@ -1,5 +1,11 @@
 # Project handover
 
+Phone follow-up in progress: the user showed that PR #57 was loaded but still
+covered too much map. Do not diagnose that screenshot as a stale build or
+claim that the first compacting pass solved the usability issue. See
+[follow-up scope and acceptance](audits/2026-12-06-phone-map-followup.md).
+Preserve direct weather, saved locations and installation/aircraft controls.
+
 6 December repair live in PR #57, merge `eaacb88`: three reproduced calculation defects
 (circular wind direction, incomplete daily assessment, following-swell angle)
 and phone map space. See [scope and checks](audits/2026-12-06-weather-math-phone-map.md).

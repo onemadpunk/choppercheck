@@ -78,26 +78,35 @@ try{
      const all=filters.getByRole('button',{name:'All',exact:true});await all.click();
      const filterBox=await filters.boundingBox(),mapBox=await map.boundingBox();
      assert.ok(filterBox.height<=54,'installation choices occupy a single slim row');
-     assert.ok(mapBox.height>=height*.65,'map retains at least 65% of the phone viewport');
-     for(const name of ['Favourites','All','Companies']){
+     assert.ok(mapBox.y<=120,'a single toolbar row leaves the map starting within 120px');
+     assert.ok(mapBox.height>=height*.73,'map retains at least 73% of the phone viewport');
+     for(const name of [`Focus only on Glen Lyon FPSO (GL)`,'Favourites','All','Companies']){
       const control=filters.getByRole('button',{name,exact:true}),b=await control.boundingBox();
       assert.ok(b.height>=44&&b.x>=0&&b.x+b.width<=width,'filters stay visible with touch targets');
      }
+     const focus=filters.getByRole('button',{name:'Focus only on Glen Lyon FPSO (GL)',exact:true});
+     await focus.click();assert.equal(await focus.getAttribute('aria-pressed'),'true');
+     assert.ok((await filters.boundingBox()).height<=54,'focus does not add another instruction row');
+     await all.click();assert.equal(await focus.getAttribute('aria-pressed'),'false');
+     const aircraft=page.getByLabel('Quick aircraft filter');await aircraft.selectOption('offshore_heli');
+     assert.equal(await aircraft.inputValue(),'offshore_heli');await aircraft.selectOption('all');
+     const alerts=page.getByRole('button',{name:'Page alerts off',exact:true});await alerts.click();
+     await page.getByRole('button',{name:'Page alerts on',exact:true}).click();
      await filters.getByRole('button',{name:'Companies',exact:true}).click();
      await filters.getByRole('group',{name:'Installation companies'}).waitFor();await page.keyboard.press('Escape');
      const controls=map.locator('.map-controls'),controlsBox=await controls.boundingBox();
-     assert.ok(controlsBox.height<=240,'paired controls no longer form a full-height stack');
+     assert.ok(controlsBox.height<=192,'map controls use four rows, not five');
      for(const name of ['Zoom In','Zoom Out','Center on Active Rig or Airport','Centre map on my GPS']){
       const control=controls.getByRole('button',{name,exact:true}),b=await control.boundingBox();
       assert.ok(b.width>=44&&b.height>=44&&b.y>=mapBox.y&&b.y+b.height<=mapBox.y+mapBox.height-60);
       assert.equal(await control.evaluate(el=>{const b=el.getBoundingClientRect();return el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));}),true,'control is not covered');
      }
-     const weather=map.getByRole('button',{name:/^7-day weather for Glen Lyon/}),b=await weather.boundingBox();
+     const weather=page.locator('header').getByRole('button',{name:/^7-day weather for Glen Lyon/}),b=await weather.boundingBox();
      assert.ok(b.x>=0&&b.x+b.width<=width,'rig weather shortcut is not clipped');
      await page.screenshot({path:`${output}/pro-${width}-map.png`,fullPage:true});
      report.cases.push({mode:'phone-map',width,height,mapHeight:mapBox.height,filterHeight:filterBox.height,controlsHeight:controlsBox.height});
     }
-    await map.getByRole('button',{name:/^7-day weather for Glen Lyon/}).click();await visibleWeek();
+    await (width<640?page.locator('header'):map).getByRole('button',{name:/^7-day weather for Glen Lyon/}).click();await visibleWeek();
    }else{
     await page.locator('header').getByRole('button',{name:/^7-day weather for Glen Lyon/}).click();await visibleWeek();
    }
@@ -110,6 +119,40 @@ try{
   }
   assert.equal(await page.evaluate(()=>localStorage.getItem('choppercheck_home_rig_id')),'wos-glen-lyon-fpso');
   assert.deepEqual(errors,[]);report.cases.push({mode,width,height,checks:9,errors});console.log(JSON.stringify({mode,width,passed:true,checks:9}));await context.close();
+ }
+ // Reproduce the user's saved Arran selection / Glen Lyon favourite, without a
+ // shared rig URL overriding it. Closing a tab must not disguise the layout.
+ {
+  const context=await browser.newContext({viewport:{width:360,height:680},serviceWorkers:'block'});
+  await context.addInitScript(()=>{
+   const defaults={choppercheck_wx_view_mode:'detailed',choppercheck_new_look:'0',choppercheck_home_rig_id:'sar-goatfell-arran',choppercheck_favorite_rigs:'["wos-glen-lyon-fpso"]',choppercheck_rig_card_collapsed:'true'};
+   for(const[key,value]of Object.entries(defaults))if(localStorage.getItem(key)===null)localStorage.setItem(key,value);
+  });
+  await context.route('**/*',route=>{
+   const url=new URL(route.request().url()),json=body=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
+   if(url.pathname.startsWith('/api/om/')||/open-meteo\.com$/.test(url.hostname))return json(forecast(url));
+   if(url.pathname==='/api/flights'||url.hostname==='api.airplanes.live')return json({source:'airplanes.live',now:frozenNow,ac:[]});
+   if(url.pathname==='/api/rigs')return json({positions:{}});if(url.pathname==='/api/buoys')return json({stations:[]});if(url.pathname==='/api/vessels')return json({vessels:[]});
+   if(url.origin===base)return route.continue();return json({});
+  });
+  let page=await context.newPage();await page.clock.setFixedTime(new Date(frozenNow));await page.goto(base);
+  const focusName='Focus only on Arran / Goatfell MRT (ARRAN)';
+  await page.getByRole('button',{name:focusName,exact:true}).click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('choppercheck_single_rig_focus')),'true');
+  await page.close();page=await context.newPage();await page.clock.setFixedTime(new Date(frozenNow));await page.goto(base);
+  await page.locator('header').getByRole('button',{name:'7-day weather for Arran / Goatfell MRT (ARRAN)',exact:true}).waitFor();
+  assert.equal(await page.getByRole('button',{name:focusName,exact:true}).getAttribute('aria-pressed'),'true');
+  assert.ok((await page.locator('.radar-map-root').boundingBox()).y<=120);
+  assert.ok((await page.getByRole('region',{name:'Map installations'}).boundingBox()).height<=54);
+  await page.screenshot({path:`${output}/arran-reopened-360.png`,fullPage:true});
+  await page.locator('header').getByRole('button',{name:/^7-day weather for Arran/}).click();
+  const days=page.getByRole('group',{name:'Forecast days'}).getByRole('button');await days.nth(6).waitFor();
+  assert.equal(await days.evaluateAll(elements=>elements.every(el=>{const b=el.getBoundingClientRect();return el.contains(document.elementFromPoint(b.x+b.width/2,b.bottom-2));})),true);
+  await page.getByRole('button',{name:'Radar',exact:true}).click();
+  await page.locator('[aria-label="Saved locations"]').getByRole('button',{name:'Glen Lyon FPSO (GL)',exact:true}).click();
+  await page.locator('header').getByRole('button',{name:/^7-day weather for Glen Lyon/}).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  report.cases.push({mode:'saved-arran-reopened',width:360,height:680,checks:8});await context.close();
  }
 }catch(error){report.error=error.stack;console.error(error);process.exitCode=1;}
 finally{await browser?.close();server.kill();await writeFile(output+'/report.json',JSON.stringify(report,null,2)+'\n');}

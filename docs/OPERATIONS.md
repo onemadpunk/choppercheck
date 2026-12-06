@@ -1,5 +1,10 @@
 # Operations and verification
 
+The [phone map follow-up](audits/2026-12-06-phone-map-followup.md) strengthens
+`smoke:weather-access` with a saved Arran / Glen Lyon setup and tab reopening.
+Phone acceptance checks the map's actual starting position as well as control
+sizes and direct actions. A loaded new bundle alone does not establish usability.
+
 The 6 December [weather/phone repair](audits/2026-12-06-weather-math-phone-map.md)
 adds formula regressions and phone geometry checks to the existing
 `smoke:weather-access` command. The test uses disposable contexts and mocked

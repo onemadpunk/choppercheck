@@ -1,5 +1,9 @@
 # Feature status
 
+Phone map follow-up after PR #57: [scope and checks](audits/2026-12-06-phone-map-followup.md).
+The user's screenshot showed the new layout but insufficient improvement.
+Further compacting is being tested; it does not change weather or flight data.
+
 6 December calculation/phone-layout repair: [scope and evidence](audits/2026-12-06-weather-math-phone-map.md).
 Circular wind interpolation, incomplete-day CAUTION and swell encounter
 geometry are live in PR #57 (`eaacb88`). Phone controls
