@@ -55,7 +55,18 @@ a short phone with missing gust data. Initial viewport-only checks missed the
 footer covering card bottoms; the smoke now also hit-tests every card bottom
 to reject clipping or overlays. The corrected short-phone screenshot was
 inspected: all seven complete cards sit above the footer without scrolling.
-Release and live results will be recorded after deployment.
+PR #57 merged as `eaacb88c5c585211e89e1e9232bf1e641b3d39ae`.
+CI run `47672059764` and Pages run `47672542284` succeeded, including the
+full browser checks on the final revision. No relay deployment was needed.
+At 16:26 UTC on 6 December, the public `index-DndiKrFN.js` matched the local
+build. One disposable 390×680 context verified the compact map, visible
+installation choices and unobscured 44 px controls. One minimised-card weather
+action opened all seven real day cards, including their bottoms above the
+footer; Crew also opened all seven directly. Deliberate reopening restored the
+week after deep scrolling. Home selection persisted, with no page errors or
+horizontal overflow. Public phone screenshots were inspected. The user's
+browser/profile was not used. See the [release receipt](2026-12-06-weather-math-phone-map-release.json).
+These are access/layout observations, not validation of the forecast values.
 
 This is not a claim that every weather formula or limit has been validated.
 Further review remains for the FPSO coefficients/vessel response, sampled

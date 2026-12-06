@@ -2,9 +2,12 @@
 
 6 December calculation/phone-layout repair: [scope and evidence](audits/2026-12-06-weather-math-phone-map.md).
 Circular wind interpolation, incomplete-day CAUTION and swell encounter
-geometry are repaired locally; release verification is pending. Phone controls
+geometry are live in PR #57 (`eaacb88`). Phone controls
 are paired and installation choices stay directly visible. This adds no
 aircraft coverage and does not establish operational validation of estimates.
+All 220 tests, normal smokes, CI and Pages passed; the isolated 16:26 UTC public
+short-phone check verified complete visible weeks and usable map controls.
+See the [receipt](audits/2026-12-06-weather-math-phone-map-release.json).
 
 Direct seven-day weather access correction live in PR #56, `c78e755`:
 [user feedback and checks](audits/2026-12-05-direct-weather.md).

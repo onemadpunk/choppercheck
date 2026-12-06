@@ -1,10 +1,14 @@
 # Project handover
 
-6 December repair in progress: three reproduced weather calculation defects
+6 December repair live in PR #57, merge `eaacb88`: three reproduced calculation defects
 (circular wind direction, incomplete daily assessment, following-swell angle)
 and phone map space. See [scope and checks](audits/2026-12-06-weather-math-phone-map.md).
 Preserve direct weather/installation filters and all existing map actions.
 This does not validate the remaining vessel/weather heuristics or thresholds.
+All 220 tests, normal browser smokes, CI and Pages passed. At 16:26 UTC the
+public bundle matched; isolated 390×680 Pro/Crew checks saw all seven complete
+day cards above the footer and usable map controls. See the
+[release receipt](audits/2026-12-06-weather-math-phone-map-release.json).
 
 User correction: preserve direct access, not only feature presence. The user
 rejected tidying by hiding useful information or adding steps. In particular,

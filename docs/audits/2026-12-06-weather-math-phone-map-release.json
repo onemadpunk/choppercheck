@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-06T16:26:22.119Z",
+  "scope": "One disposable phone context; bounded normal public reads. Layout/access evidence, not operational weather validation.",
+  "checks": [
+    "Short phone: compact installation row, paired unobscured controls, retained 44px targets",
+    "One minimised-card weather action opens all seven real day cards in short viewport",
+    "Crew week direct, deliberate reopening resets scroll, home selection retained; user profile unused"
+  ],
+  "errors": [],
+  "bundle": "./assets/index-DndiKrFN.js",
+  "matchesLocalBundle": true,
+  "mapHeight": 458,
+  "filterHeight": 52,
+  "controlsHeight": 236,
+  "pro": {
+    "days": 7,
+    "allVisible": true,
+    "labels": [
+      "Today6 DecGO23kt3.1m2/2",
+      "Mon7 DecGO11kt2.6m2/2",
+      "Tue8 DecCAUTION33kt2.9mSplit 1/2",
+      "Wed9 DecCAUTION37kt3.7mSplit 1/2",
+      "Thu10 DecCAUTION19kt4.1mSplit 1/2",
+      "Fri11 DecCAUTION15kt3.6m2/2",
+      "Sat12 DecCAUTION41kt2.2m2/2"
+    ]
+  },
+  "crew": {
+    "days": 7,
+    "allVisible": true,
+    "labels": [
+      "Today6 DecGO23kt3.1m2/2",
+      "Mon7 DecGO11kt2.6m2/2",
+      "Tue8 DecCAUTION33kt2.9mSplit 1/2",
+      "Wed9 DecCAUTION37kt3.7mSplit 1/2",
+      "Thu10 DecCAUTION19kt4.1mSplit 1/2",
+      "Fri11 DecCAUTION15kt3.6m2/2",
+      "Sat12 DecCAUTION41kt2.2m2/2"
+    ]
+  },
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/57",
+  "mergeCommit": "eaacb88c5c585211e89e1e9232bf1e641b3d39ae",
+  "ciRun": 47672059764,
+  "pagesRun": 47672542284,
+  "ciConclusion": "success",
+  "pagesConclusion": "success",
+  "unitTestsPassed": 220,
+  "relayChanged": false,
+  "localChecks": [
+    "TypeScript",
+    "hook-order lint",
+    "220 tests",
+    "production build",
+    "Crew smoke",
+    "weather signals smoke",
+    "aircraft smoke",
+    "tracking smoke",
+    "journey smoke",
+    "panel smoke",
+    "ten-case weather-access smoke",
+    "whole-site smoke"
+  ]
+}
