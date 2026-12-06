@@ -916,7 +916,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-white flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                {isSimple ? 'Next 7 days (tap a day)' : <>7-Day Crew-Change Calendar (Tap Your Flight Day &amp; Hour)</>}
+                {isSimple ? 'Next 7 days (tap a day)' : '7-day outlook · tap a day'}
               </span>
               {selectedHourIdx > 0 && (
                 <button
@@ -927,7 +927,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                 </button>
               )}
             </div>
-            <p className="text-[11px] text-slate-400">Forecast estimate. The helicopter operator decides whether flights run.</p>
+            <p className="text-[11px] text-slate-400">Forecast estimate · operator decides.</p>
             <div role="group" aria-label="Forecast days" className="grid w-full min-w-0 grid-cols-4 gap-1.5 sm:grid-cols-7 sm:gap-1">
               {daySummaries.slice(0, 7).map((day) => {
                 const isSelectedDay = day.dayKey === activeDayKey;
@@ -943,7 +943,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                     key={day.dayKey}
                     aria-pressed={isSelectedDay}
                     onClick={() => onChangeSelectedHourIdx(day.representativeHourIndex)}
-                    className={`min-w-0 p-2 sm:p-1.5 rounded-lg border flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
+                    className={`min-w-0 p-1.5 rounded-lg border flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
                       isSelectedDay
                         ? 'ring-2 ring-cyan-400 bg-slate-800 border-cyan-400'
                         : pillClr

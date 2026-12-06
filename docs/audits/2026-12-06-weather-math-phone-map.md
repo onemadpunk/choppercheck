@@ -35,7 +35,8 @@ columns, retaining every previously visible control and its 44 px target.
 The rig/weather shortcuts wrap instead of clipping. Seven-day weather is
 still directly accessible from the header and minimised rig card.
 
-The calendar's existing explanatory legend follows the seven day cards. This
+The calendar's existing explanatory legend follows the seven day cards; its
+heading and estimate note are shortened and card padding reduced. This
 retains the information while fitting the complete week on shorter phones.
 No flight pooling, provider requests, quota policy or paid access is changed.
 
@@ -48,7 +49,13 @@ unavailable forecast. All seven day cards must be in the viewport on arrival.
 At 320×760 and 390×844 the installation row measures 52 px and the controls
 236 px. Synthetic screenshots are layout evidence, not real weather evidence.
 
-Release and final check results will be recorded after deployment.
+TypeScript, hook-order lint, all 220 tests, production build and all existing
+browser smokes pass locally. The access smoke now covers ten cases, including
+a short phone with missing gust data. Initial viewport-only checks missed the
+footer covering card bottoms; the smoke now also hit-tests every card bottom
+to reject clipping or overlays. The corrected short-phone screenshot was
+inspected: all seven complete cards sit above the footer without scrolling.
+Release and live results will be recorded after deployment.
 
 This is not a claim that every weather formula or limit has been validated.
 Further review remains for the FPSO coefficients/vessel response, sampled
