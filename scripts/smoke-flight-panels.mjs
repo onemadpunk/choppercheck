@@ -42,7 +42,7 @@ try{
   await operator.selectOption('Bristow');assert.equal(await cards.count(),1);assert.match(await cards.first().innerText(),/BHL64B/);
   await aside.getByRole('searchbox',{name:'Search aircraft'}).fill('NO-MATCH');assert.equal(await cards.count(),0);
   await aside.getByRole('button',{name:'Clear filters',exact:true}).click();assert.equal(await cards.count(),3);assert.equal(await operator.inputValue(),'all');
-  if(await page.getByLabel('Quick aircraft filter').isVisible())assert.equal(await page.getByLabel('Quick aircraft filter').inputValue(),'all');
+  if(await page.getByLabel('Aircraft filter',{exact:true}).isVisible())assert.equal(await page.getByLabel('Aircraft filter',{exact:true}).inputValue(),'all');
   const report=aside.getByRole('article',{name:'Aircraft report BHL64B',exact:true});
   await report.getByRole('button',{name:'Pin tracked aircraft',exact:true}).click();await report.getByRole('button',{name:'Unpin tracked aircraft',exact:true}).waitFor();
   assert.equal(await page.getByRole('region',{name:'Aircraft details for BHL64B'}).count(),0);
@@ -54,9 +54,9 @@ try{
   await page.getByRole('button',{name:'Close sky compass',exact:true}).click();
   await summary.click();await panel.getByRole('button',{name:'Install App',exact:true}).click();
   await page.getByRole('button',{name:'Back to Live Radar',exact:true}).click();
-  await summary.click();await panel.getByRole('button',{name:'Use Simple view',exact:true}).click();
+  await summary.click();await panel.getByLabel('Site view',{exact:true}).selectOption('simple');
   assert.equal(await page.evaluate(()=>localStorage.getItem('choppercheck_wx_view_mode')),'simple');
-  await summary.click();await panel.getByRole('button',{name:'Use Pro view',exact:true}).click();
+  await summary.click();await panel.getByLabel('Site view',{exact:true}).selectOption('detailed');
   assert.equal(await page.evaluate(()=>localStorage.getItem('choppercheck_wx_view_mode')),'detailed');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   const header=page.locator('header.cc-app-header:visible');const hb=await header.boundingBox();assert.ok(hb.x>=0&&hb.width<=width);

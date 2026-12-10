@@ -1,10 +1,19 @@
 # Project handover
 
-Phone follow-up in progress: the user showed that PR #57 was loaded but still
+10 December work: the user rejected page-specific logos and navigation, and
+asked for a flights-only marker view and faster first aircraft display. The
+[navigation plan](NAVIGATION.md) defines one shared header and primary menu,
+fixed Tools/return positions, and preserved direct weather access. See the
+[implementation/check report](audits/2026-12-10-navigation-flight-map.md).
+This work is local until its release checks complete; do not claim it live.
+
+Phone follow-up live in PR #58 (`93121de`): the user showed that PR #57 was loaded but still
 covered too much map. Do not diagnose that screenshot as a stale build or
 claim that the first compacting pass solved the usability issue. See
 [follow-up scope and acceptance](audits/2026-12-06-phone-map-followup.md).
 Preserve direct weather, saved locations and installation/aircraft controls.
+Its dated [release receipt](audits/2026-12-06-phone-map-followup-release.json)
+records the 6 December public checks; availability must be checked again when needed.
 
 6 December repair live in PR #57, merge `eaacb88`: three reproduced calculation defects
 (circular wind direction, incomplete daily assessment, following-swell angle)

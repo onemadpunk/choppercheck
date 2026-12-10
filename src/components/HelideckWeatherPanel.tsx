@@ -876,7 +876,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                 onClick={onToggleFullScreen}
                 title={
                   isFullScreen
-                    ? 'Switch back to Split Radar Map + Weather View'
+                    ? 'Back to map'
                     : 'Expand Weather & 7-Day Limits to Full Screen'
                 }
                 className="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-semibold cursor-pointer"
@@ -884,7 +884,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
                 {isFullScreen ? (
                   <>
                     <Minimize2 className="w-3.5 h-3.5" />
-                    Split Map + WX
+                    Back to map
                   </>
                 ) : (
                   <>
@@ -1318,7 +1318,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-            <span>Simple Crew View</span>
+            <span>Simple weather</span>
           </button>
           <button
             onClick={() => handleSetViewMode('detailed')}
@@ -1329,7 +1329,7 @@ export const HelideckWeatherPanel: React.FC<HelideckWeatherPanelProps> = ({
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-            <span>Heli-Admin / Pro View</span>
+            <span>Detailed weather</span>
           </button>
         </div>
 

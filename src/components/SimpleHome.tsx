@@ -1,7 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type { AircraftTarget, AirframePresetId, DayFlightWindowSummary, InstallationOrAirport, WeatherModelId } from '../types/radar';
 import { ScheduleBoard } from './ScheduleBoard';
-import { CrewNavigation } from './CrewNavigation';
 import { FlightPositions } from './FlightPositions';
 import { JourneyView } from './JourneyView';
 import { useJourneyPlan } from '../hooks/JourneyPlan';
@@ -79,11 +78,9 @@ export function SimpleHome({
   lastSeenFlights, groundReports = [], feedProvider, feedCheckedAt, offshoreChecks, motionEnabled, weatherLoading, forecastCheckedAt,
   cachedForecastSavedAt, weatherModelId, airframePresetId, shoreBase, shoreBases,
   onRefreshWeather, onOpenWeather,
-  initialScreen = 'home',
+  initialScreen = 'home', initialFlightSection = 'positions', onScreenChange,
   onSelectFacility,
-  onOpenMap,
   onSelectFlight,
-  onOpenPro,
   onUseOldLook,
 }: {
   facility: InstallationOrAirport;
@@ -110,14 +107,17 @@ export function SimpleHome({
   onRefreshWeather: () => void;
   onOpenWeather: () => void;
   initialScreen?: 'home' | 'rigs' | 'flights';
+  initialFlightSection?: 'positions'|'schedule'|'journey';
+  onScreenChange: (screen: 'home' | 'rigs' | 'flights', section?: 'positions'|'schedule'|'journey') => void;
   onSelectFacility: (f: InstallationOrAirport) => void;
-  onOpenMap: () => void;
   onSelectFlight: (f: AircraftTarget) => void;
-  onOpenPro: () => void;
   onUseOldLook: () => void;
 }) {
-  const [screen, setScreen] = useState<'home' | 'rigs' | 'flights'>(hasChosenRig ? initialScreen : 'rigs');
-  const [flightTab, setFlightTab] = useState<'positions' | 'schedule' | 'journey'>('positions');
+  const [screen, updateScreen] = useState<'home' | 'rigs' | 'flights'>(hasChosenRig ? initialScreen : 'rigs');
+  useEffect(() => updateScreen(hasChosenRig ? initialScreen : 'rigs'), [initialScreen, hasChosenRig]);
+  const setScreen = (next: 'home' | 'rigs' | 'flights', section = flightTab) => { updateScreen(next); onScreenChange(next, next==='flights'?section:undefined); };
+  const [flightTab, setFlightTab] = useState<'positions' | 'schedule' | 'journey'>(initialFlightSection);
+  useEffect(()=>setFlightTab(initialFlightSection),[initialFlightSection]);
   const journey=useJourneyPlan();
   const [query, setQuery] = useState('');
   const [shareNote, setShareNote] = useState<string | null>(null);
@@ -194,30 +194,11 @@ export function SimpleHome({
     }
   };
 
-  const nav = <CrewNavigation active={screen === 'home' ? 'today' : screen} onNavigate={tab => {
-    if (tab === 'map') onOpenMap();
-    else setScreen(tab === 'today' ? 'home' : tab);
-  }} />;
-
-  const header = (
-    <header className="cc-app-header flex items-center justify-between px-4 pt-4 pb-2">
-      <div className="flex items-center gap-2.5">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M3 6h18" /><path d="M12 6v3" /><rect x="6" y="9" width="10" height="6" rx="3" /><path d="M16 12h5" /><path d="M8 18h6" /><path d="M11 15v3" />
-        </svg>
-        <span className="text-[19px] font-bold tracking-tight">ChopperCheck</span>
-      </div>
-      <button onClick={onOpenPro} className="min-h-[44px] px-3.5 rounded-full border border-[#2a3a57] text-[#cbd5e1] text-[14px] font-semibold cursor-pointer hover:bg-[#131c2e]">
-        Pro view
-      </button>
-    </header>
-  );
-
   if (screen === 'rigs') {
     return (
-      <div className="min-h-[100dvh] bg-[#0b1220] text-[#e6edf7] pb-20">
-        <div className="max-w-3xl mx-auto">
-          {header}
+      <div className="cc-home-content bg-[#0b1220] text-[#e6edf7] pb-4">
+        <div className="max-w-6xl mx-auto">
+
           <div className="px-4 pb-4 flex flex-col gap-3">
             <h1 className="text-[22px] font-bold">{hasChosenRig ? 'Change rig' : 'Which rig are you going to?'}</h1>
             <label className="flex flex-col gap-1 text-[13px] text-[#9fb0c8]">
@@ -241,7 +222,6 @@ export function SimpleHome({
                         onClick={() => {
                           onSelectFacility(f);
                           setQuery('');
-                          setScreen('home');
                         }}
                         className={`w-full min-h-[52px] px-4 py-2 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#182339] ${f.id === facility.id && hasChosenRig ? 'text-[#38bdf8]' : ''}`}
                       >
@@ -255,7 +235,7 @@ export function SimpleHome({
             ))}
           </div>
         </div>
-        {hasChosenRig && nav}
+
       </div>
     );
   }
@@ -266,20 +246,20 @@ export function SimpleHome({
   const flightsKnown = feedState === 'available' || feedState === 'partial';
   const clock = (value: number | string) => new Date(value).toLocaleTimeString('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit' }) + ' UTC';
 
-  if (screen === 'flights') return <div className="min-h-[100dvh] bg-[#0b1220] text-[#e6edf7] pb-24"><div className="max-w-3xl mx-auto">{header}<main className="space-y-5 px-4 pt-3 pb-6">
+  if (screen === 'flights') return <div className="cc-home-content bg-[#0b1220] text-[#e6edf7] pb-4"><div className="max-w-6xl mx-auto"><div className="space-y-5 px-4 pt-3 pb-6">
     <div className="flex items-center justify-between gap-3"><div><p className="text-xs text-slate-400">Your rig</p><h1 className="text-lg font-bold">{rigLabel(facility)}</h1></div><button onClick={() => setScreen('rigs')} className="min-h-11 px-3 text-sm font-semibold text-cyan-300 cursor-pointer">Change</button></div>
     <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1" aria-label="Flight views">
       {(['positions','schedule','journey'] as const).map(tab => <button key={tab} aria-pressed={flightTab === tab} onClick={() => setFlightTab(tab)} className={`min-h-11 rounded-lg text-sm font-semibold cursor-pointer ${flightTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400'}`}>{tab === 'positions' ? 'Helicopters' : tab==='schedule'?'Flight boards':`My journey${journey.legs.length?' ('+journey.legs.length+')':''}`}</button>)}
     </div>
     {flightTab === 'positions' ? <FlightPositions flights={flights} lastSeenFlights={lastSeenFlights} groundReports={groundReports} facility={facility} facilities={facilities} feedState={feedState} offshoreChecks={offshoreChecks} motionEnabled={motionEnabled} onSelectFlight={onSelectFlight} /> : flightTab==='schedule'?<ScheduleBoard base={shoreBase} bases={shoreBases} onOpenJourney={()=>setFlightTab('journey')}/>:
       <JourneyView reports={[...flights,...lastSeenFlights,...groundReports]} facility={facility} onSelectFlight={onSelectFlight} onBrowseBoards={()=>setFlightTab('schedule')} onOpenWeather={onOpenWeather}/>}
-  </main></div>{nav}</div>;
+  </div></div></div>;
 
   return (
-    <div className="min-h-[100dvh] bg-[#0b1220] text-[#e6edf7] pb-20">
-      <div className="max-w-5xl mx-auto">
-        {header}
-        <main className="px-4 pb-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div className="cc-home-content bg-[#0b1220] text-[#e6edf7] pb-4">
+      <div className="max-w-6xl mx-auto">
+
+        <div className="px-4 pb-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div
             className="lg:col-span-2 flex items-center justify-between gap-3 min-h-[76px] px-4 py-3 rounded-2xl bg-[#131c2e] border border-[#22304a]"
           >
@@ -401,7 +381,7 @@ export function SimpleHome({
                   ? 'No fresh airborne helicopter reports within 50 NM'
                   : `${nearby.length} airborne helicopter${nearby.length > 1 ? 's' : ''} near your rig`}
               </span>
-              <button onClick={() => { setFlightTab('positions'); setScreen('flights'); }} className="min-h-[44px] px-3 text-[14px] text-[#7dd3fc] font-semibold cursor-pointer shrink-0">
+              <button onClick={() => { setFlightTab('positions'); setScreen('flights','positions'); }} className="min-h-[44px] px-3 text-[14px] text-[#7dd3fc] font-semibold cursor-pointer shrink-0">
                 All reports →
               </button>
             </div>
@@ -427,7 +407,7 @@ export function SimpleHome({
             <p className="text-xs text-slate-500">{feedProvider || 'ADS-B sources'} · A nearby helicopter is not a confirmed inbound flight.</p>
           </section>
 
-          <button onClick={() => { setFlightTab('schedule'); setScreen('flights'); }} className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5 text-left cursor-pointer hover:border-cyan-700">
+          <button onClick={() => { setFlightTab('schedule'); setScreen('flights','schedule'); }} className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5 text-left cursor-pointer hover:border-cyan-700">
             <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Crew change</span>
             <span className="mt-2 block text-xl font-bold">Departures &amp; returns →</span>
             <span className="mt-2 block text-sm text-slate-400">Airport and operator boards for {shoreBase.shortName}. Check your flight’s published status.</span>
@@ -494,11 +474,11 @@ export function SimpleHome({
           {shareNote && <p className="m-0 text-center text-[13px] text-[#9fb0c8]" role="status">{shareNote}</p>}
 
           <button onClick={onUseOldLook} className="min-h-[44px] text-[13px] text-[#9fb0c8] underline underline-offset-2 cursor-pointer">
-            Switch back to the old look
+            Use map workspace
           </button>
-        </main>
+        </div>
       </div>
-      {nav}
+
     </div>
   );
 }

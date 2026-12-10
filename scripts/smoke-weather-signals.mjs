@@ -103,7 +103,7 @@ try {
     if(name==='desktop'){
       await page.getByRole('button',{name:'Show UK, Ireland and North Sea tracking area',exact:true}).click();
       await page.waitForTimeout(900);
-      await page.getByRole('button',{name:'Hide all boxes for a clean map',exact:true}).click();
+      await page.locator('header details summary').click();await page.getByRole('button',{name:'Hide map controls',exact:true}).click();
       // Project the known UK/IRE fit bounds into this canvas using Web Mercator.
       // This checks actual western-Ireland pixels without exposing map internals.
       irelandPixels=await canvas.evaluate(element=>{

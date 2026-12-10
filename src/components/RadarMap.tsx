@@ -81,6 +81,10 @@ const escapeHtml = (s: string) =>
   );
 
 interface RadarMapProps {
+  showPlaces: boolean;
+  onTogglePlaces: () => void;
+  controlsHidden: boolean;
+  onToggleControls: () => void;
   flights: AircraftTarget[];
   lastSeenFlights?: AircraftTarget[];
   motionReports?: AircraftTarget[];
@@ -287,6 +291,7 @@ const writeStoredFlag = (key: string, value: boolean): void => {
 };
 
 export const RadarMap: React.FC<RadarMapProps> = ({
+  showPlaces, onTogglePlaces, controlsHidden: boxesHidden, onToggleControls,
   flights,
   lastSeenFlights = [],
   motionReports,
@@ -367,7 +372,6 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   const [mobileDockOpen, setMobileDockOpen] = useState<boolean>(false);
   // Floating map cards can be folded into small chips so they never pile up over the map on phones.
   // "Hide boxes" clean-map mode: hides every floating card, the weather dock and the side buttons in one tap.
-  const [boxesHidden, setBoxesHidden] = useState<boolean>(false);
   // A shared rig link (?rig=) always opens on the rig card's answer, not a folded chip
   const [rigCardCollapsed, setRigCardCollapsed] = useState<boolean>(() => {
     if (compactCrewMap) return true;
@@ -690,14 +694,32 @@ export const RadarMap: React.FC<RadarMapProps> = ({
     map.invalidateSize();
     if (mapViewTarget.seq <= 1) return;
     // Keep the selected report above the mobile details sheet instead of behind it.
-    const focus = selectedFlight && flightDetailsOpen && map.getSize().x < 1024
-      ? map.unproject(map.project([mapViewTarget.lat, mapViewTarget.lon], mapViewTarget.zoom)
-        .add([0, map.getSize().y * 0.23]), mapViewTarget.zoom)
-      : L.latLng(mapViewTarget.lat, mapViewTarget.lon);
+    let focus = L.latLng(mapViewTarget.lat, mapViewTarget.lon);
+    if (selectedFlight && flightDetailsOpen) {
+      const sheet = document.querySelector('[data-flight-sheet]')?.getBoundingClientRect();
+      const bounds = containerRef.current.getBoundingClientRect();
+      if (window.innerWidth < 1024) {
+        const targetY = Math.max(45, Math.min(map.getSize().y * 0.22, (sheet?.top ?? window.innerHeight * 0.42) - bounds.top - 48));
+        focus = map.unproject(map.project(focus, mapViewTarget.zoom).add([0, map.getSize().y / 2 - targetY]), mapViewTarget.zoom);
+      } else if (sheet && sheet.right < bounds.right - 64) {
+        const targetX = (sheet.right - bounds.left + map.getSize().x - 64) / 2;
+        focus = map.unproject(map.project(focus, mapViewTarget.zoom).add([map.getSize().x / 2 - targetX, 0]), mapViewTarget.zoom);
+      }
+    }
     map.flyTo(focus, mapViewTarget.zoom, {
       duration: 0.7,
     });
   }, [mapViewTarget.seq, isVisible]);
+
+  useEffect(() => {
+    if (!mapInstance) return;
+    for (const ref of [facilityLayerRef, ringsLayerRef, buoysLayerRef, vesselsLayerRef, lightningLayerRef]) {
+      const layer = ref.current;
+      if (!layer) continue;
+      if (showPlaces) layer.addTo(mapInstance);
+      else mapInstance.removeLayer(layer);
+    }
+  }, [showPlaces, mapInstance]);
 
   // Draw Concentric Helideck Range Rings (5 NM, 10 NM, 25 NM) around activeFacility
   useEffect(() => {
@@ -885,20 +907,20 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       const detail = `${label}<br>${escapeHtml(report.registration)} · ${escapeHtml(report.provider ?? 'ADS-B')}<br>Recorded ${escapeHtml(new Date(report.observedAt).toISOString())}`;
       if (!marker) {
         marker = L.circleMarker([report.reportedLat ?? report.lat, report.reportedLon ?? report.lon], { radius: 8, color: freshGround ? '#fbbf24' : '#a8b0bf', weight: 2, fillOpacity: freshGround ? 0.35 : 0.06, dashArray: freshGround ? '' : '3 3' }).addTo(mapInstance);
-        marker.bindTooltip(label, { className: 'radar-hover-tooltip', permanent: !!report.onGround && showFacilityLabels, direction: 'top', offset: [0, -8] });
+        marker.bindTooltip(label, { className: 'radar-hover-tooltip', permanent: !!report.onGround && showFacilityLabels && showPlaces, direction: 'top', offset: [0, -8] });
         marker.bindPopup(detail);
         retainedMarkers.current.set(report.hex, marker);
       } else {
         marker.setLatLng([report.reportedLat ?? report.lat, report.reportedLon ?? report.lon]);
         marker.setTooltipContent(label); marker.setPopupContent(detail);
         marker.setStyle({ color: freshGround ? '#fbbf24' : '#a8b0bf', fillOpacity: freshGround ? 0.35 : 0.06, dashArray: freshGround ? '' : '3 3' });
-        if (marker.getTooltip()?.options.permanent !== (!!report.onGround && showFacilityLabels)) {
-          marker.unbindTooltip(); marker.bindTooltip(label, { className: 'radar-hover-tooltip', permanent: !!report.onGround && showFacilityLabels, direction: 'top', offset: [0, -8] });
+        if (marker.getTooltip()?.options.permanent !== (!!report.onGround && showFacilityLabels && showPlaces)) {
+          marker.unbindTooltip(); marker.bindTooltip(label, { className: 'radar-hover-tooltip', permanent: !!report.onGround && showFacilityLabels && showPlaces, direction: 'top', offset: [0, -8] });
         }
       }
     }
     for (const [hex, marker] of retainedMarkers.current) if (!wanted.has(hex)) { marker.remove(); retainedMarkers.current.delete(hex); }
-  }, [lastSeenFlights, groundReports, showLastSeen, showFacilityLabels, mapInstance, motionEstimates]);
+  }, [lastSeenFlights, groundReports, showLastSeen, showFacilityLabels, showPlaces, mapInstance, motionEstimates]);
   useEffect(() => () => { retainedMarkers.current.forEach(marker => marker.remove()); retainedMarkers.current.clear(); }, [mapInstance]);
 
   useEffect(() => {
@@ -1204,6 +1226,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   return (
     <div
       className="radar-map-root relative w-full h-full bg-[#07090e] overflow-hidden select-none"
+      data-places-hidden={!showPlaces ? 'true' : undefined}
       data-clean-map={boxesHidden ? 'true' : undefined}
       data-flight-details-open={flightDetailsOpen ? 'true' : undefined}
     >
@@ -1225,8 +1248,8 @@ export const RadarMap: React.FC<RadarMapProps> = ({
       {/* Top-left stack: rig card + overlay key flow in one column so they can never overlap.
           Each card folds down to a tappable chip to keep the map clear on phones. */}
       <div className="map-top-left-stack map-floating absolute top-2.5 left-2.5 right-[68px] lg:right-auto z-[400] flex flex-col items-start gap-1.5 pointer-events-none max-h-[calc(100%-7rem)] overflow-y-auto no-scrollbar">
-        {installationFilterControl}
-        {rigCardCollapsed ? (
+        {showPlaces && installationFilterControl}
+        {showPlaces && !flightDetailsOpen && (rigCardCollapsed ? (
           <div className="cc-rig-shortcuts flex max-w-full flex-wrap items-center gap-1.5">
           <button
             onClick={() => compactCrewMap ? onOpenWeather() : setRigCardCollapsed(false)}
@@ -1389,7 +1412,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
             </>
             )}
           </div>
-        )}
+        ))}
 
         {/* Triggered-Lightning & Fly-Around Corridor key when ⚡ Lightning overlay is active */}
         {weatherOverlayMode === 'triggered_lightning' &&
@@ -1448,18 +1471,18 @@ export const RadarMap: React.FC<RadarMapProps> = ({
         <button aria-label="Show estimated helicopter movement" aria-pressed={showMotionEstimates} onClick={onToggleMotionEstimates} title="Faded speed/track estimates for up to two minutes, with last received positions" className={`min-w-11 min-h-11 rounded-lg border px-1 text-[10px] font-semibold cursor-pointer ${showMotionEstimates ? 'border-amber-600 bg-amber-950/80 text-amber-200' : 'border-slate-700 bg-slate-950/90 text-slate-300'}`}>Estimates</button>
         <button
           data-clean-map-toggle="true"
-          onClick={() => setBoxesHidden((prev) => !prev)}
-          aria-pressed={boxesHidden}
-          title={boxesHidden ? 'Show map boxes again' : 'Hide all boxes for a clean map'}
-          aria-label={boxesHidden ? 'Show map boxes again' : 'Hide all boxes for a clean map'}
+          onClick={boxesHidden ? onToggleControls : onTogglePlaces}
+          aria-pressed={boxesHidden || !showPlaces}
+          title={boxesHidden ? 'Show map controls' : 'Flights only: hide airports, heliports, rigs, range rings and other location markers'}
+          aria-label={boxesHidden ? 'Show map controls' : 'Flights-only map'}
           className={`min-w-[44px] min-h-[44px] rounded-lg flex flex-col items-center justify-center gap-0.5 border text-[9px] font-mono font-semibold transition-colors cursor-pointer ${
             boxesHidden
               ? 'bg-cyan-500 text-slate-950 border-cyan-300'
               : 'bg-slate-950/90 hover:bg-slate-900 text-slate-200 border-slate-800'
           }`}
         >
-          {boxesHidden ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-          <span>{boxesHidden ? 'SHOW' : 'HIDE'}</span>
+          {boxesHidden ? <Eye className="w-4 h-4" /> : <MapPin className="w-4 h-4" />}
+          <span>{boxesHidden ? 'Controls' : showPlaces ? 'Places' : 'Flights only'}</span>
         </button>
         <button
           data-secondary-control="true"
@@ -1537,7 +1560,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
           className="min-w-[44px] min-h-[44px] bg-slate-950/90 hover:bg-slate-900 text-emerald-400 border border-slate-800 rounded-lg flex flex-col items-center justify-center transition-colors cursor-pointer px-1"
         >
           <Globe className="w-4 h-4" />
-          <span className="text-[8px] font-mono mt-0.5 leading-none">MAP</span>
+          <span className="text-[8px] font-mono mt-0.5 leading-none">Style</span>
         </button>
         <button
           data-secondary-control="true"

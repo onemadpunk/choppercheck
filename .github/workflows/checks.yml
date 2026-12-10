@@ -43,6 +43,7 @@ jobs:
           npm run smoke:journey
           npm run smoke:panels
           npm run smoke:weather-access
+          npm run smoke:navigation
           npm run smoke
   relay:
     runs-on: ubuntu-latest

@@ -251,8 +251,16 @@ async function fetchRelay(regionId: string, signal: AbortSignal, fetcher: typeof
  * Pools airplanes.live (asked directly by this browser) with whatever the relay pooled (FlyItalyADSB, adsb.lol, ...).
  * Each source stays a separate feed with its own timestamp; the map keeps the freshest position per aircraft.
  */
-export async function fetchRegionSnapshot(regionId: string, signal: AbortSignal, fetcher: typeof fetch = fetch, now = Date.now()): Promise<any> {
-  const [direct, relay] = await Promise.allSettled([fetchDirect(regionId, signal, fetcher, now), fetchRelay(regionId, signal, fetcher)]);
+export async function fetchRegionSnapshot(regionId: string, signal: AbortSignal, fetcher: typeof fetch = fetch, now = Date.now(), onSnapshot?: (snapshot: any) => void): Promise<any> {
+  const received: any[] = [];
+  const publish = (data: any) => {
+    if (data && !signal.aborted) {
+      received.push(data);
+      onSnapshot?.({ ...data, partial: true, feeds: received.flatMap(value => Array.isArray(value.feeds) ? value.feeds : [value]) });
+    }
+    return data;
+  };
+  const [direct, relay] = await Promise.allSettled([fetchDirect(regionId, signal, fetcher, now).then(publish), fetchRelay(regionId, signal, fetcher).then(publish)]);
   const directData = direct.status === 'fulfilled' ? direct.value : null;
   const relayData = relay.status === 'fulfilled' ? relay.value : null;
   if (!directData && !relayData) throw relay.status === 'rejected' ? relay.reason : new Error('Region unavailable');
@@ -263,35 +271,13 @@ export async function fetchRegionSnapshot(regionId: string, signal: AbortSignal,
   return { ...relayData, source: ['airplanes.live', relayData.source].filter(Boolean).join(' + '), feeds: [directData, ...relayFeeds] };
 }
 
-export async function fetchHybridRadarTraffic(lat: number, lon: number, facility: InstallationOrAirport,
-  _tick: number, _includeSchedule: boolean, signal?: AbortSignal, bounds?: ViewBounds): Promise<{ flights: AircraftTarget[]; groundFlights?: AircraftTarget[]; lastSeenFlights?: AircraftTarget[]; liveCount: number; feedAvailable: boolean; provider?: string; retryAfterMs?: number; partial?: boolean; coverageLabel?: string; offshoreChecks?: OffshoreCheck[] }> {
-  try {
-    const regions = regionsForView(lat, lon, bounds);
-    if (!regions.length) return { flights: [], liveCount: 0, feedAvailable: true, coverageLabel: 'Outside configured tracking regions' };
-    // Ask for one region at a time, nearest first. The backend answers a single-region request reliably but
-    // fails combined or simultaneous multi-region requests, which emptied the map once it zoomed out.
-    const nearest = regionsForView(lat, lon)[0];
-    const ordered = nearest ? [nearest, ...regions.filter(r => r !== nearest)] : regions;
-    const results: PromiseSettledResult<any>[] = [];
-    let pauseMs = 0;
-    for (const region of ordered) {
-      if (signal?.aborted) break;
-      if (pauseMs) await new Promise(resolve => setTimeout(resolve, pauseMs));
-      try {
-        const timeout = signal ? AbortSignal.any([signal, AbortSignal.timeout(12_000)]) : AbortSignal.timeout(12_000);
-        const data = await fetchRegionSnapshot(region, timeout);
-        results.push({ status: 'fulfilled', value: data });
-        pauseMs = finite(data?.retryAfterMs) ? Math.min(2000, Math.max(0, data.retryAfterMs)) : 0;
-      } catch (reason) {
-        results.push({ status: 'rejected', reason });
-        pauseMs = 1000;
-      }
-    }
-    const responses = results.flatMap(r => r.status === 'fulfilled' ? [r.value] : []);
-    if (!responses.length) {
-      const retry = results.map(r => r.status === 'rejected' ? (r.reason as any)?.retryAfterMs : undefined).find(finite);
-      return { flights: [], liveCount: 0, feedAvailable: false, retryAfterMs: retry ?? 10000 };
-    }
+export interface RadarTrafficResult {
+  flights: AircraftTarget[]; groundFlights?: AircraftTarget[]; lastSeenFlights?: AircraftTarget[];
+  liveCount: number; feedAvailable: boolean; provider?: string; retryAfterMs?: number;
+  partial?: boolean; coverageLabel?: string; offshoreChecks?: OffshoreCheck[];
+}
+
+function poolRegionalResponses(responses: any[], facility: InstallationOrAirport, expectedRegions: number): RadarTrafficResult {
     // Each regional snapshot retains its own provider, timestamp and position age.
     const feeds = responses.flatMap((data: any) => Array.isArray(data.feeds) ? data.feeds : [data]);
     const unique = new Map<string, AircraftTarget>();
@@ -326,12 +312,51 @@ export async function fetchHybridRadarTraffic(lat: number, lon: number, facility
     const retries = responses.map((data: any) => data.retryAfterMs).filter(finite);
     return { flights, groundFlights, lastSeenFlights: [...lastSeen.values()].filter(report => !unique.has(report.hex)).map(f => applyAircraftReference(f)), liveCount: flights.length, feedAvailable: responses.some((data: any) => data.feedAvailable !== false),
       provider: [...new Set(feeds.map((feed: any) => feed.source).filter(Boolean))].join(' + ') || undefined,
-      partial: responses.length < regions.length || invalidFeed || responses.some((data: any) => data.partial || data.unavailableRegions?.length),
+      partial: responses.length < expectedRegions || invalidFeed || responses.some((data: any) => data.partial || data.unavailableRegions?.length),
       coverageLabel: 'UK / Ireland / North Sea', retryAfterMs: retries.length ? Math.min(...retries) : undefined,
       offshoreChecks: responses.map(data => data.offshoreCheck).filter(check => check && Number.isFinite(check.checkedAt) &&
         ['checking','scheduled','paused','unavailable'].includes(check.state) && ['scout','follow-up','paced'].includes(check.mode) &&
         Number.isFinite(check.targetIntervalSeconds) && Number.isFinite(check.sharedAreas) &&
         (check.nextSharedCheckAt === null || Number.isFinite(check.nextSharedCheckAt))) };
+}
+
+export async function fetchHybridRadarTraffic(lat: number, lon: number, facility: InstallationOrAirport,
+  _tick: number, _includeSchedule: boolean, signal?: AbortSignal, bounds?: ViewBounds,
+  onUpdate?: (result: RadarTrafficResult) => void): Promise<RadarTrafficResult> {
+  try {
+    const regions = regionsForView(lat, lon, bounds);
+    if (!regions.length) return { flights: [], liveCount: 0, feedAvailable: true, coverageLabel: 'Outside configured tracking regions' };
+    // Ask for one region at a time, nearest first. The backend answers a single-region request reliably but
+    // fails combined or simultaneous multi-region requests, which emptied the map once it zoomed out.
+    const nearest = regionsForView(lat, lon)[0];
+    const ordered = nearest ? [nearest, ...regions.filter(r => r !== nearest)] : regions;
+    const results: PromiseSettledResult<any>[] = [];
+    let pauseMs = 0;
+    for (const region of ordered) {
+      if (signal?.aborted) break;
+      if (pauseMs) await new Promise(resolve => setTimeout(resolve, pauseMs));
+      try {
+        const timeout = signal ? AbortSignal.any([signal, AbortSignal.timeout(12_000)]) : AbortSignal.timeout(12_000);
+        const data = await fetchRegionSnapshot(region, timeout, fetch, Date.now(), onUpdate ? snapshot => {
+          if (signal?.aborted) return;
+          const completed = results.flatMap(result => result.status === 'fulfilled' ? [result.value] : []);
+          try { onUpdate({ ...poolRegionalResponses([...completed, snapshot], facility, regions.length), partial: true }); }
+          catch { /* No valid snapshot yet; keep waiting for the other sources. */ }
+        } : undefined);
+        results.push({ status: 'fulfilled', value: data });
+        pauseMs = finite(data?.retryAfterMs) ? Math.min(2000, Math.max(0, data.retryAfterMs)) : 0;
+      } catch (reason) {
+        results.push({ status: 'rejected', reason });
+        pauseMs = 1000;
+      }
+    }
+    const responses = results.flatMap(r => r.status === 'fulfilled' ? [r.value] : []);
+    if (!responses.length) {
+      const retry = results.map(r => r.status === 'rejected' ? (r.reason as any)?.retryAfterMs : undefined).find(finite);
+      return { flights: [], liveCount: 0, feedAvailable: false, retryAfterMs: retry ?? 10000 };
+    }
+    return poolRegionalResponses(responses, facility, regions.length);
+
   } catch {
     return { flights: [], liveCount: 0, feedAvailable: false };
   }

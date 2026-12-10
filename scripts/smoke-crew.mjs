@@ -270,7 +270,7 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
     await page.screenshot({path:`${output}/${name}-pro-boards.png`,fullPage:true});
     entry.checks.push('The same published boards are reachable from the existing Pro flight panel on phone and desktop.');
-    if (name === 'phone') await page.getByRole('button',{name:'Radar',exact:true}).click();
+    if (name === 'phone') await page.getByRole('button',{name:'Map',exact:true}).click();
     await page.getByRole('button',{name:name==='phone'?'Focus only on Glen Lyon FPSO (GL)':'Focus Only GL',exact:true}).click();
     assert.match(await installationControls.innerText(),/Single-rig focus is on/);
     assert.equal(await page.locator('[data-facility-id]').count(),2);

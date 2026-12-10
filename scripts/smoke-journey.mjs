@@ -38,13 +38,13 @@ try{
     await form.getByRole('button',{name:'Add connection',exact:true}).click();
     assert.match(await journey.innerText(),/Fixed wing/);assert.match(await journey.innerText(),/Your entry/);
     await page.getByRole('button',{name:'Map',exact:true}).click();
-    await page.getByLabel('Map aircraft filter').selectOption('offshore_heli');
+    await page.getByLabel('Aircraft filter',{exact:true}).selectOption('offshore_heli');
     await page.getByRole('button',{name:'Flights',exact:true}).click();await page.getByRole('button',{name:/^My journey/}).click();
     await journey.getByRole('button',{name:'View aircraft report →',exact:true}).click();
     await page.getByRole('region',{name:'Aircraft details for LOG900'}).waitFor();
     // Leaflet's icon wrapper is deliberately zero-sized; the attached child draws the aircraft.
     await page.locator('.leaflet-marker-icon[title^="LOG900 ·"]').waitFor({state:'attached'});
-    assert.equal(await page.getByLabel('Map aircraft filter').inputValue(),'offshore_heli');
+    assert.equal(await page.getByLabel('Aircraft filter',{exact:true}).inputValue(),'offshore_heli');
     await page.getByRole('button',{name:'Flights',exact:true}).click();await page.getByRole('button',{name:/^My journey/}).click();
     await journey.getByRole('button',{name:'Find a published flight',exact:true}).click();
     await page.getByRole('button',{name:'Save Bristow 64B to my journey',exact:true}).click();await journey.waitFor();
@@ -83,7 +83,7 @@ try{
     await page.getByRole('button',{name:'Deck Restrictions / Hdg',exact:true}).waitFor();
     assert.equal(await page.evaluate(()=>localStorage.getItem('choppercheck_home_rig_id')),'wos-glen-lyon-fpso');
     await page.getByRole('button',{name:'Flights',exact:true}).click();await page.getByRole('button',{name:/^My journey/}).click();
-    await page.getByRole('button',{name:'Pro view',exact:true}).click();
+    await page.locator('header details summary').click();await page.getByLabel('Site view',{exact:true}).selectOption('detailed');
     const flightsNav=page.getByRole('button',{name:'Flights',exact:true});
     if(await flightsNav.isVisible())await flightsNav.click();else await page.getByRole('button',{name:/^Flights \(/}).click();
     await page.getByRole('button',{name:/^My journey/}).click();assert.equal(await legs.count(),1);

@@ -2,27 +2,10 @@
 import {spawn} from 'node:child_process';import {mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';import {chromium} from 'playwright';
 const base='http://127.0.0.1:4183',output='tmp/weather-access-smoke';await mkdir(output,{recursive:true});
-const frozenNow=new Date().setUTCHours(12,0,0,0);
+import {forecastFixture as forecast, forecastNow as frozenNow} from './fixtures/weather.mjs';
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--port','4183','--strictPort','--host','127.0.0.1'],{stdio:'ignore'});
 const report={scope:'Synthetic seven-day forecasts in disposable contexts; not operational weather evidence.',cases:[]};let browser;
-const forecast = (url,missingGusts=false) => {
-  const time = Array.from({ length: 168 }, (_, index) => new Date(new Date(frozenNow).setUTCHours(0,0,0,0) + index * 3600_000).toISOString().slice(0,16));
-  const values = { wind_speed_10m: 14, wind_gusts_10m: 20, wind_direction_10m: 240,
-    wind_speed_80m: 18, wind_direction_80m: 240, wind_speed_950hPa: 20, wind_direction_950hPa: 250,
-    wind_speed_850hPa: 25, wind_direction_850hPa: 260, temperature_950hPa: 5,
-    freezing_level_height: 2000, temperature_2m: 9, dew_point_2m: 5, relative_humidity_2m: 70,
-    visibility: 15000, precipitation: 0, showers: 0, cape: 0, weather_code: 1,
-    pressure_msl: 1012, cloud_cover_low: 0, cloud_cover_mid: 0, cloud_cover_high: 0,
-    wave_height: 2, wave_period: 8, wave_direction: 240, sea_surface_temperature: 10,
-    swell_wave_height: 1, swell_wave_period: 8, swell_wave_direction: 240 };
-  const fields = (url.searchParams.get('hourly') || '').split(',');
-  const models=(url.searchParams.get('models')||'').split(',').filter(Boolean);
-  const sample=(field,index)=>field==='wind_gusts_10m'?(missingGusts?null:[20,48,65][Math.floor(index/24)%3]):values[field]??null;
-  const point = () => ({ latitude: 60, longitude: -4, elevation: 0, hourly: Object.fromEntries([['time',time], ...fields.flatMap(field => [[field, time.map((_,i) => sample(field,i))],...models.map(model=>[`${field}_${model}`,time.map((_,i)=>sample(field,i))])])]),
-    current: { time: frozenNow/1000, temperature_2m: 9, wind_speed_10m: 14, wind_direction_10m: 240, wind_gusts_10m: 20, visibility: 15000, pressure_msl: 1012 }, utc_offset_seconds: 0 });
-  const count = (url.searchParams.get('latitude') || '').split(',').length;
-  return count > 1 ? Array.from({ length: count }, point) : point();
-};
+
 try{
  for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,250));}
  browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
@@ -69,7 +52,7 @@ try{
   }else{
    await page.locator('header').getByRole('button',{name:/^7-day weather for Glen Lyon/}).click();await visibleWeek();
    assert.equal(await scroller.evaluate(el=>el.scrollTop),0);
-   const radar=page.getByRole('button',{name:'Radar',exact:true});if(await radar.isVisible())await radar.click();else await page.getByRole('button',{name:'Split Map + WX',exact:true}).click();
+   const radar=page.getByRole('button',{name:'Map',exact:true});if(await radar.isVisible())await radar.click();else await page.locator('header').getByRole('button',{name:'Back to map',exact:true}).click();
    if(mode==='pro'){
     await page.getByRole('button',{name:'Minimise rig card',exact:true}).click();
     const map=page.locator('.radar-map-root');
@@ -88,10 +71,9 @@ try{
      await focus.click();assert.equal(await focus.getAttribute('aria-pressed'),'true');
      assert.ok((await filters.boundingBox()).height<=54,'focus does not add another instruction row');
      await all.click();assert.equal(await focus.getAttribute('aria-pressed'),'false');
-     const aircraft=page.getByLabel('Quick aircraft filter');await aircraft.selectOption('offshore_heli');
+     const aircraft=page.getByLabel('Aircraft filter',{exact:true});await aircraft.selectOption('offshore_heli');
      assert.equal(await aircraft.inputValue(),'offshore_heli');await aircraft.selectOption('all');
-     const alerts=page.getByRole('button',{name:'Page alerts off',exact:true});await alerts.click();
-     await page.getByRole('button',{name:'Page alerts on',exact:true}).click();
+     const tools=page.locator('header details summary');await tools.click();await page.getByRole('button',{name:'Toggle page alerts',exact:true}).click();await tools.click();await page.getByRole('button',{name:'Toggle page alerts',exact:true}).click();
      await filters.getByRole('button',{name:'Companies',exact:true}).click();
      await filters.getByRole('group',{name:'Installation companies'}).waitFor();await page.keyboard.press('Escape');
      const controls=map.locator('.map-controls'),controlsBox=await controls.boundingBox();
@@ -148,7 +130,7 @@ try{
   await page.locator('header').getByRole('button',{name:/^7-day weather for Arran/}).click();
   const days=page.getByRole('group',{name:'Forecast days'}).getByRole('button');await days.nth(6).waitFor();
   assert.equal(await days.evaluateAll(elements=>elements.every(el=>{const b=el.getBoundingClientRect();return el.contains(document.elementFromPoint(b.x+b.width/2,b.bottom-2));})),true);
-  await page.getByRole('button',{name:'Radar',exact:true}).click();
+  await page.getByRole('button',{name:'Map',exact:true}).click();
   await page.locator('[aria-label="Saved locations"]').getByRole('button',{name:'Glen Lyon FPSO (GL)',exact:true}).click();
   await page.locator('header').getByRole('button',{name:/^7-day weather for Glen Lyon/}).waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
