@@ -5,7 +5,12 @@ asked for a flights-only marker view and faster first aircraft display. The
 [navigation plan](NAVIGATION.md) defines one shared header and primary menu,
 fixed Tools/return positions, and preserved direct weather access. See the
 [implementation/check report](audits/2026-12-10-navigation-flight-map.md).
-This work is local until its release checks complete; do not claim it live.
+Live in PR #59 (`4303d7d`): CI and Pages passed. The isolated 10:24–10:25 UTC
+phone/desktop public checks confirmed shared navigation, deep-weather return,
+persisted flights-only visibility and all seven forecast cards. See the dated
+[release receipt](audits/2026-12-10-navigation-flight-map-release.json).
+The loading change publishes partial results earlier; it does not change free
+allowances, polling intervals or aircraft coverage.
 
 Phone follow-up live in PR #58 (`93121de`): the user showed that PR #57 was loaded but still
 covered too much map. Do not diagnose that screenshot as a stale build or

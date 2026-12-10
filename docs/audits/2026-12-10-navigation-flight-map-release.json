@@ -1,0 +1,131 @@
+{
+  "at": "2026-12-10T10:24:58.733Z",
+  "scope": "Bounded normal public reads in disposable contexts. No user browser preferences changed; no mocked aircraft or weather. Not a coverage or operational validation.",
+  "cases": [
+    {
+      "mode": "crew",
+      "width": 360,
+      "height": 680,
+      "network": [
+        {
+          "source": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "status": 200,
+          "responseMs": 207
+        },
+        {
+          "source": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "status": 200,
+          "responseMs": 412
+        },
+        {
+          "source": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "status": 200,
+          "responseMs": 1
+        },
+        {
+          "source": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "status": 200,
+          "responseMs": 82
+        }
+      ],
+      "checks": [
+        "Flights only removes place overlays, persists on reload and restores them",
+        "Shared logo/navigation and stable Tools/return position on every primary page",
+        "Persistent Back to map restores map after deep weather scrolling"
+      ],
+      "clearMap": {
+        "x": 0,
+        "y": 65.5,
+        "width": 360,
+        "height": 558.5
+      },
+      "forecastDays": [
+        "Today10 DecCAUTION36kt4.5m2/2",
+        "Fri11 DecCAUTION24kt4.3m2/2",
+        "Sat12 DecGO40kt2.8m2/2",
+        "Sun13 DecCAUTION40kt4.7mSplit 1/2",
+        "Mon⚡14 DecCAUTION44kt4.2mSplit 1/2",
+        "Tue15 DecHOLD51kt6.7m2/2",
+        "Wed16 DecCAUTION41kt6.1m2/2"
+      ],
+      "completeWeekVisible": true,
+      "aircraftIcons": 80
+    },
+    {
+      "mode": "pro",
+      "width": 1366,
+      "height": 900,
+      "network": [
+        {
+          "source": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "status": 200,
+          "responseMs": 156
+        },
+        {
+          "source": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "status": 200,
+          "responseMs": 171
+        },
+        {
+          "source": "choppercheck-relay.one-mad-punk.workers.dev",
+          "path": "/api/flights",
+          "status": 200,
+          "responseMs": 31
+        },
+        {
+          "source": "api.airplanes.live",
+          "path": "/v2/point/58.7/-0.5/250",
+          "status": 200,
+          "responseMs": 115
+        }
+      ],
+      "checks": [
+        "Flights only removes place overlays, persists on reload and restores them",
+        "Shared logo/navigation and stable Tools/return position on every primary page",
+        "Persistent Back to map restores map after deep weather scrolling"
+      ],
+      "clearMap": {
+        "x": 0,
+        "y": 134.5,
+        "width": 826,
+        "height": 765.5
+      },
+      "forecastDays": [
+        "Today10 DecCAUTION36kt4.5m2/2",
+        "Fri11 DecCAUTION24kt4.3m2/2",
+        "Sat12 DecGO40kt2.8m2/2",
+        "Sun13 DecCAUTION40kt4.7mSplit 1/2",
+        "Mon⚡14 DecCAUTION44kt4.2mSplit 1/2",
+        "Tue15 DecHOLD51kt6.7m2/2",
+        "Wed16 DecCAUTION41kt6.1m2/2"
+      ],
+      "completeWeekVisible": true,
+      "aircraftIcons": 80
+    }
+  ],
+  "errors": [],
+  "bundle": "./assets/index-PJAs_0yt.js",
+  "localBundleMatch": false,
+  "releaseFeatures": [
+    "Flights-only map",
+    "cc-site-header",
+    "Back to map"
+  ],
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/59",
+  "mergeCommit": "4303d7d7d2d9d37d14fe779ad253b8c2e455074c",
+  "checksRun": "https://github.com/onemadpunk/choppercheck/actions/runs/48522616661",
+  "pagesRun": "https://github.com/onemadpunk/choppercheck/actions/runs/48523640271",
+  "checksConclusion": "success",
+  "pagesConclusion": "success",
+  "limitations": [
+    "Marker counts include labelled movement estimates and do not prove complete or fresh provider coverage.",
+    "Public bundle filename differs from local; successful Pages run is tied to the checked merge and release controls were verified directly.",
+    "Live checks used disposable contexts, not the user browser; source reply timings are observations at the recorded time, not latency guarantees."
+  ]
+}

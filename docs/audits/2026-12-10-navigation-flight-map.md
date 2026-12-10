@@ -46,7 +46,32 @@ proves that the first direct-feed aircraft is drawn while the relay is pending.
 All existing Crew, weather-signal, aircraft, tracking, journey, flight-panel,
 weather-access and general phone/desktop smoke checks pass on the final build.
 The phone clear-map and desktop weather screenshots were visually inspected.
-Final CI, deployment and public verification will be appended.
+PR [#59](https://github.com/onemadpunk/choppercheck/pull/59) merged as
+`4303d7d7d2d9d37d14fe779ad253b8c2e455074c`.
+[Checks](https://github.com/onemadpunk/choppercheck/actions/runs/48522616661)
+and [Pages](https://github.com/onemadpunk/choppercheck/actions/runs/48523640271)
+both succeeded.
+
+At 10:24–10:25 UTC on 10 December, bounded public reads in disposable 360×680
+Crew and 1366×900 Detailed contexts confirmed the shared logo/navigation and
+stable header controls, return from deeply scrolled weather, flights-only
+place removal/restoration and persistence after reload. All seven real forecast
+cards were visible and unobscured in both contexts. There were no page errors
+or horizontal overflow. Phone map height in the clear mode was 558.5 px, starting
+65.5 px below the viewport top (browser chrome is outside this measurement).
+
+The public bundle was `index-PJAs_0yt.js`, different from local
+`index-BpFMuRdc.js`; this was not treated as a match. Release controls were
+checked in the actual public bundle and UI, with the successful Pages run
+linked to the checked merge. Direct-feed replies took 82–207 ms and relay
+replies 1–412 ms in these contexts; those timings are a dated observation,
+not a performance guarantee. The map retained 80 aircraft/estimate icons;
+that count does not establish complete or fresh coverage.
+
+See the [compact public receipt](2026-12-10-navigation-flight-map-release.json).
+The verification script's first reload check reset its own Places preference;
+the harness was corrected to initialise it only when absent, and the complete
+public check then passed. No product change was needed for that setup issue.
 
 These are software and interface checks, not operational or regulatory
 validation of the weather rules, deck-motion model or aircraft completeness.

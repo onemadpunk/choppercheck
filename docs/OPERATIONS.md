@@ -5,6 +5,11 @@ in ten isolated presentation/viewport combinations. It is required in CI and
 Pages alongside the existing smokes. Progressive traffic tests use delayed
 mock sources; no provider load tests are needed. See the
 [10 December report](audits/2026-12-10-navigation-flight-map.md).
+Its [release receipt](audits/2026-12-10-navigation-flight-map-release.json)
+records PR #59, successful CI/Pages and the bounded public checks. The local
+and deployed bundle filenames differed; deployment identity was established
+from the successful Pages run's merge SHA and observed release controls,
+rather than assuming filename equality.
 
 The [phone map follow-up](audits/2026-12-06-phone-map-followup.md) strengthens
 `smoke:weather-access` with a saved Arran / Glen Lyon setup and tab reopening.

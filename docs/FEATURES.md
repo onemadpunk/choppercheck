@@ -1,10 +1,12 @@
 # Feature status
 
-10 December navigation/map work is under verification:
+10 December navigation/map work is live in PR #59 (`4303d7d`):
 [report](audits/2026-12-10-navigation-flight-map.md), [navigation plan](NAVIGATION.md).
 It unifies the header/logo/navigation, adds persisted flights-only marker
 visibility and publishes valid aircraft replies before all sources finish.
 Provider coverage, polling/quota policy and weather formulas are unchanged.
+CI, Pages and disposable public phone/desktop navigation, marker and week-view
+checks passed; see the [dated receipt](audits/2026-12-10-navigation-flight-map-release.json).
 
 Phone map follow-up after PR #57: [scope and checks](audits/2026-12-06-phone-map-followup.md).
 The user's screenshot showed the new layout but insufficient improvement.
