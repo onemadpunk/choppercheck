@@ -12,6 +12,7 @@ The project combines previous AI Studio and Claude work. The working application
 | [Architecture](docs/ARCHITECTURE.md) | Frontend, relay, pooling, caching, forecasts and observations |
 | [Operations](docs/OPERATIONS.md) | Local setup, deployments, credentials, Pi feeding and fault checks |
 | [Feature status](docs/FEATURES.md) | What is implemented, what was tested, and what remains unverified |
+| [Navigation plan](docs/NAVIGATION.md) | Shared logo, header, destinations, return paths and map controls |
 | [30 November 2026 audit](docs/audits/2026-11-30.md) | Test results, live evidence and the ordered issue list |
 | [Factual review](docs/audits/2026-11-30-factual-review.md) | Source comparisons, verified corrections and remaining evidence gaps |
 | [Pooling repair](docs/audits/2026-11-30-pooling-fix.md) | Global collector, cache fixes, validation and deployment considerations |

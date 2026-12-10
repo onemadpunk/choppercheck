@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-06T17:09:15.827Z",
+  "scope": "One disposable phone context with saved Arran and Glen Lyon fixture preferences; bounded normal public reads, not operational weather validation.",
+  "errors": [],
+  "checks": [
+    "Saved Arran with Glen Lyon favourite retained after tab closure/reopening; map starts within 120px",
+    "One-tap favourite selection and one weather action show all seven complete Arran/Glen Lyon day cards"
+  ],
+  "bundle": "./assets/index-BAOCm33p.js",
+  "phone": {
+    "width": 360,
+    "height": 680,
+    "mapTop": 118.5,
+    "mapHeight": 505.5,
+    "filterHeight": 52,
+    "controlsHeight": 188
+  },
+  "arranDays": [
+    "Today6 DecHOLD32kt\u20142/2",
+    "Mon7 DecHOLD39kt\u20141/2",
+    "Tue8 DecHOLD54kt\u20141/2",
+    "Wed9 DecCAUTION21kt\u2014Split 1/2",
+    "Thu10 DecHOLD18kt\u20141/2",
+    "Fri11 DecCAUTION19kt\u2014Split 1/2",
+    "Sat12 DecHOLD24kt\u2014Split 1/2"
+  ],
+  "afterReopen": {
+    "width": 360,
+    "height": 680,
+    "mapTop": 118.5,
+    "mapHeight": 505.5,
+    "filterHeight": 52,
+    "controlsHeight": 188
+  },
+  "smallPhone": {
+    "width": 320,
+    "height": 680,
+    "mapTop": 118.5,
+    "mapHeight": 505.5,
+    "filterHeight": 52,
+    "controlsHeight": 188
+  },
+  "largePhone": {
+    "width": 390,
+    "height": 680,
+    "mapTop": 118.5,
+    "mapHeight": 505.5,
+    "filterHeight": 52,
+    "controlsHeight": 188
+  },
+  "glenLyonDays": [
+    "Today6 DecGO20kt3.1m2/2",
+    "Mon7 DecGO11kt2.6m2/2",
+    "Tue8 DecCAUTION34kt2.9mSplit 1/2",
+    "Wed9 DecCAUTION37kt3.7mSplit 1/2",
+    "Thu10 DecCAUTION19kt4.1mSplit 1/2",
+    "Fri11 DecCAUTION15kt3.6m2/2",
+    "Sat12 DecCAUTION41kt2.2m2/2"
+  ],
+  "pullRequest": "https://github.com/onemadpunk/choppercheck/pull/58",
+  "mergeCommit": "93121de25c4e839bc9edd7dbc14acec22c87e044",
+  "ciRun": 47676182713,
+  "pagesRun": 47676718538,
+  "ciConclusion": "success",
+  "pagesConclusion": "success",
+  "unitTestsPassed": 220,
+  "historicalObservation": true
+}

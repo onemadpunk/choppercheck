@@ -44,6 +44,12 @@ selection with Glen Lyon as its only favourite is checked through tab closure
 and reopening, including retained focus, visible complete weather week and
 one-tap Glen Lyon selection. No upstream traffic is used in those checks.
 
-Final local, CI, deployment and public verification results will be recorded
-after the checks finish. A phone-size browser cannot substitute for the user's
+PR #58 merged as `93121de`. All 220 tests, normal checks, browser smokes,
+CI `47676182713` and Pages `47676718538` succeeded. At 17:09 UTC on
+6 December an isolated public check at 320/360/390×680 confirmed a map top
+of 118.5 px, 505.5 px map height and 188 px controls, retained through tab
+closure/reopening with Arran selected and Glen Lyon saved. Both real seven-day
+weeks opened directly, with no page errors or horizontal overflow. See the
+[dated receipt](2026-12-06-phone-map-followup-release.json). This is historical
+evidence, not a claim about subsequent availability. A phone-size browser cannot substitute for the user's
 assessment on their actual handset.

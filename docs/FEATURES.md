@@ -1,8 +1,16 @@
 # Feature status
 
+10 December navigation/map work is under verification:
+[report](audits/2026-12-10-navigation-flight-map.md), [navigation plan](NAVIGATION.md).
+It unifies the header/logo/navigation, adds persisted flights-only marker
+visibility and publishes valid aircraft replies before all sources finish.
+Provider coverage, polling/quota policy and weather formulas are unchanged.
+
 Phone map follow-up after PR #57: [scope and checks](audits/2026-12-06-phone-map-followup.md).
 The user's screenshot showed the new layout but insufficient improvement.
-Further compacting is being tested; it does not change weather or flight data.
+That follow-up is live in PR #58 (`93121de`); see its
+[6 December receipt](audits/2026-12-06-phone-map-followup-release.json). It
+did not change weather or flight data.
 
 6 December calculation/phone-layout repair: [scope and evidence](audits/2026-12-06-weather-math-phone-map.md).
 Circular wind interpolation, incomplete-day CAUTION and swell encounter

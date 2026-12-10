@@ -47,7 +47,7 @@ export function MapInstallationFilter({ value, companies, favouriteIds, installa
   return <section ref={container} className="map-installation-filter cc-panel" aria-label="Map installations">
     <div className="cc-filter-heading">Show installations</div>
     <div className="cc-installation-choices">
-      <button type="button" className="cc-filter-choice cc-filter-current" aria-label={`Focus only on ${activeFacility.shortName}`} aria-pressed={singleRigFocus} onClick={onToggleSingleRigFocus}>This site</button>
+      <button type="button" className="cc-filter-choice cc-filter-current" aria-label={`Focus only on ${activeFacility.shortName}`} aria-pressed={singleRigFocus} onClick={()=>{setCompaniesOpen(false);onToggleSingleRigFocus();}}>This site</button>
       <button type="button" className="cc-filter-choice" aria-pressed={!singleRigFocus && value.mode === 'favourites'} onClick={() => choose('favourites')}>Favourites</button>
       <button type="button" className="cc-filter-choice" aria-pressed={!singleRigFocus && value.mode === 'all'} onClick={() => choose('all')}>All</button>
       <button ref={companyButton} type="button" className="cc-filter-choice" data-active={!singleRigFocus && value.mode === 'companies'} aria-pressed={!singleRigFocus && value.mode === 'companies'} aria-expanded={companiesOpen} aria-controls={optionsId} onClick={() => setCompaniesOpen(open => !open)}>Companies<ChevronDown size={13} aria-hidden="true" /></button>

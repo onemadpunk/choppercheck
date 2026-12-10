@@ -1,5 +1,5 @@
 import { matchesAircraftCategory } from '../utils/dataQuality';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AircraftTarget,
   HelicopterOperator,
@@ -21,6 +21,7 @@ import type { OffshoreCheck } from '../types/coverage';
 const hhmm = (t: number) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
 interface CrewAndFlightBoardProps {
+  initialFlightSection?: 'positions'|'schedule'|'journey';
   flights: AircraftTarget[];
   feedState?: 'loading' | 'available' | 'partial' | 'unavailable';
   offshoreChecks?: OffshoreCheck[];
@@ -41,6 +42,7 @@ interface CrewAndFlightBoardProps {
 }
 
 export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
+  initialFlightSection = 'positions',
   flights,
   feedState,
   offshoreChecks,
@@ -60,7 +62,8 @@ export const CrewAndFlightBoard: React.FC<CrewAndFlightBoardProps> = ({
   onChangeHeliOpFilter,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [flightTab, setFlightTab] = useState<'positions'|'schedule'|'journey'>('positions');
+  const [flightTab, setFlightTab] = useState<'positions'|'schedule'|'journey'>(initialFlightSection);
+  useEffect(()=>setFlightTab(initialFlightSection),[initialFlightSection]);
   const journey=useJourneyPlan();
 
   const { airborne: filteredFlights, ground: filteredGroundReports } = useMemo(() => {
